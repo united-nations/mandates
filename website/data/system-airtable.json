@@ -1,0 +1,2845 @@
+{
+  "Governing Bodies": [
+    {
+      "id": "receeAHQP2Jg8qQFJ",
+      "fields": {
+        "Contact Pages": "https://www.un.org/en/ga/about/secretariat.shtml",
+        "Official URL": "https://www.un.org/en/ga/",
+        "Entities": [
+          "recMjW9dvTuOHzxPH",
+          "reclfZOhn467DV17Q",
+          "recONyAkgZp8PtL2n",
+          "recKgsxmdU1T4hpfd"
+        ],
+        "Notes": "Entity note for ITC: Joint subsidiary organ of the UN (via UNCTAD) and the WTO. Its Regular Budget is funded in equal parts by the UN and the WTO and approved by the UN General Assembly (programme budget section 13) and the WTO General Council. The Joint Advisory Group is advisory: it makes recommendations to the UNCTAD Trade and Development Board and the WTO Committee on Trade and Development.\n\nRegistry coverage note for ITC: No decision-tracking system. The Joint Advisory Group is advisory: it reviews the annual report and makes recommendations to the UNCTAD Trade and Development Board and the WTO Committee on Trade and Development. Per-session JAG documents are published on the governance pages (2019-2026 archive) but not compiled or statused as a register.\n\nITC: secretariat is administered by the UN Secretariat.\n\nEntity note for UNHCR: UNHCR's Statute directs the High Commissioner to follow policy directives given by the General Assembly or ECOSOC, and the Assembly adopts an annual resolution on the Office and appropriates its regular-budget section. Its Executive Committee — a subsidiary organ of the Assembly, reporting to the Third Committee — approves the annual programme budget target and adopts Conclusions on International Protection.\n\nEntity note for UNRWA: UNRWA has no executive board. The General Assembly is its governing body: it renews the mandate by resolution (most recently A/RES/80/78 of 5 December 2025, extending it to 30 June 2029) and approves the Programme Budget, which the Commissioner-General submits after consulting the Advisory Commission. The Advisory Commission advises the Commissioner-General and adopts no binding decisions.\n\nRegistry coverage note for UNRWA: No decision-tracking system. UNRWA has no executive board; its mandate is renewed en bloc by periodic GA resolution (currently through 30 June 2029) and the Advisory Commission is purely advisory, adopting no binding decisions. The Advisory Commission 'Key Documents' page collects foundational texts (GA res 302(IV), Rules of Procedure, membership resolutions) and a chronological run of Commissioner-General statements to the Commission - not a compilation of adopted decisions, and with no in-force/replaced status.",
+        "Contact Office / Role": "General Assembly Secretariat",
+        "Name": "General Assembly"
+      }
+    },
+    {
+      "id": "recgqDLoOhSPDAYtR",
+      "fields": {
+        "Contact Pages": "https://ecosoc.un.org/en/about-us/contact",
+        "Official URL": "https://ecosoc.un.org/en",
+        "Entities": [
+          "recMjW9dvTuOHzxPH",
+          "recONyAkgZp8PtL2n"
+        ],
+        "Emails": "ecosocinfo@un.org",
+        "Contact Office / Role": "ECOSOC Secretariat",
+        "Name": "Economic and Social Council"
+      }
+    },
+    {
+      "id": "recgKk0fIMHC4qZbi",
+      "fields": {
+        "Contact Pages": "https://main.un.org/securitycouncil/en/content/secretariat-branch",
+        "Official URL": "https://main.un.org/securitycouncil/en",
+        "Entities": [
+          "recMjW9dvTuOHzxPH"
+        ],
+        "Emails": "dppa-scsb3@un.org",
+        "Contact Office / Role": "Security Council Secretariat Branch (DPPA)\nSecurity Council Secretariat Branch",
+        "Name": "Security Council"
+      }
+    },
+    {
+      "id": "recebUpiCKydcHCGM",
+      "fields": {
+        "Contact Pages": "https://www.ohchr.org/en/contact-us",
+        "Official URL": "https://www.ohchr.org/en/hrc-homepage",
+        "Entities": [
+          "recMjW9dvTuOHzxPH"
+        ],
+        "Notes": "A subsidiary organ of the General Assembly, established by resolution 60/251 (2006) to replace the Commission on Human Rights; it reports to the Assembly.\n\nAdditional official page: https://www.ohchr.org/en/hrbodies/hrc/home",
+        "Emails": "ohchr-hrcngo@un.org",
+        "Contact Office / Role": "Human Rights Council Secretariat — NGO Liaison team (OHCHR)",
+        "Name": "Human Rights Council"
+      }
+    },
+    {
+      "id": "recQKeVtS5XwDTckv",
+      "fields": {
+        "Official URL": "https://www.fao.org/governing-bodies/conference",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nConference contact (FAO)\nEmails:\nfao-conference@fao.org (FAO)\n\nAdditional official pages awaiting body assignment:\nhttps://www.fao.org/governing-bodies/en (FAO)",
+        "Emails": "CSG-Director@fao.org",
+        "Contact Office / Role": "Secretary-General of the Conference and the Council",
+        "Name": "FAO — Conference"
+      }
+    },
+    {
+      "id": "recIhNJVKlO15aPrW",
+      "fields": {
+        "Official URL": "https://www.fao.org/governing-bodies/council",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Emails": "CSG-Director@fao.org",
+        "Contact Office / Role": "Secretary-General of the Conference and the Council",
+        "Name": "FAO — Council"
+      }
+    },
+    {
+      "id": "reczDB6d5FHdRTpOf",
+      "fields": {
+        "Official URL": "https://www.icao.int/icao-assembly",
+        "Entities": [
+          "recoWyTcy03jBMarj"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nLanguages, Publications and Conference Management (ICAO)\nContact pages:\nhttps://www.icao.int/languages-publications-and-conference-management (ICAO)\n\nAdditional official pages awaiting body assignment:\nhttps://www.icao.int/committees-conference (ICAO)",
+        "Emails": "acsinbox@icao.int",
+        "Contact Office / Role": "Assembly and Council Secretariat",
+        "Name": "ICAO — Assembly"
+      }
+    },
+    {
+      "id": "receiWKKQsaPqrK1E",
+      "fields": {
+        "Official URL": "https://www.icao.int/icao-council",
+        "Entities": [
+          "recoWyTcy03jBMarj"
+        ],
+        "Emails": "acsinbox@icao.int",
+        "Contact Office / Role": "Assembly and Council Secretariat",
+        "Name": "ICAO — Council"
+      }
+    },
+    {
+      "id": "reckhjoUhIxEGyEes",
+      "fields": {
+        "Official URL": "https://webapps.ifad.org/members/gc",
+        "Entities": [
+          "recq8le2JmCvOVZUj"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nGovernance and Membership Services (IFAD)\nConference and Meetings Services (IFAD)\nEmails:\ngms@ifad.org (IFAD)\nconferencestaff@ifad.org (IFAD)\n\nAdditional official pages awaiting body assignment:\nhttps://www.ifad.org/en/governing-bodies (IFAD)",
+        "Name": "IFAD — Governing Council"
+      }
+    },
+    {
+      "id": "recsklvpbJneyg186",
+      "fields": {
+        "Official URL": "https://webapps.ifad.org/members/eb",
+        "Entities": [
+          "recq8le2JmCvOVZUj"
+        ],
+        "Name": "IFAD — Executive Board"
+      }
+    },
+    {
+      "id": "recRuFxpvxkRk79vS",
+      "fields": {
+        "Official URL": "https://www.ilo.org/international-labour-conference",
+        "Entities": [
+          "rectSWiGQEmZwFpam"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nParticipation, credentials and registration of speakers (ILO)\nAmendments, comments and general inquiries (ILO)\nPrepared statements for interpreters (ILO)\nMeeting reservation (ILO)\nEmails:\ngoverningbody@ilo.org (ILO)\nreloff@ilo.org (ILO)\ninterpreterspeeches@ilo.org (ILO)\ncmu@ilo.org (ILO)",
+        "Name": "ILO — International Labour Conference"
+      }
+    },
+    {
+      "id": "recTM0nemaJJmGSdp",
+      "fields": {
+        "Official URL": "https://www.ilo.org/ilo-governing-body",
+        "Entities": [
+          "rectSWiGQEmZwFpam"
+        ],
+        "Name": "ILO — Governing Body of the International Labour Office"
+      }
+    },
+    {
+      "id": "recmG6tKEKccGoBfw",
+      "fields": {
+        "Official URL": "https://www.imf.org/en/about/factsheets/sheets/2022/how-the-imf-makes-decisions",
+        "Entities": [
+          "recLFYcap9SbigiSH"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nRegistry coverage note for IMF: imf.org blocks non-interactive clients (Akamai \"Access Denied\" to fetchers, browser-user-agent curl and headless Chromium alike); round 3 verified this entry through search indexing only.",
+        "Emails": "secministerialmeetings@imf.org",
+        "Contact Office / Role": "Board of Governors Secretariat",
+        "Name": "IMF — Board of Governors"
+      }
+    },
+    {
+      "id": "reccQ5JwUidIRGBee",
+      "fields": {
+        "Official URL": "https://www.imf.org/en/about/factsheets/sheets/2022/how-the-imf-makes-decisions",
+        "Entities": [
+          "recLFYcap9SbigiSH"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Name": "IMF — Executive Board"
+      }
+    },
+    {
+      "id": "recXOL0NyZiBgkUCn",
+      "fields": {
+        "Official URL": "https://www.imo.org/en/about/pages/structure.aspx",
+        "Entities": [
+          "rechM09wNlTVl2QJo"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Emails": "cd@imo.org",
+        "Contact Office / Role": "Conference Division",
+        "Name": "IMO — Assembly"
+      }
+    },
+    {
+      "id": "recu6ykfiCSeM1Boy",
+      "fields": {
+        "Official URL": "https://www.imo.org/en/about/pages/structure.aspx",
+        "Entities": [
+          "rechM09wNlTVl2QJo"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Emails": "cd@imo.org",
+        "Contact Office / Role": "Conference Division",
+        "Name": "IMO — Council"
+      }
+    },
+    {
+      "id": "recBf39InFORamA0e",
+      "fields": {
+        "Official URL": "https://www.imo.org/en/about/pages/structure.aspx",
+        "Entities": [
+          "rechM09wNlTVl2QJo"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Name": "IMO — Main Committees (MSC, MEPC, LEG, TC, FAL)"
+      }
+    },
+    {
+      "id": "recx9iE8eTrNMwIJv",
+      "fields": {
+        "Official URL": "https://www.itu.int/hub/membership/how-we-are-governed/",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nEntity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nCouncil contact (ITU)\n\nEntity note for ITU: The Union's governing bodies are the Plenipotentiary Conference and the Council. Each of the three Sectors also holds its own conference or assembly — the World Radiocommunication Conference and Radiocommunication Assembly, the World Telecommunication Standardization Assembly and the World Telecommunication Development Conference — which adopt resolutions governing that Sector's work.",
+        "Name": "ITU — Plenipotentiary Conference"
+      }
+    },
+    {
+      "id": "recqBRqF9AnUUVNWq",
+      "fields": {
+        "Official URL": "https://www.itu.int/hub/membership/how-we-are-governed/",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Emails": "gbs@itu.int",
+        "Contact Office / Role": "Council Secretariat",
+        "Name": "ITU — Council"
+      }
+    },
+    {
+      "id": "rec04wC3z5dHHxn0b",
+      "fields": {
+        "Official URL": "https://www.untourism.int/unwto-general-assembly",
+        "Entities": [
+          "recnvjNBmhubzvWIl"
+        ],
+        "Notes": "Additional official pages awaiting body assignment:\nhttps://www.untourism.int/structure (UN Tourism)",
+        "Emails": "assembly@untourism.int",
+        "Contact Office / Role": "Conference Services",
+        "Name": "UN Tourism — General Assembly"
+      }
+    },
+    {
+      "id": "reczw04X2OhYOqHnr",
+      "fields": {
+        "Official URL": "https://www.untourism.int/executive-council",
+        "Entities": [
+          "recnvjNBmhubzvWIl"
+        ],
+        "Name": "UN Tourism — Executive Council"
+      }
+    },
+    {
+      "id": "recFGJVIST0GSnx7K",
+      "fields": {
+        "Official URL": "https://www.unesco.org/en/legal-affairs/governing-bodies",
+        "Entities": [
+          "recPpfw0tYHgLyOeq"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nEntity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nContact pages:\nhttps://www.unesco.org/en/general-conference/secretariat (UNESCO)",
+        "Emails": "GC-Secretariat@unesco.org",
+        "Contact Office / Role": "Secretariat of the General Conference",
+        "Name": "UNESCO — General Conference"
+      }
+    },
+    {
+      "id": "rect07TflhEAuEX3n",
+      "fields": {
+        "Official URL": "https://www.unesco.org/en/legal-affairs/governing-bodies",
+        "Entities": [
+          "recPpfw0tYHgLyOeq"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Emails": "EXB-Secretariat@unesco.org",
+        "Contact Office / Role": "Executive Board Secretariat",
+        "Name": "UNESCO — Executive Board"
+      }
+    },
+    {
+      "id": "recyz8SQumZi4BfLm",
+      "fields": {
+        "Official URL": "https://www.unido.org/resources/policymaking-organs/general-conference",
+        "Entities": [
+          "recqvDvB4CrX1b91c"
+        ],
+        "Notes": "Additional official pages awaiting body assignment:\nhttps://www.unido.org/who-we-are/structure (UNIDO)",
+        "Name": "UNIDO — General Conference"
+      }
+    },
+    {
+      "id": "recvU5MiBHHT2jJVD",
+      "fields": {
+        "Official URL": "https://www.unido.org/resources/policymaking-organs/industrial-development-board",
+        "Entities": [
+          "recqvDvB4CrX1b91c"
+        ],
+        "Name": "UNIDO — Industrial Development Board"
+      }
+    },
+    {
+      "id": "rec8KPi70zhXJa0gj",
+      "fields": {
+        "Official URL": "https://www.upu.int/en/universal-postal-union/about-upu/bodies",
+        "Entities": [
+          "recm3IxFOyV8KwuGT"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nEntity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nContact to Council of Administration (UPU)\nContact to Postal Operations Council (UPU)",
+        "Name": "UPU — Congress"
+      }
+    },
+    {
+      "id": "recC51SIk2gi2Q7DV",
+      "fields": {
+        "Official URL": "https://www.upu.int/en/universal-postal-union/about-upu/bodies",
+        "Entities": [
+          "recm3IxFOyV8KwuGT"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Emails": "ca.secretariat@upu.int",
+        "Contact Office / Role": "Council of Administration Secretariat",
+        "Name": "UPU — Council of Administration"
+      }
+    },
+    {
+      "id": "recs7l8xlCWE6jZvO",
+      "fields": {
+        "Official URL": "https://www.upu.int/en/universal-postal-union/about-upu/bodies",
+        "Entities": [
+          "recm3IxFOyV8KwuGT"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Emails": "poc.secretariat@upu.int",
+        "Contact Office / Role": "Postal Operations Council Secretariat",
+        "Name": "UPU — Postal Operations Council"
+      }
+    },
+    {
+      "id": "recLYRhhOCGA2bC6T",
+      "fields": {
+        "Official URL": "https://www.who.int/about/governance/world-health-assembly",
+        "Entities": [
+          "recmlYC8rd0jdC1O0"
+        ],
+        "Emails": "hqgoverningbodies@who.int",
+        "Contact Office / Role": "Department of Governing Bodies",
+        "Name": "WHO — World Health Assembly"
+      }
+    },
+    {
+      "id": "recpOfiHZx5leINTN",
+      "fields": {
+        "Official URL": "https://www.who.int/about/governance/executive-board",
+        "Entities": [
+          "recmlYC8rd0jdC1O0"
+        ],
+        "Emails": "hqgoverningbodies@who.int",
+        "Contact Office / Role": "Department of Governing Bodies",
+        "Name": "WHO — Executive Board"
+      }
+    },
+    {
+      "id": "receD5eJAuicTNDB7",
+      "fields": {
+        "Official URL": "https://www.wipo.int/en/web/assemblies",
+        "Entities": [
+          "rec3qLxtWnB24gTMn"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nEntity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nDiplomatic Engagement and Assemblies Affairs Division (WIPO)\nContact pages:\nhttps://www.wipo.int/en/web/about-wipo/activities-by-unit/details?id=1018 (WIPO)",
+        "Name": "WIPO — General Assembly"
+      }
+    },
+    {
+      "id": "rechUWkZMYsvmA3TU",
+      "fields": {
+        "Official URL": "https://www.wipo.int/en/web/assemblies",
+        "Entities": [
+          "rec3qLxtWnB24gTMn"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Name": "WIPO — Coordination Committee"
+      }
+    },
+    {
+      "id": "recJN5EVW2rtYO0Za",
+      "fields": {
+        "Official URL": "https://wmo.int/about/governance",
+        "Entities": [
+          "recAWfKIp6i3drxo5"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nAdditional official pages awaiting body assignment:\nhttps://wmo.int/about-wmo/governance (WMO)",
+        "Name": "WMO — World Meteorological Congress"
+      }
+    },
+    {
+      "id": "recdlKGa3S1P7UHlG",
+      "fields": {
+        "Official URL": "https://wmo.int/about/governance",
+        "Entities": [
+          "recAWfKIp6i3drxo5"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Name": "WMO — Executive Council"
+      }
+    },
+    {
+      "id": "recxpkGGdL2ldHwL6",
+      "fields": {
+        "Official URL": "https://www.worldbank.org/en/about/leadership/governors",
+        "Entities": [
+          "recZyqVrECd08Bhyu"
+        ],
+        "Emails": "Seccoffice@worldbank.org",
+        "Contact Office / Role": "Corporate Secretariat Conference Office",
+        "Name": "World Bank — Boards of Governors"
+      }
+    },
+    {
+      "id": "recOsYvaOCA6jQ2SC",
+      "fields": {
+        "Official URL": "https://www.worldbank.org/en/about/leadership/directors",
+        "Entities": [
+          "recZyqVrECd08Bhyu"
+        ],
+        "Name": "World Bank — Boards of Directors"
+      }
+    },
+    {
+      "id": "recpSG6UWxiOS6oiR",
+      "fields": {
+        "Official URL": "https://www.wto.org/english/thewto_e/gcounc_e/gcounc_e.htm",
+        "Entities": [
+          "reclfZOhn467DV17Q",
+          "recMLIDzbl1KFfbdP"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nContact WTO (WTO)\nContact pages:\nhttps://www.wto.org/english/info_e/cont_e.htm (WTO)",
+        "Name": "WTO — WTO General Council"
+      }
+    },
+    {
+      "id": "recgiE4lJbe5MI2ba",
+      "fields": {
+        "Official URL": "https://unctad.org/about/trade-and-development-board",
+        "Entities": [
+          "reclfZOhn467DV17Q",
+          "rec6ytSiz63IOwWaj"
+        ],
+        "Notes": "Entity note for UNCTAD: Permanent GA-established intergovernmental body; reports to the General Assembly through ECOSOC. The quadrennial Conference sets the four-year mandate (UNCTAD16, Oct 2025 → Bridgetown Covenant).\n\nUNCTAD: secretariat is administered by the UN Secretariat.",
+        "Name": "UNCTAD — Trade and Development Board (UNCTAD)"
+      }
+    },
+    {
+      "id": "recABJaIhswf5KXL0",
+      "fields": {
+        "Official URL": "https://www.wto.org/english/tratop_e/devel_e/d3ctte_e.htm",
+        "Entities": [
+          "reclfZOhn467DV17Q"
+        ],
+        "Name": "ITC — WTO Committee on Trade and Development"
+      }
+    },
+    {
+      "id": "recXGZ67BiFldIFXM",
+      "fields": {
+        "Official URL": "https://www.unwomen.org/en/executive-board",
+        "Entities": [
+          "rec0erUWOFiUWydZt"
+        ],
+        "Notes": "Entity note for UN Women: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.",
+        "Name": "UN Women — Executive Board"
+      }
+    },
+    {
+      "id": "rec1GQoqClDQniwg0",
+      "fields": {
+        "Official URL": "https://unhabitat.org/governance/un-habitat-assembly",
+        "Entities": [
+          "recX6tEWXoIrfBpYt"
+        ],
+        "Notes": "Additional official pages awaiting body assignment:\nhttps://unhabitat.org/governance (UN-Habitat)\n\nUN-Habitat: secretariat is administered by the UN Secretariat.",
+        "Emails": "unhabitat-sgb@un.org",
+        "Contact Office / Role": "Secretariat of the Governing Bodies",
+        "Name": "UN-Habitat — UN-Habitat Assembly"
+      }
+    },
+    {
+      "id": "rec48WlFqOcsWFrQg",
+      "fields": {
+        "Official URL": "https://unhabitat.org/governance/executive-board",
+        "Entities": [
+          "recX6tEWXoIrfBpYt"
+        ],
+        "Emails": "unhabitat-sgb@un.org",
+        "Contact Office / Role": "Secretariat of the Governing Bodies",
+        "Name": "UN-Habitat — Executive Board"
+      }
+    },
+    {
+      "id": "rec5cpEdOinqxzOR8",
+      "fields": {
+        "Official URL": "https://www.undp.org/executive-board",
+        "Entities": [
+          "rechT5Kq5PvgEg3ki",
+          "reciqPKthtKwAt9ko",
+          "recEUmuDCpJgwW6nX",
+          "recZhS67PVtqOQSoF",
+          "rect4lFOJ3JsQDYxJ"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nSecretariat of the Board (UNCDF, UNDP, UNFPA)\nContact pages:\nhttps://www.undp.org/executive-board/secretariat-board (UNCDF, UNDP, UNFPA)\n\nEntity note for UNCDF: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.\n\nRegistry coverage note for UNCDF: No system of its own: UNCDF is governed by the Executive Board of UNDP, UNFPA and UNOPS, and is tracked inside UNDP's decision tracking tables.\n\nEntity note for UNDP: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.\n\nEntity note for UNFPA: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.\n\nEntity note for UNOPS: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.\n\nEntity note for UNV: Administered by UNDP and governed by the Executive Board of UNDP, UNFPA and UNOPS, which takes a UNV decision each year at its annual session. The General Assembly created UNV and addresses it in its volunteerism resolutions, but does not govern its programme or appropriate its budget.",
+        "Name": "Executive Board (UNDP, UNFPA and UNOPS)"
+      }
+    },
+    {
+      "id": "reciVdZUgFs6S9GCS",
+      "fields": {
+        "Official URL": "https://unctad.org/meetings-search?f%5B0%5D=product%3A342",
+        "Entities": [
+          "rec6ytSiz63IOwWaj"
+        ],
+        "Name": "UNCTAD — Conference (quadrennial)"
+      }
+    },
+    {
+      "id": "rec2TPnxpCjscip6m",
+      "fields": {
+        "Official URL": "https://www.unep.org/environmentassembly/",
+        "Entities": [
+          "rec9LNcHiHps3azcb"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nUNEA Secretariat (UNEP)\nContact pages:\nhttps://www.unep.org/environmentassembly/unea7/contacts (UNEP)\n\nAdditional official pages awaiting body assignment:\nhttps://www.unep.org/cpr (UNEP)\n\nUNEP: secretariat is administered by the UN Secretariat.",
+        "Emails": "unep-sgb@un.org",
+        "Contact Office / Role": "Secretariat of Governing Bodies and Stakeholders",
+        "Name": "UNEP — United Nations Environment Assembly"
+      }
+    },
+    {
+      "id": "recXv7UoX9EIpLV8H",
+      "fields": {
+        "Official URL": "https://www.unhcr.org/about-unhcr/governance-and-oversight/executive-committee",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Emails": "hqexcom@unhcr.org",
+        "Contact Office / Role": "ExCom Secretariat",
+        "Name": "UNHCR — Executive Committee (ExCom)"
+      }
+    },
+    {
+      "id": "recpgKZzTsSl55LL5",
+      "fields": {
+        "Official URL": "https://www.unicef.org/executiveboard/",
+        "Entities": [
+          "recJHYfjKsCmaAsiv"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nBoard Secretariat (UNICEF)\nContact pages:\nhttps://www.unicef.org/executiveboard/board-secretariat (UNICEF)\n\nEntity note for UNICEF: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.",
+        "Name": "UNICEF — Executive Board"
+      }
+    },
+    {
+      "id": "recfsuObUaOheCVpL",
+      "fields": {
+        "Official URL": "https://unicri.org/governing-body",
+        "Entities": [
+          "recd7sPvBpm8rMezZ"
+        ],
+        "Notes": "Registry coverage note for UNICRI: No mandate registry. The Board of Trustees approves the work programme and budget but publishes no decisions or session records. It does publish a complete symboled six-language PDF series of its annual reports to ECOSOC (E/CN.15/YYYY/9, 2012-2024) - a results narrative structured against the Strategic Programme Framework, not a compilation of Board decisions.",
+        "Name": "UNICRI — Board of Trustees"
+      }
+    },
+    {
+      "id": "recrSG07jSP6iObVu",
+      "fields": {
+        "Official URL": "https://disarmament.unoda.org/en/our-work/disarmament-bodies/advisory-board-disarmament-matters",
+        "Entities": [
+          "recDcJPvmMUbIVM71"
+        ],
+        "Notes": "Entity note for UNIDIR: UNIDIR has no board of its own: its statute (article III.1) makes the Secretary-General's Advisory Board on Disarmament Matters function as the Institute's Board of Trustees, adopting its work programme and budget estimates.\n\nRegistry coverage note for UNIDIR: No mandate registry. The Advisory Board on Disarmament Matters, which serves as UNIDIR's Board of Trustees, adopts the annual work programme and budget estimates, but publishes no decisions, agendas or session records. Public governance reporting is limited to a PDF series of annual reports to the General Assembly (Board report and Director's report, 2019-2025).",
+        "Name": "UNIDIR — Advisory Board on Disarmament Matters"
+      }
+    },
+    {
+      "id": "recczBx0lBppZiEFF",
+      "fields": {
+        "Official URL": "https://unitar.org/about/unitar/governance/board-trustees",
+        "Entities": [
+          "reckpBKtUMGE1GoCX"
+        ],
+        "Notes": "Registry coverage note for UNITAR: No decision-tracking or mandate-registry system. The Board of Trustees publishes a complete chronological PDF series of session reports (sessions 40–66, 2002–2025, symboled e.g. UNITAR/BT/66/5) plus Finance Committee reports — the governance record, but a document series rather than a queryable system. Results Reports are organized by strategic-framework programme areas, not by Board decisions.",
+        "Emails": "BOT@unitar.org",
+        "Contact Office / Role": "Board of Trustees Secretariat",
+        "Name": "UNITAR — Board of Trustees"
+      }
+    },
+    {
+      "id": "rec2yTqYc2cAnUxqR",
+      "fields": {
+        "Official URL": "https://www.unrisd.org/en/about/our-team",
+        "Entities": [
+          "recR2RJnkj1FXqvRc"
+        ],
+        "Notes": "Registry coverage note for UNRISD: No mandate registry. The Board reviews and approves the work programmes and budgets, and a numbered Board document series exists (Board/17/3, BOARD/2025/4-a), but it is not published as a browsable series: the site has no governance page and only stray legacy PDFs survive on the CDN.",
+        "Name": "UNRISD — Board"
+      }
+    },
+    {
+      "id": "recqCHDGDk60137IU",
+      "fields": {
+        "Official URL": "https://www.unssc.org/about/board-governors",
+        "Entities": [
+          "recazcd4SruQmAfvV"
+        ],
+        "Notes": "Registry coverage note for UNSSC: No mandate registry. The Board of Governors approves the work programme and budget and reports annually to the CEB, but the Staff College publishes no session records, decisions or board-document series - only occasional news items announcing that a session has concluded.",
+        "Name": "UNSSC — Board of Governors"
+      }
+    },
+    {
+      "id": "recDoZoY0SimddmIz",
+      "fields": {
+        "Official URL": "https://unu.edu/about/unu-council",
+        "Entities": [
+          "recG4RoIoiSORL27U"
+        ],
+        "Notes": "Registry coverage note for UNU: No decision-tracking or mandate-registry system. The UNU Council (two sessions/year; reports annually to the GA, ECOSOC and the UNESCO Executive Board) does not publish its session records or decisions as a public series; the only public governance artifacts are chronological annual reports (2012–2025).",
+        "Name": "UNU — UNU Council"
+      }
+    },
+    {
+      "id": "recARVsUt8HoLIV8J",
+      "fields": {
+        "Official URL": "https://executiveboard.wfp.org/",
+        "Entities": [
+          "recCSIo9wPQRNDSGh"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nContact pages:\nhttps://executiveboard.wfp.org/executive-board-secretariat (WFP)\n\nEntity note for WFP: WFP is jointly governed by the United Nations and FAO. Its Executive Board of 36 members — 18 elected by ECOSOC and 18 by the FAO Council — approves WFP's programmes and management plan budgets and reports annually to both bodies. The General Assembly neither governs its programme nor appropriates its budget.",
+        "Emails": "wfpsecretarytotheeb@wfp.org",
+        "Contact Office / Role": "Executive Board Secretariat",
+        "Name": "WFP — Executive Board"
+      }
+    },
+    {
+      "id": "rec65asjQZ042IGQM",
+      "fields": {
+        "Official URL": "https://www.ctbto.org/our-mission/the-organization/the-preparatory-commission",
+        "Entities": [
+          "recJyl1TzkSmTWUzM"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nThe Provisional Technical Secretariat (CTBTO)\nContact pages:\nhttps://www.ctbto.org/our-mission/the-organization/the-provisional-technical-secretariat (CTBTO)\n\nRegistry coverage note for CTBTO: Preparatory Commission documents are distributed through a members-only system; no public compilation.",
+        "Name": "CTBTO — Preparatory Commission"
+      }
+    },
+    {
+      "id": "recv174EB3V4mPulv",
+      "fields": {
+        "Official URL": "https://www.iaea.org/about/governance/general-conference",
+        "Entities": [
+          "recncAmoLow3joz7t"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nIAEA Conference Services Section (IAEA)\nEmails:\nMTCD-CSS-Exhibitions.Contact-Point@iaea.org (IAEA)\n\nAdditional official pages awaiting body assignment:\nhttps://www.iaea.org/about/governance (IAEA)",
+        "Name": "IAEA — General Conference"
+      }
+    },
+    {
+      "id": "recYJfpjLikrAW9dm",
+      "fields": {
+        "Official URL": "https://www.iaea.org/about/governance/board-of-governors",
+        "Entities": [
+          "recncAmoLow3joz7t"
+        ],
+        "Name": "IAEA — Board of Governors"
+      }
+    },
+    {
+      "id": "rec3IMo7UVhssUauB",
+      "fields": {
+        "Contact Pages": "https://asp.icc-cpi.int/secretariat-contact",
+        "Official URL": "https://asp.icc-cpi.int/",
+        "Entities": [
+          "rec0bNSqNgqo95dai"
+        ],
+        "Emails": "asp@icc-cpi.int",
+        "Contact Office / Role": "Secretariat of the Assembly of States Parties",
+        "Name": "ICC — Assembly of States Parties"
+      }
+    },
+    {
+      "id": "rec3zKOWP8KWIkfKA",
+      "fields": {
+        "Official URL": "https://governingbodies.iom.int/council",
+        "Entities": [
+          "recAvkx0Bp6WUtbyA"
+        ],
+        "Notes": "Additional official pages awaiting body assignment:\nhttps://governingbodies.iom.int/iom-governing-bodies (IOM)\n\nEntity note for IOM: IOM presents the Council and the Standing Committee on Programmes and Finance together as its governing bodies. The Constitution establishes only two organs, the Council and the Administration; the Standing Committee is a subcommittee of the Council under article 10, but adopts resolutions in its own series, including revisions to the Programme and Budget.",
+        "Name": "IOM — Council"
+      }
+    },
+    {
+      "id": "recfyWV2lOCG4R0go",
+      "fields": {
+        "Official URL": "https://governingbodies.iom.int/standing-committee-programmes-and-finance",
+        "Entities": [
+          "recAvkx0Bp6WUtbyA"
+        ],
+        "Name": "IOM — Standing Committee on Programmes and Finance"
+      }
+    },
+    {
+      "id": "reckbZRAO6MCkzQU3",
+      "fields": {
+        "Official URL": "https://isa.org.jm/organs/the-assembly/",
+        "Entities": [
+          "recGpY4POIb9tjpcd"
+        ],
+        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nSecretariat (ISA)\nContact pages:\nhttps://isa.org.jm/organs/the-secretariat/ (ISA)",
+        "Name": "ISA — Assembly"
+      }
+    },
+    {
+      "id": "recN28BD8Io8rqjRl",
+      "fields": {
+        "Official URL": "https://isa.org.jm/organs/the-council/",
+        "Entities": [
+          "recGpY4POIb9tjpcd"
+        ],
+        "Name": "ISA — Council"
+      }
+    },
+    {
+      "id": "recAWEWzCeTY3wH4b",
+      "fields": {
+        "Official URL": "https://www.itlos.org/en/main/the-tribunal/states-parties/",
+        "Entities": [
+          "rec0JYTIt0d2UirTG"
+        ],
+        "Notes": "Entity note for ITLOS: The Tribunal's own output is case law — judgments, advisory opinions and orders — which is not a mandate corpus and is not scored. Its governing body, the Meeting of States Parties, adopts budgetary, administrative and electoral decisions, which are published as a document series.",
+        "Name": "ITLOS — Meeting of States Parties to UNCLOS"
+      }
+    },
+    {
+      "id": "recQVMonzJl5ZpqAT",
+      "fields": {
+        "Official URL": "https://www.opcw.org/about/conference-states-parties",
+        "Entities": [
+          "recxthOEnic68zag0"
+        ],
+        "Name": "OPCW — Conference of the States Parties"
+      }
+    },
+    {
+      "id": "rec7vNpPGcarOYip0",
+      "fields": {
+        "Official URL": "https://www.opcw.org/about-us/executive-council",
+        "Entities": [
+          "recxthOEnic68zag0"
+        ],
+        "Name": "OPCW — Executive Council"
+      }
+    },
+    {
+      "id": "recH7ATblhLVW0XhX",
+      "fields": {
+        "Official URL": "https://www.wto.org/english/thewto_e/minist_e/minist_e.htm",
+        "Entities": [
+          "recMLIDzbl1KFfbdP"
+        ],
+        "Name": "WTO — Ministerial Conference"
+      }
+    },
+    {
+      "id": "recwGTcPMnt5pdGuI",
+      "fields": {
+        "Official URL": "https://www.uneca.org/eca-events/cfm2026",
+        "Entities": [
+          "recxndYw1TgLU9w1d"
+        ],
+        "Notes": "Entity note for ECA: The session of the Commission is the annual meeting of the Conference of African Ministers of Finance, Planning and Economic Development; resolutions are transmitted to ECOSOC for endorsement.\n\nECA: secretariat is administered by the UN Secretariat.",
+        "Name": "ECA — Conference of African Ministers of Finance, Planning and Economic Development"
+      }
+    },
+    {
+      "id": "recCf5oxcneFwb4gx",
+      "fields": {
+        "Official URL": "https://unece.org/commission-sessions-1",
+        "Entities": [
+          "recvxJhz4HZD8A7DW"
+        ],
+        "Notes": "Entity note for ECE: EXCOM acts on behalf of the Commission between biennial sessions and approves the sectoral committees' programmes of work; each sectoral committee approves its own subprogramme work programme before EXCOM endorses it.\n\nRegistry coverage note for ECE: UNECE publishes no compilation of Commission or EXCOM decisions. It is the only regional commission that does not adopt a continuing series of numbered resolutions: the Commission adopts lettered per-session decisions — A (71), B (71), … — whose texts appear only inside Chapter IV of the biennial report (E/ECE/1512), reached through the session documentation tab. No decisions list, no in-force status, no decision-linked budget, implementation or results reporting.\n\nECE: secretariat is administered by the UN Secretariat.",
+        "Name": "ECE — Commission (biennial session)"
+      }
+    },
+    {
+      "id": "recEJIIUZr9RqreOQ",
+      "fields": {
+        "Official URL": "https://unece.org/executive-committee-excom-0",
+        "Entities": [
+          "recvxJhz4HZD8A7DW"
+        ],
+        "Name": "ECE — Executive Committee (EXCOM)"
+      }
+    },
+    {
+      "id": "recddEAobhno8GR4Y",
+      "fields": {
+        "Official URL": "https://periododesesiones.cepal.org",
+        "Entities": [
+          "recSG3XLBq8T1ODHA"
+        ],
+        "Notes": "Entity note for ECLAC: The programme of work is approved 'during the Session of the Commission or the Committee of the Whole'; the Committee of the Whole meets in alternate years and adopts resolutions in its own (PLEN.nn) series.\n\nECLAC: secretariat is administered by the UN Secretariat.",
+        "Name": "ECLAC — Session of the Commission"
+      }
+    },
+    {
+      "id": "rec8kM568VijSWsV0",
+      "fields": {
+        "Official URL": "https://www.cepal.org/en/about/strategy-and-legal-framework",
+        "Entities": [
+          "recSG3XLBq8T1ODHA"
+        ],
+        "Name": "ECLAC — Committee of the Whole"
+      }
+    },
+    {
+      "id": "rec65vr8S9PGseSIc",
+      "fields": {
+        "Official URL": "https://www.unescap.org/commission/about-the-commission",
+        "Entities": [
+          "rec4cT8fdTPBWIdLF"
+        ],
+        "Notes": "Entity note for ESCAP: The Commission meets annually at ministerial level, decides on the recommendations of its subsidiary bodies, and reviews and endorses the proposed strategic framework and programme of work.\n\nESCAP: secretariat is administered by the UN Secretariat.",
+        "Emails": "oes.unescap@un.org",
+        "Contact Office / Role": "Office of the Executive Secretary",
+        "Name": "ESCAP — Commission (annual ministerial session)"
+      }
+    },
+    {
+      "id": "recPK691UkZjaTGwM",
+      "fields": {
+        "Official URL": "https://www.unescwa.org/about/ms",
+        "Entities": [
+          "recRbBKnLKQ1SCqiu"
+        ],
+        "Notes": "Entity note for ESCWA: The Commission sits once every two years in two segments (senior officials and ministerial); the Executive Committee steers activities between sessions and adopts the subsidiary committees' programme of work.\n\nESCWA: secretariat is administered by the UN Secretariat.",
+        "Name": "ESCWA — Ministerial session of the Commission"
+      }
+    },
+    {
+      "id": "recQhw0Vll6UNL3IK",
+      "fields": {
+        "Official URL": "https://www.unescwa.org/about/committees/executive",
+        "Entities": [
+          "recRbBKnLKQ1SCqiu"
+        ],
+        "Name": "ESCWA — Executive Committee"
+      }
+    },
+    {
+      "id": "recclvKfBi0EuHaak",
+      "fields": {
+        "Official URL": "https://www.unaids.org/en/whoweare/pcb",
+        "Entities": [
+          "rec7h7mAuF6fpgZUm"
+        ],
+        "Name": "UNAIDS — Programme Coordinating Board"
+      }
+    },
+    {
+      "id": "recTDnVPSo8cTEH0k",
+      "fields": {
+        "Official URL": "https://www.un.org/en/about-us/trusteeship-council",
+        "Contact Office / Role": "The Council suspended its activities in 1994, when Palau, the last of the original 11 trust territories, gained its independence.",
+        "Name": "Trusteeship Council"
+      }
+    },
+    {
+      "id": "recBjGTmjAYYaFPyN",
+      "fields": {
+        "Contact Pages": "https://www.icj-cij.org/contact-the-court",
+        "Official URL": "https://www.icj-cij.org](https://www.icj-cij.orghttps://www.icj-cij.org",
+        "Emails": "information@icj-cij.org",
+        "Contact Office / Role": "Contact the Court\nInformation Department",
+        "Name": "International Court of Justice (ICJ)"
+      }
+    },
+    {
+      "id": "recqfBkXKsxQ7l7BO",
+      "fields": {
+        "Official URL": "https://disarmament.unoda.org/en/united-nations-disarmament-commission",
+        "Name": "Disarmament Commission"
+      }
+    },
+    {
+      "id": "rec1bn2kz3NZfQT7v",
+      "fields": {
+        "Official URL": "https://legal.un.org/ilc/",
+        "Name": "International Law Commission (ILC)"
+      }
+    },
+    {
+      "id": "rece8uvBW25vR6P3w",
+      "fields": {
+        "Official URL": "https://uncitral.un.org/",
+        "Emails": "uncitral@un.org",
+        "Name": "United Nations Commission on International Trade Law (UNCITRAL)"
+      }
+    }
+  ],
+  "Resources": [
+    {
+      "id": "rec0JJyITab0cDvE1",
+      "fields": {
+        "URL": "https://open.unrwa.org/",
+        "Entities": [
+          "recKgsxmdU1T4hpfd"
+        ],
+        "Type": "Related resource",
+        "Name": "UNRWA Transparency Portal"
+      }
+    },
+    {
+      "id": "rec0MjEoEZSYPfnNG",
+      "fields": {
+        "URL": "https://asp.icc-cpi.int/CBF",
+        "Entities": [
+          "rec0bNSqNgqo95dai"
+        ],
+        "Type": "Related resource",
+        "Name": "Committee on Budget and Finance"
+      }
+    },
+    {
+      "id": "rec0P4uTrYFRmOuya",
+      "fields": {
+        "URL": "https://webapps.ifad.org/members/",
+        "Entities": [
+          "recq8le2JmCvOVZUj"
+        ],
+        "Type": "Session Documents",
+        "Name": "Members Platform",
+        "Registry Assessment": "Budget: No — no system links resolutions to budget data. Inherent overlap only: the annual budget and each replenishment are themselves adopted by GC resolutions carrying amounts\nDocuments: Yes — publicly readable, but coarse: each session publishes one compiled PDF (GC-49-Resolutions.pdf), not per-resolution records, and some session documents are members-only\nImplementation: No — no per-decision implementation tracking found across three rounds\nMandates: No — re-confirmed in round 3: no consolidated in-force/replaced list, no status index, no cross-session search\nResults: No — results are reported against the per-replenishment Results Management Framework (RIDE report), not against specific GC resolutions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rec1zUuKJ3OMVlXby",
+      "fields": {
+        "URL": "https://www.unwomen.org/en/executive-board/decisions",
+        "Entities": [
+          "rec0erUWOFiUWydZt"
+        ],
+        "Type": "Decision Tracking",
+        "Name": "Decision Monitoring Matrix",
+        "Registry Assessment": "Budget: No — no monetary amounts tied to decisions; \"SPRED (Budget)\" appears only as a responsible division\nDocuments: Yes\nImplementation: Yes\nMandates: No — matrix sorts requests across sheets (Time-Bound / Ongoing / Completed / Non-Requests) by lifecycle, per paragraph; per-request status only, not an current-vs-replaced registry of decisions\nResults: No — Progress and follow-up action column records actions taken, not outcomes; results reporting is Strategic-Plan-based\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rec2g4FZ6sKCENwkT",
+      "fields": {
+        "URL": "/secretariat?entity=ECLAC",
+        "Entities": [
+          "recSG3XLBq8T1ODHA"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rec3lGcqt1NslU9FZ",
+      "fields": {
+        "URL": "https://www.unesco.org/en/executive-board/secretariat",
+        "Entities": [
+          "recPpfw0tYHgLyOeq"
+        ],
+        "Type": "Related resource",
+        "Name": "Executive Board Secretariat"
+      }
+    },
+    {
+      "id": "rec3WEtABZxMzXYCn",
+      "fields": {
+        "URL": "https://www.worldbank.org/en/about/leadership/governors",
+        "Entities": [
+          "recZyqVrECd08Bhyu"
+        ],
+        "Type": "Resolutions Database",
+        "Name": "Governors' Resolutions",
+        "Registry Assessment": "Budget: No — financial transparency (Finances One) is organized by institution and dataset, not by Governors or Board resolutions; resolution texts (IDA replenishments, the FY26 administrative budget) contain amounts but no system links them\nDocuments: Yes — 1,396 Governors resolutions in Documents & Reports across four collections (IBRD 732, IFC 286, IDA 256, MIGA 122), current to Resolution No. 720 of 14 July 2026\nImplementation: No — no per-resolution implementation status published; Board and Committee minutes are referenced but not issued as a decision series\nMandates: No — records carry disclosure class and dates, never an in-force/replaced status\nResults: No — the WBG Scorecard tracks corporate-strategy indicators, not results against specific resolutions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rec3XOhqwU52RaKsh",
+      "fields": {
+        "URL": "https://www.un.org/Depts/los/meeting_states_parties/SPLOS_documents.htm",
+        "Entities": [
+          "rec0JYTIt0d2UirTG"
+        ],
+        "Type": "Session Documents",
+        "Name": "Meetings of States Parties documents (SPLOS)",
+        "Registry Assessment": "Budget: No — budgetary decisions are themselves session documents; nothing links a decision to financial reporting\nDocuments: Yes — standing cross-meeting index, 1st (1994) to 36th (2026); decisions are issued under their own symbols (e.g. SPLOS/36/12, \"Decision on budgetary matters ... 2027–2028\"), each linked to undocs.org\nImplementation: No — no per-decision implementation status published\nMandates: No — chronological per-meeting listings with no in-force/replaced status\nResults: No — no outcome reporting against specific SPLOS decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rec5B66fOVLr1UGdJ",
+      "fields": {
+        "URL": "https://www.itu.int/en/ITU-D/Pages/Resolutions.aspx",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Type": "Related resource",
+        "Name": "WTDC-22 resolutions and recommendations"
+      }
+    },
+    {
+      "id": "rec5E3XfDemDSZlH8",
+      "fields": {
+        "URL": "/secretariat?entity=ECA",
+        "Entities": [
+          "recxndYw1TgLU9w1d"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rec5fqR0aHBvtSSDg",
+      "fields": {
+        "URL": "https://resolutionsportal.who.int/",
+        "Entities": [
+          "recmlYC8rd0jdC1O0"
+        ],
+        "Type": "Resolutions Database",
+        "Name": "Resolutions Portal",
+        "Registry Assessment": "Budget: Partial — WHO costs specific resolutions/decisions in its programme budget: the 2024-25 \"List of resolutions and decisions\" page (29 resolutions + 23 decisions approved 2017–2022, US$ 1.75bn base) and its PDF explainer, which lists the items but gives no amount per item; 2026-27 mandates are put at \"at least US$ 2.3 billion\" in the budget document only, and no 2026-27 costing explainer has been published; not a queryable system and not linked from the Resolutions Portal\nDocuments: Yes — EB101-EB159 and WHA51-WHA79 (1998–2026) plus regional committees; sessions from 2026 are listed but still empty, so content lags the governing bodies by about a year\nImplementation: No — no per-decision implementation status is published; the AKN4UN mandate-tracking tool (EB154/33 para 26) is internal agenda management\nMandates: No — no in-force/current status field; a chronological archive with rich topical metadata (categories, entity, action terms, SDG alignment)\nResults: Partial — consolidated WHA \"Progress reports\" documents (e.g. A78/34) report progress against specific named resolutions each Assembly; a document series covering only resolutions that requested periodic reporting, not a tracking system\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rec70Nyt6NHBvKJ5j",
+      "fields": {
+        "URL": "https://unece.org/info/Sessions-of-the-Commission/events/393881",
+        "Entities": [
+          "recvxJhz4HZD8A7DW"
+        ],
+        "Type": "Related resource",
+        "Name": "Seventy-first session of the Commission (2025)"
+      }
+    },
+    {
+      "id": "rec72RIspeNjWjoUf",
+      "fields": {
+        "URL": "https://unitar.org/results-evidence-learning/results-reports-and-other-reports",
+        "Entities": [
+          "reckpBKtUMGE1GoCX"
+        ],
+        "Type": "Related resource",
+        "Name": "UNITAR Results Reports"
+      }
+    },
+    {
+      "id": "rec7FM2SI1UeKhJHE",
+      "fields": {
+        "URL": "https://www.imo.org/en/knowledgecentre/indexofimoresolutions/pages/default.aspx",
+        "Entities": [
+          "rechM09wNlTVl2QJo"
+        ],
+        "Type": "Session Documents",
+        "Name": "Index of IMO Resolutions",
+        "Registry Assessment": "Budget: No — the results-based budget is itself adopted by Assembly resolution and structured by strategic directions; no system links individual resolutions to financial data\nDocuments: Yes — static per-organ pages (Assembly, Council, FAL, LEG, LC/LP, MEPC, MSC, TC), current through the 34th Assembly; full texts sit in meeting reports on IMODOCS behind free registration\nImplementation: No — no per-resolution implementation status published\nMandates: No — re-confirmed in round 3: resolutions are listed by session and decade with no in-force, revoked or replaced field, though revocation is routine (A.658(16), A.739(18), A.789(19))\nResults: No — no public results reporting against specific resolutions; financial statements and budget documents only\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rec7i8V43H1jqYgnh",
+      "fields": {
+        "URL": "https://www.unescwa.org/about/committees",
+        "Entities": [
+          "recRbBKnLKQ1SCqiu"
+        ],
+        "Type": "Related resource",
+        "Name": "ESCWA Committees"
+      }
+    },
+    {
+      "id": "rec7s3xtAE7E0AdVd",
+      "fields": {
+        "URL": "https://open.un.org/",
+        "Entities": [
+          "recMjW9dvTuOHzxPH"
+        ],
+        "Type": "Related resource",
+        "Name": "Transparency Gateway"
+      }
+    },
+    {
+      "id": "rec93SWA0HYSen1KX",
+      "fields": {
+        "URL": "https://www.intracen.org/about-us/governance",
+        "Entities": [
+          "reclfZOhn467DV17Q"
+        ],
+        "Type": "Related resource",
+        "Name": "Governance"
+      }
+    },
+    {
+      "id": "rec9CVsIAr7MU88LJ",
+      "fields": {
+        "URL": "https://www.itu.int/pub/S-CONF-CL-2025",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Type": "Resolutions in Force",
+        "Name": "Council Resolutions and Decisions 2025",
+        "Registry Assessment": "Budget: No — includes budget resolutions as documents but carries no financial data; Council reporting mentions budget only at aggregate level\nDocuments: Yes — annual free compilation, 2025 edition current, editions back to 2002\nImplementation: No — the \"web-based platform reporting on implementation of PP Decisions and Resolutions\" (itu.int/net4/Search/CL24/Main/Reader) is dead — it and the CL25/CL26 variants all redirect to an ASP.NET 500 error page\nMandates: Partial — an in-force compilation, but a PDF publication rather than a queryable system; ITU's overall mandates credit rests on the ITU-R and ITU-T web lists instead\nResults: No — the annual report to Council per PP Res 71 has a \"Status of Implementation of PP Resolutions\" section, but that is narrative status inside a document\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rec9OWricwXMvNimq",
+      "fields": {
+        "URL": "https://executiveboard.wfp.org/documents",
+        "Entities": [
+          "recCSIo9wPQRNDSGh"
+        ],
+        "Type": "Documents Database",
+        "Name": "Executive Board Documents",
+        "Registry Assessment": "Budget: No — no public linkage of Board decisions to budget amounts; oversight-recommendation dashboards and the Board's financial/performance portal are members-only\nDocuments: Yes\nImplementation: No — no evidence of per-decision implementation tracking in public reach\nMandates: No — no evidence of any current-vs-replaced tracking of Board decisions\nResults: No — the Annual Performance Report reports against the strategic plan / corporate results framework, not against Board decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recAGwnqMU1sRNMmb",
+      "fields": {
+        "URL": "https://unitar.org/about/unitar/governance",
+        "Entities": [
+          "reckpBKtUMGE1GoCX"
+        ],
+        "Type": "Related resource",
+        "Name": "Governance"
+      }
+    },
+    {
+      "id": "recaJaiGYWHK2eknI",
+      "fields": {
+        "URL": "https://apps.who.int/gb/",
+        "Entities": [
+          "recmlYC8rd0jdC1O0"
+        ],
+        "Type": "Related resource",
+        "Name": "Governing body documentation"
+      }
+    },
+    {
+      "id": "recAn3pgde36XpbLZ",
+      "fields": {
+        "URL": "/secretariat?entity=UNHCR",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recAo1YJzArvpSnvL",
+      "fields": {
+        "URL": "https://www.cepal.org/en/about/programme-and-budgeting",
+        "Entities": [
+          "recSG3XLBq8T1ODHA"
+        ],
+        "Type": "Related resource",
+        "Name": "Programme and budgeting"
+      }
+    },
+    {
+      "id": "recAOcQ0ln4SSlU79",
+      "fields": {
+        "URL": "https://unu.edu/about/annual-reports",
+        "Entities": [
+          "recG4RoIoiSORL27U"
+        ],
+        "Type": "Related resource",
+        "Name": "UNU Annual Reports"
+      }
+    },
+    {
+      "id": "recAqR23syrRK6FIx",
+      "fields": {
+        "URL": "https://www.unssc.org/sites/default/files/u3/unssc_statute.pdf",
+        "Entities": [
+          "recazcd4SruQmAfvV"
+        ],
+        "Type": "Related resource",
+        "Name": "Statute of the Staff College"
+      }
+    },
+    {
+      "id": "recaqwWwdNLmkGoWE",
+      "fields": {
+        "URL": "https://www.imf.org/en/publications/selected-decisions/selected-decisions-list",
+        "Entities": [
+          "recLFYcap9SbigiSH"
+        ],
+        "Type": "Decisions Database",
+        "Name": "Selected Decisions",
+        "Registry Assessment": "Budget: No — no system connects decisions to budget or financial information; decision pages are text-only\nDocuments: Yes — per-decision web pages for Executive Board and Board of Governors decisions, browsable by subject and by number\nImplementation: No — no per-decision implementation reporting found across three rounds\nMandates: Yes — compiles decisions currently applicable; lapsed and replaced decisions are deleted from each issue. \"Selected\" means curated, not exhaustive\nResults: No — no results or outcome reporting against specific Board decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recaRG61AlGTdBg4j",
+      "fields": {
+        "URL": "https://open.unicef.org/",
+        "Entities": [
+          "recJHYfjKsCmaAsiv"
+        ],
+        "Type": "Related resource",
+        "Name": "UNICEF Transparency Portal"
+      }
+    },
+    {
+      "id": "recAwAoIJy7KM8wOI",
+      "fields": {
+        "URL": "https://www.ifad.org/en/prisma-dashboard",
+        "Entities": [
+          "recq8le2JmCvOVZUj"
+        ],
+        "Type": "Related resource",
+        "Name": "PRISMA Dashboard"
+      }
+    },
+    {
+      "id": "recBiI10SXUbNpwbH",
+      "fields": {
+        "URL": "https://www.unicef.org/executiveboard/documents/decision-monitoring-tables",
+        "Entities": [
+          "recJHYfjKsCmaAsiv"
+        ],
+        "Type": "Decision Tracking",
+        "Name": "Decision Monitoring Tables",
+        "Registry Assessment": "Budget: No — matrices track time-bound requests with status; no financial fields identified\nDocuments: Yes\nImplementation: Yes\nMandates: No — monitoring tables mark each request green \"completed\" / yellow \"in progress or partially completed\", with non-action paragraphs greyed \"no action required\"; per-request status only, no current-vs-replaced registry\nResults: No — tables record implementation actions/status, not outcomes\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recbJ4agXgBuiuHHg",
+      "fields": {
+        "URL": "https://www.unssc.org/about/donors",
+        "Entities": [
+          "recazcd4SruQmAfvV"
+        ],
+        "Type": "Related resource",
+        "Name": "Donors"
+      }
+    },
+    {
+      "id": "recBKez4wsUWHaBnG",
+      "fields": {
+        "URL": "https://www.uneca.org/eca-events/cfm2026/documents",
+        "Entities": [
+          "recxndYw1TgLU9w1d"
+        ],
+        "Type": "Related resource",
+        "Name": "Session documents (58th session, 2026)"
+      }
+    },
+    {
+      "id": "recBXAd5wpYLSDCfo",
+      "fields": {
+        "URL": "https://www.uneca.org/eca-events/cfm2026/previous-sessions",
+        "Entities": [
+          "recxndYw1TgLU9w1d"
+        ],
+        "Type": "Related resource",
+        "Name": "Previous sessions of the Commission"
+      }
+    },
+    {
+      "id": "recbZ4tOFMtxdvpxy",
+      "fields": {
+        "URL": "https://www.ifad.org/en/operations-dashboard",
+        "Entities": [
+          "recq8le2JmCvOVZUj"
+        ],
+        "Type": "Related resource",
+        "Name": "Operations Dashboard"
+      }
+    },
+    {
+      "id": "recCaFyFWsbIiOLA7",
+      "fields": {
+        "URL": "https://cdn.unrisd.org/assets/about/mission-and-mandate/unrisd-statutes.pdf",
+        "Entities": [
+          "recR2RJnkj1FXqvRc"
+        ],
+        "Type": "Related resource",
+        "Name": "UNRISD statutes (ST/SGB/126, 1963)"
+      }
+    },
+    {
+      "id": "recCee3Tv31tlB4YV",
+      "fields": {
+        "URL": "https://www.uneca.org/about/terms-of-reference-and-rules-of-procedure-of-the-economic-commission-for-africa",
+        "Entities": [
+          "recxndYw1TgLU9w1d"
+        ],
+        "Type": "Related resource",
+        "Name": "Terms of Reference and Rules of Procedure"
+      }
+    },
+    {
+      "id": "recCmnelTzsq3HaVK",
+      "fields": {
+        "URL": "https://tools.wmo.int/wmo-resolutions/index.php",
+        "Entities": [
+          "recAWfKIp6i3drxo5"
+        ],
+        "Type": "Implementation Tracker",
+        "Name": "Resolutions & Decisions Database",
+        "Registry Assessment": "Budget: No — the database filters by Long-Term Goals/Strategic Objectives (plan linkage only); neither resolution entries nor the requests tracker carry any budget or financial field\nDocuments: Yes — 696 entries, 1953–2025, last updated 8 December 2025\nImplementation: Yes — 545 requests with addressee, deadline and status (including \"Delayed\"), covering Cg-Ext(2021) to EC-79 (2025) and Cg-Ext(2025)\nMandates: Yes — the list of resolutions in force is published through the database and as an annex to an official publication, reviewed at each session; JIU/REP/2026/2 notes the Executive Council stopped reviewing the status of its decisions after EC-78 (2024), so the in-force list is reliable for resolutions but not for decisions\nResults: No — per-resolution \"Progress\"/\"Recommendation\" narratives and tracker statuses are implementation status, not outcome reporting; already scored under point 4\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recdeIHoy2BdRJ6wU",
+      "fields": {
+        "URL": "https://www.fao.org/unfao/govbodies/gsbhome/conference/resolutions/en/",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Type": "Related resource",
+        "Name": "Conference resolutions, all sessions 1945-2025"
+      }
+    },
+    {
+      "id": "recDO4xjrvkPvpqsZ",
+      "fields": {
+        "URL": "https://unctad.org/topic/transport-and-trade-logistics/trade-facilitation/reform-tracker",
+        "Entities": [
+          "rec6ytSiz63IOwWaj"
+        ],
+        "Type": "Related resource",
+        "Name": "Reform Tracker (WTO TFA)"
+      }
+    },
+    {
+      "id": "recE40OMG7p6tKysv",
+      "fields": {
+        "URL": "https://www.unops.org/about/governance/executive-board/executive-board-documents",
+        "Entities": [
+          "recZhS67PVtqOQSoF"
+        ],
+        "Type": "Document Repository",
+        "Name": "Executive Board Documents",
+        "Registry Assessment": "Budget: No — no financial amounts tied to specific decisions\nDocuments: Yes\nImplementation: No — no UNOPS decision-tracking table; the joint-board tracking tables track only their own agency's requests (UNDP's, UNFPA's), not the UNOPS segment\nMandates: No — document archive only; no in-force/replaced status for decisions\nResults: No — no outcome reporting against specific decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recE7ukI8p6EuxJzT",
+      "fields": {
+        "URL": "https://unhabitat.org/unhabitat-resolutions",
+        "Entities": [
+          "recX6tEWXoIrfBpYt"
+        ],
+        "Type": "Implementation Tracker",
+        "Name": "Resolution Tracker",
+        "Registry Assessment": "Budget: Yes — per-resolution resource requirements, resources mobilized and funding gap (res 2/1: $1,085K required, $384K mobilized, $701K gap)\nDocuments: Yes\nImplementation: Yes\nMandates: No — the only status labels are \"Under implementation\" (13 resolutions) and \"Implemented\" (2); nothing marks a resolution as replaced or lapsed\nResults: Partial — each resolution carries an \"Implementation Summary\" reporting narrative outcomes, not a structured results framework\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recENt943fFLNLCRF",
+      "fields": {
+        "URL": "https://www.unrwa.org/what-mandate-unrwa-0",
+        "Entities": [
+          "recKgsxmdU1T4hpfd"
+        ],
+        "Type": "Related resource",
+        "Name": "UNRWA mandate"
+      }
+    },
+    {
+      "id": "recfLFzAZffW3Vqw3",
+      "fields": {
+        "URL": "https://data.unescwa.org/",
+        "Entities": [
+          "recRbBKnLKQ1SCqiu"
+        ],
+        "Type": "Related resource",
+        "Name": "ESCWA Data Portal"
+      }
+    },
+    {
+      "id": "recfrjl60xc3qIsQd",
+      "fields": {
+        "URL": "https://unece.org/excom/RSRS",
+        "Entities": [
+          "recvxJhz4HZD8A7DW"
+        ],
+        "Type": "Related resource",
+        "Name": "RSRS repository (right-sizing the subsidiary architecture)"
+      }
+    },
+    {
+      "id": "recFwG4hJRLODG5zC",
+      "fields": {
+        "URL": "https://www.e-unwto.org/loi/unwtogad",
+        "Entities": [
+          "recnvjNBmhubzvWIl"
+        ],
+        "Type": "Session Documents",
+        "Name": "E-Library GA Documents",
+        "Registry Assessment": "Budget: No — the GA approves the programme of work and budget as documents (A/26/4(e) I and II); no system connects specific resolutions to financial data\nDocuments: Yes — GA series 1975–2025 with DOIs, plus a parallel Executive Council series; supplemented by per-session microsites at ga.untourism.int\nImplementation: No — nothing tracks implementation per resolution\nMandates: No — purely chronological per-session compilations, no in-force/replaced distinction; the session microsites post working documents but not the adopted resolutions\nResults: No — the Secretariat reports on implementation of the general Programme of Work (A/26/4(b)), not against individual resolutions; same pattern at Executive Council level (CE126/04)\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recgg0kQ1Q7xeblev",
+      "fields": {
+        "URL": "https://open.undp.org/",
+        "Entities": [
+          "reciqPKthtKwAt9ko",
+          "rect4lFOJ3JsQDYxJ"
+        ],
+        "Type": "Related resource",
+        "Name": "UNDP Transparency Portal"
+      }
+    },
+    {
+      "id": "recgoU2FZQ6wN8n3n",
+      "fields": {
+        "URL": "/secretariat?entity=ECE",
+        "Entities": [
+          "recvxJhz4HZD8A7DW"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recgudBbTw0o6R19u",
+      "fields": {
+        "URL": "https://archive.unescwa.org/about-escwa/governing-and-advisory-bodies",
+        "Entities": [
+          "recRbBKnLKQ1SCqiu"
+        ],
+        "Type": "Related resource",
+        "Name": "Governing and Advisory Bodies"
+      }
+    },
+    {
+      "id": "recgZqokY9bTxP4QI",
+      "fields": {
+        "URL": "https://www.iaea.org/gc-archives/type/resolutions",
+        "Entities": [
+          "recncAmoLow3joz7t"
+        ],
+        "Type": "Resolutions Database",
+        "Name": "GC Resolutions Archive",
+        "Registry Assessment": "Budget: No — budget lives in the programme-level \"Agency's Programme and Budget\" document (e.g. GC(69)/6), adopted by a GC resolution but with no system linking resolutions to resourcing\nDocuments: Yes — GC archive to GC70 (2026) plus three special sessions; 4,086 resolutions; search by title and by symbol\nImplementation: No — no evidence of per-decision implementation tracking\nMandates: No — re-confirmed round 3; the archive is a session/type document list with no status (current/replaced) metadata\nResults: No — the DG issues individual reports pursuant to specific GC resolutions as GC documents, but no system connects resolutions to outcome reporting\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recGzVJlATJTjpHye",
+      "fields": {
+        "URL": "https://council.itu.int/",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Type": "Related resource",
+        "Name": "ITU Council"
+      }
+    },
+    {
+      "id": "rech0jzGEmSNEzIzT",
+      "fields": {
+        "URL": "https://www.unrwa.org/how-you-can-help/government-partners/funding-trends",
+        "Entities": [
+          "recKgsxmdU1T4hpfd"
+        ],
+        "Type": "Related resource",
+        "Name": "UNRWA Funding Trends"
+      }
+    },
+    {
+      "id": "rech8ttKIggZiSviO",
+      "fields": {
+        "URL": "https://docs.wto.org/dol2fe/Pages/FE_Search/FE_S_S001.aspx",
+        "Entities": [
+          "recMLIDzbl1KFfbdP"
+        ],
+        "Type": "Documents Database",
+        "Name": "Documents Online",
+        "Registry Assessment": "Budget: No — budget page publishes org-wide consolidated budgets and member contributions 2001–2025 with no link to the approving decisions (<https://www.wto.org/english/thewto_e/secre_e/budget_e.htm>, verified)\nDocuments: Yes\nImplementation: No\nMandates: No — confirmed round 2; Documents Online is a document archive with no in-force/replaced status for decisions\nResults: No — Budget/Finance gateway catalogues oversight and performance reports but nothing reports outcomes against specific General Council/Ministerial decisions (<https://docs.wto.org/gtd/Default.aspx?langue=e&pagename=Budget_4>, verified)\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "rechbRxuksIJA9Mhk",
+      "fields": {
+        "URL": "https://unctad.org/about/evaluation",
+        "Entities": [
+          "rec6ytSiz63IOwWaj"
+        ],
+        "Type": "Related resource",
+        "Name": "Evaluation at UNCTAD"
+      }
+    },
+    {
+      "id": "recHJ4LkXG6YUT1LT",
+      "fields": {
+        "URL": "https://results.un.org/",
+        "Entities": [
+          "recMjW9dvTuOHzxPH"
+        ],
+        "Type": "Related resource",
+        "Name": "Programme Budget Results Dashboard"
+      }
+    },
+    {
+      "id": "reci1uhXHanA2QBf9",
+      "fields": {
+        "URL": "https://www.itu.int/pub/T-RES",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Type": "Resolutions in Force",
+        "Name": "WTSA Resolutions, Opinions and Actions",
+        "Registry Assessment": "Budget: No — no financial data on the compilation\nDocuments: Yes — per-resolution consolidated texts of the World Telecommunication Standardization Assembly\nImplementation: No — no implementation status per resolution\nMandates: Yes — each entry is stamped with the assembly that last revised it (\"Rev. New Delhi, 2024\", \"Rev. Dubai, 2012\"), so the live version of each resolution is identifiable. Found in round 3\nResults: No — no results reporting per resolution\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recIAHMPpnpkcNix6",
+      "fields": {
+        "URL": "https://www.icao.int/assembly-and-council-secretariat",
+        "Entities": [
+          "recoWyTcy03jBMarj"
+        ],
+        "Type": "Related resource",
+        "Name": "Assembly and Council Secretariat"
+      }
+    },
+    {
+      "id": "recIeQ35R66UpMIbi",
+      "fields": {
+        "URL": "https://unece.org/open-unece-1",
+        "Entities": [
+          "recvxJhz4HZD8A7DW"
+        ],
+        "Type": "Related resource",
+        "Name": "Open UNECE"
+      }
+    },
+    {
+      "id": "recifsCSQW8ZmIwrA",
+      "fields": {
+        "URL": "https://unea.unep.org/monitoring/",
+        "Entities": [
+          "rec9LNcHiHps3azcb"
+        ],
+        "Type": "Implementation Tracker",
+        "Name": "UNEA Monitoring and Reporting Portal",
+        "Registry Assessment": "Budget: No — each outcome maps to the Programme of Work, and reports carry a free-text resources field, but the field is narrative resource-adequacy prose and never a per-resolution monetary amount\nDocuments: Yes — all 150 outcomes carry a page-anchored deep link to their official text on docs.un.org\nImplementation: Yes — 550 reports across 13 reporting periods, Dec-2019 to Dec-2025\nMandates: No — Closed / Completed / In progress is reporting status, not legal standing: the portal's own closure form defines 'Closed for Secretariat Reporting' as the Secretariat being done 'but there may be pending actions requested for other actors', and 'Integrated with POW reporting' as the mandate continuing under the Programme of Work. The reason for closure is not exposed publicly, so a reader cannot tell an achieved mandate from a superseded or still-live one\nResults: Partial — a per-outcome results field populated in 264 of 550 reports, holding narrative achievements with source links; narrative, not a structured indicator framework\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recIgy3hYz3uauWfU",
+      "fields": {
+        "URL": "https://www.cepal.org/en/about/accountability-and-evaluation",
+        "Entities": [
+          "recSG3XLBq8T1ODHA"
+        ],
+        "Type": "Related resource",
+        "Name": "Accountability and evaluation"
+      }
+    },
+    {
+      "id": "recIng45BCRpf3cFx",
+      "fields": {
+        "URL": "/secretariat?entity=UN-Habitat",
+        "Entities": [
+          "recX6tEWXoIrfBpYt"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recJawH8FRycHiIya",
+      "fields": {
+        "URL": "https://repositorio.cepal.org/",
+        "Entities": [
+          "recSG3XLBq8T1ODHA"
+        ],
+        "Type": "Document Repository",
+        "Name": "ECLAC Digital Repository",
+        "Registry Assessment": "Budget: No — the proposed programme budget follows the approved programme of work and is structured by subprogramme; mandates appear as recitals only\nDocuments: Yes — faceted DSpace, 1948–2026; facets for UN subject ('Resolutions and Decisions', 461) and event type ('NU. CEPAL. Periodo de Sesiones', 530); collection 'Resoluciones y acuerdos de los principales organos de la Comision' (handle 11362/15902) covers both the Commission and the Committee of the Whole\nImplementation: No — no per-resolution follow-up report found; statutory reporting is the activities report and LC/SES.40/DDR/1, both programme-level\nMandates: No — one continuing resolution series (769(XL)-782(XL) at the 40th session) with no in-force/replaced status\nResults: No — accountability and evaluation materials are listed by year and project, never by resolution\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recjEdyNcJWkhElBr",
+      "fields": {
+        "URL": "https://open.unaids.org/",
+        "Entities": [
+          "rec7h7mAuF6fpgZUm"
+        ],
+        "Type": "Related resource",
+        "Name": "UNAIDS Financial Dashboard"
+      }
+    },
+    {
+      "id": "recJNsdALbxFFq2Bb",
+      "fields": {
+        "URL": "https://unu.edu/about/unu-charter",
+        "Entities": [
+          "recG4RoIoiSORL27U"
+        ],
+        "Type": "Related resource",
+        "Name": "UNU Charter"
+      }
+    },
+    {
+      "id": "recjvWPF9NrwhIrQB",
+      "fields": {
+        "URL": "https://www.unhcr.org/about-unhcr/planning-funding-and-results",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Type": "Related resource",
+        "Name": "UNHCR Planning, funding and results"
+      }
+    },
+    {
+      "id": "recjYuLzMbpiIAUGO",
+      "fields": {
+        "URL": "/secretariat?entity=UNEP",
+        "Entities": [
+          "rec9LNcHiHps3azcb"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recK4K8aHlk6Haa3y",
+      "fields": {
+        "URL": "https://www.unhcr.org/about-unhcr/governance-and-oversight/executive-committee/excom-plenary-sessions",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Type": "Documents Collection",
+        "Name": "ExCom Documentation Collection",
+        "Registry Assessment": "Budget: No — ExCom approves an annual programme budget target, but published budget/funding data is organized by operation, category and funding source, not by decision\nDocuments: Yes — ExCom session documents (conclusions, decisions, reports) compiled and browsable by session; ExCom Conclusions on International Protection also compiled thematically (7th ed., 2014, PDF) and indexed in Refworld. Access is a session dropdown only — no structured search or export\nImplementation: No — Implementation reported via the COMPASS results framework and Global Report at operational level, not per decision\nMandates: No — ExCom Conclusions are cumulative soft-law guidance; no in-force vs replaced/lapsed tracking of conclusions or decisions\nResults: No — Outcomes reported against the five Strategic Directions / COMPASS indicators, not against specific ExCom decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "reckaopkUWomexAau",
+      "fields": {
+        "URL": "https://www.unesco.org/en/legal-affairs/decisions-exb",
+        "Entities": [
+          "recPpfw0tYHgLyOeq"
+        ],
+        "Type": "Session Documents",
+        "Name": "Executive Board Decisions",
+        "Registry Assessment": "Budget: No — the Core Data Portal organizes budget/expenditure by project, output, country and IATI field; nothing links to GC resolutions or EB decisions\nDocuments: Yes — standing session index, 158th session (1999) to 228th (2027), with a dedicated \"NNN EX/Decisions\" document per session in UNESDOC and an \"All the decisions\" collection link\nImplementation: No — no per-decision implementation status published\nMandates: No — no in-force/replaced tracking anywhere; only per-session decision listings\nResults: No — C/5 implementation is reported at programme/output level, not against specific decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "reckISQitbWaST23e",
+      "fields": {
+        "URL": "https://repository.uneca.org/",
+        "Entities": [
+          "recxndYw1TgLU9w1d"
+        ],
+        "Type": "Document Repository",
+        "Name": "ECA Institutional Repository",
+        "Registry Assessment": "Budget: No — the programme plan and proposed programme budget put to the Conference are organized by subprogramme; no amounts attach to individual resolutions\nDocuments: Yes — DSpace with search UI and REST API; holds the per-session resolution compilations (e.g. 54th session, handle 10855/49087); current-session resolutions also on the session site\nImplementation: Partial — annual 'Report on the follow-up to the resolutions of the Conference of African Ministers' (E/ECA/COE/44/8, 10 Dec 2025) walks each resolution and operative paragraph, but is a PDF covering only the preceding session's five resolutions\nMandates: No — document archive only — no in-force/replaced/lapsed status\nResults: No — the follow-up report narrates secretariat action, not outcomes measured against the decision\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "reckrdd1gkghXGWqS",
+      "fields": {
+        "URL": "https://www.intracen.org/about-us/governance/corporate-documents/proposed-programme-budget",
+        "Entities": [
+          "reclfZOhn467DV17Q"
+        ],
+        "Type": "Related resource",
+        "Name": "Proposed Programme Budget"
+      }
+    },
+    {
+      "id": "recKworuikpLTOEVx",
+      "fields": {
+        "URL": "https://isa.org.jm/sessions/31st-session-2026/",
+        "Entities": [
+          "recGpY4POIb9tjpcd"
+        ],
+        "Type": "Session Documents",
+        "Name": "Session Documents",
+        "Registry Assessment": "Budget: No — budget decisions exist as session documents (paired Assembly/Council decisions for 2027–2028) but financial statements are standalone; no system links decisions to amounts\nDocuments: Yes — per-session pages listing Assembly/Council/Finance Committee documents by agenda item in six languages; individual documents also have permalinks under isa.org.jm/documents/<symbol>/\nImplementation: No — no evidence of per-decision implementation tracking\nMandates: No — re-confirmed round 3; session pages are plain document lists per agenda item, no distinction between current and replaced decisions\nResults: No — Secretary-General annual reporting is generic; the site's dashboards track contributions and capacity development, not outcomes per decision\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recL0p3W7SlIkX0Fq",
+      "fields": {
+        "URL": "https://data.unops.org/",
+        "Entities": [
+          "recZhS67PVtqOQSoF"
+        ],
+        "Type": "Related resource",
+        "Name": "UNOPS Data Portal"
+      }
+    },
+    {
+      "id": "recLd3I50vVu4eFbl",
+      "fields": {
+        "URL": "https://www.unaids.org/en/aboutunaids/unaidsprogrammecoordinatingboard/pcbmeetingarchive",
+        "Entities": [
+          "rec7h7mAuF6fpgZUm"
+        ],
+        "Type": "Meeting archive",
+        "Name": "PCB Meeting Archive",
+        "Registry Assessment": "Budget: No — Financial data (open.unaids.org) organized by UBRAF results area/cosponsor/country, not by PCB decision\nDocuments: Yes — Per-session 'decisions, recommendations and conclusions' documents and all agenda documents posted per meeting back to 1995; a PDF-per-meeting archive with no cross-meeting index\nImplementation: No — Follow-up via UBRAF workplan/results reporting and ad-hoc decision-point papers, not a per-decision status system\nMandates: No — No in-force/replaced registry of decision points; chronological session archive only\nResults: No — UBRAF indicators report at output level against the strategy, not against specific PCB decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "reclsfsXdaWMAan8u",
+      "fields": {
+        "URL": "https://open.who.int/",
+        "Entities": [
+          "recmlYC8rd0jdC1O0"
+        ],
+        "Type": "Related resource",
+        "Name": "WHO Programme Budget Web Portal"
+      }
+    },
+    {
+      "id": "recLwfnh7A3Q1gxA0",
+      "fields": {
+        "URL": "https://resolutionsportal.fao.org/",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Type": "Resolutions Database",
+        "Name": "Conference Resolutions Portal",
+        "Registry Assessment": "Budget: No — the portal has a \"Budget\" subcategory but no financial data per resolution; budget resolutions carry their own appropriation as text. Transparency Portal data is organized by PWB/Strategic Framework, not resolutions\nDocuments: Yes — 1,287 resolutions, Akoma Ntoso, six languages — but frozen at the 42nd Session (2021); the 43rd (2023) and 44th (2025) sessions are only in the older GSB index\nImplementation: No — no per-resolution implementation status in any FAO system, found across three rounds\nMandates: Partial — the \"type of modification\" facet (insertion/substitution/repeal) tags the resolution that performs a change to the Basic Texts, not the one superseded — ?modtype=repeal returns 19 of 1,287, all amending acts. It drives a versioned Constitution view, but the remaining ~1,268 resolutions carry no current/replaced status\nResults: No — the Programme Implementation Report (incl. the PIR Results View) reports against Strategic Framework results; the PIR regime was created by Conference Res 10/2009 but reporting is not per-resolution\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recM08yBlkd7DBQWt",
+      "fields": {
+        "URL": "/secretariat?entity=UNRWA",
+        "Entities": [
+          "recKgsxmdU1T4hpfd"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recm2Fqe8K7YclEae",
+      "fields": {
+        "URL": "https://www.wfp.org/publications/annual-performance-report",
+        "Entities": [
+          "recCSIo9wPQRNDSGh"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Performance Report dashboards"
+      }
+    },
+    {
+      "id": "recm6ipYEK0dadERF",
+      "fields": {
+        "URL": "https://www.unhcr.org/about-unhcr/governance-and-oversight",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Type": "Related resource",
+        "Name": "Governance and oversight"
+      }
+    },
+    {
+      "id": "recMAXE1Zwb0xN63a",
+      "fields": {
+        "URL": "https://www.unep.org/environmentassembly/documents-and-resolutions",
+        "Entities": [
+          "rec9LNcHiHps3azcb"
+        ],
+        "Type": "Related resource",
+        "Name": "UNEA documents and resolutions repository"
+      }
+    },
+    {
+      "id": "recmhNO7Fdk54bMVC",
+      "fields": {
+        "URL": "https://www.unfpa.org/executive-board/decisions-board-listing",
+        "Entities": [
+          "recEUmuDCpJgwW6nX"
+        ],
+        "Type": "Decision Tracking",
+        "Name": "Decision Tracking Tables",
+        "Registry Assessment": "Budget: No — 2026 table verified directly: columns Decision / Category / Responsible division(s) / Request / Deadline / Progress and follow-up action / Status, no financial amounts\nDocuments: Yes\nImplementation: Yes\nMandates: No — per-request status legend: green = \"completed\" (action done or decision no longer relevant) or \"ongoing\"; yellow = \"partially completed\"; an explicit obsolescence marker, but at request level with no corpus-level in-force registry\nResults: No — \"Progress and follow-up action\" records actions taken, not outcomes\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recMHwOYwuvXD58xL",
+      "fields": {
+        "URL": "https://www.unops.org/about/governance/executive-board",
+        "Entities": [
+          "recZhS67PVtqOQSoF"
+        ],
+        "Type": "Related resource",
+        "Name": "Executive Board (governance)"
+      }
+    },
+    {
+      "id": "recmpALrYskMgyFU0",
+      "fields": {
+        "URL": "https://www.unfpa.org/data/transparency-portal",
+        "Entities": [
+          "recEUmuDCpJgwW6nX"
+        ],
+        "Type": "Related resource",
+        "Name": "UNFPA Transparency Portal"
+      }
+    },
+    {
+      "id": "recmTQe0WHehuGRur",
+      "fields": {
+        "URL": "https://www.unwomen.org/en/executive-board/documents",
+        "Entities": [
+          "rec0erUWOFiUWydZt"
+        ],
+        "Type": "Related resource",
+        "Name": "Executive Board documents"
+      }
+    },
+    {
+      "id": "recMXbeoQGT1mXbmi",
+      "fields": {
+        "URL": "https://unitar.org/about/unitar/governance/board-trustees/board-reports",
+        "Entities": [
+          "reckpBKtUMGE1GoCX"
+        ],
+        "Type": "Related resource",
+        "Name": "Board of Trustees session reports"
+      }
+    },
+    {
+      "id": "recNKP2Mp7QfAi1av",
+      "fields": {
+        "URL": "https://www.unescap.org/official-documents",
+        "Entities": [
+          "rec4cT8fdTPBWIdLF"
+        ],
+        "Type": "Related resource",
+        "Name": "Official Documents"
+      }
+    },
+    {
+      "id": "recnTNrKDpTIvMrH3",
+      "fields": {
+        "URL": "https://unicri.org/publications",
+        "Entities": [
+          "recd7sPvBpm8rMezZ"
+        ],
+        "Type": "Related resource",
+        "Name": "Publications"
+      }
+    },
+    {
+      "id": "recO4ZXmwnEdkOONm",
+      "fields": {
+        "URL": "https://unidir.org/report-of-the-director",
+        "Entities": [
+          "recDcJPvmMUbIVM71"
+        ],
+        "Type": "Related resource",
+        "Name": "Report of the Director / Board reports to the General Assembly"
+      }
+    },
+    {
+      "id": "recOLJWo1V3BdmezF",
+      "fields": {
+        "URL": "https://core.unesco.org/",
+        "Entities": [
+          "recPpfw0tYHgLyOeq"
+        ],
+        "Type": "Related resource",
+        "Name": "UNESCO Core Data Portal"
+      }
+    },
+    {
+      "id": "recp3uKD09qpdC2Fn",
+      "fields": {
+        "URL": "https://www.unrisd.org/en/about/annual-reports-and-evaluations",
+        "Entities": [
+          "recR2RJnkj1FXqvRc"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual reports and evaluations"
+      }
+    },
+    {
+      "id": "recPMCVIoMsUKWaqd",
+      "fields": {
+        "URL": "https://www.unescap.org/resolutions",
+        "Entities": [
+          "rec4cT8fdTPBWIdLF"
+        ],
+        "Type": "Resolutions Database",
+        "Name": "ESCAP Resolutions",
+        "Registry Assessment": "Budget: No — no financial field; the strategic framework and programme of work are structured by subprogramme\nDocuments: Yes — complete series in one web table — 717 resolutions, columns Date / Session / Title / Symbol plus a hidden subject-keyword column; every symbol links to full text on undocs.org; current to E/ESCAP/RES/82/6 (24 April 2026)\nImplementation: Partial — annual 'Summary of progress made in the implementation of the resolutions of ESCAP' (ESCAP/82/19, 17 Dec 2025) is organized per resolution and per operative paragraph, but is a session PDF outside the database and covers only resolutions with a standing reporting request\nMandates: No — no in-force/replaced status; the keyword column is subject indexing\nResults: No — progress against operative paragraphs is implementation status, already credited under point 4\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recPyVuXfmYVqjRtS",
+      "fields": {
+        "URL": "https://unctad.org/meetings",
+        "Entities": [
+          "rec6ytSiz63IOwWaj"
+        ],
+        "Type": "Meeting documents",
+        "Name": "Meetings archive",
+        "Registry Assessment": "Budget: No — funded via the UN regular programme budget; no money attached to specific decisions\nDocuments: Yes — TDB decisions, commission agreed conclusions and Conference outcomes published as UN documents, browsable by session\nImplementation: No — Working Party tracks programme performance and evaluation-recommendation follow-up at subprogramme level, not per decision\nMandates: No — no in-force/replaced registry; each quadrennial Conference outcome resets the mandate framework\nResults: No — evaluation overviews and performance reporting are subprogramme/project level, not against specific decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recq0ZuBHgTAl4hqM",
+      "fields": {
+        "URL": "https://www.upu.int/en/Universal-Postal-Union/About-UPU/Acts",
+        "Entities": [
+          "recm3IxFOyV8KwuGT"
+        ],
+        "Type": "Session Documents",
+        "Name": "Acts of the Union",
+        "Registry Assessment": "Budget: No — no system connects Congress/Council decisions to budget or financial information\nDocuments: Yes\nImplementation: No — no per-decision status reporting found; CA and POC decisions are circulated to member countries, and session documents sit behind the credential-gated UPU Documentation Centre\nMandates: No — Congress decisions published as chronological compilations (Abidjan 2021, Riyadh 2023, Dubai 2025 PDFs) with no in-force marking\nResults: No — no public results reporting against specific Congress decisions found\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recqCJ2sLh1a7mV63",
+      "fields": {
+        "URL": "https://www.fao.org/transparency/en",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Type": "Related resource",
+        "Name": "FAO Transparency Portal"
+      }
+    },
+    {
+      "id": "recQK5kK6c6TUbXyx",
+      "fields": {
+        "URL": "/secretariat?entity=UNCTAD",
+        "Entities": [
+          "rec6ytSiz63IOwWaj"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recqli1HsbhOwdZEl",
+      "fields": {
+        "URL": "https://unicri.org/institute/about_unicri/ecosoc_report",
+        "Entities": [
+          "recd7sPvBpm8rMezZ"
+        ],
+        "Type": "Related resource",
+        "Name": "Board of Trustees reports to ECOSOC"
+      }
+    },
+    {
+      "id": "recqNlCBzR109IYFS",
+      "fields": {
+        "URL": "https://www.ilo.org/governing-body/all-gb-documents",
+        "Entities": [
+          "rectSWiGQEmZwFpam"
+        ],
+        "Type": "Document Repository",
+        "Name": "Governing Body Documents",
+        "Registry Assessment": "Budget: No — no system links decisions to amounts; decision pages carry no financial fields. GB papers contain ad-hoc financing clauses as document text only\nDocuments: Yes — faceted search over GB sessions 284-358 (2002–2026) by section, document type incl. \"Record of decisions\", and date; individual decisions have their own stable pages\nImplementation: Partial — the standing \"Follow-up to Governing Body decisions\" report series gives the GB an overview of action taken on decisions from earlier sessions — a document series, not a database, and no instance after 2024 was located in round 3\nMandates: No — re-confirmed in round 3: no in-force/replaced/lapsed facet or field, on either the GB search or the ILC resolutions table\nResults: No — nothing reports outcomes achieved against a specific decision; the follow-up reports describe Office action taken, which is why they score under implementation\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recQtZKIU7oMTKKPC",
+      "fields": {
+        "URL": "https://www.unescwa.org/about/ms/materials",
+        "Entities": [
+          "recRbBKnLKQ1SCqiu"
+        ],
+        "Type": "Resolutions Database",
+        "Name": "Ministerial Session Materials",
+        "Registry Assessment": "Budget: No — the programme plan is adopted as a single resolution (343(XXXI)) and structured by subprogramme; no per-resolution amounts\nDocuments: Yes — faceted browser filtering by material type (incl. 'Resolution'), session and year with free-text search, current to 342(XXXI)-347(XXXI) of December 2023; the legacy archive database adds an ~85-term subject facet plus title/number search for the series up to 336 (S-VI), 2019\nImplementation: Partial — 'Implementation of the resolutions of the Commission at its thirty-first session' (E/ESCWA/EC.9/2024/3, 17 Nov 2024) is a standing Executive Committee item structured resolution by resolution with an 'Actions taken' section for each; a biennial PDF, not a system\nMandates: No — no in-force/replaced status in either system; the subject facet is topical indexing\nResults: No — the 'Actions taken' sections narrate secretariat activity, already credited under point 4\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recQx4CYMbKL61BrS",
+      "fields": {
+        "URL": "https://financesone.worldbank.org/",
+        "Entities": [
+          "recZyqVrECd08Bhyu"
+        ],
+        "Type": "Related resource",
+        "Name": "Finances One"
+      }
+    },
+    {
+      "id": "recqY6Eu6PiYD77W0",
+      "fields": {
+        "URL": "https://www.unrisd.org/en/about/funding-support",
+        "Entities": [
+          "recR2RJnkj1FXqvRc"
+        ],
+        "Type": "Related resource",
+        "Name": "Funding and support"
+      }
+    },
+    {
+      "id": "recrbcJTZX5ETbFGw",
+      "fields": {
+        "URL": "https://www.unssc.org/annual-reports",
+        "Entities": [
+          "recazcd4SruQmAfvV"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual reports"
+      }
+    },
+    {
+      "id": "recrgSypg6iKveBk0",
+      "fields": {
+        "URL": "https://collections.unu.edu/",
+        "Entities": [
+          "recG4RoIoiSORL27U"
+        ],
+        "Type": "Related resource",
+        "Name": "UNU Collections (repository)"
+      }
+    },
+    {
+      "id": "recrqplq7Tuo0iM3T",
+      "fields": {
+        "URL": "/secretariat",
+        "Entities": [
+          "recMjW9dvTuOHzxPH"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Budget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes\nImplementation: No\nMandates: Yes\nResults: No — no results reporting linked to mandates on this site; Secretariat performance reporting (programme performance reports, results.un.org) is not mandate-linked\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recrThE5ueGYpCmLP",
+      "fields": {
+        "URL": "https://knowledge.unv.org/",
+        "Entities": [
+          "rect4lFOJ3JsQDYxJ"
+        ],
+        "Type": "Related resource",
+        "Name": "Knowledge Portal on Volunteerism"
+      }
+    },
+    {
+      "id": "recRttwDKaWJw1GTz",
+      "fields": {
+        "URL": "https://data.unhcr.org/",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Type": "Related resource",
+        "Name": "UNHCR Operational Data Portal"
+      }
+    },
+    {
+      "id": "recrUesIR217n7ui5",
+      "fields": {
+        "URL": "https://transparency.uncdf.org/",
+        "Entities": [
+          "rechT5Kq5PvgEg3ki"
+        ],
+        "Type": "Related resource",
+        "Name": "UNCDF Transparency Portal"
+      }
+    },
+    {
+      "id": "recrzwjLCuR9CU9xd",
+      "fields": {
+        "URL": "https://webapps.ilo.org/DevelopmentCooperationDashboard/",
+        "Entities": [
+          "rectSWiGQEmZwFpam"
+        ],
+        "Type": "Related resource",
+        "Name": "Development Cooperation Dashboard"
+      }
+    },
+    {
+      "id": "recShItx5PjKYMGXM",
+      "fields": {
+        "URL": "https://www.icao.int/events/a41/resolutions",
+        "Entities": [
+          "recoWyTcy03jBMarj"
+        ],
+        "Type": "Resolutions in Force",
+        "Name": "Assembly Resolutions in Force (as of 7 October 2022)",
+        "Registry Assessment": "Budget: No — Budget Doc 10229 (2026–2028) opens with the budget resolution A42-27 and prioritizes activities \"mandated by the Assembly and/or Council\", but amounts are organized by Strategic Goals with no per-resolution figures\nDocuments: Yes\nImplementation: No — no per-resolution implementation reporting found across three rounds\nMandates: Yes — Doc 10184 is a whole-corpus in-force consolidation of Assembly resolutions, re-issued each triennium; the 42nd Assembly closed 3 October 2025, so the current edition is within its refresh cycle\nResults: No — performance reporting runs against the Business Plan / Strategic Objectives framework; the triennial consolidation is an editorial review, not results reporting\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recslkSDrlzNmf8AW",
+      "fields": {
+        "URL": "https://www.itlos.org/en/main/cases/list-of-cases/",
+        "Entities": [
+          "rec0JYTIt0d2UirTG"
+        ],
+        "Type": "Related resource",
+        "Name": "List of Cases"
+      }
+    },
+    {
+      "id": "recSnSqpj8Cq5Mjxi",
+      "fields": {
+        "URL": "https://www.unv.org/tags/undpunfpaunops-executive-board",
+        "Entities": [
+          "rect4lFOJ3JsQDYxJ"
+        ],
+        "Type": "Related resource",
+        "Name": "Reports to the UNDP/UNFPA/UNOPS Executive Board"
+      }
+    },
+    {
+      "id": "recsRbn8XYAoso9dR",
+      "fields": {
+        "URL": "https://unidir.org/who-we-are/funding-and-support/",
+        "Entities": [
+          "recDcJPvmMUbIVM71"
+        ],
+        "Type": "Related resource",
+        "Name": "Funding and support"
+      }
+    },
+    {
+      "id": "recT5HdZm5q4gd8Pq",
+      "fields": {
+        "URL": "https://www.unido.org/resources/policymaking-organs-and-other-related-bodies",
+        "Entities": [
+          "recqvDvB4CrX1b91c"
+        ],
+        "Type": "Related resource",
+        "Name": "Policymaking Organs"
+      }
+    },
+    {
+      "id": "rectApCz9EThMo03w",
+      "fields": {
+        "URL": "https://www.wipo.int/en/web/about-wipo/budget/index",
+        "Entities": [
+          "rec3qLxtWnB24gTMn"
+        ],
+        "Type": "Related resource",
+        "Name": "Results, Budget and Performance"
+      }
+    },
+    {
+      "id": "recu0cVlOTFy1V781",
+      "fields": {
+        "URL": "https://www.wipo.int/meetings/en/topic_bodies.jsp",
+        "Entities": [
+          "rec3qLxtWnB24gTMn"
+        ],
+        "Type": "Session Documents",
+        "Name": "Browse by decision-making and negotiating bodies",
+        "Registry Assessment": "Budget: No — the Program of Work and Budget is structured by expected results and, from 2026/27, by 8 sectors replacing 31 programs; never by Assemblies decisions\nDocuments: Yes\nImplementation: No — no per-decision status reporting found\nMandates: No — annual decision lists per body; no in-force/replaced distinction\nResults: No — WIPO Performance Report reports annually against expected results, not against specific Assemblies decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recuLAQbQZCdMfAwv",
+      "fields": {
+        "URL": "https://www.itu.int/reports/council/",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Type": "Related resource",
+        "Name": "ITU Council 2026 snapshot report"
+      }
+    },
+    {
+      "id": "recUsn59R9ScBhWcc",
+      "fields": {
+        "URL": "https://open.intracen.org/",
+        "Entities": [
+          "reclfZOhn467DV17Q"
+        ],
+        "Type": "Related resource",
+        "Name": "ITC Open Data Portal"
+      }
+    },
+    {
+      "id": "recuSOyVJ3HKlVeMO",
+      "fields": {
+        "URL": "https://www.unaids.org/en/whoweare/governance",
+        "Entities": [
+          "rec7h7mAuF6fpgZUm"
+        ],
+        "Type": "Related resource",
+        "Name": "Governance"
+      }
+    },
+    {
+      "id": "recUttbwRNbMtIILJ",
+      "fields": {
+        "URL": "https://asp.icc-cpi.int/resolutions",
+        "Entities": [
+          "rec0bNSqNgqo95dai"
+        ],
+        "Type": "Session Documents",
+        "Name": "ASP Resolutions",
+        "Registry Assessment": "Budget: No — the ASP adopts an annual budget resolution with programme-level appropriations (Proposed Programme Budget 2026 = ICC-ASP/24/10, EUR 197.5M), but no system links mandates to their resourcing\nDocuments: Yes — per-session resolution listings, 1st session (2002-03) to 24th session (2025-26) plus a 2025 special session\nImplementation: No — no evidence of per-decision implementation tracking\nMandates: No — no system — but nuance: the annual omnibus resolution (currently ICC-ASP/24/Res.6, 5 Dec 2025) carries Annex I \"Mandates of the Assembly of States Parties for the intersessional period\", a refreshed list of currently-active ASP mandates (document practice, not a registry)\nResults: No — no system — but a paper-based mandate cycle exists: most annex items carry \"to report thereon to the Assembly at its twenty-fifth session\", answered by Bureau/facilitator reports published as session documents only\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recUvAEih6iAMmDnb",
+      "fields": {
+        "URL": "https://unidir.org/unidir-statute/",
+        "Entities": [
+          "recDcJPvmMUbIVM71"
+        ],
+        "Type": "Related resource",
+        "Name": "UNIDIR statute"
+      }
+    },
+    {
+      "id": "recuVI1Y3o2rGtziA",
+      "fields": {
+        "URL": "/secretariat?entity=UN-Women",
+        "Entities": [
+          "rec0erUWOFiUWydZt"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recUzs20XGXLTkLI1",
+      "fields": {
+        "URL": "/secretariat?entity=ITC",
+        "Entities": [
+          "reclfZOhn467DV17Q"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recW0eRcPeCkuTAZX",
+      "fields": {
+        "URL": "https://www.cepal.org/en/about/subsidiary-bodies",
+        "Entities": [
+          "recSG3XLBq8T1ODHA"
+        ],
+        "Type": "Related resource",
+        "Name": "Subsidiary Bodies and Intergovernmental Meetings"
+      }
+    },
+    {
+      "id": "recW8Uz86fkTPmtsI",
+      "fields": {
+        "URL": "https://www.unescap.org/events/commission82",
+        "Entities": [
+          "rec4cT8fdTPBWIdLF"
+        ],
+        "Type": "Related resource",
+        "Name": "Eighty-second session (2026)"
+      }
+    },
+    {
+      "id": "recWhXvHPWUy3XNuN",
+      "fields": {
+        "URL": "https://scorecard.worldbank.org/",
+        "Entities": [
+          "recZyqVrECd08Bhyu"
+        ],
+        "Type": "Related resource",
+        "Name": "WBG Scorecard"
+      }
+    },
+    {
+      "id": "recxBAWqrK4gu4bNF",
+      "fields": {
+        "URL": "https://ga.untourism.int/",
+        "Entities": [
+          "recnvjNBmhubzvWIl"
+        ],
+        "Type": "Related resource",
+        "Name": "General Assembly, twenty-sixth session (Riyadh, 2025)"
+      }
+    },
+    {
+      "id": "recxBdXBtT85fJNNu",
+      "fields": {
+        "URL": "https://www.who.int/about/accountability/budget/programme-budget-digital-platform-2026-2027",
+        "Entities": [
+          "recmlYC8rd0jdC1O0"
+        ],
+        "Type": "Related resource",
+        "Name": "Programme Budget Digital Platform"
+      }
+    },
+    {
+      "id": "recxHjjobv4yvzIkv",
+      "fields": {
+        "URL": "/secretariat?entity=ESCWA",
+        "Entities": [
+          "recRbBKnLKQ1SCqiu"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recxMZV7epk9RviTb",
+      "fields": {
+        "URL": "https://www.unido.org/resources/policymaking-organs/general-conference",
+        "Entities": [
+          "recqvDvB4CrX1b91c"
+        ],
+        "Type": "Session Documents",
+        "Name": "General Conference — sessions and documents",
+        "Registry Assessment": "Budget: No — budget/funding transparency lives in COMPASS at project level, not linked to GC/IDB decisions\nDocuments: Yes — one compilation document per session in six languages (current: GC.21/INF/4, 21st session, Riyadh 2025)\nImplementation: No — no per-decision status reporting; follow-up is by narrative Director General reports per agenda item\nMandates: No — per-session compilation PDFs only; no in-force/replaced distinction and no cross-session search\nResults: No — results are reported per project and per MTPF 2026–2029 results indicator in COMPASS/IATI, not against governing-body decisions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recxv3bydkcgDUYG0",
+      "fields": {
+        "URL": "https://governingbodies.iom.int/council-resolutions",
+        "Entities": [
+          "recAvkx0Bp6WUtbyA"
+        ],
+        "Type": "Resolutions Database",
+        "Name": "Council Resolutions Database",
+        "Registry Assessment": "Budget: No — the Programme and Budget is adopted by Council resolution (e.g. C-116/RES/1419 for 2026) and revised by SCPF resolutions, but the database links only to the resolution PDF; no system connects resolutions to amounts\nDocuments: Yes — queryable table: search by resolution number, title and category, sortable, one PDF per resolution; runs to res. 1423, 116th session (2025)\nImplementation: No — no evidence of per-decision implementation tracking\nMandates: No — re-confirmed round 3; the category facet (Admin/Financial/Membership/Observership/Other) is a subject classification, not a current/replaced status\nResults: No — financial reports and Director General reporting go to SCPF/Council as session documents; no reporting against specific resolutions\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recxxiG2hBGxduY7O",
+      "fields": {
+        "URL": "https://www.itu.int/pub/R-RES",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Type": "Resolutions in Force",
+        "Name": "ITU-R Resolutions",
+        "Registry Assessment": "Budget: No — no financial data of any kind on the compilation\nDocuments: Yes — web list of all Radiocommunication Assembly resolutions with titles and links\nImplementation: No — no implementation status per resolution\nMandates: Yes — per-resolution status notes on the page itself — \"Note - Suppressed (RA-1993)\", \"Note - Suppressed (RA-23)\" — a web-native current/replaced flag. Found in round 3; missed by rounds 1-2\nResults: No — no results reporting per resolution\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recY3j7Wb5nnjULIz",
+      "fields": {
+        "URL": "https://data.unwomen.org/data-portal",
+        "Entities": [
+          "rec0erUWOFiUWydZt"
+        ],
+        "Type": "Related resource",
+        "Name": "UN Women Data Hub"
+      }
+    },
+    {
+      "id": "recy4TQfvddnMbYnm",
+      "fields": {
+        "URL": "https://www.undp.org/executive-board/decisions-of-the-board",
+        "Entities": [
+          "rechT5Kq5PvgEg3ki",
+          "reciqPKthtKwAt9ko",
+          "rect4lFOJ3JsQDYxJ"
+        ],
+        "Type": "Decision Tracking",
+        "Name": "Executive Board Decision Tracking Tables",
+        "Registry Assessment": "Assessment for UNCDF:\nBudget: No — the tracking tables carry no financial fields; verified directly on the 2025 and 2024 PDFs\nDocuments: Yes — decisions of the joint Executive Board, including those addressed to UNCDF, are compiled and publicly findable\nImplementation: Yes — the Executive Board tracking tables name this entity as a responsible party against specific decision paragraphs, each with its own deadline, progress entry and status; the tables are maintained and published by UNDP as the Board secretariat\nMandates: No — per-request status only (Completed / Ongoing / In Progress); no current-vs-replaced registry of decisions\nResults: No — the progress column records follow-up actions, not outcomes; results reporting is Strategic-Framework-based\nInteroperability: Not assessed\n\nAssessment for UNDP:\nBudget: No — columns are Decision / Category / Responsible divisions / Request / Deadline / Progress and follow up actions / Status; the 2025 and 2024 PDFs contain no monetary values at all\nDocuments: Yes\nImplementation: Yes\nMandates: No — tracking tables mark each request N/A / In Progress / Ongoing / Completed; per-request status only, no current-vs-replaced registry of decisions\nResults: No — the progress column records follow-up actions taken, not outcomes; results reporting is strategic-plan-based\nInteroperability: Not assessed\n\nAssessment for UNV:\nBudget: No — tables (Decision / Category / Responsible divisions / Request / Deadline / Progress / Status) carry no financial amounts; UNV's financial overview is an annex organized by fund, not by decision\nDocuments: Yes — Board decisions compiled per session and per year; UNV-specific decisions individually findable (2019/9, 2022/9, 2024/17, 2025/16)\nImplementation: Yes — the Executive Board tracking tables name this entity as a responsible party against specific decision paragraphs, each with its own deadline, progress entry and status; the tables are maintained and published by UNDP as the Board secretariat\nMandates: No — tracking tables mark each request Completed / Ongoing / In Progress / Partially Completed; per-request status only, no current-vs-replaced registry of decisions\nResults: No — the Progress column records follow-up actions taken, not outcomes; results reporting is Strategic-Framework-based\nInteroperability: Not assessed\n\nAlso titled: Decision Tracking Tables"
+      }
+    },
+    {
+      "id": "recyb32IPvHUtrqR4",
+      "fields": {
+        "URL": "https://dashboard.iatistandard.org/publishers/itc/",
+        "Entities": [
+          "reclfZOhn467DV17Q"
+        ],
+        "Type": "Related resource",
+        "Name": "ITC on the IATI Dashboard"
+      }
+    },
+    {
+      "id": "recYMkwq3N6oGDs3I",
+      "fields": {
+        "URL": "https://www.unv.org/annual-reports",
+        "Entities": [
+          "rect4lFOJ3JsQDYxJ"
+        ],
+        "Type": "Related resource",
+        "Name": "UNV annual reports"
+      }
+    },
+    {
+      "id": "recYuYGjihLk2HXK5",
+      "fields": {
+        "URL": "https://compass.unido.org/",
+        "Entities": [
+          "recqvDvB4CrX1b91c"
+        ],
+        "Type": "Related resource",
+        "Name": "UNIDO COMPASS"
+      }
+    },
+    {
+      "id": "reczCbtKUYCZ4v3SJ",
+      "fields": {
+        "URL": "/secretariat?entity=ESCAP",
+        "Entities": [
+          "rec4cT8fdTPBWIdLF"
+        ],
+        "Type": "Mandate Registry",
+        "Name": "Mandate Registry",
+        "Registry Assessment": "Scope: This registry / website\nBudget: No — budget structure linked, but no monetary amounts shown (project decision)\nDocuments: Yes — covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus\nImplementation: No\nMandates: Yes\nResults: No\nInteroperability: Not assessed"
+      }
+    },
+    {
+      "id": "recZXon3Fa8iH72HT",
+      "fields": {
+        "URL": "https://www.opcw.org/resources/documents",
+        "Entities": [
+          "recxthOEnic68zag0"
+        ],
+        "Type": "Session Documents",
+        "Name": "Documents Catalogue",
+        "Registry Assessment": "Budget: No — the Programme and Budget is itself a CSP decision (e.g. C-26/DEC.11, <https://www.opcw.org/sites/default/files/documents/2021/12/c26dec11(e).pdf>) with results-based programme figures, but no system links other decisions/mandates to resourcing\nDocuments: Yes\nImplementation: No\nMandates: No — confirmed round 2; documents catalogue is a per-session PDF list with no current/replaced status metadata\nResults: No — annual \"Report on the Implementation of the Convention\" and programme performance monitoring are programme-level, not reported against specific CSP/EC decisions\nInteroperability: Not assessed"
+      }
+    }
+  ],
+  "All Entities": [
+    {
+      "id": "rec0bNSqNgqo95dai",
+      "fields": {
+        "entity": "ICC",
+        "entity_link": "https://www.icc-cpi.int/",
+        "entity_long": "International Criminal Court"
+      }
+    },
+    {
+      "id": "rec0erUWOFiUWydZt",
+      "fields": {
+        "entity": "UN-Women",
+        "entity_link": "https://www.unwomen.org/",
+        "entity_long": "United Nations Entity for Gender Equality and the Empowerment of Women"
+      }
+    },
+    {
+      "id": "rec0JYTIt0d2UirTG",
+      "fields": {
+        "entity": "ITLOS",
+        "entity_link": "https://www.itlos.org/",
+        "entity_long": "International Tribunal for the Law of the Sea"
+      }
+    },
+    {
+      "id": "rec34mTr76akEumoS",
+      "fields": {
+        "entity": "FAO",
+        "entity_link": "https://www.fao.org/",
+        "entity_long": "Food and Agriculture Organization"
+      }
+    },
+    {
+      "id": "rec3qLxtWnB24gTMn",
+      "fields": {
+        "entity": "WIPO",
+        "entity_link": "https://www.wipo.int/",
+        "entity_long": "World Intellectual Property Organization"
+      }
+    },
+    {
+      "id": "rec4cT8fdTPBWIdLF",
+      "fields": {
+        "entity": "ESCAP",
+        "entity_link": "https://www.unescap.org/",
+        "entity_long": "Economic and Social Commission for Asia and the Pacific"
+      }
+    },
+    {
+      "id": "rec6ytSiz63IOwWaj",
+      "fields": {
+        "entity": "UNCTAD",
+        "entity_link": "https://unctad.org/",
+        "entity_long": "United Nations Conference on Trade and Development"
+      }
+    },
+    {
+      "id": "rec7h7mAuF6fpgZUm",
+      "fields": {
+        "entity": "UNAIDS",
+        "entity_link": "https://www.unaids.org",
+        "entity_long": "Joint United Nations Programme on HIV and AIDS"
+      }
+    },
+    {
+      "id": "rec9LNcHiHps3azcb",
+      "fields": {
+        "entity": "UNEP",
+        "entity_link": "https://www.unep.org/",
+        "entity_long": "United Nations Environment Programme"
+      }
+    },
+    {
+      "id": "recAvkx0Bp6WUtbyA",
+      "fields": {
+        "entity": "IOM",
+        "entity_link": "https://www.iom.int/",
+        "entity_long": "International Organization for Migration"
+      }
+    },
+    {
+      "id": "recAWfKIp6i3drxo5",
+      "fields": {
+        "entity": "WMO",
+        "entity_link": "https://public.wmo.int/",
+        "entity_long": "World Meteorological Organization"
+      }
+    },
+    {
+      "id": "recazcd4SruQmAfvV",
+      "fields": {
+        "entity": "UNSSC",
+        "entity_link": "https://www.unssc.org/",
+        "entity_long": "United Nations System Staff College"
+      }
+    },
+    {
+      "id": "recCSIo9wPQRNDSGh",
+      "fields": {
+        "entity": "WFP",
+        "entity_link": "https://www.wfp.org/",
+        "entity_long": "World Food Programme"
+      }
+    },
+    {
+      "id": "recd7sPvBpm8rMezZ",
+      "fields": {
+        "entity": "UNICRI",
+        "entity_link": "https://unicri.org/",
+        "entity_long": "United Nations Interregional Crime and Justice Research Institute"
+      }
+    },
+    {
+      "id": "recDcJPvmMUbIVM71",
+      "fields": {
+        "entity": "UNIDIR",
+        "entity_link": "https://www.unidir.org/",
+        "entity_long": "United Nations Institute for Disarmament Research"
+      }
+    },
+    {
+      "id": "recEUmuDCpJgwW6nX",
+      "fields": {
+        "entity": "UNFPA",
+        "entity_link": "https://www.unfpa.org/",
+        "entity_long": "United Nations Population Fund"
+      }
+    },
+    {
+      "id": "recG4RoIoiSORL27U",
+      "fields": {
+        "entity": "UNU",
+        "entity_link": "https://unu.edu/",
+        "entity_long": "United Nations University"
+      }
+    },
+    {
+      "id": "recGpY4POIb9tjpcd",
+      "fields": {
+        "entity": "ISA",
+        "entity_link": "https://www.isa.org.jm/",
+        "entity_long": "International Seabed Authority"
+      }
+    },
+    {
+      "id": "rechM09wNlTVl2QJo",
+      "fields": {
+        "entity": "IMO",
+        "entity_link": "https://www.imo.org/",
+        "entity_long": "International Maritime Organization"
+      }
+    },
+    {
+      "id": "rechT5Kq5PvgEg3ki",
+      "fields": {
+        "entity": "UNCDF",
+        "entity_link": "https://www.uncdf.org/",
+        "entity_long": "United Nations Capital Development Fund"
+      }
+    },
+    {
+      "id": "reciqPKthtKwAt9ko",
+      "fields": {
+        "entity": "UNDP",
+        "entity_link": "https://www.undp.org/",
+        "entity_long": "United Nations Development Programme"
+      }
+    },
+    {
+      "id": "recJHYfjKsCmaAsiv",
+      "fields": {
+        "entity": "UNICEF",
+        "entity_link": "https://www.unicef.org/",
+        "entity_long": "United Nations Children's Fund"
+      }
+    },
+    {
+      "id": "recJyl1TzkSmTWUzM",
+      "fields": {
+        "entity": "CTBTO",
+        "entity_link": "https://www.ctbto.org/",
+        "entity_long": "Preparatory Commission for the Comprehensive Nuclear-Test-Ban Treaty Organization"
+      }
+    },
+    {
+      "id": "recKgsxmdU1T4hpfd",
+      "fields": {
+        "entity": "UNRWA",
+        "entity_link": "https://www.unrwa.org/",
+        "entity_long": "United Nations Relief and Works Agency for Palestine Refugees in the Near East"
+      }
+    },
+    {
+      "id": "reckpBKtUMGE1GoCX",
+      "fields": {
+        "entity": "UNITAR",
+        "entity_link": "https://unitar.org/",
+        "entity_long": "United Nations Institute for Training and Research"
+      }
+    },
+    {
+      "id": "recLFYcap9SbigiSH",
+      "fields": {
+        "entity": "IMF",
+        "entity_link": "https://www.imf.org/",
+        "entity_long": "International Monetary Fund"
+      }
+    },
+    {
+      "id": "reclfZOhn467DV17Q",
+      "fields": {
+        "entity": "ITC",
+        "entity_link": "https://intracen.org/",
+        "entity_long": "International Trade Centre"
+      }
+    },
+    {
+      "id": "recm3IxFOyV8KwuGT",
+      "fields": {
+        "entity": "UPU",
+        "entity_link": "https://www.upu.int/",
+        "entity_long": "Universal Postal Union"
+      }
+    },
+    {
+      "id": "recMjW9dvTuOHzxPH",
+      "fields": {
+        "entity": "UN Secretariat",
+        "entity_link": "https://www.un.org/",
+        "entity_long": "United Nations Secretariat, Special Political Missions, and Peacekeeping Operations"
+      }
+    },
+    {
+      "id": "recMLIDzbl1KFfbdP",
+      "fields": {
+        "entity": "WTO",
+        "entity_link": "https://www.wto.org/",
+        "entity_long": "World Trade Organization"
+      }
+    },
+    {
+      "id": "recmlYC8rd0jdC1O0",
+      "fields": {
+        "entity": "WHO",
+        "entity_link": "https://www.who.int/",
+        "entity_long": "World Health Organization"
+      }
+    },
+    {
+      "id": "recncAmoLow3joz7t",
+      "fields": {
+        "entity": "IAEA",
+        "entity_link": "https://www.iaea.org/",
+        "entity_long": "International Atomic Energy Agency"
+      }
+    },
+    {
+      "id": "recnvjNBmhubzvWIl",
+      "fields": {
+        "entity": "UN Tourism",
+        "entity_link": "https://www.untourism.int/",
+        "entity_long": "World Tourism Organization"
+      }
+    },
+    {
+      "id": "recONyAkgZp8PtL2n",
+      "fields": {
+        "entity": "UNHCR",
+        "entity_link": "https://www.unhcr.org/",
+        "entity_long": "Office of the United Nations High Commissioner for Refugees"
+      }
+    },
+    {
+      "id": "recoWyTcy03jBMarj",
+      "fields": {
+        "entity": "ICAO",
+        "entity_link": "https://www.icao.int/",
+        "entity_long": "International Civil Aviation Organization"
+      }
+    },
+    {
+      "id": "recPpfw0tYHgLyOeq",
+      "fields": {
+        "entity": "UNESCO",
+        "entity_link": "https://www.unesco.org/",
+        "entity_long": "United Nations Educational, Scientific and Cultural Organization"
+      }
+    },
+    {
+      "id": "recq8le2JmCvOVZUj",
+      "fields": {
+        "entity": "IFAD",
+        "entity_link": "https://www.ifad.org/",
+        "entity_long": "International Fund for Agricultural Development"
+      }
+    },
+    {
+      "id": "recqvDvB4CrX1b91c",
+      "fields": {
+        "entity": "UNIDO",
+        "entity_link": "https://www.unido.org/",
+        "entity_long": "United Nations Industrial Development Organization"
+      }
+    },
+    {
+      "id": "recR2RJnkj1FXqvRc",
+      "fields": {
+        "entity": "UNRISD",
+        "entity_link": "https://www.unrisd.org/",
+        "entity_long": "United Nations Research Institute for Social Development"
+      }
+    },
+    {
+      "id": "recRbBKnLKQ1SCqiu",
+      "fields": {
+        "entity": "ESCWA",
+        "entity_link": "https://www.unescwa.org/",
+        "entity_long": "Economic and Social Commission for Western Asia"
+      }
+    },
+    {
+      "id": "recSG3XLBq8T1ODHA",
+      "fields": {
+        "entity": "ECLAC",
+        "entity_link": "https://www.cepal.org/",
+        "entity_long": "Economic Commission for Latin America and the Caribbean"
+      }
+    },
+    {
+      "id": "rect4lFOJ3JsQDYxJ",
+      "fields": {
+        "entity": "UNV",
+        "entity_link": "https://www.unv.org/",
+        "entity_long": "United Nations Volunteers"
+      }
+    },
+    {
+      "id": "rectSWiGQEmZwFpam",
+      "fields": {
+        "entity": "ILO",
+        "entity_link": "https://www.ilo.org/",
+        "entity_long": "International Labor Organization"
+      }
+    },
+    {
+      "id": "recvxJhz4HZD8A7DW",
+      "fields": {
+        "entity": "ECE",
+        "entity_link": "https://unece.org/",
+        "entity_long": "Economic Commission for Europe"
+      }
+    },
+    {
+      "id": "recX6tEWXoIrfBpYt",
+      "fields": {
+        "entity": "UN-Habitat",
+        "entity_link": "https://unhabitat.org/",
+        "entity_long": "United Nations Human Settlements Programme"
+      }
+    },
+    {
+      "id": "recXdCZaQNk8fN6pC",
+      "fields": {
+        "entity": "ITU",
+        "entity_link": "https://www.itu.int/",
+        "entity_long": "International Telecommunication Union"
+      }
+    },
+    {
+      "id": "recxndYw1TgLU9w1d",
+      "fields": {
+        "entity": "ECA",
+        "entity_link": "https://www.uneca.org/",
+        "entity_long": "Economic Commission for Africa"
+      }
+    },
+    {
+      "id": "recxthOEnic68zag0",
+      "fields": {
+        "entity": "OPCW",
+        "entity_link": "https://www.opcw.org/",
+        "entity_long": "Organisation for the Prohibition of Chemical Weapons"
+      }
+    },
+    {
+      "id": "recZhS67PVtqOQSoF",
+      "fields": {
+        "entity": "UNOPS",
+        "entity_link": "https://www.unops.org/",
+        "entity_long": "United Nations Office for Project Services"
+      }
+    },
+    {
+      "id": "recZyqVrECd08Bhyu",
+      "fields": {
+        "entity": "WORLD BANK GROUP",
+        "entity_link": "https://www.worldbank.org/",
+        "entity_long": "World Bank Group"
+      }
+    }
+  ]
+}

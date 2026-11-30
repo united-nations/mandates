@@ -488,7 +488,7 @@ export interface ApiResponse {
   }
 }
 
-// UN system directory (src/data/un-system.json)
+// UN system directory (static Airtable export: src/data/un-system-airtable.json)
 /**
  * The eight chart-based Resources categories. See `docs/un-system-scope.md` for the
  * inclusion rule and how each entity is assigned.

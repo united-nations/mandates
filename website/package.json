@@ -20,7 +20,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",
     "generate-openapi": "node scripts/generate-public-openapi.ts",
-    "check-openapi": "node scripts/generate-public-openapi.ts --check"
+    "check-openapi": "node scripts/generate-public-openapi.ts --check",
+    "export:system": "node scripts/export-system-airtable.mjs",
+    "check:system": "node scripts/check-system-airtable.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",

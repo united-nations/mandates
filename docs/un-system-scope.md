@@ -23,6 +23,12 @@ combined.
 
 The Contacts view is unchanged. Research dossiers are retained.
 
+Resources now reads a static export of the new Airtable Governing Bodies and
+Resources tables. Its roster and chart grouping remain explicit presentation
+metadata; master display flags do not determine inclusion. See
+[`website/docs/system-airtable-export.md`](../website/docs/system-airtable-export.md)
+for the manual export, source boundaries and complete parity check.
+
 The sections below document the previous CEB-derived scope and its
 57-entity count; they remain as historical rationale, not the current
 Resources inclusion rule.

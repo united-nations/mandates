@@ -4,7 +4,7 @@ import {
   UnSystemRegistryLegend,
   UnSystemRegistryLink,
 } from '@/components/UnSystemRegistryCell'
-import unSystemData from '@/data/un-system.json'
+import unSystemData from '@/data/un-system-airtable.json'
 import { SHOW_MANDATE_REGISTRY_RATING } from '@/lib/feature-flags'
 import type {
   UnSystemBody,
@@ -25,11 +25,11 @@ const { bodies, organizations } = unSystemData as UnSystemData
 
 const sections: { grouping: UnSystemGrouping; title: string | null }[] = [
   { grouping: 'secretariat', title: 'UN Secretariat' },
+  { grouping: 'specialized-agency', title: 'Specialized Agencies' },
   { grouping: 'fund-programme', title: 'Funds and Programmes' },
+  { grouping: 'related-organization', title: 'Related Organizations' },
   { grouping: 'research-training', title: 'Research and Training' },
   { grouping: 'other-entity', title: 'Other Entities' },
-  { grouping: 'related-organization', title: 'Related Organizations' },
-  { grouping: 'specialized-agency', title: 'Specialized Agencies' },
   { grouping: 'regional-commission', title: 'Regional Commissions' },
   { grouping: 'other-ecosoc-body', title: 'Other ECOSOC Bodies' },
 ]
