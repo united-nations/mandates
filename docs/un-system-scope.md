@@ -1,5 +1,32 @@
 # Scope of the UN system entity list
 
+## Current Resources scope
+
+The `/system/resources` view now contains **50 entities**. The chart-based
+scope adjustment removes Tech Bank, UNCCD, UNFCCC, IARC, PAHO, Unitaid and
+UNODC from the previous 57-entity list.
+All non-grouping organization data is unchanged. Categories follow the
+[March 2025 UN system chart](https://digitallibrary.un.org/record/4079829/files/25-00005_un_system_chart_march_2025_english.pdf),
+with the General Assembly and ECOSOC Research and Training sections
+combined.
+
+| Current Resources category | Entities |
+| --- | --- |
+| UN Secretariat (1) | UN Secretariat |
+| Funds and Programmes (8) | UNDP, UNCDF, UNV, UNEP, UNFPA, UN-Habitat, UNICEF, WFP |
+| Research and Training (6) | UNIDIR, UNITAR, UNSSC, UNU, UNICRI, UNRISD |
+| Other Entities (6) | ITC, UNCTAD, UNHCR, UNOPS, UNRWA, UN Women |
+| Related Organizations (8) | CTBTO, IAEA, ICC, IOM, ISA, ITLOS, OPCW, WTO |
+| Specialized Agencies (15) | FAO, ICAO, IFAD, ILO, IMF, IMO, ITU, UNESCO, UNIDO, UN Tourism, UPU, WHO, WIPO, WMO, World Bank |
+| Regional Commissions (5) | ECA, ECE, ECLAC, ESCAP, ESCWA |
+| Other ECOSOC Bodies (1) | UNAIDS |
+
+The Contacts view is unchanged. Research dossiers are retained.
+
+The sections below document the previous CEB-derived scope and its
+57-entity count; they remain as historical rationale, not the current
+Resources inclusion rule.
+
 Which entities appear on the `/system` page
 (`website/src/data/un-system.json`), and how they are categorized. The
 mandate-registry scoring scheme that is applied to them lives in

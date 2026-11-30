@@ -490,7 +490,7 @@ export interface ApiResponse {
 
 // UN system directory (src/data/un-system.json)
 /**
- * The six CEB-derived categories. See `docs/un-system-scope.md` for the
+ * The eight chart-based Resources categories. See `docs/un-system-scope.md` for the
  * inclusion rule and how each entity is assigned.
  */
 export type UnSystemGrouping =
@@ -499,7 +499,9 @@ export type UnSystemGrouping =
   | 'specialized-agency'
   | 'related-organization'
   | 'regional-commission'
-  | 'joint-hosted'
+  | 'research-training'
+  | 'other-entity'
+  | 'other-ecosoc-body'
 
 export interface UnSystemPage {
   label: string | null

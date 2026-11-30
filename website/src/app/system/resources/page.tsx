@@ -26,10 +26,12 @@ const { bodies, organizations } = unSystemData as UnSystemData
 const sections: { grouping: UnSystemGrouping; title: string | null }[] = [
   { grouping: 'secretariat', title: 'UN Secretariat' },
   { grouping: 'fund-programme', title: 'Funds and Programmes' },
-  { grouping: 'specialized-agency', title: 'Specialized Agencies' },
+  { grouping: 'research-training', title: 'Research and Training' },
+  { grouping: 'other-entity', title: 'Other Entities' },
   { grouping: 'related-organization', title: 'Related Organizations' },
+  { grouping: 'specialized-agency', title: 'Specialized Agencies' },
   { grouping: 'regional-commission', title: 'Regional Commissions' },
-  { grouping: 'joint-hosted', title: 'Joint and Hosted Bodies' },
+  { grouping: 'other-ecosoc-body', title: 'Other ECOSOC Bodies' },
 ]
 
 // Row and header share one column template. Both variants are written out in
@@ -170,13 +172,11 @@ export default function UnSystemPage() {
             for the tables. */}
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
           <p className="mb-3 max-w-3xl text-sm leading-relaxed italic">
-            This page covers the organizations of the UN system that are members
-            of the UN System Chief Executives Board for Coordination, are
-            invited to its meetings, or report financial data to it. Governing
-            bodies, contacts and links are taken from each organization&apos;s
-            own website and official documents, and may not be exhaustive. For
-            updates and corrections, please reach out using the feedback button
-            on this page.
+            This page presents a selected overview of UN system organizations.
+            Governing bodies, contacts and links are taken from each
+            organization&apos;s own website and official documents, and may not
+            be exhaustive. For updates and corrections, please reach out using
+            the feedback button on this page.
           </p>
           <p className="max-w-3xl text-sm leading-relaxed italic">
             This draft overview is for informational purposes only and

@@ -1113,7 +1113,7 @@
       "code": "ITC",
       "name": "International Trade Centre",
       "homepage": "https://www.intracen.org/",
-      "grouping": "fund-programme",
+      "grouping": "other-entity",
       "secretariatAdministered": true,
       "governingBodies": [
         {
@@ -1185,35 +1185,10 @@
       ]
     },
     {
-      "code": "Tech Bank",
-      "name": "Technology Bank for the Least Developed Countries",
-      "homepage": "https://www.un.org/technologybank/",
-      "grouping": "fund-programme",
-      "governingBodies": [
-        {
-          "name": "Council of the Technology Bank",
-          "url": "https://www.un.org/technologybank/en/governance"
-        }
-      ],
-      "note": "A subsidiary organ of the General Assembly (resolution 71/251, Charter A/71/363), governed by a 13-member Council of experts appointed by the Secretary-General in their individual capacity for three-year terms. The Council approves the strategic plan, work programme and budget; the General Assembly created the Technology Bank and receives its report and approved budget, but does not approve them.",
-      "mandateRegistry": [],
-      "registryNote": "No decisions artefact. The Council publishes four document types per session (provisional agenda, report on the work, budget and programme of work, report of the Council), but no decisions document: decisions appear only as section I of the session report, so no decision is individually identifiable by symbol.",
-      "resources": [
-        {
-          "name": "Key documents (Charter, strategic plans, Secretary-General reports)",
-          "url": "https://www.un.org/technologybank/en/documents"
-        },
-        {
-          "name": "Official documents",
-          "url": "https://www.un.org/technologybank/en/official-documents"
-        }
-      ]
-    },
-    {
       "code": "UN Women",
       "name": "United Nations Entity for Gender Equality and the Empowerment of Women",
       "homepage": "https://www.unwomen.org/",
-      "grouping": "fund-programme",
+      "grouping": "other-entity",
       "governingBodies": [
         {
           "name": "Executive Board",
@@ -1436,7 +1411,7 @@
       "code": "UNCTAD",
       "name": "United Nations Conference on Trade and Development",
       "homepage": "https://unctad.org/",
-      "grouping": "fund-programme",
+      "grouping": "other-entity",
       "secretariatAdministered": true,
       "governingBodies": [
         {
@@ -1708,7 +1683,7 @@
       "code": "UNHCR",
       "name": "Office of the United Nations High Commissioner for Refugees",
       "homepage": "https://www.unhcr.org/",
-      "grouping": "fund-programme",
+      "grouping": "other-entity",
       "governingBodies": [
         {
           "ref": "un-ga"
@@ -1857,7 +1832,7 @@
       "code": "UNICRI",
       "name": "United Nations Interregional Crime and Justice Research Institute",
       "homepage": "https://unicri.org/",
-      "grouping": "fund-programme",
+      "grouping": "research-training",
       "governingBodies": [
         {
           "name": "Board of Trustees",
@@ -1882,7 +1857,7 @@
       "code": "UNIDIR",
       "name": "United Nations Institute for Disarmament Research",
       "homepage": "https://unidir.org/",
-      "grouping": "fund-programme",
+      "grouping": "research-training",
       "governingBodies": [
         {
           "name": "Advisory Board on Disarmament Matters",
@@ -1911,7 +1886,7 @@
       "code": "UNITAR",
       "name": "United Nations Institute for Training and Research",
       "homepage": "https://unitar.org/",
-      "grouping": "fund-programme",
+      "grouping": "research-training",
       "governingBodies": [
         {
           "name": "Board of Trustees",
@@ -1943,106 +1918,10 @@
       ]
     },
     {
-      "code": "UNODC",
-      "name": "United Nations Office on Drugs and Crime",
-      "homepage": "https://www.unodc.org/",
-      "grouping": "fund-programme",
-      "secretariatAdministered": true,
-      "governingBodies": [
-        {
-          "name": "Commission on Narcotic Drugs (CND)",
-          "url": "https://www.unodc.org/unodc/en/commissions/CND/index.html",
-          "contacts": [
-            {
-              "label": "Secretariat of the Governing Bodies",
-              "email": "unodc-sgb@un.org"
-            }
-          ]
-        },
-        {
-          "name": "Commission on Crime Prevention and Criminal Justice (CCPCJ)",
-          "url": "https://www.unodc.org/unodc/en/commissions/CCPCJ/index.html",
-          "contacts": [
-            {
-              "label": "Secretariat of the Governing Bodies",
-              "email": "unodc-sgb@un.org"
-            }
-          ]
-        }
-      ],
-      "note": null,
-      "mandateRegistry": [
-        {
-          "name": "Resolutions and Decisions Database (RDDB)",
-          "category": "Resolutions Database",
-          "url": "https://www.unodc.org/rddb/en/index.html",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "Queryable faceted full-text database (2,306 entries); facets Topic, Mandate Type (Resolution/Decision), Adopted By (CCPCJ/CND/ECOSOC/GA), Year 1946–2026"
-            },
-            "mandates": {
-              "value": false,
-              "note": "'Mandate Type' means Resolution vs Decision, not current vs replaced; no in-force/lapsed status recorded"
-            },
-            "budget": {
-              "value": false,
-              "note": "No financial fields; resolutions not linked to UNODC budgets"
-            },
-            "implementation": {
-              "value": false,
-              "note": "Text repository only; no follow-up/status column"
-            },
-            "results": {
-              "value": false,
-              "note": "Evaluations published by year/region/topic/programme, not against specific resolutions"
-            }
-          },
-          "interoperability": null
-        },
-        {
-          "scope": "this-site",
-          "name": "Mandate Registry",
-          "category": "Mandate Registry",
-          "url": "/secretariat?entity=UNODC",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
-        {
-          "name": "Database of UNODC Evaluation Reports",
-          "url": "https://www.unodc.org/unodc/en/evaluation/reports.html"
-        }
-      ]
-    },
-    {
       "code": "UNOPS",
       "name": "United Nations Office for Project Services",
       "homepage": "https://www.unops.org/",
-      "grouping": "fund-programme",
+      "grouping": "other-entity",
       "governingBodies": [
         {
           "ref": "undp-board"
@@ -2095,7 +1974,7 @@
       "code": "UNRISD",
       "name": "United Nations Research Institute for Social Development",
       "homepage": "https://www.unrisd.org/",
-      "grouping": "fund-programme",
+      "grouping": "research-training",
       "governingBodies": [
         {
           "name": "Board",
@@ -2124,7 +2003,7 @@
       "code": "UNRWA",
       "name": "United Nations Relief and Works Agency for Palestine Refugees in the Near East",
       "homepage": "https://www.unrwa.org/",
-      "grouping": "fund-programme",
+      "grouping": "other-entity",
       "governingBodies": [
         {
           "ref": "un-ga"
@@ -2182,7 +2061,7 @@
       "code": "UNSSC",
       "name": "United Nations System Staff College",
       "homepage": "https://www.unssc.org/",
-      "grouping": "fund-programme",
+      "grouping": "research-training",
       "governingBodies": [
         {
           "name": "Board of Governors",
@@ -2211,7 +2090,7 @@
       "code": "UNU",
       "name": "United Nations University",
       "homepage": "https://unu.edu/",
-      "grouping": "fund-programme",
+      "grouping": "research-training",
       "governingBodies": [
         {
           "name": "UNU Council",
@@ -2674,126 +2553,6 @@
       ],
       "registryNote": null,
       "resources": []
-    },
-    {
-      "code": "UNCCD",
-      "name": "United Nations Convention to Combat Desertification Secretariat",
-      "homepage": "https://www.unccd.int/",
-      "grouping": "related-organization",
-      "governingBodies": [
-        {
-          "name": "Conference of the Parties (COP)",
-          "url": "https://www.unccd.int/convention/governance/cop"
-        }
-      ],
-      "note": null,
-      "mandateRegistry": [
-        {
-          "name": "COP decisions",
-          "category": "Decisions compilation",
-          "url": "https://www.unccd.int/convention/cop-decisions",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "COP/CRIC/CST decision and document texts compiled per session and publicly findable; per-session PDF listing, not a queryable/full-text system"
-            },
-            "mandates": {
-              "value": false,
-              "note": "no in-force/replaced tracking; only per-session decision listings"
-            },
-            "budget": {
-              "value": false,
-              "note": "budget adopted per COP but published as documents, not linked per decision"
-            },
-            "implementation": {
-              "value": false,
-              "note": "CRIC reviews implementation via PRAIS national reporting by Strategic Objective/LDN indicator per country, not per decision"
-            },
-            "results": {
-              "value": false,
-              "note": "PRAIS reports SO/LDN indicator results by country, not against specific decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
-        {
-          "name": "PRAIS 4 reporting platform (login required)",
-          "url": "https://reporting.unccd.int"
-        },
-        {
-          "name": "Official documents",
-          "url": "https://www.unccd.int/convention/official-documents"
-        },
-        {
-          "name": "Convention overview",
-          "url": "https://www.unccd.int/convention/overview"
-        }
-      ]
-    },
-    {
-      "code": "UNFCCC",
-      "name": "United Nations Framework Convention on Climate Change Secretariat",
-      "homepage": "https://unfccc.int/",
-      "grouping": "related-organization",
-      "governingBodies": [
-        {
-          "name": "Conference of the Parties (COP)",
-          "url": "https://unfccc.int/process/bodies/supreme-bodies/conference-of-the-parties-cop"
-        },
-        {
-          "name": "CMA (Paris Agreement)",
-          "url": "https://unfccc.int/process/bodies/supreme-bodies/conference-of-the-parties-serving-as-the-meeting-of-the-parties-to-the-paris-agreement-cma"
-        },
-        {
-          "name": "CMP (Kyoto Protocol)",
-          "url": "https://unfccc.int/process/bodies/supreme-bodies/conference-of-the-parties-serving-as-the-meeting-of-the-parties-to-the-kyoto-protocol-cmp"
-        }
-      ],
-      "note": null,
-      "mandateRegistry": [
-        {
-          "name": "Decisions",
-          "category": "Decisions Database",
-          "url": "https://unfccc.int/decisions",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "1,034 COP/CMP/CMA decisions (body facet now also includes SBI), searchable by body/session and full text, six languages; sessions to COP 30 / CMA 7 / CMP 20"
-            },
-            "mandates": {
-              "value": false,
-              "note": "the secretariat's 'SB Mandates' compilation is stale — the latest public edition is the 2022 PDF and the 2023, 2024 and 2025 successors all 404 — and its vocabulary ('held in abeyance', 'deferred to SBI 56', 'ongoing') records the state of consideration of an agenda item, not whether a mandate is in force. The Decisions database itself carries no in-force flag"
-            },
-            "budget": {
-              "value": false,
-              "note": "no budget/financial fields; the secretariat work programme and core budget are published as documents, not per decision"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-decision implementation-status system; SBI reviews implementation broadly"
-            },
-            "results": {
-              "value": false,
-              "note": "no outcomes reported against specific decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
-        {
-          "name": "MAS Observers mandate search tool",
-          "url": "https://unfccc.int/process-and-meetings/parties-non-party-stakeholders/non-party-stakeholders/mas-observers-mandate-search-tool"
-        },
-        {
-          "name": "Documents portal",
-          "url": "https://unfccc.int/documents"
-        }
-      ]
     },
     {
       "code": "WTO",
@@ -3271,134 +3030,10 @@
       ]
     },
     {
-      "code": "IARC",
-      "name": "International Agency for Research on Cancer",
-      "homepage": "https://www.iarc.who.int/",
-      "grouping": "joint-hosted",
-      "governingBodies": [
-        {
-          "name": "Governing Council",
-          "url": "https://governance.iarc.who.int/governing-councils/"
-        }
-      ],
-      "note": "WHO's cancer agency in Lyon, established by World Health Assembly resolution WHA18.44 (1965) but governed by its own Statute and its own 30 Participating States; the Governing Council, not the Health Assembly, adopts its budget and programme.",
-      "mandateRegistry": [
-        {
-          "name": "IARC Governance",
-          "category": "Meeting archive",
-          "url": "https://governance.iarc.who.int/",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "Every Governing and Scientific Council session links to an Indico event holding the full document set, including adopted resolutions (a consolidated resolutions PDF for 2025; 22 individually numbered resolution PDFs for 2026), in English and French. Free from March 2009 onward; earlier sessions need registration. A per-session archive, not a resolutions database"
-            },
-            "mandates": {
-              "value": false,
-              "note": "Nothing distinguishes in-force from superseded or completed resolutions; the archive is chronological"
-            },
-            "budget": {
-              "value": false,
-              "note": "The Governing Council adopts the biennial Programme and Budget as one document by resolution, but no budget information is attached to individual mandates"
-            },
-            "implementation": {
-              "value": false,
-              "note": "The standing 'Director's response' series answers Scientific Council recommendations, not Governing Council resolutions; no per-resolution follow-up found"
-            },
-            "results": {
-              "value": false,
-              "note": "Scientific output is reported through the Biennial Report and Medium-Term Strategy evaluation, by branch and strategic objective, not against named resolutions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
-        {
-          "name": "Governance",
-          "url": "https://www.iarc.who.int/about-iarc-governance"
-        },
-        {
-          "name": "Statute, Rules and Regulations",
-          "url": "https://governance.iarc.who.int/documentation/statute-iarc.pdf"
-        }
-      ]
-    },
-    {
-      "code": "PAHO",
-      "name": "Pan American Health Organization",
-      "homepage": "https://www.paho.org/en/",
-      "grouping": "joint-hosted",
-      "governingBodies": [
-        {
-          "name": "Pan American Sanitary Conference",
-          "url": "https://www.paho.org/en/governance/pan-american-sanitary-conference"
-        },
-        {
-          "name": "Directing Council",
-          "url": "https://www.paho.org/en/governance/directing-council"
-        },
-        {
-          "name": "Executive Committee",
-          "url": "https://www.paho.org/en/governance/executive-committee"
-        }
-      ],
-      "note": "A separate inter-American treaty organization founded in 1902, with its own constitution, 35 Member States and three-tier governance, that simultaneously serves as WHO's Regional Office for the Americas — each Directing Council session is also a session of the WHO Regional Committee.",
-      "mandateRegistry": [
-        {
-          "name": "Mandates and Strategies",
-          "category": "Mandate document listing",
-          "url": "https://www.paho.org/en/mandates-and-strategies",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "Faceted listing (200+ topic terms, date range) of PAHO resolutions, plans of action and strategies; per-session document pages for every body; full texts in IRIS, a DSpace 7 repository with a public REST API"
-            },
-            "mandates": {
-              "value": "partial",
-              "note": "CD62/INF/3 (5 Aug 2025) classifies resolutions as Active / Conditional Active / Sunset against criteria printed in the document, on a cycle mandated by resolution CD55.R11 (2016), editions 2016/2019/2022/2025. Coverage is partial: the report carries the 131 resolutions still carried forward out of 403 adopted 1999–2024, and the 272 already sunset are excluded. Supersession is named per resolution in the internal annex, but the publicly linked 'Active PAHO Resolutions' extract omits the Sunset rows and the supersession statements"
-            },
-            "budget": {
-              "value": false,
-              "note": "Program Budget and pbdigital.paho.org are organized by Strategic Plan outcome/output, country and biennium; no monetary amounts attached to individual resolutions"
-            },
-            "implementation": {
-              "value": "partial",
-              "note": "The monitoring report assesses per resolution whether the commitments in the operative paragraphs have been met or remain in force, and whether the stipulated progress reports were presented, publishing Reporting Requirement / Report(s) / Status / Justification per resolution — a triennial PDF table, not a tracker"
-            },
-            "results": {
-              "value": "partial",
-              "note": "Per-resolution final and progress report series to the Governing Bodies on resolution-endorsed plans of action (e.g. CD62/INF/5, CD62/INF/6, CD62/INF/8), indexed by the monitoring annex; same weak form as WHO's consolidated WHA progress reports"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
-        {
-          "name": "PAHO Program Budget Web Portal",
-          "url": "https://pbdigital.paho.org/en/implementation/2026-2027/home"
-        },
-        {
-          "name": "PAHO/EIH Open Data (PLISA)",
-          "url": "https://opendata.paho.org/en"
-        },
-        {
-          "name": "Governance",
-          "url": "https://www.paho.org/en/governance"
-        },
-        {
-          "name": "Basic Documents (19th ed.)",
-          "url": "https://www.paho.org/en/documents/basic-documents-pan-american-health-organization-nineteenth-edition"
-        }
-      ]
-    },
-    {
       "code": "UNAIDS",
       "name": "Joint United Nations Programme on HIV/AIDS",
       "homepage": "https://www.unaids.org/",
-      "grouping": "joint-hosted",
+      "grouping": "other-ecosoc-body",
       "governingBodies": [
         {
           "name": "Programme Coordinating Board",
@@ -3445,60 +3080,6 @@
         {
           "name": "Governance",
           "url": "https://www.unaids.org/en/whoweare/governance"
-        }
-      ]
-    },
-    {
-      "code": "Unitaid",
-      "name": "Unitaid",
-      "homepage": "https://unitaid.org/",
-      "grouping": "joint-hosted",
-      "governingBodies": [
-        {
-          "name": "Executive Board",
-          "url": "https://unitaid.org/executive-board/"
-        }
-      ],
-      "note": "A hosted partnership of WHO: WHO provides the administrative host and holds one of the thirteen Board seats, but Unitaid has its own Constitution, Executive Board and budget, and WHO's governing bodies have no role in its governance.",
-      "mandateRegistry": [
-        {
-          "name": "Board documents",
-          "category": "Board decisions archive",
-          "url": "https://unitaid.org/board-documents/",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "Per-meeting listing filterable by meeting number and date, with each meeting's resolutions R1…Rn as individual PDFs plus minutes and agenda; a separate e-Resolutions tab (32 pages) with year filter and free-text keyword search; plus Constitution, Board Operating Procedures and Code of Ethical Conduct"
-            },
-            "mandates": {
-              "value": false,
-              "note": "No in-force, superseded or lapsed status; both tabs are chronological, and resolutions that plainly replace earlier ones are not marked"
-            },
-            "budget": {
-              "value": false,
-              "note": "each investment resolution authorizes an amount (e.g. R4-2026-e, up to US$18,500,000), but the decision is itself the spending authorization rather than a mandate linked to financial information: nothing aggregates the authorizations or reports disbursement against them. Same treatment as IFAD and IAEA, whose budgets are likewise adopted by their own resolutions"
-            },
-            "implementation": {
-              "value": false,
-              "note": "Follow-up runs through Key Performance Indicator reports and the Executive Director's report, organized by strategic objective, not by resolution"
-            },
-            "results": {
-              "value": false,
-              "note": "Results are reported at strategy and portfolio level (KPI framework, 2025 Mid-Term Review, independent evaluations), never against a named resolution"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
-        {
-          "name": "Unitaid Projects",
-          "url": "https://unitaid.org/projects/"
-        },
-        {
-          "name": "Unitaid Evaluations",
-          "url": "https://unitaid.org/evaluations/"
         }
       ]
     }
