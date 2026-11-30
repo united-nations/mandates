@@ -22,7 +22,8 @@ export async function GET(
           '/secretariat/entities-and-programs',
           '/about',
           '/technical-briefing',
-          '/system',
+          '/system/contacts',
+          '/system/resources',
         ]
       : []
   const urls = [...pages, ...rows.map((row) => mandatePath(row.symbol))]

@@ -94,12 +94,12 @@ const nextConfig: NextConfig = {
       // Old routes folded into the new navigation structure.
       {
         source: '/contact',
-        destination: '/system',
+        destination: '/system/contacts',
         permanent: false,
       },
       {
         source: '/contacts',
-        destination: '/system',
+        destination: '/system/contacts',
         permanent: false,
       },
       // The organs / entities / subjects / about pages are now sections of the

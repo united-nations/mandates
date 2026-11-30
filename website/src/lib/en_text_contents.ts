@@ -177,9 +177,19 @@ export const explainerTexts = {
     ],
   },
 
-  // /system page hero
+  // Shared UN system header and navigation
   systemHeader: {
-    headline: 'Trace mandates across the UN System.',
+    headline: 'Understand mandates across the UN system',
+    introduction: 'Beyond the',
+    secretariat: 'UN Secretariat',
+    description:
+      ', the UN system comprises dozens of funds, programmes, specialized agencies, related organizations, and other entities. Explore their governing bodies, find contact information, and access resources that provide transparency over mandates, finances and results.',
+  },
+
+  systemNavigation: {
+    label: 'UN system navigation',
+    contacts: 'Contacts',
+    resources: 'Resources',
   },
 
   // Page metadata (reuses mainHeader content)
