@@ -30,6 +30,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={roboto.className}>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="0Xl9bViDi09crVXboSinuzUgRMHHETveHfT4uTwEyco"
+        />
+      </head>
       <GoogleAnalytics gaId="G-HYTYJM0JGC" />
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <RootLayoutClient>
