@@ -54,6 +54,7 @@ export function SystemEntityTitle({
           <UnSystemRegistryDots
             registries={entity.mandateRegistry}
             note={entity.registryNote}
+            showInfo={false}
           />
         </div>
       )}
@@ -67,7 +68,7 @@ export function SystemGoverningBodies({ entity }: { entity: UnSystemEntity }) {
       {entity.governingBodies
         .map((entry) => ('ref' in entry ? data.bodies[entry.ref] : entry))
         .map((body) => (
-          <UnSystemBodyLine key={body.name} body={body} />
+          <UnSystemBodyLine key={body.name} body={body} showInfo={false} />
         ))}
     </ul>
   )
@@ -101,9 +102,16 @@ export function SystemResourceLinks({
             key={item.resource.url}
             className={`${common} ${needsReview ? reviewAppearance : appearance}`}
           >
-            <SystemResourceReview name={item.resource.name} review={review}>
+            <SystemResourceReview
+              name={item.resource.name}
+              review={review}
+              showInfo={false}
+            >
               {item.registry ? (
-                <UnSystemRegistryLink registry={item.resource} />
+                <UnSystemRegistryLink
+                  registry={item.resource}
+                  showInfo={false}
+                />
               ) : (
                 <a
                   href={item.resource.url}

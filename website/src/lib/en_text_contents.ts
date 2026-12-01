@@ -187,6 +187,16 @@ export const explainerTexts = {
   },
 
   systemResources: {
+    overview: {
+      viewLabel: 'Resources view',
+      details: 'Details',
+      table: 'Overview',
+      entity: 'Entity',
+      entry: 'entry',
+      entries: 'entries',
+      noEntries: 'No entries',
+      caption: 'UN system entities, governing bodies and resource coverage by category',
+    },
     categoryNavigation: 'UN system categories',
     jumpToSection: 'Jump to section',
     searchLabel: 'Search entities and governing bodies',

@@ -222,10 +222,14 @@ export function UnSystemRegistryLegend() {
 export function UnSystemRegistryDots({
   registries,
   note,
+  showInfo = true,
 }: {
   registries: UnSystemRegistry[]
   note: string | null
+  showInfo?: boolean
 }) {
+  if (!showInfo)
+    return registries.length ? <PointDots registries={registries} /> : null
   if (registries.length === 0) {
     if (!note) return null
     return (
@@ -262,8 +266,10 @@ export function UnSystemRegistryDots({
  */
 export function UnSystemRegistryLink({
   registry,
+  showInfo = true,
 }: {
   registry: UnSystemRegistry | null
+  showInfo?: boolean
 }) {
   if (!registry) return null
 
@@ -273,24 +279,24 @@ export function UnSystemRegistryLink({
   // over-specified set. Rank is carried by size alone.
   const linkClass = 'text-sm text-un-blue-text hover:underline'
 
+  const link = internal ? (
+    <Link href={registry.url} className={linkClass}>
+      {registry.name}
+    </Link>
+  ) : (
+    <a
+      href={registry.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={linkClass}
+    >
+      {registry.name}
+    </a>
+  )
+  if (!showInfo) return link
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        {internal ? (
-          <Link href={registry.url} className={linkClass}>
-            {registry.name}
-          </Link>
-        ) : (
-          <a
-            href={registry.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
-          >
-            {registry.name}
-          </a>
-        )}
-      </TooltipTrigger>
+      <TooltipTrigger asChild>{link}</TooltipTrigger>
       <TooltipContent side="top">{registry.category}</TooltipContent>
     </Tooltip>
   )

@@ -47,8 +47,10 @@ function ContactScope({ label, scope }: { label: string; scope: string }) {
 /** Entity-wide contacts stay separate from governing-body contacts. */
 export function UnSystemEntityContacts({
   contacts,
+  showInfo = true,
 }: {
   contacts?: UnSystemContact[]
+  showInfo?: boolean
 }) {
   if (!contacts?.length) return null
 
@@ -84,7 +86,7 @@ export function UnSystemEntityContacts({
               ) : (
                 <span className="break-words">{label}</span>
               )}
-              {contact.scope && (
+              {showInfo && contact.scope && (
                 <ContactScope label={label ?? ''} scope={contact.scope} />
               )}
             </li>

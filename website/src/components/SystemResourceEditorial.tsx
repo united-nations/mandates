@@ -10,14 +10,22 @@ import type { UnSystemEntity } from '@/types'
 
 export function SystemResourceEditorial({
   entity,
+  embedded = false,
 }: {
   entity: UnSystemEntity
+  embedded?: boolean
 }) {
   const sections = resourceSections(entity).filter(
     (section) => section.items.length
   )
   return (
-    <li className="overflow-hidden rounded-xl border border-border bg-white">
+    <li
+      className={
+        embedded
+          ? 'overflow-hidden bg-white'
+          : 'overflow-hidden rounded-xl border border-border bg-white'
+      }
+    >
       <div className="border-b border-border bg-accent/25 px-6 py-5">
         <SystemEntityTitle entity={entity} large />
       </div>
@@ -27,7 +35,7 @@ export function SystemResourceEditorial({
             {explainerTexts.systemResources.governingBodies}
           </h4>
           <SystemGoverningBodies entity={entity} />
-          <UnSystemEntityContacts contacts={entity.contacts} />
+          <UnSystemEntityContacts contacts={entity.contacts} showInfo={false} />
         </div>
         <div className="grid min-w-0 content-start gap-x-7 gap-y-5 sm:grid-cols-2">
           {sections.map((section) => (

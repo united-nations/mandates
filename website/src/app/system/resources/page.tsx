@@ -1,4 +1,5 @@
 import { SystemResourcesExplorer } from '@/components/SystemResourcesExplorer'
+import { SystemResourceOverviewRow } from '@/components/SystemResourceOverviewRow'
 import { SystemResourceEditorial } from '@/components/SystemResourceEditorial'
 import {
   entities,
@@ -29,6 +30,22 @@ const sections: { grouping: UnSystemGrouping; title: string }[] = [
 export default function UnSystemPage() {
   return (
     <div className="pb-16" data-system-resources>
+      <div className="mx-auto max-w-6xl px-6 pt-6 md:px-12 lg:px-16">
+        <aside
+          role="note"
+          className="space-y-2 rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm leading-relaxed text-muted-foreground"
+        >
+          <p className="max-w-3xl">
+            This selected overview of UN system organizations is for
+            informational purposes only. Governing bodies, contacts and links
+            are taken from each organization&apos;s own website and official
+            documents and may not be exhaustive. Consult the relevant
+            organization&apos;s rules to establish each entity&apos;s legal
+            status, functions and reporting lines. For updates and corrections,
+            please use the feedback button on this page.
+          </p>
+        </aside>
+      </div>
       {SHOW_MANDATE_REGISTRY_RATING && (
         <div className="mx-auto max-w-6xl px-6 pt-6 pb-8 md:px-12 lg:px-16">
           <UnSystemRegistryLegend />
@@ -45,27 +62,10 @@ export default function UnSystemPage() {
               name: entity.name,
               bodyNames: systemBodyNames(entity),
               card: <SystemResourceEditorial entity={entity} />,
+              overviewRow: <SystemResourceOverviewRow entity={entity} />,
             })),
         }))}
       />
-      <div>
-        {/* Keep the existing scope and legal disclaimers below the cards. */}
-        <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
-          <p className="mb-3 max-w-3xl text-sm leading-relaxed italic">
-            This page presents a selected overview of UN system organizations.
-            Governing bodies, contacts and links are taken from each
-            organization&apos;s own website and official documents, and may not
-            be exhaustive. For updates and corrections, please reach out using
-            the feedback button on this page.
-          </p>
-          <p className="max-w-3xl text-sm leading-relaxed italic">
-            This draft overview is for informational purposes only and
-            exhaustiveness is not guaranteed. The relevant rules of the
-            organization concerned should be consulted in order to establish the
-            legal status, functions and reporting lines of each entity listed.
-          </p>
-        </div>
-      </div>
     </div>
   )
 }

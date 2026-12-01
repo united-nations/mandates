@@ -40,9 +40,11 @@ function ReviewNote({ note }: { note: string }) {
 export function SystemResourceReview({
   name,
   review,
+  showInfo = true,
   children,
 }: {
   name: string
+  showInfo?: boolean
   review?: NonNullable<UnSystemResourceType['reviewByCategory']>[
     UnSystemResourceCategory | 'other']
   children: ReactNode
@@ -63,7 +65,7 @@ export function SystemResourceReview({
           {text.needsReview}
         </span>
       )}
-      {review?.note && (
+      {showInfo && review?.note && (
         <Popover>
           <Tooltip>
             <TooltipTrigger asChild>

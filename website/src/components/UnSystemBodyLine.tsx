@@ -25,7 +25,13 @@ function contactHref(contact: UnSystemContact) {
  * contact icons. Single targets link directly (with a tooltip); multiple
  * contacts open a popover.
  */
-export function UnSystemBodyLine({ body }: { body: UnSystemBody }) {
+export function UnSystemBodyLine({
+  body,
+  showInfo = true,
+}: {
+  body: UnSystemBody
+  showInfo?: boolean
+}) {
   const contacts = body.contacts ?? []
   const bodyLink = (
     <a
@@ -41,7 +47,7 @@ export function UnSystemBodyLine({ body }: { body: UnSystemBody }) {
     <li className="min-w-0 leading-snug break-words">
       {/* The body's name is its own link; only extra affordances get an icon. */}
       {body.url ? (
-        body.overview ? (
+        body.overview && showInfo ? (
           <Tooltip>
             <TooltipTrigger asChild>{bodyLink}</TooltipTrigger>
             <TooltipContent side="top">
@@ -69,7 +75,7 @@ export function UnSystemBodyLine({ body }: { body: UnSystemBody }) {
           </TooltipTrigger>
           <TooltipContent side="top" className="max-w-80 break-words">
             <div>{contacts[0].label ?? 'Contact'}</div>
-            {contacts[0].scope && (
+            {showInfo && contacts[0].scope && (
               <div className="mt-1 whitespace-pre-wrap">
                 {contacts[0].scope}
               </div>
@@ -107,7 +113,7 @@ export function UnSystemBodyLine({ body }: { body: UnSystemBody }) {
                       {contact.label ?? contact.email ?? contact.url}
                     </span>
                   </a>
-                  {contact.scope && (
+                  {showInfo && contact.scope && (
                     <p className="mt-0.5 text-xs whitespace-pre-wrap text-muted-foreground">
                       {contact.scope}
                     </p>
@@ -118,7 +124,7 @@ export function UnSystemBodyLine({ body }: { body: UnSystemBody }) {
           </PopoverContent>
         </Popover>
       )}
-      {(body.role || body.note) && (
+      {showInfo && (body.role || body.note) && (
         <Popover>
           <Tooltip>
             <TooltipTrigger asChild>
