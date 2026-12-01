@@ -12,13 +12,13 @@ export const RESOURCE_SECTIONS: {
   id: UnSystemResourceCategory
   label: string
 }[] = [
+  { id: 'treaties', label: text.treaties },
   { id: 'mandates', label: text.documents },
-  { id: 'budget', label: text.budget },
   { id: 'strategic-plan', label: text.strategicPlan },
+  { id: 'budget', label: text.budget },
   { id: 'results-framework', label: text.resultsFramework },
   { id: 'results', label: text.results },
   { id: 'annual-report', label: text.annualReport },
-  { id: 'treaties', label: text.treaties },
 ]
 
 type ResourceItem =
