@@ -509,12 +509,14 @@ export interface UnSystemPage {
 }
 
 export interface UnSystemContact {
+  scope?: string
   label: string | null
   url?: string
   email?: string
 }
 
 export interface UnSystemBody {
+  role?: string
   name: string
   url?: string
   /** True when `url` is a shared governing-bodies overview page rather than a page about this specific body. */
@@ -538,6 +540,28 @@ export interface UnSystemPointEntry {
   note: string | null
 }
 
+/** Static resource classification; only these seven sections assert a resource purpose. */
+export type UnSystemResourceCategory =
+  | 'treaties'
+  | 'mandates'
+  | 'strategic-plan'
+  | 'budget'
+  | 'results'
+  | 'annual-report'
+  | 'results-framework'
+
+export interface UnSystemResourceType {
+  categories: UnSystemResourceCategory[]
+  documentsFallback?: boolean
+  needsReview?: boolean
+  reviewByCategory?: Partial<
+    Record<
+      UnSystemResourceCategory | 'other',
+      { status: 'approved' | 'needs-review'; note: string }
+    >
+  >
+}
+
 /**
  * An organization's mandate-registry-like system, scored on the 5-point
  * scheme in docs/un-system-registries.md (documents · active mandates ·
@@ -546,6 +570,7 @@ export interface UnSystemPointEntry {
  * plans or org-wide totals. `interoperability` (point 6) is reserved.
  */
 export interface UnSystemRegistry {
+  resourceType?: UnSystemResourceType
   /**
    * Set on this site's own registry, to distinguish it from the registry the
    * organization itself runs. An entity can have both: its own system, plus
@@ -567,6 +592,7 @@ export interface UnSystemRegistry {
  * portals. Rendered smaller than the scored registries, in the same column.
  */
 export interface UnSystemResource {
+  resourceType?: UnSystemResourceType
   name: string
   url: string
   /** Render at registry weight without being scored — presentation, not evidence. */
@@ -581,7 +607,8 @@ export interface UnSystemEntity {
   grouping: UnSystemGrouping
   /** Secretariat is part of the UN Secretariat, though the entity is governed separately (the UN80 chart's asterisk). */
   secretariatAdministered?: true
-  /** Contacts live on the body they service — see `UnSystemBody.contacts`. */
+  /** Entity-wide contacts, separate from contacts assigned to a specific body. */
+  contacts?: UnSystemContact[]
   governingBodies: UnSystemBodyEntry[]
   note: string | null
   /**

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import dotenv from 'dotenv'
+import { validateReviewedSystem } from './system-airtable-validation.mjs'
 import {
   BASE,
   TABLES,
@@ -109,6 +110,11 @@ assert.deepEqual(
 const model = compileSystem(
   snapshot,
   await read('src/data/un-system-presentation.json')
+)
+validateReviewedSystem(
+  snapshot,
+  model,
+  await read('src/data/un-system-reviewed-governance.json')
 )
 // Validate everything before touching either output. The checker catches interrupted/stale output pairs.
 await writeFile(

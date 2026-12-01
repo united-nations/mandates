@@ -9,9 +9,18 @@
           "recMjW9dvTuOHzxPH",
           "reclfZOhn467DV17Q",
           "recONyAkgZp8PtL2n",
-          "recKgsxmdU1T4hpfd"
+          "recKgsxmdU1T4hpfd",
+          "recX6tEWXoIrfBpYt",
+          "rechT5Kq5PvgEg3ki",
+          "reciqPKthtKwAt9ko",
+          "rec9LNcHiHps3azcb",
+          "recEUmuDCpJgwW6nX",
+          "recJHYfjKsCmaAsiv",
+          "recCSIo9wPQRNDSGh",
+          "rect4lFOJ3JsQDYxJ"
         ],
         "Notes": "Entity note for ITC: Joint subsidiary organ of the UN (via UNCTAD) and the WTO. Its Regular Budget is funded in equal parts by the UN and the WTO and approved by the UN General Assembly (programme budget section 13) and the WTO General Council. The Joint Advisory Group is advisory: it makes recommendations to the UNCTAD Trade and Development Board and the WTO Committee on Trade and Development.\n\nRegistry coverage note for ITC: No decision-tracking system. The Joint Advisory Group is advisory: it reviews the annual report and makes recommendations to the UNCTAD Trade and Development Board and the WTO Committee on Trade and Development. Per-session JAG documents are published on the governance pages (2019-2026 archive) but not compiled or statused as a register.\n\nITC: secretariat is administered by the UN Secretariat.\n\nEntity note for UNHCR: UNHCR's Statute directs the High Commissioner to follow policy directives given by the General Assembly or ECOSOC, and the Assembly adopts an annual resolution on the Office and appropriates its regular-budget section. Its Executive Committee — a subsidiary organ of the Assembly, reporting to the Third Committee — approves the annual programme budget target and adopts Conclusions on International Protection.\n\nEntity note for UNRWA: UNRWA has no executive board. The General Assembly is its governing body: it renews the mandate by resolution (most recently A/RES/80/78 of 5 December 2025, extending it to 30 June 2029) and approves the Programme Budget, which the Commissioner-General submits after consulting the Advisory Commission. The Advisory Commission advises the Commissioner-General and adopts no binding decisions.\n\nRegistry coverage note for UNRWA: No decision-tracking system. UNRWA has no executive board; its mandate is renewed en bloc by periodic GA resolution (currently through 30 June 2029) and the Advisory Commission is purely advisory, adopting no binding decisions. The Advisory Commission 'Key Documents' page collects foundational texts (GA res 302(IV), Rules of Procedure, membership resolutions) and a chronological run of Commissioner-General statements to the Commission - not a compilation of adopted decisions, and with no in-force/replaced status.",
+        "Governance Role": "UN principal organ. The following relationships express constitutional, policy or oversight authority, distinct from immediate executive-board functions.\n- UN-Habitat: Habitat Assembly acts under GA authority; immediate Assembly/Board/CPR roles remain distinct.\n- UNCDF: organ of the GA; joint Executive Board exercises immediate governance.\n- UNDP and UNFPA: GA policy guidance alongside joint Board supervision and programme/budget responsibilities.\n- UNEP: institutional creation/restructuring and report/oversight context; UNEA and CPR exercise immediate/interim functions.\n- UNICEF: overall GA/ECOSOC policy guidance; Executive Board approves programmes/budgets.\n- WFP: GA policy/constitutional authority, including General Regulations amendments jointly with FAO Conference; Board operational decisions under ECOSOC/FAO Council authority.\n- UNV: founding mandate under General Assembly resolution 2659 (XXV) (1970) and overall policy authority; immediate Executive Board governance and UNDP administration remain distinct.",
         "Contact Office / Role": "General Assembly Secretariat",
         "Name": "General Assembly"
       }
@@ -38,6 +47,7 @@
         "Entities": [
           "recMjW9dvTuOHzxPH"
         ],
+        "Notes": "The two office labels refer to the same Security Council Secretariat Branch (DPPA). The email is for official communications to the rotating Council presidency, not all subsidiary organs; the Branch page provides the broader contact route.",
         "Emails": "dppa-scsb3@un.org",
         "Contact Office / Role": "Security Council Secretariat Branch (DPPA)\nSecurity Council Secretariat Branch",
         "Name": "Security Council"
@@ -64,8 +74,10 @@
         "Entities": [
           "rec34mTr76akEumoS"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nConference contact (FAO)\nEmails:\nfao-conference@fao.org (FAO)\n\nAdditional official pages awaiting body assignment:\nhttps://www.fao.org/governing-bodies/en (FAO)",
+        "Notes": "Shared governance overview: https://www.fao.org/governing-bodies/en\n\nCurrent operation of the Secretary-General of the Conference and the Council mailbox is unconfirmed.",
         "Emails": "CSG-Director@fao.org",
+        "Governance Role": "Conference policy/budget authority; distinct from Council executive oversight and the three collective groups.",
+        "Contact Details": "- Conference contact — [fao-conference@fao.org](mailto:fao-conference@fao.org) — Scope: Conference. Current mailbox operation is unconfirmed.",
         "Contact Office / Role": "Secretary-General of the Conference and the Council",
         "Name": "FAO — Conference"
       }
@@ -77,7 +89,9 @@
         "Entities": [
           "rec34mTr76akEumoS"
         ],
+        "Notes": "Current operation of the Secretary-General of the Conference and the Council mailbox is unconfirmed.",
         "Emails": "CSG-Director@fao.org",
+        "Governance Role": "Council executive oversight; distinct from Conference policy/budget authority and subsidiary/technical/regional collective functions.",
         "Contact Office / Role": "Secretary-General of the Conference and the Council",
         "Name": "FAO — Council"
       }
@@ -89,8 +103,9 @@
         "Entities": [
           "recoWyTcy03jBMarj"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nLanguages, Publications and Conference Management (ICAO)\nContact pages:\nhttps://www.icao.int/languages-publications-and-conference-management (ICAO)\n\nAdditional official pages awaiting body assignment:\nhttps://www.icao.int/committees-conference (ICAO)",
+        "Notes": "Historical context: Committees of the Conference at https://www.icao.int/committees-conference refers to the 1944 Chicago Conference, including organizing decisions of 2–3 November 1944; these are not current governing bodies.",
         "Emails": "acsinbox@icao.int",
+        "Contact Details": "- Languages, Publications and Conference Management — [https://www.icao.int/languages-publications-and-conference-management](https://www.icao.int/languages-publications-and-conference-management) — Scope: entity-wide meeting support. Distinct from the Assembly and Council Secretariat; no Assembly-only assignment.",
         "Contact Office / Role": "Assembly and Council Secretariat",
         "Name": "ICAO — Assembly"
       }
@@ -114,7 +129,8 @@
         "Entities": [
           "recq8le2JmCvOVZUj"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nGovernance and Membership Services (IFAD)\nConference and Meetings Services (IFAD)\nEmails:\ngms@ifad.org (IFAD)\nconferencestaff@ifad.org (IFAD)\n\nAdditional official pages awaiting body assignment:\nhttps://www.ifad.org/en/governing-bodies (IFAD)",
+        "Notes": "Shared governance overview: https://www.ifad.org/en/governing-bodies",
+        "Contact Details": "- Governance and Membership Services — [gms@ifad.org](mailto:gms@ifad.org) — Scope: entity-wide institutional meeting services for Governing Council and Executive Board. Council accreditation/observer participation; Board attendance/document queries. Exclusive or permanent office responsibility is not established.\n- Conference and Meetings Services — [conferencestaff@ifad.org](mailto:conferencestaff@ifad.org) — Scope: entity-wide institutional meeting services for Governing Council and Executive Board. Council room requests/accessibility; Board interpretation copies. Exclusive or permanent office responsibility is not established.",
         "Name": "IFAD — Governing Council"
       }
     },
@@ -135,7 +151,7 @@
         "Entities": [
           "rectSWiGQEmZwFpam"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nParticipation, credentials and registration of speakers (ILO)\nAmendments, comments and general inquiries (ILO)\nPrepared statements for interpreters (ILO)\nMeeting reservation (ILO)\nEmails:\ngoverningbody@ilo.org (ILO)\nreloff@ilo.org (ILO)\ninterpreterspeeches@ilo.org (ILO)\ncmu@ilo.org (ILO)",
+        "Governance Role": "Labour-standard-setting and broad policy body.",
         "Name": "ILO — International Labour Conference"
       }
     },
@@ -146,6 +162,8 @@
         "Entities": [
           "rectSWiGQEmZwFpam"
         ],
+        "Governance Role": "Executive body; submits draft programme/budget to the International Labour Conference.",
+        "Contact Details": "- Participation, credentials and registration of speakers — [governingbody@ilo.org](mailto:governingbody@ilo.org) — Scope: 358th Governing Body session, November 2026.\n- Amendments, comments and general inquiries — [reloff@ilo.org](mailto:reloff@ilo.org) — Scope: 358th Governing Body session, November 2026.\n- Prepared statements for interpreters — [interpreterspeeches@ilo.org](mailto:interpreterspeeches@ilo.org) — Scope: 358th Governing Body session, November 2026. Interpretation services may also serve other meetings.\n- Meeting reservation — [cmu@ilo.org](mailto:cmu@ilo.org) — Scope: 358th Governing Body session, November 2026. Meeting services may also serve other meetings.",
         "Name": "ILO — Governing Body of the International Labour Office"
       }
     },
@@ -156,9 +174,9 @@
         "Entities": [
           "recLFYcap9SbigiSH"
         ],
-        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nRegistry coverage note for IMF: imf.org blocks non-interactive clients (Akamai \"Access Denied\" to fetchers, browser-user-agent curl and headless Chromium alike); round 3 verified this entry through search indexing only.",
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
         "Emails": "secministerialmeetings@imf.org",
-        "Contact Office / Role": "Board of Governors Secretariat",
+        "Contact Office / Role": "Annual Meeting inquiries",
         "Name": "IMF — Board of Governors"
       }
     },
@@ -213,22 +231,24 @@
     {
       "id": "recx9iE8eTrNMwIJv",
       "fields": {
-        "Official URL": "https://www.itu.int/hub/membership/how-we-are-governed/",
+        "Official URL": "https://pp.itu.int/",
         "Entities": [
           "recXdCZaQNk8fN6pC"
         ],
-        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nEntity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nCouncil contact (ITU)\n\nEntity note for ITU: The Union's governing bodies are the Plenipotentiary Conference and the Council. Each of the three Sectors also holds its own conference or assembly — the World Radiocommunication Conference and Radiocommunication Assembly, the World Telecommunication Standardization Assembly and the World Telecommunication Development Conference — which adopt resolutions governing that Sector's work.",
+        "Notes": "Entity note for ITU: The Union's governing bodies are the Plenipotentiary Conference and the Council. Each of the three Sectors also holds its own conference or assembly — the World Radiocommunication Conference and Radiocommunication Assembly, the World Telecommunication Standardization Assembly and the World Telecommunication Development Conference — which adopt resolutions governing that Sector's work.\n\nOffice alias: Council contact means Council Secretariat; it is a Council contact, not a Plenipotentiary-only office.",
         "Name": "ITU — Plenipotentiary Conference"
       }
     },
     {
       "id": "recqBRqF9AnUUVNWq",
       "fields": {
-        "Official URL": "https://www.itu.int/hub/membership/how-we-are-governed/",
+        "Resources": [
+          "recGzVJlATJTjpHye"
+        ],
+        "Official URL": "https://council.itu.int/",
         "Entities": [
           "recXdCZaQNk8fN6pC"
         ],
-        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
         "Emails": "gbs@itu.int",
         "Contact Office / Role": "Council Secretariat",
         "Name": "ITU — Council"
@@ -237,12 +257,13 @@
     {
       "id": "rec04wC3z5dHHxn0b",
       "fields": {
-        "Official URL": "https://www.untourism.int/unwto-general-assembly",
+        "Official URL": "https://www.untourism.int/untourism-general-assembly",
         "Entities": [
           "recnvjNBmhubzvWIl"
         ],
-        "Notes": "Additional official pages awaiting body assignment:\nhttps://www.untourism.int/structure (UN Tourism)",
+        "Notes": "Shared governance overview: https://www.untourism.int/structure\n\nConference Services contact scope: 26th General Assembly (2025); broader or permanent all-body service is not established.",
         "Emails": "assembly@untourism.int",
+        "Governance Role": "General Assembly; distinct from Executive Council, regional commissions and subsidiary groups.",
         "Contact Office / Role": "Conference Services",
         "Name": "UN Tourism — General Assembly"
       }
@@ -260,11 +281,12 @@
     {
       "id": "recFGJVIST0GSnx7K",
       "fields": {
+        "Contact Pages": "https://www.unesco.org/en/general-conference/secretariat",
         "Official URL": "https://www.unesco.org/en/legal-affairs/governing-bodies",
         "Entities": [
           "recPpfw0tYHgLyOeq"
         ],
-        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nEntity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nContact pages:\nhttps://www.unesco.org/en/general-conference/secretariat (UNESCO)",
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
         "Emails": "GC-Secretariat@unesco.org",
         "Contact Office / Role": "Secretariat of the General Conference",
         "Name": "UNESCO — General Conference"
@@ -273,11 +295,14 @@
     {
       "id": "rect07TflhEAuEX3n",
       "fields": {
-        "Official URL": "https://www.unesco.org/en/legal-affairs/governing-bodies",
+        "Resources": [
+          "rec3lGcqt1NslU9FZ"
+        ],
+        "Contact Pages": "https://www.unesco.org/en/executive-board/secretariat",
+        "Official URL": "https://www.unesco.org/en/executive-board",
         "Entities": [
           "recPpfw0tYHgLyOeq"
         ],
-        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
         "Emails": "EXB-Secretariat@unesco.org",
         "Contact Office / Role": "Executive Board Secretariat",
         "Name": "UNESCO — Executive Board"
@@ -290,7 +315,7 @@
         "Entities": [
           "recqvDvB4CrX1b91c"
         ],
-        "Notes": "Additional official pages awaiting body assignment:\nhttps://www.unido.org/who-we-are/structure (UNIDO)",
+        "Notes": "Shared governance overview: https://www.unido.org/who-we-are/structure",
         "Name": "UNIDO — General Conference"
       }
     },
@@ -311,7 +336,7 @@
         "Entities": [
           "recm3IxFOyV8KwuGT"
         ],
-        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nEntity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nContact to Council of Administration (UPU)\nContact to Postal Operations Council (UPU)",
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nOffice aliases: Contact to Council of Administration means Council of Administration Secretariat; Contact to Postal Operations Council means Postal Operations Council Secretariat.",
         "Name": "UPU — Congress"
       }
     },
@@ -348,8 +373,9 @@
         "Entities": [
           "recmlYC8rd0jdC1O0"
         ],
+        "Notes": "Contact scope: protocol/registration, not general governance or programmatic enquiries.",
         "Emails": "hqgoverningbodies@who.int",
-        "Contact Office / Role": "Department of Governing Bodies",
+        "Contact Office / Role": "Department of Governing Bodies — protocol/registration",
         "Name": "WHO — World Health Assembly"
       }
     },
@@ -360,8 +386,9 @@
         "Entities": [
           "recmlYC8rd0jdC1O0"
         ],
+        "Notes": "Contact scope: protocol/registration, not general governance or programmatic enquiries.",
         "Emails": "hqgoverningbodies@who.int",
-        "Contact Office / Role": "Department of Governing Bodies",
+        "Contact Office / Role": "Department of Governing Bodies — protocol/registration",
         "Name": "WHO — Executive Board"
       }
     },
@@ -372,7 +399,8 @@
         "Entities": [
           "rec3qLxtWnB24gTMn"
         ],
-        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nEntity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nDiplomatic Engagement and Assemblies Affairs Division (WIPO)\nContact pages:\nhttps://www.wipo.int/en/web/about-wipo/activities-by-unit/details?id=1018 (WIPO)",
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.",
+        "Contact Details": "- Diplomatic Engagement and Assemblies Affairs Division — [https://www.wipo.int/en/web/about-wipo/activities-by-unit/details?id=1018](https://www.wipo.int/en/web/about-wipo/activities-by-unit/details?id=1018) — Scope: entity-wide governing-bodies secretariat. The current unit associated with this details link is unconfirmed.\n- Diplomatic Engagement and Assemblies Affairs Division — [https://www.wipo.int/contact/en/area.jsp?area=dea](https://www.wipo.int/contact/en/area.jsp?area=dea) — Scope: entity-wide governing-bodies secretariat. Division contact form.",
         "Name": "WIPO — General Assembly"
       }
     },
@@ -390,18 +418,18 @@
     {
       "id": "recJN5EVW2rtYO0Za",
       "fields": {
-        "Official URL": "https://wmo.int/about/governance",
+        "Official URL": "https://wmo.int/main-bodies",
         "Entities": [
           "recAWfKIp6i3drxo5"
         ],
-        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nAdditional official pages awaiting body assignment:\nhttps://wmo.int/about-wmo/governance (WMO)",
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this body.\n\nShared governance overview:\nhttps://wmo.int/about-wmo/governance (WMO)",
         "Name": "WMO — World Meteorological Congress"
       }
     },
     {
       "id": "recdlKGa3S1P7UHlG",
       "fields": {
-        "Official URL": "https://wmo.int/about/governance",
+        "Official URL": "https://wmo.int/main-bodies",
         "Entities": [
           "recAWfKIp6i3drxo5"
         ],
@@ -416,7 +444,9 @@
         "Entities": [
           "recZyqVrECd08Bhyu"
         ],
+        "Notes": "Corporate Secretariat Conference Office contact scope: Annual Meetings, not the sole governance-policy contact.",
         "Emails": "Seccoffice@worldbank.org",
+        "Governance Role": "Collective entry for institution-specific Boards of Governors within World Bank/World Bank Group scope; not one legal board for every institution.",
         "Contact Office / Role": "Corporate Secretariat Conference Office",
         "Name": "World Bank — Boards of Governors"
       }
@@ -428,6 +458,7 @@
         "Entities": [
           "recZyqVrECd08Bhyu"
         ],
+        "Governance Role": "Collective entry for institution-specific Boards of Directors; World Bank/World Bank Group scope must be qualified, not treated as one legal board for all institutions.",
         "Name": "World Bank — Boards of Directors"
       }
     },
@@ -439,7 +470,7 @@
           "reclfZOhn467DV17Q",
           "recMLIDzbl1KFfbdP"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nContact WTO (WTO)\nContact pages:\nhttps://www.wto.org/english/info_e/cont_e.htm (WTO)",
+        "Contact Details": "- Contact WTO — [https://www.wto.org/english/info_e/cont_e.htm](https://www.wto.org/english/info_e/cont_e.htm) — Scope: WTO entity-wide enquiries only; not ITC or a Council-specific secretariat.",
         "Name": "WTO — WTO General Council"
       }
     },
@@ -483,8 +514,9 @@
         "Entities": [
           "recX6tEWXoIrfBpYt"
         ],
-        "Notes": "Additional official pages awaiting body assignment:\nhttps://unhabitat.org/governance (UN-Habitat)\n\nUN-Habitat: secretariat is administered by the UN Secretariat.",
+        "Notes": "Shared governance overview:\nhttps://unhabitat.org/governance (UN-Habitat)\n\nUN-Habitat: secretariat is administered by the UN Secretariat.",
         "Emails": "unhabitat-sgb@un.org",
+        "Governance Role": "Immediate UN-Habitat Assembly under GA authority; Executive Board and CPR are permanent intersessional organs.",
         "Contact Office / Role": "Secretariat of the Governing Bodies",
         "Name": "UN-Habitat — UN-Habitat Assembly"
       }
@@ -497,6 +529,7 @@
           "recX6tEWXoIrfBpYt"
         ],
         "Emails": "unhabitat-sgb@un.org",
+        "Governance Role": "Permanent intersessional organ of the UN-Habitat Assembly; distinct from CPR preparation/review and GA authority.",
         "Contact Office / Role": "Secretariat of the Governing Bodies",
         "Name": "UN-Habitat — Executive Board"
       }
@@ -504,6 +537,10 @@
     {
       "id": "rec5cpEdOinqxzOR8",
       "fields": {
+        "Resources": [
+          "recMHwOYwuvXD58xL"
+        ],
+        "Entity pages": "UNOPS: https://www.unops.org/about/governance/executive-board\nUNFPA: https://www.unfpa.org/executive-board",
         "Official URL": "https://www.undp.org/executive-board",
         "Entities": [
           "rechT5Kq5PvgEg3ki",
@@ -512,7 +549,9 @@
           "recZhS67PVtqOQSoF",
           "rect4lFOJ3JsQDYxJ"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nSecretariat of the Board (UNCDF, UNDP, UNFPA)\nContact pages:\nhttps://www.undp.org/executive-board/secretariat-board (UNCDF, UNDP, UNFPA)\n\nEntity note for UNCDF: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.\n\nRegistry coverage note for UNCDF: No system of its own: UNCDF is governed by the Executive Board of UNDP, UNFPA and UNOPS, and is tracked inside UNDP's decision tracking tables.\n\nEntity note for UNDP: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.\n\nEntity note for UNFPA: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.\n\nEntity note for UNOPS: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.\n\nEntity note for UNV: Administered by UNDP and governed by the Executive Board of UNDP, UNFPA and UNOPS, which takes a UNV decision each year at its annual session. The General Assembly created UNV and addresses it in its volunteerism resolutions, but does not govern its programme or appropriate its budget.",
+        "Notes": "UNCDF: the Executive Board approves the institutional budget; GA constitutional and policy authority remains distinct. The full extent of GA appropriation authority is not established here.\n\nUNDP: the Executive Board approves the institutional budget and appropriations; the approved budget is provided to the GA for information. This does not exclude other GA authority.\n\nUNFPA: the Executive Board exercises institutional-budget approval and appropriation powers under financial regulations effective in 2014. The current extent of GA financial authority is not established here.\n\nRegistry coverage note for UNCDF: No system of its own: UNCDF is governed by the Executive Board of UNDP, UNFPA and UNOPS, and is tracked inside UNDP's decision tracking tables.\n\nEntity note for UNOPS: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.\n\nEntity note for UNV: Administered by UNDP and governed by the Executive Board of UNDP, UNFPA and UNOPS, which takes a UNV decision each year at its annual session. The General Assembly created UNV and addresses it in its volunteerism resolutions, but does not govern its programme or appropriate its budget.",
+        "Governance Role": "Joint immediate Executive Board with programme/budget and institutional-budget responsibilities; UNCDF identifies the same Board. GA constitutional and policy authority is distinct.",
+        "Contact Details": "- Secretariat of the Board — [https://www.undp.org/executive-board/secretariat-board](https://www.undp.org/executive-board/secretariat-board) — Scope: UNCDF, UNDP and UNFPA only. Contact scope for UNOPS and UNV is not established by this entry.",
         "Name": "Executive Board (UNDP, UNFPA and UNOPS)"
       }
     },
@@ -533,8 +572,10 @@
         "Entities": [
           "rec9LNcHiHps3azcb"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nUNEA Secretariat (UNEP)\nContact pages:\nhttps://www.unep.org/environmentassembly/unea7/contacts (UNEP)\n\nAdditional official pages awaiting body assignment:\nhttps://www.unep.org/cpr (UNEP)\n\nUNEP: secretariat is administered by the UN Secretariat.",
+        "Notes": "UNEP: secretariat is administered by the UN Secretariat.",
         "Emails": "unep-sgb@un.org",
+        "Governance Role": "Immediate Environment Assembly; CPR is its intersessional subsidiary organ. GA institutional oversight is a separate relationship.",
+        "Contact Details": "- UNEA Secretariat — [https://www.unep.org/environmentassembly/unea7/contacts](https://www.unep.org/environmentassembly/unea7/contacts) — Scope: UNEA-7 session services. Distinct from the broader Secretariat of Governing Bodies and Stakeholders.",
         "Contact Office / Role": "Secretariat of Governing Bodies and Stakeholders",
         "Name": "UNEP — United Nations Environment Assembly"
       }
@@ -554,11 +595,14 @@
     {
       "id": "recpgKZzTsSl55LL5",
       "fields": {
+        "Contact Pages": "https://www.unicef.org/executiveboard/board-secretariat",
         "Official URL": "https://www.unicef.org/executiveboard/",
         "Entities": [
           "recJHYfjKsCmaAsiv"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nBoard Secretariat (UNICEF)\nContact pages:\nhttps://www.unicef.org/executiveboard/board-secretariat (UNICEF)\n\nEntity note for UNICEF: The General Assembly created this entity and sets system-wide policy for it through the Quadrennial Comprehensive Policy Review (QCPR), but does not govern its programme or appropriate its budget.",
+        "Notes": "Overall GA/ECOSOC policy guidance accompanies Executive Board programme/budget approval. The current consolidated financial-regulation position on GA appropriations is not established here.",
+        "Governance Role": "Immediate governing body with programme/budget approval; GA/ECOSOC overall policy guidance remains distinct.",
+        "Contact Office / Role": "Board Secretariat",
         "Name": "UNICEF — Executive Board"
       }
     },
@@ -633,12 +677,14 @@
     {
       "id": "recARVsUt8HoLIV8J",
       "fields": {
+        "Contact Pages": "https://executiveboard.wfp.org/executive-board-secretariat",
         "Official URL": "https://executiveboard.wfp.org/",
         "Entities": [
           "recCSIo9wPQRNDSGh"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nContact pages:\nhttps://executiveboard.wfp.org/executive-board-secretariat (WFP)\n\nEntity note for WFP: WFP is jointly governed by the United Nations and FAO. Its Executive Board of 36 members — 18 elected by ECOSOC and 18 by the FAO Council — approves WFP's programmes and management plan budgets and reports annually to both bodies. The General Assembly neither governs its programme nor appropriates its budget.",
+        "Notes": "WFP is jointly governed by the UN and FAO. Its 36-member Board—18 elected by ECOSOC and 18 by the FAO Council—approves programmes and management-plan budgets and reports annually to those bodies. The GA exercises policy and constitutional authority, including approval of General Regulations amendments jointly with FAO Conference.",
         "Emails": "wfpsecretarytotheeb@wfp.org",
+        "Governance Role": "Immediate programme/budget body under ECOSOC/FAO Council authority; distinct GA/FAO Conference constitutional/policy roles.",
         "Contact Office / Role": "Executive Board Secretariat",
         "Name": "WFP — Executive Board"
       }
@@ -650,7 +696,8 @@
         "Entities": [
           "recJyl1TzkSmTWUzM"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nThe Provisional Technical Secretariat (CTBTO)\nContact pages:\nhttps://www.ctbto.org/our-mission/the-organization/the-provisional-technical-secretariat (CTBTO)\n\nRegistry coverage note for CTBTO: Preparatory Commission documents are distributed through a members-only system; no public compilation.",
+        "Notes": "Registry coverage note for CTBTO: Preparatory Commission documents are distributed through a members-only system; no public compilation.",
+        "Contact Details": "- The Provisional Technical Secretariat — [https://www.ctbto.org/our-mission/the-organization/the-provisional-technical-secretariat](https://www.ctbto.org/our-mission/the-organization/the-provisional-technical-secretariat) — Scope: entity-wide Commission support. Support infrastructure; not a second intergovernmental governing body.",
         "Name": "CTBTO — Preparatory Commission"
       }
     },
@@ -661,7 +708,8 @@
         "Entities": [
           "recncAmoLow3joz7t"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nIAEA Conference Services Section (IAEA)\nEmails:\nMTCD-CSS-Exhibitions.Contact-Point@iaea.org (IAEA)\n\nAdditional official pages awaiting body assignment:\nhttps://www.iaea.org/about/governance (IAEA)",
+        "Notes": "Shared governance overview: https://www.iaea.org/about/governance",
+        "Contact Details": "- IAEA Conference Services Section — [MTCD-CSS-Exhibitions.Contact-Point@iaea.org](mailto:MTCD-CSS-Exhibitions.Contact-Point@iaea.org) — Scope: entity service; governing-body attribution unresolved. Exhibits service in 2024. General Conference Services or governing-body enquiry responsibility in 2026 is not established.",
         "Name": "IAEA — General Conference"
       }
     },
@@ -695,7 +743,8 @@
         "Entities": [
           "recAvkx0Bp6WUtbyA"
         ],
-        "Notes": "Additional official pages awaiting body assignment:\nhttps://governingbodies.iom.int/iom-governing-bodies (IOM)\n\nEntity note for IOM: IOM presents the Council and the Standing Committee on Programmes and Finance together as its governing bodies. The Constitution establishes only two organs, the Council and the Administration; the Standing Committee is a subcommittee of the Council under article 10, but adopts resolutions in its own series, including revisions to the Programme and Budget.",
+        "Notes": "Shared governance overview:\nhttps://governingbodies.iom.int/iom-governing-bodies (IOM)\n\nEntity note for IOM: IOM presents the Council and the Standing Committee on Programmes and Finance together as its governing bodies. The Constitution establishes only two organs, the Council and the Administration; the Standing Committee is a subcommittee of the Council under article 10, but adopts resolutions in its own series, including revisions to the Programme and Budget.",
+        "Governance Role": "Council; SCPF is its subordinate committee exercising delegated powers, not a second coequal constitutional governing organ.",
         "Name": "IOM — Council"
       }
     },
@@ -706,6 +755,8 @@
         "Entities": [
           "recAvkx0Bp6WUtbyA"
         ],
+        "Notes": "Exercises delegated powers to approve revisions to the programme and adopt revisions to the budget under Council authority.",
+        "Governance Role": "Council subcommittee with delegated decision powers; not coequal with the Council and not merely advisory.",
         "Name": "IOM — Standing Committee on Programmes and Finance"
       }
     },
@@ -716,7 +767,7 @@
         "Entities": [
           "recGpY4POIb9tjpcd"
         ],
-        "Notes": "Entity-level contacts below are not assigned to this governing body. Which governing body, if any, should each office/contact be assigned to?\nOffices / roles:\nSecretariat (ISA)\nContact pages:\nhttps://isa.org.jm/organs/the-secretariat/ (ISA)",
+        "Contact Details": "- Secretariat — [https://isa.org.jm/organs/the-secretariat/](https://isa.org.jm/organs/the-secretariat/) — Scope: entity-wide Secretariat. Institutional support; not an Assembly-only or Council-only office.",
         "Name": "ISA — Assembly"
       }
     },
@@ -744,10 +795,11 @@
     {
       "id": "recQVMonzJl5ZpqAT",
       "fields": {
-        "Official URL": "https://www.opcw.org/about/conference-states-parties",
+        "Official URL": "https://www.opcw.org/about-us/conference-states-parties",
         "Entities": [
           "recxthOEnic68zag0"
         ],
+        "Governance Role": "Principal organ under CWC article VIII; oversees the Executive Council and Technical Secretariat and exercises budget/policy functions.",
         "Name": "OPCW — Conference of the States Parties"
       }
     },
@@ -758,6 +810,7 @@
         "Entities": [
           "recxthOEnic68zag0"
         ],
+        "Governance Role": "Executive organ under CWC article VIII; distinct from the principal Conference of the States Parties.",
         "Name": "OPCW — Executive Council"
       }
     },
@@ -872,6 +925,7 @@
       "id": "recTDnVPSo8cTEH0k",
       "fields": {
         "Official URL": "https://www.un.org/en/about-us/trusteeship-council",
+        "Governance Role": "UN principal organ; operations suspended on 1 November 1994. Continues to exist; not an immediate governing body of a roster entity.",
         "Contact Office / Role": "The Council suspended its activities in 1994, when Palau, the last of the original 11 trust territories, gained its independence.",
         "Name": "Trusteeship Council"
       }
@@ -880,7 +934,8 @@
       "id": "recBjGTmjAYYaFPyN",
       "fields": {
         "Contact Pages": "https://www.icj-cij.org/contact-the-court",
-        "Official URL": "https://www.icj-cij.org](https://www.icj-cij.orghttps://www.icj-cij.org",
+        "Official URL": "https://www.icj-cij.org/",
+        "Notes": "Contact the Court is the contact-page route; Information Department is the email contact. The Information Department and mailbox have historical institutional use; their current remit is unconfirmed.",
         "Emails": "information@icj-cij.org",
         "Contact Office / Role": "Contact the Court\nInformation Department",
         "Name": "International Court of Justice (ICJ)"
@@ -907,15 +962,102 @@
         "Emails": "uncitral@un.org",
         "Name": "United Nations Commission on International Trade Law (UNCITRAL)"
       }
+    },
+    {
+      "id": "reccNPW73Paa06nfZ",
+      "fields": {
+        "Official URL": "https://unhabitat.org/who-we-are/governance",
+        "Entities": [
+          "recX6tEWXoIrfBpYt"
+        ],
+        "Notes": "Official URL is the shared governance overview.",
+        "Governance Role": "Permanent intersessional organ of the UN-Habitat Assembly; preparation and midterm review functions. Distinct from the Executive Board and GA authority.",
+        "Name": "UN-Habitat — Committee of Permanent Representatives"
+      }
+    },
+    {
+      "id": "recvGwG4wSMqqmFsp",
+      "fields": {
+        "Official URL": "https://www.unep.org/cpr",
+        "Entities": [
+          "rec9LNcHiHps3azcb"
+        ],
+        "Governance Role": "Intersessional subsidiary organ of UNEA; oversight of the secretariat and monitoring of work programme/budget and implementation.",
+        "Name": "UNEP — Committee of Permanent Representatives"
+      }
+    },
+    {
+      "id": "recv9Sj9wPio7c9Ft",
+      "fields": {
+        "Official URL": "https://www.fao.org/governing-bodies/en",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this collective group.",
+        "Governance Role": "Collective group of Council committees; subsidiary/supporting functions. Not one legal organ and not a supreme governing organ.",
+        "Name": "FAO — Council Committees"
+      }
+    },
+    {
+      "id": "rec2HtwTtcGUHwVbZ",
+      "fields": {
+        "Official URL": "https://www.fao.org/governing-bodies/en",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this collective group.",
+        "Governance Role": "Collective group of technical committees; technical/sector functions. Not one legal organ and not coequal policy/budget authority with Conference.",
+        "Name": "FAO — Technical Committees"
+      }
+    },
+    {
+      "id": "rec24DG3OrhuUFSzx",
+      "fields": {
+        "Official URL": "https://www.fao.org/governing-bodies/en",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this collective group.",
+        "Governance Role": "Collective group of regional conferences; regional deliberation and participation functions. Not a single legal organ or executive board.",
+        "Name": "FAO — Regional Conferences"
+      }
+    },
+    {
+      "id": "recBp6eusd928P0ky",
+      "fields": {
+        "Official URL": "https://www.untourism.int/structure",
+        "Entities": [
+          "recnvjNBmhubzvWIl"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this collective group.",
+        "Governance Role": "Collective group of subsidiary committees and working groups; Council support/oversight functions. Not one legal organ or coequal executive board.",
+        "Name": "UN Tourism — Committees"
+      }
+    },
+    {
+      "id": "rec2UBfzlsY1ndIHH",
+      "fields": {
+        "Official URL": "https://www.untourism.int/structure",
+        "Entities": [
+          "recnvjNBmhubzvWIl"
+        ],
+        "Notes": "Official URL is a shared governing-bodies overview rather than a page specific to this collective group.",
+        "Governance Role": "Collective group of six Regional Commissions; regional participation/functions. Not a single legal organ or coequal executive board.",
+        "Name": "UN Tourism — Regional Commissions"
+      }
     }
   ],
   "Resources": [
     {
       "id": "rec0JJyITab0cDvE1",
       "fields": {
+        "Review notes": "Entity: UNRWA\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://open.unrwa.org/",
         "Entities": [
           "recKgsxmdU1T4hpfd"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "UNRWA Transparency Portal"
@@ -924,6 +1066,7 @@
     {
       "id": "rec0MjEoEZSYPfnNG",
       "fields": {
+        "Review notes": "Entity: ICC\nPurpose: Additional resources\nStatus: Approved\nNote: Official Committee on Budget and Finance page, retained as additional institutional governance context. This is not presented as a financial transparency portal or as a newly established governing-body relationship.",
         "URL": "https://asp.icc-cpi.int/CBF",
         "Entities": [
           "rec0bNSqNgqo95dai"
@@ -933,11 +1076,30 @@
       }
     },
     {
+      "id": "rec0mQ0u4PcbhAXYs",
+      "fields": {
+        "Review notes": "Entity: World Bank\nPurpose: Annual report\nStatus: Approved\nNote: Actual World Bank Group annual report identifies fiscal 2026 and institution-level sections. Broader Group scope must remain explicit for the World Bank association. Institution-wide Period: FY2026.",
+        "URL": "https://www.worldbank.org/en/about/annual-report",
+        "Entities": [
+          "recZyqVrECd08Bhyu"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Report 2026"
+      }
+    },
+    {
       "id": "rec0P4uTrYFRmOuya",
       "fields": {
-        "URL": "https://webapps.ifad.org/members/",
+        "Review notes": "Entity: IFAD\nPurpose: Documents\nStatus: Approved\nNote: Members Platform provides official meeting and document links, with a November 2026 platform transition. Some access requires sign-in.\nPrevious URL: https://webapps.ifad.org/members/.",
+        "URL": "https://members.ifad.org/",
         "Entities": [
           "recq8le2JmCvOVZUj"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "Members Platform",
@@ -945,11 +1107,45 @@
       }
     },
     {
+      "id": "rec10P8HHmPLUfHQl",
+      "fields": {
+        "Review notes": "Entity: IAEA\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual IAEA hub supplies six-year 2024–2029 strategy and explains programme/budget priority function. Institution-wide Period: 2024–2029.",
+        "URL": "https://www.iaea.org/about/overview/medium-term-strategy",
+        "Entities": [
+          "recncAmoLow3joz7t"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "Medium Term Strategy | IAEA"
+      }
+    },
+    {
+      "id": "rec1XG4yMBtU0VgVG",
+      "fields": {
+        "Review notes": "Entity: UNRWA\nPurpose: Annual report\nStatus: Approved\nNote: UNRWA institution-wide Annual Operational Report 2025.",
+        "URL": "https://www.unrwa.org/resources/reports/annual-operational-report-2025",
+        "Entities": [
+          "recKgsxmdU1T4hpfd"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Operational Report 2025 | UNRWA"
+      }
+    },
+    {
       "id": "rec1zUuKJ3OMVlXby",
       "fields": {
+        "Review notes": "Entity: UN Women\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.unwomen.org/en/executive-board/decisions",
         "Entities": [
           "rec0erUWOFiUWydZt"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Decision Tracking",
         "Name": "Decision Monitoring Matrix",
@@ -959,9 +1155,13 @@
     {
       "id": "rec2g4FZ6sKCENwkT",
       "fields": {
+        "Review notes": "Entity: ECLAC\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=ECLAC",
         "Entities": [
           "recSG3XLBq8T1ODHA"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -969,22 +1169,104 @@
       }
     },
     {
+      "id": "rec2GtcPGLg6DdHVz",
+      "fields": {
+        "Review notes": "Entity: ITLOS\nPurpose: Finances\nStatus: Approved\nNote: Actual ITLOS finances hub gives EUR 26,728,400 approved budget for 2025–2026, contributions and official documents. Organized financial hub, not expenditure-data dashboard. Institution-wide Period: 2025–2026.",
+        "URL": "https://www.itlos.org/en/main/general-information/finances",
+        "Entities": [
+          "rec0JYTIt0d2UirTG"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "Finances | International Tribunal for the Law of the Sea"
+      }
+    },
+    {
+      "id": "rec2I7RHcX2j49GPd",
+      "fields": {
+        "Review notes": "Entity: IAEA\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Country index and India detail were both read: multiple agreements have In Force and Status columns, including Non-Party. Update dates vary; no uniform freshness claim. Country-indexed collection of treaty/agreement participation and in-force status, including nuclear conventions and safeguards agreements. Country pages have different update dates; do not infer that every entry is current on the research date.",
+        "URL": "https://ola.iaea.org/Applications/FactSheets/",
+        "Entities": [
+          "recncAmoLow3joz7t"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "IAEA Office of Legal Affairs — Country Fact Sheets"
+      }
+    },
+    {
+      "id": "rec3HxkYz13tBkk3p",
+      "fields": {
+        "Review notes": "Entity: IAEA\nPurpose: Finances\nStatus: Approved\nNote: Actual IAEA budget hub organizes regular budget, technical-cooperation funding and financial material. Function qualifies; undated main budget links do not establish 2026 currency. Institution-wide Function verified, but undated principal links and archive references through 2019 do not establish 2026 budget currency. Period: Budget links undated; archive includes 2019.",
+        "URL": "https://www.iaea.org/about/overview/budget",
+        "Entities": [
+          "recncAmoLow3joz7t"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "Budget | IAEA"
+      }
+    },
+    {
+      "id": "rec3JbBROyTDzdimM",
+      "fields": {
+        "Review notes": "Entity: UNICRI\nPurpose: Strategic plan\nStatus: Approved\nNote: Launch notice for UNICRI’s Strategic Programme Framework 2023–2026.",
+        "URL": "https://unicri.org/node/3583",
+        "Entities": [
+          "recd7sPvBpm8rMezZ"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNICRI Strategic Programme Framework launch 2023–2026"
+      }
+    },
+    {
       "id": "rec3lGcqt1NslU9FZ",
       "fields": {
-        "URL": "https://www.unesco.org/en/executive-board/secretariat",
+        "Review notes": "Entity: UNESCO\nPurpose: Body contact page\nStatus: Approved\nNote: Secretariat contact page, displayed with the linked governing body’s contacts.",
+        "Governing Bodies": [
+          "rect07TflhEAuEX3n"
+        ],
         "Entities": [
           "recPpfw0tYHgLyOeq"
         ],
-        "Type": "Related resource",
+        "Type": "Body contact page",
         "Name": "Executive Board Secretariat"
+      }
+    },
+    {
+      "id": "rec3pFERB2oghPfCn",
+      "fields": {
+        "Review notes": "Entity: ITU\nPurpose: Documents\nStatus: Approved\nNote: ITU publication description explicitly includes in-force decisions and an abrogated list. Approve edition-bound Plenipotentiary compilation only: listed edition 2022, no all-sector or November 2026 currency claim. Compilation explicitly includes decisions, resolutions and recommendations in force plus a list of abrogated instruments. The listed edition is 2022; scope is Plenipotentiary instruments, not all sectors. Check effects of the 2026 conference before describing it as current. Period: 2022 edition; effects of the 2026 conference not established.",
+        "URL": "https://www.itu.int/pub/S-CONF-PLEN/en",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Purposes": [
+          "Documents"
+        ],
+        "Type": "Related resource",
+        "Name": "ITU Basic Texts — in-force and abrogated decisions"
       }
     },
     {
       "id": "rec3WEtABZxMzXYCn",
       "fields": {
+        "Review notes": "Entity: World Bank\nPurpose: Documents\nStatus: Approved\nNote: World Bank Group Board-of-Governors page links a resolution collection. Preserve Group/IBRD scope distinctions; institutional applicability status is not established. Observed redirect destination: https://www.worldbank.org/ext/en/who-we-are/board-of-governors.",
         "URL": "https://www.worldbank.org/en/about/leadership/governors",
         "Entities": [
           "recZyqVrECd08Bhyu"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions Database",
         "Name": "Governors' Resolutions",
@@ -994,9 +1276,13 @@
     {
       "id": "rec3XOhqwU52RaKsh",
       "fields": {
+        "Review notes": "Entity: ITLOS\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.un.org/Depts/los/meeting_states_parties/SPLOS_documents.htm",
         "Entities": [
           "rec0JYTIt0d2UirTG"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "Meetings of States Parties documents (SPLOS)",
@@ -1004,11 +1290,60 @@
       }
     },
     {
+      "id": "rec4lDAu58cvKi82W",
+      "fields": {
+        "Review notes": "Entity: UNESCO\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Destination links multiple conventions with full texts and ratification, reservation and depositary information. Treaty governing documents do not imply institutional mandate status. Organized convention hubs linking full texts, ratifications, reservations/declarations, territorial application and depositary letters. Treaty-specific governing decisions are included; this does not establish current/replaced status of Executive Board decisions.",
+        "URL": "https://www.unesco.org/en/legal-affairs/legal-texts/unesco-specific-conv?hub=66535",
+        "Entities": [
+          "recPpfw0tYHgLyOeq"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "Legal texts on UNESCO Conventions"
+      }
+    },
+    {
+      "id": "rec4r0xRx3Pyvoc07",
+      "fields": {
+        "Review notes": "Entity: IMO\nPurpose: Finances\nStatus: Approved\nNote: Actual organized statement series lists 2025 and prior years. Financial accountability collection qualifies under broad budget-hub definition; statements are not operational annual reports. Institution-wide Period: 2025.",
+        "URL": "https://www.imo.org/en/ourwork/pages/financial-statements.aspx",
+        "Entities": [
+          "rechM09wNlTVl2QJo"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "IMO Financial Statements"
+      }
+    },
+    {
+      "id": "rec4xiTWBVcrRyDGz",
+      "fields": {
+        "Review notes": "Entity: UNEP\nPurpose: Annual report\nStatus: Approved\nNote: Actual UNEP annual series lists 2025 edition, February 2026 publication and organization-wide results/impacts. Institution-wide Period: 2025.",
+        "URL": "https://www.unep.org/en/publication-series/uneps-annual-reports",
+        "Entities": [
+          "rec9LNcHiHps3azcb"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "UNEP's Annual Reports | UNEP - UN Environment Programme"
+      }
+    },
+    {
       "id": "rec5B66fOVLr1UGdJ",
       "fields": {
+        "Review notes": "Entity: ITU\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.itu.int/en/ITU-D/Pages/Resolutions.aspx",
         "Entities": [
           "recXdCZaQNk8fN6pC"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "WTDC-22 resolutions and recommendations"
@@ -1017,9 +1352,13 @@
     {
       "id": "rec5E3XfDemDSZlH8",
       "fields": {
+        "Review notes": "Entity: ECA\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=ECA",
         "Entities": [
           "recxndYw1TgLU9w1d"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -1029,9 +1368,13 @@
     {
       "id": "rec5fqR0aHBvtSSDg",
       "fields": {
+        "Review notes": "Entity: WHO\nPurpose: Documents\nStatus: Approved\nNote: Actual resolutions portal lists governing-body sessions and decision/resolution counts through 2026; no applicability field established.",
         "URL": "https://resolutionsportal.who.int/",
         "Entities": [
           "recmlYC8rd0jdC1O0"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions Database",
         "Name": "Resolutions Portal",
@@ -1039,8 +1382,24 @@
       }
     },
     {
+      "id": "rec6RsdQOco0oPW2S",
+      "fields": {
+        "Review notes": "Entity: WHO\nPurpose: Results\nStatus: Approved\nNote: Actual WHO results hub offers end-of-biennium 2024–2025 performance and earlier results reports. Biennial results hub qualifies as Results, without an Annual assignment. Institution-wide Period: 2024–2025 end-of-biennium and mid-term reports.",
+        "URL": "https://www.who.int/about/accountability/results",
+        "Entities": [
+          "recmlYC8rd0jdC1O0"
+        ],
+        "Purposes": [
+          "Results"
+        ],
+        "Type": "Related resource",
+        "Name": "WHO Results reports"
+      }
+    },
+    {
       "id": "rec70Nyt6NHBvKJ5j",
       "fields": {
+        "Review notes": "Entity: ECE\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://unece.org/info/Sessions-of-the-Commission/events/393881",
         "Entities": [
           "recvxJhz4HZD8A7DW"
@@ -1050,11 +1409,30 @@
       }
     },
     {
+      "id": "rec71lcXFEG48GM4H",
+      "fields": {
+        "Review notes": "Entity: IFAD\nPurpose: Results framework\nStatus: Approved\nNote: IFAD13 Results Management Framework defines replenishment-cycle indicators, targets and contributions to development outcomes for 2025–2027.",
+        "URL": "https://www.ifad.org/en/results-management-framework",
+        "Entities": [
+          "recq8le2JmCvOVZUj"
+        ],
+        "Purposes": [
+          "Results framework"
+        ],
+        "Type": "Related resource",
+        "Name": "IFAD13 Results Management Framework"
+      }
+    },
+    {
       "id": "rec72RIspeNjWjoUf",
       "fields": {
+        "Review notes": "Entity: UNITAR\nPurpose: Annual report\nStatus: Approved\nNote: Institutional annual reporting.",
         "URL": "https://unitar.org/results-evidence-learning/results-reports-and-other-reports",
         "Entities": [
           "reckpBKtUMGE1GoCX"
+        ],
+        "Purposes": [
+          "Annual report"
         ],
         "Type": "Related resource",
         "Name": "UNITAR Results Reports"
@@ -1063,9 +1441,13 @@
     {
       "id": "rec7FM2SI1UeKhJHE",
       "fields": {
+        "Review notes": "Entity: IMO\nPurpose: Documents\nStatus: Approved\nNote: Actual index organizes resolutions by organ/committee; meeting reports use a separate registered service. Documents index, not all in-force mandates.",
         "URL": "https://www.imo.org/en/knowledgecentre/indexofimoresolutions/pages/default.aspx",
         "Entities": [
           "rechM09wNlTVl2QJo"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "Index of IMO Resolutions",
@@ -1073,8 +1455,24 @@
       }
     },
     {
+      "id": "rec7GobyPFlmTfGyM",
+      "fields": {
+        "Review notes": "Entity: ILO\nPurpose: Strategic plan\nStatus: Approved\nNote: Paper contains 2026–2029 institutional strategy. Its original invitation to approve was checked against GB.352 decisions, which endorse the appended plan. Institution-wide Period: 2026–2029.",
+        "URL": "https://www.ilo.org/resource/conference-paper/gb/gb352/ilo%E2%80%99s-strategic-plan-2026%E2%80%9329",
+        "Entities": [
+          "rectSWiGQEmZwFpam"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "The ILO’s Strategic Plan for 2026–29 | International Labour Organization"
+      }
+    },
+    {
       "id": "rec7i8V43H1jqYgnh",
       "fields": {
+        "Review notes": "Entity: ESCWA\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://www.unescwa.org/about/committees",
         "Entities": [
           "recRbBKnLKQ1SCqiu"
@@ -1086,17 +1484,52 @@
     {
       "id": "rec7s3xtAE7E0AdVd",
       "fields": {
+        "Review notes": "Entity: UN Secretariat\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://open.un.org/",
         "Entities": [
           "recMjW9dvTuOHzxPH"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "Transparency Gateway"
       }
     },
     {
+      "id": "rec7tqeV0G9INQJgm",
+      "fields": {
+        "Review notes": "Entity: UNCTAD\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Legal-instrument collection, 1964–2025, distinguishing binding treaties/conventions and non-binding texts, including not-in-force annotations. The UN Treaty Collection remains the authority for ratification status.",
+        "URL": "https://unctad.org/about/unctad-legal-instruments",
+        "Entities": [
+          "rec6ytSiz63IOwWaj"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "UNCTAD legal instruments (1964–2025)"
+      }
+    },
+    {
+      "id": "rec8dDj65b6pz59K7",
+      "fields": {
+        "Review notes": "Entity: UNIDIR\nPurpose: Strategic plan\nStatus: Approved\nNote: Exact UNIDIR strategy URL redirects to slashless equivalent and presents institution-wide 2026–2030 strategic framework. Same resource, normalize redirect. Institution-wide Period: 2026–2030.",
+        "URL": "https://unidir.org/strategy/",
+        "Entities": [
+          "recDcJPvmMUbIVM71"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNIDIR Strategic Framework 2026–2030"
+      }
+    },
+    {
       "id": "rec93SWA0HYSen1KX",
       "fields": {
+        "Review notes": "Entity: ITC\nPurpose: Additional resources\nStatus: Excluded\nNote: Generic governance resource replaced by the specific strategic plan, results-based management and funding destinations selected for this directory.",
         "URL": "https://www.intracen.org/about-us/governance",
         "Entities": [
           "reclfZOhn467DV17Q"
@@ -1108,9 +1541,13 @@
     {
       "id": "rec9CVsIAr7MU88LJ",
       "fields": {
+        "Review notes": "Entity: ITU\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.itu.int/pub/S-CONF-CL-2025",
         "Entities": [
           "recXdCZaQNk8fN6pC"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions in Force",
         "Name": "Council Resolutions and Decisions 2025",
@@ -1118,11 +1555,60 @@
       }
     },
     {
+      "id": "rec9ibghjQmtlYUzD",
+      "fields": {
+        "Review notes": "Entity: IMF\nPurpose: Annual report\nStatus: Approved\nNote: Actual 2026 IMF annual report covers institution-wide surveillance, lending and capacity development. Fiscal edition retained; not a country fiscal statistics resource. Institution-wide Period: FY2026.",
+        "URL": "https://www.imf.org/annual-report/2026/",
+        "Entities": [
+          "recLFYcap9SbigiSH"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "The 2026 IMF Annual Report: Navigating a Precarious World"
+      }
+    },
+    {
+      "id": "rec9LnX1JDJwvuplN",
+      "fields": {
+        "Review notes": "Entity: UNIDO\nPurpose: Annual report\nStatus: Approved\nNote: Actual UNIDO series visibly lists Annual Report 2025 and separate appendices, published in 2026. Institution-wide Period: 2025.",
+        "URL": "https://www.unido.org/publications/annual-reports",
+        "Entities": [
+          "recqvDvB4CrX1b91c"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Reports | UNIDO"
+      }
+    },
+    {
+      "id": "rec9nj9ZeHvq3xd1C",
+      "fields": {
+        "Review notes": "Entity: CTBTO\nPurpose: Annual report\nStatus: Approved\nNote: Actual CTBTO collection lists annual reports for 2025 and prior years in six languages. Preparatory Commission association, no inference that treaty is in force. Institution-wide Period: 2025.",
+        "URL": "https://www.ctbto.org/resources/information-materials/annual-reports",
+        "Entities": [
+          "recJyl1TzkSmTWUzM"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Reports | CTBTO"
+      }
+    },
+    {
       "id": "rec9OWricwXMvNimq",
       "fields": {
+        "Review notes": "Entity: WFP\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://executiveboard.wfp.org/documents",
         "Entities": [
           "recCSIo9wPQRNDSGh"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Documents Database",
         "Name": "Executive Board Documents",
@@ -1130,8 +1616,24 @@
       }
     },
     {
+      "id": "recAfV2IUjEQG0qdn",
+      "fields": {
+        "Review notes": "Entity: IMO\nPurpose: Annual report\nStatus: Approved\nNote: Destination offers IMO Annual Report 2025 in six languages and links previous reports. Institution-wide Period: 2025.",
+        "URL": "https://www.imo.org/en/about/pages/annual-report.aspx",
+        "Entities": [
+          "rechM09wNlTVl2QJo"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Report"
+      }
+    },
+    {
       "id": "recAGwnqMU1sRNMmb",
       "fields": {
+        "Review notes": "Entity: UNITAR\nPurpose: Additional resources\nStatus: Excluded\nNote: Governance overview is redundant with the governing-body links.",
         "URL": "https://unitar.org/about/unitar/governance",
         "Entities": [
           "reckpBKtUMGE1GoCX"
@@ -1143,20 +1645,58 @@
     {
       "id": "recaJaiGYWHK2eknI",
       "fields": {
+        "Review notes": "Entity: WHO\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://apps.who.int/gb/",
         "Entities": [
           "recmlYC8rd0jdC1O0"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "Governing body documentation"
       }
     },
     {
+      "id": "recAMDDqwF4acg8N0",
+      "fields": {
+        "Review notes": "Entity: IMO\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual IMO strategy page links revised 2024–2029 plan, A.1196(34). Institution-wide strategy established. Institution-wide Period: 2024–2029.",
+        "URL": "https://www.imo.org/en/about/strategy/pages/default.aspx",
+        "Entities": [
+          "rechM09wNlTVl2QJo"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "Strategic Plan for the Organization"
+      }
+    },
+    {
+      "id": "recaMiWY8srkgTT6Z",
+      "fields": {
+        "Review notes": "Entity: OPCW\nPurpose: Strategic plan\nStatus: Approved\nNote: Full OPCW Medium-Term Plan 2024–2028 explicitly replaces 2020–2024 plan and directs annual planning. Not confused with biennial budget. Institution-wide Period: 2024–2028.",
+        "URL": "https://www.opcw.org/sites/default/files/documents/2023/08/c28s01%20ec104s01%2B%28e%29_0.pdf",
+        "Entities": [
+          "recxthOEnic68zag0"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "Note by the Technical Secretariat: Medium-Term Plan of the Organisation for the Prohibition of Chemical Weapons 2024-2028"
+      }
+    },
+    {
       "id": "recAn3pgde36XpbLZ",
       "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=UNHCR",
         "Entities": [
           "recONyAkgZp8PtL2n"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -1166,6 +1706,7 @@
     {
       "id": "recAo1YJzArvpSnvL",
       "fields": {
+        "Review notes": "Entity: ECLAC\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://www.cepal.org/en/about/programme-and-budgeting",
         "Entities": [
           "recSG3XLBq8T1ODHA"
@@ -1177,9 +1718,13 @@
     {
       "id": "recAOcQ0ln4SSlU79",
       "fields": {
+        "Review notes": "Entity: UNU\nPurpose: Annual report\nStatus: Approved\nNote: Institutional annual reporting.",
         "URL": "https://unu.edu/about/annual-reports",
         "Entities": [
           "recG4RoIoiSORL27U"
+        ],
+        "Purposes": [
+          "Annual report"
         ],
         "Type": "Related resource",
         "Name": "UNU Annual Reports"
@@ -1188,6 +1733,7 @@
     {
       "id": "recAqR23syrRK6FIx",
       "fields": {
+        "Review notes": "Entity: UNSSC\nPurpose: Additional resources\nStatus: Excluded\nNote: Standalone constitutive text is outside the selected resource scope; treaty and legal-instrument collections are retained.",
         "URL": "https://www.unssc.org/sites/default/files/u3/unssc_statute.pdf",
         "Entities": [
           "recazcd4SruQmAfvV"
@@ -1199,9 +1745,13 @@
     {
       "id": "recaqwWwdNLmkGoWE",
       "fields": {
+        "Review notes": "Entity: IMF\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.imf.org/en/publications/selected-decisions/selected-decisions-list",
         "Entities": [
           "recLFYcap9SbigiSH"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Decisions Database",
         "Name": "Selected Decisions",
@@ -1209,11 +1759,30 @@
       }
     },
     {
+      "id": "recArfr2s9V7q56GM",
+      "fields": {
+        "Review notes": "Entity: IMF\nPurpose: Finances\nStatus: Approved\nNote: Actual collection supplies quarterly IMF finance reports through July 2026 and FY2025/FY2024 statements. Finance-document hub, not member-country fiscal-transparency portal. Institution-wide Period: Through quarter ended July 2026; financial statements FY2025/FY2024.",
+        "URL": "https://www.imf.org/en/data/imf-finances/quarterly-financial-statements",
+        "Entities": [
+          "recLFYcap9SbigiSH"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "International Monetary Fund’s Financial Statements and the Quarterly Reports on IMF Finances"
+      }
+    },
+    {
       "id": "recaRG61AlGTdBg4j",
       "fields": {
+        "Review notes": "Entity: UNICEF\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://open.unicef.org/",
         "Entities": [
           "recJHYfjKsCmaAsiv"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "UNICEF Transparency Portal"
@@ -1222,6 +1791,7 @@
     {
       "id": "recAwAoIJy7KM8wOI",
       "fields": {
+        "Review notes": "Entity: IFAD\nPurpose: Additional resources\nStatus: Approved\nNote: PRISMA dashboard tracks evaluation recommendations and management follow-up.",
         "URL": "https://www.ifad.org/en/prisma-dashboard",
         "Entities": [
           "recq8le2JmCvOVZUj"
@@ -1231,11 +1801,30 @@
       }
     },
     {
+      "id": "recbeJc3ArirtL6iQ",
+      "fields": {
+        "Review notes": "Entity: IOM\nPurpose: Annual report\nStatus: Approved\nNote: IOM institution-wide Annual Report 2025.",
+        "URL": "https://publications.iom.int/es/node/9051",
+        "Entities": [
+          "recAvkx0Bp6WUtbyA"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Report 2025"
+      }
+    },
+    {
       "id": "recBiI10SXUbNpwbH",
       "fields": {
+        "Review notes": "Entity: UNICEF\nPurpose: Documents\nStatus: Approved\nNote: Actual page explicitly describes monitoring specific time-bound requests and links decision texts. This is implementation tracking, not a mandate-in-force registry.",
         "URL": "https://www.unicef.org/executiveboard/documents/decision-monitoring-tables",
         "Entities": [
           "recJHYfjKsCmaAsiv"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Decision Tracking",
         "Name": "Decision Monitoring Tables",
@@ -1245,6 +1834,7 @@
     {
       "id": "recbJ4agXgBuiuHHg",
       "fields": {
+        "Review notes": "Entity: UNSSC\nPurpose: Additional resources\nStatus: Excluded\nNote: Donor information does not provide the financial transparency required for this directory.",
         "URL": "https://www.unssc.org/about/donors",
         "Entities": [
           "recazcd4SruQmAfvV"
@@ -1256,9 +1846,13 @@
     {
       "id": "recBKez4wsUWHaBnG",
       "fields": {
+        "Review notes": "Entity: ECA\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.uneca.org/eca-events/cfm2026/documents",
         "Entities": [
           "recxndYw1TgLU9w1d"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "Session documents (58th session, 2026)"
@@ -1267,9 +1861,13 @@
     {
       "id": "recBXAd5wpYLSDCfo",
       "fields": {
+        "Review notes": "Entity: ECA\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.uneca.org/eca-events/cfm2026/previous-sessions",
         "Entities": [
           "recxndYw1TgLU9w1d"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "Previous sessions of the Commission"
@@ -1278,9 +1876,13 @@
     {
       "id": "recbZ4tOFMtxdvpxy",
       "fields": {
+        "Review notes": "Entity: IFAD\nPurpose: Results\nStatus: Approved\nNote: Institutional results reporting.",
         "URL": "https://www.ifad.org/en/operations-dashboard",
         "Entities": [
           "recq8le2JmCvOVZUj"
+        ],
+        "Purposes": [
+          "Results"
         ],
         "Type": "Related resource",
         "Name": "Operations Dashboard"
@@ -1289,6 +1891,7 @@
     {
       "id": "recCaFyFWsbIiOLA7",
       "fields": {
+        "Review notes": "Entity: UNRISD\nPurpose: Additional resources\nStatus: Excluded\nNote: Standalone constitutive text is outside the selected resource scope; treaty and legal-instrument collections are retained.",
         "URL": "https://cdn.unrisd.org/assets/about/mission-and-mandate/unrisd-statutes.pdf",
         "Entities": [
           "recR2RJnkj1FXqvRc"
@@ -1298,8 +1901,39 @@
       }
     },
     {
+      "id": "recCB8tP08FVnQXAb",
+      "fields": {
+        "Review notes": "Entity: UNCTAD\nPurpose: Annual report\nStatus: Approved\nNote: Institution-wide UNCTAD Annual Report 2025.",
+        "URL": "https://unctad.org/publication/unctad-annual-report-2025",
+        "Entities": [
+          "rec6ytSiz63IOwWaj"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "UNCTAD Annual Report 2025 | UN Trade and Development (UNCTAD)"
+      }
+    },
+    {
+      "id": "recCDk1soR2veNgQI",
+      "fields": {
+        "Review notes": "Entity: UNOPS\nPurpose: Annual report\nStatus: Approved\nNote: Full DP/OPS/2026/6 PDF is Executive Director’s Report for 2025, with institution-wide implementation and management results. Annual session label alone was not used as proof. Institution-wide Period: 2025.",
+        "URL": "https://content.unops.org/documents/libraries/executive-board/documents-for-sessions/2026/annual-session/item-16-annual-report-of-the-executive-director/en/DP-OPS-2026-6_EN.pdf",
+        "Entities": [
+          "recZhS67PVtqOQSoF"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "UNOPS Executive Director report for 2025"
+      }
+    },
+    {
       "id": "recCee3Tv31tlB4YV",
       "fields": {
+        "Review notes": "Entity: ECA\nPurpose: Additional resources\nStatus: Excluded\nNote: Standalone constitutive text is outside the selected resource scope; treaty and legal-instrument collections are retained.",
         "URL": "https://www.uneca.org/about/terms-of-reference-and-rules-of-procedure-of-the-economic-commission-for-africa",
         "Entities": [
           "recxndYw1TgLU9w1d"
@@ -1309,11 +1943,30 @@
       }
     },
     {
+      "id": "reccgj0cc4eyItHXx",
+      "fields": {
+        "Review notes": "Entity: ISA\nPurpose: Finances\nStatus: Approved\nNote: Actual ISA contributions dashboard exposes 2026 assessed contributions, outstanding sums and prior-year arrears with USD values and twice-monthly update policy. Contribution status, not expenditure ledger. Institution-wide Period: 2026; updated twice monthly.",
+        "URL": "https://isa.org.jm/contributions-dashboard/",
+        "Entities": [
+          "recGpY4POIb9tjpcd"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "Contributions Dashboard - International Seabed Authority"
+      }
+    },
+    {
       "id": "recCmnelTzsq3HaVK",
       "fields": {
+        "Review notes": "Entity: WMO\nPurpose: Documents\nStatus: Approved\nNote: WMO database of resolutions, decisions and recommendations in force. Periodic relevance reviews remove obsolete mandates and consolidate still-relevant resolutions; this is applicability coverage, beyond implementation tracking.",
         "URL": "https://tools.wmo.int/wmo-resolutions/index.php",
         "Entities": [
           "recAWfKIp6i3drxo5"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Implementation Tracker",
         "Name": "Resolutions & Decisions Database",
@@ -1321,11 +1974,60 @@
       }
     },
     {
+      "id": "recCOHpDp4Kl5MGKZ",
+      "fields": {
+        "Review notes": "Entity: WTO\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Actual WTO page organizes agreements, amendments and terminated agreements and states reproduced texts lack original legal standing. Collection qualification established. Organized WTO agreements, annexes and amendments, identifying terminated plurilateral agreements. Reproduced texts lack the legal standing of originals held by WTO; treaty obligations are distinct from institutional mandate applicability.",
+        "URL": "https://www.wto.org/english/docs_e/legal_e/legal_e.htm",
+        "Entities": [
+          "recMLIDzbl1KFfbdP"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "WTO legal texts"
+      }
+    },
+    {
+      "id": "recCuIRjKXUok31oU",
+      "fields": {
+        "Review notes": "Entity: UNCTAD\nPurpose: Treaties and conventions\nStatus: Approved\nNote: International investment agreement search covering parties, entry into force, termination, amendments and content mapping. Informative texts have no official legal status; survival clauses may continue after termination.",
+        "URL": "https://investmentpolicy.unctad.org/international-investment-agreements",
+        "Entities": [
+          "rec6ytSiz63IOwWaj"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "International Investment Agreements Navigator"
+      }
+    },
+    {
+      "id": "recddmNyBp5MpVBFC",
+      "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Documents\nStatus: Approved\nNote: General Assembly resolutions relating to UNHCR, including omnibus/Africa resolutions and historical compilations. Organized documents, without a complete in-force mandate-registry claim.",
+        "URL": "https://www.unhcr.org/about-unhcr/governance-and-oversight/united-nations-general-assembly",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Purposes": [
+          "Documents"
+        ],
+        "Type": "Related resource",
+        "Name": "General Assembly resolutions relating to UNHCR"
+      }
+    },
+    {
       "id": "recdeIHoy2BdRJ6wU",
       "fields": {
+        "Review notes": "Entity: FAO\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.fao.org/unfao/govbodies/gsbhome/conference/resolutions/en/",
         "Entities": [
           "rec34mTr76akEumoS"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "Conference resolutions, all sessions 1945-2025"
@@ -1334,6 +2036,7 @@
     {
       "id": "recDO4xjrvkPvpqsZ",
       "fields": {
+        "Review notes": "Entity: UNCTAD\nPurpose: Additional resources\nStatus: Excluded\nNote: Trade-facilitation Reform Tracker is outside the selected entity resource scope.",
         "URL": "https://unctad.org/topic/transport-and-trade-logistics/trade-facilitation/reform-tracker",
         "Entities": [
           "rec6ytSiz63IOwWaj"
@@ -1343,11 +2046,30 @@
       }
     },
     {
+      "id": "recDTRn5ySauvfRG6",
+      "fields": {
+        "Review notes": "Entity: UNESCO\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual UNESCO strategic-objectives page directly links Medium-Term Strategy 2022–2029; a usable institutional strategy hub. Institution-wide Period: 2022–2029.",
+        "URL": "https://www.unesco.org/en/strategic-objectives?hub=171411",
+        "Entities": [
+          "recPpfw0tYHgLyOeq"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "Strategic Objectives | UNESCO"
+      }
+    },
+    {
       "id": "recE40OMG7p6tKysv",
       "fields": {
+        "Review notes": "Entity: UNOPS\nPurpose: Documents\nStatus: Approved\nNote: Actual Executive Board hub organizes decisions, reports, statements and session documents from 1994 onward. No applicability coverage asserted.",
         "URL": "https://www.unops.org/about/governance/executive-board/executive-board-documents",
         "Entities": [
           "recZhS67PVtqOQSoF"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Document Repository",
         "Name": "Executive Board Documents",
@@ -1357,9 +2079,13 @@
     {
       "id": "recE7ukI8p6EuxJzT",
       "fields": {
+        "Review notes": "Entity: UN-Habitat\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://unhabitat.org/unhabitat-resolutions",
         "Entities": [
           "recX6tEWXoIrfBpYt"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Implementation Tracker",
         "Name": "Resolution Tracker",
@@ -1367,19 +2093,175 @@
       }
     },
     {
+      "id": "receHAbEKZiMRHUOS",
+      "fields": {
+        "Review notes": "Entity: ECA\nPurpose: Annual report\nStatus: Approved\nNote: Actual ECA document record identifies Executive Secretary activity report for March 2025–February 2026 and downloads. Annual activity scope, not conference proceedings. Institution-wide Period: March 2025–February 2026.",
+        "URL": "https://papersmart.uneca.org/meeting/343/document/2659",
+        "Entities": [
+          "recxndYw1TgLU9w1d"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "ECA Executive Secretary annual activity report"
+      }
+    },
+    {
+      "id": "recEhnzxMaJMFxPkF",
+      "fields": {
+        "Review notes": "Entity: ILO\nPurpose: Documents\nStatus: Approved\nNote: Destination contains a 1919–2026 Conference-resolution collection with text links. Broader Documents fits; corpus-level current/replaced status is not established. Organized collection of Conference resolutions from 1919 to the present, with links to full texts. New Conference scope complements the existing Governing Body documents; no current/replaced resolution status established.",
+        "URL": "https://www.ilo.org/resource/conference-paper/resolutions-adopted-international-labour-conference",
+        "Entities": [
+          "rectSWiGQEmZwFpam"
+        ],
+        "Purposes": [
+          "Documents"
+        ],
+        "Type": "Related resource",
+        "Name": "Resolutions adopted by the International Labour Conference"
+      }
+    },
+    {
+      "id": "receKcqvvCE4E8Heu",
+      "fields": {
+        "Review notes": "Entity: ECLAC\nPurpose: Annual report\nStatus: Approved\nNote: Report on the activities of the Commission, 2025. Institution-wide annual activity reporting.",
+        "URL": "https://www.cepal.org/en/publications/90335-report-activities-commission-2025",
+        "Entities": [
+          "recSG3XLBq8T1ODHA"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Report on the activities of the Commission, 2025 | Economic Commission for Latin America and the Caribbean"
+      }
+    },
+    {
       "id": "recENt943fFLNLCRF",
       "fields": {
+        "Review notes": "Entity: UNRWA\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.unrwa.org/what-mandate-unrwa-0",
         "Entities": [
           "recKgsxmdU1T4hpfd"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "UNRWA mandate"
       }
     },
     {
+      "id": "recEv2KLZyU34nHTE",
+      "fields": {
+        "Review notes": "Entity: UNICEF\nPurpose: Annual report\nStatus: Approved\nNote: Actual UNICEF Annual Report 2025 describes operational achievements across development and crises. No inference that all web narrative statements are independently accurate. Institution-wide Period: 2025.",
+        "URL": "https://www.unicef.org/reports/unicef-annual-report/2025",
+        "Entities": [
+          "recJHYfjKsCmaAsiv"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "UNICEF Annual Report 2025: Continuing to deliver for children, in crises and beyond"
+      }
+    },
+    {
+      "id": "recEYRb5Y03NcLh7K",
+      "fields": {
+        "Review notes": "Entity: UNEP\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual UNEP series supplies 2026–2029 strategy, distinguishes programme/budget and an updated 2026–2027 results framework. Strategy qualification established. Institution-wide Period: 2026–2029.",
+        "URL": "https://www.unep.org/en/publication-series/unep-medium-term-strategy",
+        "Entities": [
+          "rec9LNcHiHps3azcb"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNEP Medium-Term Strategy | UNEP - UN Environment Programme"
+      }
+    },
+    {
+      "id": "recF0O3TcKW3JbrMd",
+      "fields": {
+        "Review notes": "Entity: UN Secretariat\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Publisher separates depositary status from registration/publication. Multi-instrument collection established; registration does not imply continued applicability. Separates Secretary-General depositary treaty status from Article 102 registration and publication of treaties. UNTS registration is not proof of present treaty applicability; depositary status applies to the deposited instruments.",
+        "URL": "https://treaties.un.org/",
+        "Entities": [
+          "recMjW9dvTuOHzxPH"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "United Nations Treaty Collection"
+      }
+    },
+    {
+      "id": "recf1LnAxsXbcHZeY",
+      "fields": {
+        "Review notes": "Entity: UN Women\nPurpose: Strategic plan\nStatus: Approved\nNote: Institution-wide Strategic Plan 2026–2029 (UNW/2025/7), issued 3 July 2025 and reissued for technical reasons 26 August 2025. Full official English plan covering normative support, UN system coordination and operational activities. Previous URL: https://chile.unwomen.org/en/about-us/strategic-plan",
+        "URL": "https://documents.un.org/api/symbol/access?l=en&s=UNW%2F2025%2F7&t=pdf",
+        "Entities": [
+          "rec0erUWOFiUWydZt"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UN Women Strategic Plan 2026–2029"
+      }
+    },
+    {
+      "id": "recF9VFy7v2gCm2OI",
+      "fields": {
+        "Review notes": "Entity: UN-Habitat\nPurpose: Strategic plan\nStatus: Approved\nNote: UN-Habitat institutional strategic plan for 2026–2029.",
+        "URL": "https://unhabitat.org/reports/strategy-2029",
+        "Entities": [
+          "recX6tEWXoIrfBpYt"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "Strategic plan 2026-2029 | UN-Habitat"
+      }
+    },
+    {
+      "id": "recfk0aJ8LZ7ELovi",
+      "fields": {
+        "Review notes": "Entity: UNOPS\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual UNOPS strategy hub links full Strategic Plan 2026–2029 and separately explains results framework. Strategy purpose established. Institution-wide Period: 2026–2029.\n\nEntity: UNOPS\nPurpose: Results framework\nStatus: Approved\nNote: UNOPS strategy page explains the 2026–2029 results framework for implementation and management outcomes. This destination presents the framework alongside the strategic plan; it is not a separate framework download.",
+        "URL": "https://www.unops.org/about/governance/strategic-plan",
+        "Entities": [
+          "recZhS67PVtqOQSoF"
+        ],
+        "Purposes": [
+          "Strategic plan",
+          "Results framework"
+        ],
+        "Type": "Related resource",
+        "Name": "Strategic Plan 2026-2029 | UNOPS"
+      }
+    },
+    {
+      "id": "recfKkY36hdPH527F",
+      "fields": {
+        "Review notes": "Entity: ITU\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Official ITU entry point for Member State signatures, ratifications and positions in relation to the Acts of the Union.",
+        "URL": "https://www.itu.int/en/membership/Pages/member-states-position.aspx",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "Position of Member States in relation to the Acts of the Union"
+      }
+    },
+    {
       "id": "recfLFzAZffW3Vqw3",
       "fields": {
+        "Review notes": "Entity: ESCWA\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://data.unescwa.org/",
         "Entities": [
           "recRbBKnLKQ1SCqiu"
@@ -1391,9 +2273,13 @@
     {
       "id": "recfrjl60xc3qIsQd",
       "fields": {
+        "Review notes": "Entity: ECE\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://unece.org/excom/RSRS",
         "Entities": [
           "recvxJhz4HZD8A7DW"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "RSRS repository (right-sizing the subsidiary architecture)"
@@ -1402,9 +2288,13 @@
     {
       "id": "recFwG4hJRLODG5zC",
       "fields": {
+        "Review notes": "Entity: UN Tourism\nPurpose: Documents\nStatus: Approved\nNote: General Assembly document series, 1975–2025, with DOIs and a parallel Executive Council series. Organized chronological documents; no claim that this is an in-force mandate registry.",
         "URL": "https://www.e-unwto.org/loi/unwtogad",
         "Entities": [
           "recnvjNBmhubzvWIl"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "E-Library GA Documents",
@@ -1412,12 +2302,62 @@
       }
     },
     {
+      "id": "recfzeFtcbJ89QigM",
+      "fields": {
+        "Review notes": "Entity: ICC\nPurpose: Strategic plan\nStatus: Approved\nNote: ICC strategies and reports library, including institution-wide planning material for 2026–2029.\n\nEntity: ICC\nPurpose: Annual report\nStatus: Approved\nNote: ICC reports library, including reports on the Court’s activities; reviewed annual-report period: 2026.",
+        "URL": "https://www.icc-cpi.int/resource-library/reports",
+        "Entities": [
+          "rec0bNSqNgqo95dai"
+        ],
+        "Purposes": [
+          "Strategic plan",
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "ICC strategies and reports on activities"
+      }
+    },
+    {
+      "id": "recFZhJpxnQG8amGp",
+      "fields": {
+        "Review notes": "Entity: UNRWA\nPurpose: Strategic plan\nStatus: Approved\nNote: UNRWA institution-wide Strategic Plan 2026–mid-2029.",
+        "URL": "https://www.unrwa.org/resources/about-unrwa/unrwa-strategic-plan-2026-29",
+        "Entities": [
+          "recKgsxmdU1T4hpfd"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNRWA Strategic Plan 2026-29 | UNRWA"
+      }
+    },
+    {
+      "id": "recG2mYoicNIxgV3G",
+      "fields": {
+        "Review notes": "Entity: UNFPA\nPurpose: Results\nStatus: Approved\nNote: Actual UNFPA results page reports 2025 global and country programme achievements and links Orange Book of Results. Institutional results purpose established. Institution-wide Period: 2025.",
+        "URL": "https://www.unfpa.org/data/results",
+        "Entities": [
+          "recEUmuDCpJgwW6nX"
+        ],
+        "Purposes": [
+          "Results"
+        ],
+        "Type": "Related resource",
+        "Name": "UNFPA Global Results | United Nations Population Fund"
+      }
+    },
+    {
       "id": "recgg0kQ1Q7xeblev",
       "fields": {
+        "Review notes": "Entity: UNDP\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.\n\nEntity: UNV\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://open.undp.org/",
         "Entities": [
           "reciqPKthtKwAt9ko",
           "rect4lFOJ3JsQDYxJ"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "UNDP Transparency Portal"
@@ -1426,9 +2366,13 @@
     {
       "id": "recgoU2FZQ6wN8n3n",
       "fields": {
+        "Review notes": "Entity: ECE\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=ECE",
         "Entities": [
           "recvxJhz4HZD8A7DW"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -1436,8 +2380,24 @@
       }
     },
     {
+      "id": "recGPO95zxdQqrU8z",
+      "fields": {
+        "Review notes": "Entity: UNEP\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Multi-agreement portal exposes treaty texts, decision texts and national submissions. UNEP association is facilitation, not sole ownership or depositary authority. Treaty texts, COP decisions and national submissions searchable across participating environmental agreements. UNEP-facilitated cross-secretariat information collection, not the depositary or a UNEP institutional mandate-status registry.",
+        "URL": "https://www.informea.org/en",
+        "Entities": [
+          "rec9LNcHiHps3azcb"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "InforMEA — Multilateral Environmental Agreements"
+      }
+    },
+    {
       "id": "recgudBbTw0o6R19u",
       "fields": {
+        "Review notes": "Entity: ESCWA\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://archive.unescwa.org/about-escwa/governing-and-advisory-bodies",
         "Entities": [
           "recRbBKnLKQ1SCqiu"
@@ -1449,9 +2409,13 @@
     {
       "id": "recgZqokY9bTxP4QI",
       "fields": {
+        "Review notes": "Entity: IAEA\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.iaea.org/gc-archives/type/resolutions",
         "Entities": [
           "recncAmoLow3joz7t"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions Database",
         "Name": "GC Resolutions Archive",
@@ -1461,17 +2425,36 @@
     {
       "id": "recGzVJlATJTjpHye",
       "fields": {
-        "URL": "https://council.itu.int/",
+        "Review notes": "Entity: ITU\nPurpose: Governing body page\nStatus: Approved\nNote: Canonical governing-body page, displayed on the linked governing-body entry.",
+        "Governing Bodies": [
+          "recqBRqF9AnUUVNWq"
+        ],
         "Entities": [
           "recXdCZaQNk8fN6pC"
         ],
-        "Type": "Related resource",
+        "Type": "Governing body page",
         "Name": "ITU Council"
+      }
+    },
+    {
+      "id": "rech00olqmr211BnD",
+      "fields": {
+        "Review notes": "Entity: ILO\nPurpose: Treaties and conventions\nStatus: Approved\nNote: ILO conventions, protocols and recommendations, with ratifications, instrument status and supervisory information. Includes national law and supervisory material. Standards status is distinct from Governing Body resolution status.",
+        "URL": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=1000:1::::::",
+        "Entities": [
+          "rectSWiGQEmZwFpam"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "NORMLEX — International Labour Standards"
       }
     },
     {
       "id": "rech0jzGEmSNEzIzT",
       "fields": {
+        "Review notes": "Entity: UNRWA\nPurpose: Additional resources\nStatus: Excluded\nNote: Funding trends listing is redundant for this directory; the UNRWA Transparency Portal remains available under Finances.",
         "URL": "https://www.unrwa.org/how-you-can-help/government-partners/funding-trends",
         "Entities": [
           "recKgsxmdU1T4hpfd"
@@ -1483,9 +2466,13 @@
     {
       "id": "rech8ttKIggZiSviO",
       "fields": {
+        "Review notes": "Entity: WTO\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://docs.wto.org/dol2fe/Pages/FE_Search/FE_S_S001.aspx",
         "Entities": [
           "recMLIDzbl1KFfbdP"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Documents Database",
         "Name": "Documents Online",
@@ -1493,8 +2480,40 @@
       }
     },
     {
+      "id": "recHAd8SAKudDl7Zt",
+      "fields": {
+        "Review notes": "Entity: ECE\nPurpose: Finances\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
+        "URL": "https://unece.org/programme-planning-and-reporting",
+        "Entities": [
+          "recvxJhz4HZD8A7DW"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "Programme Planning and Reporting | UNECE"
+      }
+    },
+    {
+      "id": "recHBMA4PYsklCLGI",
+      "fields": {
+        "Review notes": "Entity: WMO\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual WMO hub links 2024–2027 strategic plan, operating plans and approved results-based budget/maximum expenditure. Both Strategy and Budget purposes qualify; not an achieved-results portal. Institution-wide Period: 2024–2027.\n\nEntity: WMO\nPurpose: Finances\nStatus: Approved\nNote: Actual WMO hub links 2024–2027 strategic plan, operating plans and approved results-based budget/maximum expenditure. Both Strategy and Budget purposes qualify; not an achieved-results portal. Institution-wide Period: 2024–2027.",
+        "URL": "https://wmo.int/site/knowledge-hub/planning-and-budgeting",
+        "Entities": [
+          "recAWfKIp6i3drxo5"
+        ],
+        "Purposes": [
+          "Strategic plan",
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "WMO Planning and Budgeting"
+      }
+    },
+    {
       "id": "rechbRxuksIJA9Mhk",
       "fields": {
+        "Review notes": "Entity: UNCTAD\nPurpose: Additional resources\nStatus: Excluded\nNote: Evaluation resources are outside the current resource categories and are excluded pending a separate decision on evaluation coverage.",
         "URL": "https://unctad.org/about/evaluation",
         "Entities": [
           "rec6ytSiz63IOwWaj"
@@ -1506,20 +2525,58 @@
     {
       "id": "recHJ4LkXG6YUT1LT",
       "fields": {
+        "Review notes": "Entity: UN Secretariat\nPurpose: Results\nStatus: Approved\nNote: Institutional results reporting.",
         "URL": "https://results.un.org/",
         "Entities": [
           "recMjW9dvTuOHzxPH"
+        ],
+        "Purposes": [
+          "Results"
         ],
         "Type": "Related resource",
         "Name": "Programme Budget Results Dashboard"
       }
     },
     {
+      "id": "recHmxJ8K0bJhlWRy",
+      "fields": {
+        "Review notes": "Entity: ISA\nPurpose: Annual report\nStatus: Approved\nNote: Actual ISA annual-report landing page offers full 2024 report and institutional narrative. Historical edition, not a claim to latest 2025 or 2026 report. Institution-wide Period: July 2023–June 2024; edition 2024.",
+        "URL": "https://isa.org.jm/secretary-general-annual-report-2024/",
+        "Entities": [
+          "recGpY4POIb9tjpcd"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Secretary-General Annual Report 2024 - International Seabed Authority"
+      }
+    },
+    {
+      "id": "rechpvTl80sIrsP5z",
+      "fields": {
+        "Review notes": "Entity: WHO\nPurpose: Results framework\nStatus: Approved\nNote: WHO results framework page dated 22 May 2024, defining measurement of progress and organizational contribution. Discusses GPW13 and then-forthcoming GPW14; current GPW14 operational alignment is not confirmed.",
+        "URL": "https://www.who.int/publications/m/item/who-results-framework-delivering-a-measurable-impact-in-countries",
+        "Entities": [
+          "recmlYC8rd0jdC1O0"
+        ],
+        "Purposes": [
+          "Results framework"
+        ],
+        "Type": "Related resource",
+        "Name": "WHO Results Framework"
+      }
+    },
+    {
       "id": "reci1uhXHanA2QBf9",
       "fields": {
+        "Review notes": "Entity: ITU\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.itu.int/pub/T-RES",
         "Entities": [
           "recXdCZaQNk8fN6pC"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions in Force",
         "Name": "WTSA Resolutions, Opinions and Actions",
@@ -1527,19 +2584,36 @@
       }
     },
     {
+      "id": "recI7yqWFy9zLw4Y6",
+      "fields": {
+        "Review notes": "Entity: UN Women\nPurpose: Results\nStatus: Approved\nNote: Indicator dashboard has annual strategic-plan milestones and reported results including 2025. This is institutional performance, distinct from subject statistics; latest 2026–2029 indicator population is not implied. Institution-wide Period: 2022–2025 / 2026–2029.",
+        "URL": "https://open.unwomen.org/en/indicator-dashboard",
+        "Entities": [
+          "rec0erUWOFiUWydZt"
+        ],
+        "Purposes": [
+          "Results"
+        ],
+        "Type": "Related resource",
+        "Name": "Indicator Dashboard | UN Women Transparency Portal"
+      }
+    },
+    {
       "id": "recIAHMPpnpkcNix6",
       "fields": {
+        "Review notes": "Entity: ICAO\nPurpose: Additional contacts\nStatus: Approved\nNote: Shared secretariat supporting the ICAO Assembly and Council.",
         "URL": "https://www.icao.int/assembly-and-council-secretariat",
         "Entities": [
           "recoWyTcy03jBMarj"
         ],
-        "Type": "Related resource",
+        "Type": "Contact / service",
         "Name": "Assembly and Council Secretariat"
       }
     },
     {
       "id": "recIeQ35R66UpMIbi",
       "fields": {
+        "Review notes": "Entity: ECE\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://unece.org/open-unece-1",
         "Entities": [
           "recvxJhz4HZD8A7DW"
@@ -1551,9 +2625,13 @@
     {
       "id": "recifsCSQW8ZmIwrA",
       "fields": {
+        "Review notes": "Entity: UNEP\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://unea.unep.org/monitoring/",
         "Entities": [
           "rec9LNcHiHps3azcb"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Implementation Tracker",
         "Name": "UNEA Monitoring and Reporting Portal",
@@ -1563,6 +2641,7 @@
     {
       "id": "recIgy3hYz3uauWfU",
       "fields": {
+        "Review notes": "Entity: ECLAC\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://www.cepal.org/en/about/accountability-and-evaluation",
         "Entities": [
           "recSG3XLBq8T1ODHA"
@@ -1572,11 +2651,30 @@
       }
     },
     {
+      "id": "recImjE90mV5hnIuF",
+      "fields": {
+        "Review notes": "Entity: UNV\nPurpose: Documents\nStatus: Approved\nNote: Unfiltered UNV Publications page offers explicit General Assembly, ECOSOC and UNDP Board/Governing Council document filters. General publications are not mandate-status coverage. Overlaps the narrower Executive Board tag stream, which remains separately available.",
+        "URL": "https://www.unv.org/publications",
+        "Entities": [
+          "rect4lFOJ3JsQDYxJ"
+        ],
+        "Purposes": [
+          "Documents"
+        ],
+        "Type": "Related resource",
+        "Name": "UNV publications and official-document filters"
+      }
+    },
+    {
       "id": "recIng45BCRpf3cFx",
       "fields": {
+        "Review notes": "Entity: UN-Habitat\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=UN-Habitat",
         "Entities": [
           "recX6tEWXoIrfBpYt"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -1584,11 +2682,45 @@
       }
     },
     {
+      "id": "recj8Q6nSiVCAYf2V",
+      "fields": {
+        "Review notes": "Entity: ECE\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Collection of United Nations transport legal instruments, with texts and links to status and contracting parties. Transport scope only; depositary status is distinct from UNECE institutional resolutions.",
+        "URL": "https://unece.org/transport/list-united-nations-transport-legal-instruments",
+        "Entities": [
+          "recvxJhz4HZD8A7DW"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "United Nations Transport Legal Instruments"
+      }
+    },
+    {
+      "id": "recJAqBbZdvMpk2vL",
+      "fields": {
+        "Review notes": "Entity: ITU\nPurpose: Strategic plan\nStatus: Approved\nNote: Official ITU page identifies Strategic Plan 2024–2027 and institutional goals. Plan horizon includes review date; no claim about subsequent conference revisions. Institution-wide Period: 2024–2027.",
+        "URL": "https://www.itu.int/en/council/planning/Pages/default.aspx",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "ITU Strategic Plan 2024-2027"
+      }
+    },
+    {
       "id": "recJawH8FRycHiIya",
       "fields": {
+        "Review notes": "Entity: ECLAC\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://repositorio.cepal.org/",
         "Entities": [
           "recSG3XLBq8T1ODHA"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Document Repository",
         "Name": "ECLAC Digital Repository",
@@ -1596,19 +2728,70 @@
       }
     },
     {
+      "id": "recJdvjEf4vM9ucvo",
+      "fields": {
+        "Review notes": "Entity: OPCW\nPurpose: Annual report\nStatus: Approved\nNote: Actual OPCW annual-report collection is established, visibly through report-year 2023. Historical series accepted with that limitation; do not label as latest 2025 reporting. Institution-wide Collection currently visible through report-year 2023. A 2025 annual-report PDF was indexed separately, but not reviewed in full. Period: Visible collection through report-year 2023.",
+        "URL": "https://www.opcw.org/resources/documents/annual-reports",
+        "Entities": [
+          "recxthOEnic68zag0"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "OPCW Annual Reports"
+      }
+    },
+    {
       "id": "recjEdyNcJWkhElBr",
       "fields": {
+        "Review notes": "Entity: UNAIDS\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://open.unaids.org/",
         "Entities": [
           "rec7h7mAuF6fpgZUm"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "UNAIDS Financial Dashboard"
       }
     },
     {
+      "id": "recJepMB9nkujLpmR",
+      "fields": {
+        "Review notes": "Entity: UPU\nPurpose: Finances\nStatus: Approved\nNote: Actual UPU finance hub publishes programme budgets including 2026 and 2025 and explains financial structure. Organized budget hub qualifies. Institution-wide Period: 2026.",
+        "URL": "https://www.upu.int/en/universal-postal-union/about-upu/finance",
+        "Entities": [
+          "recm3IxFOyV8KwuGT"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "Finance"
+      }
+    },
+    {
+      "id": "recJhLpe9AI3YOPFF",
+      "fields": {
+        "Review notes": "Entity: UNAIDS\nPurpose: Results\nStatus: Approved\nNote: Actual UNAIDS portal reports Joint Programme contribution against UBRAF outcomes and links 2025 PMR. Institutional results rather than epidemiological statistics alone. Institution-wide Period: 2025.\n\nEntity: UNAIDS\nPurpose: Results framework\nStatus: Approved\nNote: Results and Transparency Portal includes the 2022–2026 Unified Budget, Results and Accountability Framework alongside achieved-results reporting. No successor beyond 2026 is implied.",
+        "URL": "https://open.unaids.org/unaids-results",
+        "Entities": [
+          "rec7h7mAuF6fpgZUm"
+        ],
+        "Purposes": [
+          "Results",
+          "Results framework"
+        ],
+        "Type": "Related resource",
+        "Name": "UNAIDS Results and Transparency Portal"
+      }
+    },
+    {
       "id": "recJNsdALbxFFq2Bb",
       "fields": {
+        "Review notes": "Entity: UNU\nPurpose: Additional resources\nStatus: Excluded\nNote: Standalone constitutive text is outside the selected resource scope; treaty and legal-instrument collections are retained.",
         "URL": "https://unu.edu/about/unu-charter",
         "Entities": [
           "recG4RoIoiSORL27U"
@@ -1618,8 +2801,24 @@
       }
     },
     {
+      "id": "recjoHc85oAnr0oXB",
+      "fields": {
+        "Review notes": "Entity: UNFPA\nPurpose: Annual report\nStatus: Approved\nNote: Actual UNFPA Annual Report 2025 covers year in review, worldwide delivery, resources and expenses and provides PDF downloads. Institution-wide Period: 2025.",
+        "URL": "https://www.unfpa.org/annual-report",
+        "Entities": [
+          "recEUmuDCpJgwW6nX"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Report 2025 | United Nations Population Fund"
+      }
+    },
+    {
       "id": "recjvWPF9NrwhIrQB",
       "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Additional resources\nStatus: Approved\nNote: UNHCR institutional planning, funding and results overview, retained as a contextual landing page alongside the specific resource links.",
         "URL": "https://www.unhcr.org/about-unhcr/planning-funding-and-results",
         "Entities": [
           "recONyAkgZp8PtL2n"
@@ -1629,11 +2828,30 @@
       }
     },
     {
+      "id": "recjysVbrYVR6JRBB",
+      "fields": {
+        "Review notes": "Entity: UPU\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual UPU strategy hub provides 2026–2029 strategy and framework downloads. Current institutional cycle established. Institution-wide Period: 2026–2029.",
+        "URL": "https://www.upu.int/en/universal-postal-union/about-upu/strategy",
+        "Entities": [
+          "recm3IxFOyV8KwuGT"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UPU Strategy 2026–2029"
+      }
+    },
+    {
       "id": "recjYuLzMbpiIAUGO",
       "fields": {
+        "Review notes": "Entity: UNEP\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=UNEP",
         "Entities": [
           "rec9LNcHiHps3azcb"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -1641,11 +2859,30 @@
       }
     },
     {
+      "id": "recK4edMsBFqBupJd",
+      "fields": {
+        "Review notes": "Entity: ITLOS\nPurpose: Annual report\nStatus: Approved\nNote: ITLOS annual series explicitly covers 1 January–31 December and lists Annual Report 2025, SPLOS 36/2. Institutional annual scope established. Institution-wide Period: 2025.",
+        "URL": "https://www.itlos.org/en/main/the-tribunal/annual-reports/",
+        "Entities": [
+          "rec0JYTIt0d2UirTG"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Reports | International Tribunal for the Law of the Sea"
+      }
+    },
+    {
       "id": "recK4K8aHlk6Haa3y",
       "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.unhcr.org/about-unhcr/governance-and-oversight/executive-committee/excom-plenary-sessions",
         "Entities": [
           "recONyAkgZp8PtL2n"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Documents Collection",
         "Name": "ExCom Documentation Collection",
@@ -1655,9 +2892,13 @@
     {
       "id": "reckaopkUWomexAau",
       "fields": {
+        "Review notes": "Entity: UNESCO\nPurpose: Documents\nStatus: Approved\nNote: Actual Board decisions/documents are organized by sessions through 2026. Session chronology does not establish current/replaced applicability.",
         "URL": "https://www.unesco.org/en/legal-affairs/decisions-exb",
         "Entities": [
           "recPpfw0tYHgLyOeq"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "Executive Board Decisions",
@@ -1665,11 +2906,30 @@
       }
     },
     {
+      "id": "recKFyenvIjoRxyzh",
+      "fields": {
+        "Review notes": "Entity: ITC\nPurpose: Results framework\nStatus: Approved\nNote: ITC results-based management and framework destination.",
+        "URL": "https://www.intracen.org/about-us/governance-and-accountability/results-based-management",
+        "Entities": [
+          "reclfZOhn467DV17Q"
+        ],
+        "Purposes": [
+          "Results framework"
+        ],
+        "Type": "Related resource",
+        "Name": "ITC Results-Based Management"
+      }
+    },
+    {
       "id": "reckISQitbWaST23e",
       "fields": {
+        "Review notes": "Entity: ECA\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://repository.uneca.org/",
         "Entities": [
           "recxndYw1TgLU9w1d"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Document Repository",
         "Name": "ECA Institutional Repository",
@@ -1677,8 +2937,24 @@
       }
     },
     {
+      "id": "reckJQ3r5zDhFarS3",
+      "fields": {
+        "Review notes": "Entity: UNITAR\nPurpose: Documents\nStatus: Approved\nNote: Actual page organizes ECOSOC resolutions and Secretary-General reports across years, with further reports. Documents purpose established; no in-force mandate claim. Organized ECOSOC resolutions, Secretary-General reports and Executive Director reports. Explicit documents fallback; no current/replaced mandate coverage established.",
+        "URL": "https://unitar.org/about/unitar/resolutions-and-other-reports",
+        "Entities": [
+          "reckpBKtUMGE1GoCX"
+        ],
+        "Purposes": [
+          "Documents"
+        ],
+        "Type": "Related resource",
+        "Name": "UNITAR Resolutions and Reports"
+      }
+    },
+    {
       "id": "reckrdd1gkghXGWqS",
       "fields": {
+        "Review notes": "Entity: ITC\nPurpose: Additional resources\nStatus: Excluded\nNote: Programme budget resource excluded from the selected resource scope.",
         "URL": "https://www.intracen.org/about-us/governance/corporate-documents/proposed-programme-budget",
         "Entities": [
           "reclfZOhn467DV17Q"
@@ -1690,9 +2966,13 @@
     {
       "id": "recKworuikpLTOEVx",
       "fields": {
+        "Review notes": "Entity: ISA\nPurpose: Documents\nStatus: Approved\nNote: Actual 31st-session 2026 page contains extensive official session documents. Scope is one session, not general current/replaced mandate status.",
         "URL": "https://isa.org.jm/sessions/31st-session-2026/",
         "Entities": [
           "recGpY4POIb9tjpcd"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "Session Documents",
@@ -1702,9 +2982,13 @@
     {
       "id": "recL0p3W7SlIkX0Fq",
       "fields": {
+        "Review notes": "Entity: UNOPS\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://data.unops.org/",
         "Entities": [
           "recZhS67PVtqOQSoF"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "UNOPS Data Portal"
@@ -1713,9 +2997,13 @@
     {
       "id": "recLd3I50vVu4eFbl",
       "fields": {
+        "Review notes": "Entity: UNAIDS\nPurpose: Documents\nStatus: Approved\nNote: Actual PCB archive organizes meeting documentation across years. Archive function only; not a mandate-status service.",
         "URL": "https://www.unaids.org/en/aboutunaids/unaidsprogrammecoordinatingboard/pcbmeetingarchive",
         "Entities": [
           "rec7h7mAuF6fpgZUm"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Meeting archive",
         "Name": "PCB Meeting Archive",
@@ -1723,22 +3011,90 @@
       }
     },
     {
+      "id": "reclITzMopRqMGp5r",
+      "fields": {
+        "Review notes": "Entity: UN Secretariat\nPurpose: Annual report\nStatus: Approved\nNote: Official annual-report hub for the Secretary-General’s Report on the Work of the Organization; current 2026 edition. Coverage includes the broader work of the Organization.",
+        "URL": "https://www.un.org/en/annualreport",
+        "Entities": [
+          "recMjW9dvTuOHzxPH"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Report of the Secretary-General on the work of the Organization"
+      }
+    },
+    {
+      "id": "reclN9N10OB9bhZuB",
+      "fields": {
+        "Review notes": "Entity: UNU\nPurpose: Strategic plan\nStatus: Approved\nNote: UNU institution-wide Strategy 2025–2029.",
+        "URL": "https://unu.edu/about/unu-strategy",
+        "Entities": [
+          "recG4RoIoiSORL27U"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNU Strategy | United Nations University"
+      }
+    },
+    {
+      "id": "reclPBh2w8qxT02Vp",
+      "fields": {
+        "Review notes": "Entity: UNICEF\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual UNICEF strategy publication identifies 2026–2029 institutional priorities and supplies full plan in six languages. Institution-wide Period: 2026–2029.",
+        "URL": "https://www.unicef.org/reports/strategic-plan-2026-2029",
+        "Entities": [
+          "recJHYfjKsCmaAsiv"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNICEF Strategic Plan 2026-2029 | UNICEF"
+      }
+    },
+    {
       "id": "reclsfsXdaWMAan8u",
       "fields": {
+        "Review notes": "Entity: WHO\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://open.who.int/",
         "Entities": [
           "recmlYC8rd0jdC1O0"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "WHO Programme Budget Web Portal"
       }
     },
     {
+      "id": "reclUv1mWQRu2xu2R",
+      "fields": {
+        "Review notes": "Entity: IMO\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Destination lists ratifications by State, conventions/amendments and 2026 status books. Treaty status, not resolution applicability. Organized conventions/amendments list, ratifications by State and 2026 status books. Treaty and amendment status, not a current/replaced registry of IMO resolutions.",
+        "URL": "https://www.imo.org/en/about/conventions/pages/statusofconventions.aspx",
+        "Entities": [
+          "rechM09wNlTVl2QJo"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "IMO Status of Conventions"
+      }
+    },
+    {
       "id": "recLwfnh7A3Q1gxA0",
       "fields": {
+        "Review notes": "Entity: FAO\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://resolutionsportal.fao.org/",
         "Entities": [
           "rec34mTr76akEumoS"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions Database",
         "Name": "Conference Resolutions Portal",
@@ -1748,9 +3104,13 @@
     {
       "id": "recM08yBlkd7DBQWt",
       "fields": {
+        "Review notes": "Entity: UNRWA\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=UNRWA",
         "Entities": [
           "recKgsxmdU1T4hpfd"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -1760,9 +3120,13 @@
     {
       "id": "recm2Fqe8K7YclEae",
       "fields": {
+        "Review notes": "Entity: WFP\nPurpose: Annual report\nStatus: Approved\nNote: Institutional annual reporting.",
         "URL": "https://www.wfp.org/publications/annual-performance-report",
         "Entities": [
           "recCSIo9wPQRNDSGh"
+        ],
+        "Purposes": [
+          "Annual report"
         ],
         "Type": "Related resource",
         "Name": "Annual Performance Report dashboards"
@@ -1771,6 +3135,7 @@
     {
       "id": "recm6ipYEK0dadERF",
       "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://www.unhcr.org/about-unhcr/governance-and-oversight",
         "Entities": [
           "recONyAkgZp8PtL2n"
@@ -1782,20 +3147,43 @@
     {
       "id": "recMAXE1Zwb0xN63a",
       "fields": {
+        "Review notes": "Entity: UNEP\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.unep.org/environmentassembly/documents-and-resolutions",
         "Entities": [
           "rec9LNcHiHps3azcb"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "UNEA documents and resolutions repository"
       }
     },
     {
+      "id": "recMDQwKkzEcJtNEr",
+      "fields": {
+        "Review notes": "Entity: UNV\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual UNV framework page identifies and links 2026–2029 official institutional strategic document. Institution-wide Period: 2026–2029.",
+        "URL": "https://www.unv.org/unv-strategic-framework-2026-2029",
+        "Entities": [
+          "rect4lFOJ3JsQDYxJ"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNV Strategic Framework"
+      }
+    },
+    {
       "id": "recmhNO7Fdk54bMVC",
       "fields": {
+        "Review notes": "Entity: UNFPA\nPurpose: Documents\nStatus: Approved\nNote: Actual page lists decision-tracking tables for 2026 and prior years. Documents/implementation tracking purpose only.",
         "URL": "https://www.unfpa.org/executive-board/decisions-board-listing",
         "Entities": [
           "recEUmuDCpJgwW6nX"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Decision Tracking",
         "Name": "Decision Tracking Tables",
@@ -1805,61 +3193,186 @@
     {
       "id": "recMHwOYwuvXD58xL",
       "fields": {
-        "URL": "https://www.unops.org/about/governance/executive-board",
+        "Review notes": "Entity: UNOPS\nPurpose: Governing body page\nStatus: Approved\nNote: UNOPS-specific official page for the joint Executive Board of UNDP, UNFPA and UNOPS; the same governing-body identity and existing contacts are retained.",
+        "Governing Bodies": [
+          "rec5cpEdOinqxzOR8"
+        ],
         "Entities": [
           "recZhS67PVtqOQSoF"
         ],
-        "Type": "Related resource",
+        "Type": "Governing body page",
         "Name": "Executive Board (governance)"
+      }
+    },
+    {
+      "id": "recMlUbisArHGoP5q",
+      "fields": {
+        "Review notes": "Entity: UNCDF\nPurpose: Annual report\nStatus: Approved\nNote: Actual UNCDF Annual Report 2024 covers annual results and institutional effectiveness, published July 2025. Historical edition qualifies; latest available not established. Institution-wide 2024 report verified; page mentions a 2025 edition but no accessible 2025 report link established. Not claimed latest. Period: 2024.",
+        "URL": "https://www.uncdf.org/article/9112/2024-annual-report",
+        "Entities": [
+          "rechT5Kq5PvgEg3ki"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "2024 Annual Report - UN Capital Development Fund (UNCDF)"
       }
     },
     {
       "id": "recmpALrYskMgyFU0",
       "fields": {
+        "Review notes": "Entity: UNFPA\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://www.unfpa.org/data/transparency-portal",
         "Entities": [
           "recEUmuDCpJgwW6nX"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "UNFPA Transparency Portal"
       }
     },
     {
+      "id": "recmqG9H4n1uUsFih",
+      "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Strategic plan\nStatus: Approved\nNote: UNHCR institution-wide Strategic Directions 2022–2026. A replacement for 2027–2031 is not established by this link.",
+        "URL": "https://www.unhcr.org/publications/unhcr-strategic-directions",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNHCR Strategic Directions"
+      }
+    },
+    {
       "id": "recmTQe0WHehuGRur",
       "fields": {
+        "Review notes": "Entity: UN Women\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.unwomen.org/en/executive-board/documents",
         "Entities": [
           "rec0erUWOFiUWydZt"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "Executive Board documents"
       }
     },
     {
+      "id": "recmTrG3N3ZQ7QthJ",
+      "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Finances\nStatus: Approved\nNote: UNHCR institutional budget and expenditure series from 2015.",
+        "URL": "https://www.unhcr.org/about-unhcr/planning-funding-and-results/budget-and-expenditure",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "Budget and expenditure | UNHCR"
+      }
+    },
+    {
       "id": "recMXbeoQGT1mXbmi",
       "fields": {
+        "Review notes": "Entity: UNITAR\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://unitar.org/about/unitar/governance/board-trustees/board-reports",
         "Entities": [
           "reckpBKtUMGE1GoCX"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "Board of Trustees session reports"
       }
     },
     {
+      "id": "recN2yexZoOzYmK31",
+      "fields": {
+        "Review notes": "Entity: WTO\nPurpose: Annual report\nStatus: Approved\nNote: Actual WTO Annual Report 2026 microsite supplies institutional activities and full report. Edition year 2026 is distinct from activity year 2025. Institution-wide Period: 2026.",
+        "URL": "https://www.wto.org/english/res_e/publications_e/anrepiframe/index.html",
+        "Entities": [
+          "recMLIDzbl1KFfbdP"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "WTO Annual Report 2026"
+      }
+    },
+    {
+      "id": "recNeoU6bb6tuetvE",
+      "fields": {
+        "Review notes": "Entity: ESCAP\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Collection of agreements related to international road transport. Retained following review; an earlier inspection found no items listed in the collection.",
+        "URL": "https://www.unescap.org/tadb",
+        "Entities": [
+          "rec4cT8fdTPBWIdLF"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "Agreements Related to International Road Transport"
+      }
+    },
+    {
+      "id": "recNfL6qlsCpGuQZm",
+      "fields": {
+        "Review notes": "Entity: WIPO\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Actual page organizes administered treaties, contracting parties, membership tables and notifications. Not a WIPO meeting-decision registry. Organized treaty texts, contracting parties, notifications, membership tables and actions for instruments not yet in force. WIPO-administered instruments; not institutional meeting-decision applicability.",
+        "URL": "https://www.wipo.int/en/web/treaties",
+        "Entities": [
+          "rec3qLxtWnB24gTMn"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "WIPO-Administered Treaties"
+      }
+    },
+    {
       "id": "recNKP2Mp7QfAi1av",
       "fields": {
+        "Review notes": "Entity: ESCAP\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.unescap.org/official-documents",
         "Entities": [
           "rec4cT8fdTPBWIdLF"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "Official Documents"
       }
     },
     {
+      "id": "recNoymF1EwtonPF8",
+      "fields": {
+        "Review notes": "Entity: IAEA\nPurpose: Annual report\nStatus: Approved\nNote: IAEA institutional Annual Report 2024. Retain its 2024 reporting period without claiming this is the latest edition.",
+        "URL": "https://www.iaea.org/sites/default/files/gc/gc69-3.pdf",
+        "Entities": [
+          "recncAmoLow3joz7t"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "IAEA Annual Report 2024"
+      }
+    },
+    {
       "id": "recnTNrKDpTIvMrH3",
       "fields": {
+        "Review notes": "Entity: UNICRI\nPurpose: Additional resources\nStatus: Excluded\nNote: General publications catalogue is outside the selected resource scope.",
         "URL": "https://unicri.org/publications",
         "Entities": [
           "recd7sPvBpm8rMezZ"
@@ -1871,20 +3384,29 @@
     {
       "id": "recO4ZXmwnEdkOONm",
       "fields": {
-        "URL": "https://unidir.org/report-of-the-director",
+        "Review notes": "Entity: UNIDIR\nPurpose: Documents\nStatus: Approved\nNote: UNIDIR Director’s Reports, 2019–2026, covering activities, work programme and financial plan. Collection embedded in the About page; these are Director’s Reports, not Board-only reports or a mandate registry.\nPrevious URL: https://unidir.org/report-of-the-director (previous label: Report of the Director / Board reports to the General Assembly).",
+        "URL": "https://unidir.org/who-we-are/about-unidir/",
         "Entities": [
           "recDcJPvmMUbIVM71"
         ],
+        "Purposes": [
+          "Documents"
+        ],
         "Type": "Related resource",
-        "Name": "Report of the Director / Board reports to the General Assembly"
+        "Name": "UNIDIR Director’s Reports"
       }
     },
     {
       "id": "recOLJWo1V3BdmezF",
       "fields": {
+        "Review notes": "Entity: UNESCO\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.\n\nEntity: UNESCO\nPurpose: Results\nStatus: Approved\nNote: Institutional results reporting.",
         "URL": "https://core.unesco.org/",
         "Entities": [
           "recPpfw0tYHgLyOeq"
+        ],
+        "Purposes": [
+          "Finances",
+          "Results"
         ],
         "Type": "Related resource",
         "Name": "UNESCO Core Data Portal"
@@ -1893,20 +3415,58 @@
     {
       "id": "recp3uKD09qpdC2Fn",
       "fields": {
+        "Review notes": "Entity: UNRISD\nPurpose: Annual report\nStatus: Approved\nNote: Institutional annual reporting.",
         "URL": "https://www.unrisd.org/en/about/annual-reports-and-evaluations",
         "Entities": [
           "recR2RJnkj1FXqvRc"
+        ],
+        "Purposes": [
+          "Annual report"
         ],
         "Type": "Related resource",
         "Name": "Annual reports and evaluations"
       }
     },
     {
+      "id": "recpdn9LnDaY0IMoD",
+      "fields": {
+        "Review notes": "Entity: UNICEF\nPurpose: Results framework\nStatus: Approved\nNote: Integrated results and resources framework for the Strategic Plan 2026–2029, updated June 2026. Defines indicators, projected resources, baselines, milestones and targets.",
+        "URL": "https://www.unicef.org/executiveboard/documents/update-integrated-results-and-resources-framework-unicef-strategic-plan-2026-2029-as-2026",
+        "Entities": [
+          "recJHYfjKsCmaAsiv"
+        ],
+        "Purposes": [
+          "Results framework"
+        ],
+        "Type": "Related resource",
+        "Name": "Integrated Results and Resources Framework update"
+      }
+    },
+    {
+      "id": "recPdouo33dtWVP2b",
+      "fields": {
+        "Review notes": "Entity: IMF\nPurpose: Documents\nStatus: Excluded\nNote: Redundant Forty-Fourth Issue PDF: the Selected Decisions hub already covers this issue. Use the retained hub: https://www.imf.org/en/publications/selected-decisions/selected-decisions-list",
+        "URL": "https://www.imf.org/-/media/files/selecteddecisions/current/9798229008426-web.pdf",
+        "Entities": [
+          "recLFYcap9SbigiSH"
+        ],
+        "Purposes": [
+          "Documents"
+        ],
+        "Type": "Related resource",
+        "Name": "Selected Decisions and Selected Documents — Forty-Fourth Issue"
+      }
+    },
+    {
       "id": "recPMCVIoMsUKWaqd",
       "fields": {
+        "Review notes": "Entity: ESCAP\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.unescap.org/resolutions",
         "Entities": [
           "rec4cT8fdTPBWIdLF"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions Database",
         "Name": "ESCAP Resolutions",
@@ -1914,11 +3474,30 @@
       }
     },
     {
+      "id": "recpwpXrRmyLYkxps",
+      "fields": {
+        "Review notes": "Entity: WHO\nPurpose: Strategic plan\nStatus: Approved\nNote: WHO strategy hub directly supplies GPW14 for 2025–2028. Institutional programme of work serves strategic-plan purpose, rather than annual work programme alone. Institution-wide Period: 2025–2028.",
+        "URL": "https://www.who.int/about/general-programme-of-work",
+        "Entities": [
+          "recmlYC8rd0jdC1O0"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "WHO General Programme of Work"
+      }
+    },
+    {
       "id": "recPyVuXfmYVqjRtS",
       "fields": {
+        "Review notes": "Entity: UNCTAD\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://unctad.org/meetings",
         "Entities": [
           "rec6ytSiz63IOwWaj"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Meeting documents",
         "Name": "Meetings archive",
@@ -1928,9 +3507,14 @@
     {
       "id": "recq0ZuBHgTAl4hqM",
       "fields": {
+        "Review notes": "Entity: UPU\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Treaty Acts, Convention, protocols and depositary procedures. The same page also provides documents; its Congress-decision compendium does not establish that all decisions remain in force.\n\nEntity: UPU\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.upu.int/en/Universal-Postal-Union/About-UPU/Acts",
         "Entities": [
           "recm3IxFOyV8KwuGT"
+        ],
+        "Purposes": [
+          "Treaties and conventions",
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "Acts of the Union",
@@ -1938,22 +3522,106 @@
       }
     },
     {
+      "id": "recq5Y6YpSwx5f3tA",
+      "fields": {
+        "Review notes": "Entity: UNDP\nPurpose: Annual report\nStatus: Approved\nNote: UNDP institutional Annual Report 2025.",
+        "URL": "https://annualreport.undp.org/",
+        "Entities": [
+          "reciqPKthtKwAt9ko"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Report 2025 | UNDP"
+      }
+    },
+    {
       "id": "recqCJ2sLh1a7mV63",
       "fields": {
+        "Review notes": "Entity: FAO\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.\n\nEntity: FAO\nPurpose: Results\nStatus: Approved\nNote: Existing FAO transparency destination explicitly covers operational performance and development results and a PIR Results view Institution-wide Period: 2024–2025 PIR; new view June 2026.",
         "URL": "https://www.fao.org/transparency/en",
         "Entities": [
           "rec34mTr76akEumoS"
+        ],
+        "Purposes": [
+          "Finances",
+          "Results"
         ],
         "Type": "Related resource",
         "Name": "FAO Transparency Portal"
       }
     },
     {
+      "id": "recQdyjJQXEJ35dVl",
+      "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Refugee treaty and legislation dashboard covering international/regional treaty commitments, linked in UNHCR’s official accession guide. Treaty commitments are distinct from UNHCR institutional resolutions.",
+        "URL": "https://rimap.unhcr.org/refugee-treaty-legislation-dashboard",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "Refugee Treaty and Legislation Dashboard"
+      }
+    },
+    {
+      "id": "recQfhZL8b9MNfwpZ",
+      "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Annual report\nStatus: Approved\nNote: UNHCR institution-wide Global Report 2025.",
+        "URL": "https://www.unhcr.org/publications/global-report-2025",
+        "Entities": [
+          "recONyAkgZp8PtL2n"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Global Report 2025 | UNHCR"
+      }
+    },
+    {
+      "id": "recqGNBmNmkpGdpGU",
+      "fields": {
+        "Review notes": "Entity: ITC\nPurpose: Finances\nStatus: Approved\nNote: ITC institutional funding information.",
+        "URL": "https://www.intracen.org/about-us/funding",
+        "Entities": [
+          "reclfZOhn467DV17Q"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "ITC Funding"
+      }
+    },
+    {
+      "id": "recQJSVQMU11Ogs1x",
+      "fields": {
+        "Review notes": "Entity: WMO\nPurpose: Finances\nStatus: Approved\nNote: Actual WMO accountability hub has audited financial statements including 2025 and external-auditor reports. Broad financial-hub qualification only. Institution-wide Period: 2025 financial statements; hub updated 27 October 2026.",
+        "URL": "https://wmo.int/secretariat/finance-and-accountability",
+        "Entities": [
+          "recAWfKIp6i3drxo5"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "Finance and Accountability"
+      }
+    },
+    {
       "id": "recQK5kK6c6TUbXyx",
       "fields": {
+        "Review notes": "Entity: UNCTAD\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=UNCTAD",
         "Entities": [
           "rec6ytSiz63IOwWaj"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -1963,9 +3631,14 @@
     {
       "id": "recqli1HsbhOwdZEl",
       "fields": {
+        "Review notes": "Entity: UNICRI\nPurpose: Annual report\nStatus: Approved\nNote: Institutional annual reporting.\n\nEntity: UNICRI\nPurpose: Documents\nStatus: Approved\nNote: Multi-year UNICRI Board of Trustees reports to ECOSOC, with links to resolutions on its work. Page heading says 2024 while the latest listed report covers 2025. Document collection; current/replaced mandate status is not established.",
         "URL": "https://unicri.org/institute/about_unicri/ecosoc_report",
         "Entities": [
           "recd7sPvBpm8rMezZ"
+        ],
+        "Purposes": [
+          "Documents",
+          "Annual report"
         ],
         "Type": "Related resource",
         "Name": "Board of Trustees reports to ECOSOC"
@@ -1974,9 +3647,13 @@
     {
       "id": "recqNlCBzR109IYFS",
       "fields": {
+        "Review notes": "Entity: ILO\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.ilo.org/governing-body/all-gb-documents",
         "Entities": [
           "rectSWiGQEmZwFpam"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Document Repository",
         "Name": "Governing Body Documents",
@@ -1986,9 +3663,13 @@
     {
       "id": "recQtZKIU7oMTKKPC",
       "fields": {
+        "Review notes": "Entity: ESCWA\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.unescwa.org/about/ms/materials",
         "Entities": [
           "recRbBKnLKQ1SCqiu"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions Database",
         "Name": "Ministerial Session Materials",
@@ -1998,9 +3679,13 @@
     {
       "id": "recQx4CYMbKL61BrS",
       "fields": {
+        "Review notes": "Entity: World Bank\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://financesone.worldbank.org/",
         "Entities": [
           "recZyqVrECd08Bhyu"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "Finances One"
@@ -2009,6 +3694,7 @@
     {
       "id": "recqY6Eu6PiYD77W0",
       "fields": {
+        "Review notes": "Entity: UNRISD\nPurpose: Additional resources\nStatus: Excluded\nNote: Funding/support information does not provide the financial transparency required for this directory.",
         "URL": "https://www.unrisd.org/en/about/funding-support",
         "Entities": [
           "recR2RJnkj1FXqvRc"
@@ -2020,9 +3706,13 @@
     {
       "id": "recrbcJTZX5ETbFGw",
       "fields": {
+        "Review notes": "Entity: UNSSC\nPurpose: Annual report\nStatus: Approved\nNote: Institutional annual reporting.",
         "URL": "https://www.unssc.org/annual-reports",
         "Entities": [
           "recazcd4SruQmAfvV"
+        ],
+        "Purposes": [
+          "Annual report"
         ],
         "Type": "Related resource",
         "Name": "Annual reports"
@@ -2031,20 +3721,43 @@
     {
       "id": "recrgSypg6iKveBk0",
       "fields": {
+        "Review notes": "Entity: UNU\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://collections.unu.edu/",
         "Entities": [
           "recG4RoIoiSORL27U"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Related resource",
         "Name": "UNU Collections (repository)"
       }
     },
     {
+      "id": "recrjyMlTDOm4mpmQ",
+      "fields": {
+        "Review notes": "Entity: WFP\nPurpose: Finances\nStatus: Approved\nNote: Actual WFP 2026 funding table has donor totals, USD amounts and snapshot 30 November 2026. Funding received/committed, not spending or mandate-linked expenditure. Funding received, not a full expenditure ledger. Period: 2026; snapshot 30 November 2026.",
+        "URL": "https://www.wfp.org/funding/2026",
+        "Entities": [
+          "recCSIo9wPQRNDSGh"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "Contributions to WFP in 2026 | World Food Programme"
+      }
+    },
+    {
       "id": "recrqplq7Tuo0iM3T",
       "fields": {
+        "Review notes": "Entity: UN Secretariat\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat",
         "Entities": [
           "recMjW9dvTuOHzxPH"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -2054,6 +3767,7 @@
     {
       "id": "recrThE5ueGYpCmLP",
       "fields": {
+        "Review notes": "Entity: UNV\nPurpose: Additional resources\nStatus: Excluded\nNote: Volunteerism knowledge portal is outside the selected resource scope.",
         "URL": "https://knowledge.unv.org/",
         "Entities": [
           "rect4lFOJ3JsQDYxJ"
@@ -2065,6 +3779,7 @@
     {
       "id": "recRttwDKaWJw1GTz",
       "fields": {
+        "Review notes": "Entity: UNHCR\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://data.unhcr.org/",
         "Entities": [
           "recONyAkgZp8PtL2n"
@@ -2076,40 +3791,83 @@
     {
       "id": "recrUesIR217n7ui5",
       "fields": {
+        "Review notes": "Entity: UNCDF\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://transparency.uncdf.org/",
         "Entities": [
           "rechT5Kq5PvgEg3ki"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "UNCDF Transparency Portal"
       }
     },
     {
+      "id": "recRum5rwEmaRy3rc",
+      "fields": {
+        "Review notes": "Entity: UNEP\nPurpose: Results framework\nStatus: Approved\nNote: Results framework for the 2026–2027 programme of work, aligned with the 2026–2029 medium-term strategy, including indicators, baselines and targets. The linked document also contains programme-of-work and budget material; its cover describes a proposed programme of work. Subsequent adoption or amendment status is not established by this document.",
+        "URL": "https://wedocs.unep.org/items/7cfc892c-fa5a-4850-9709-13d0a457add4",
+        "Entities": [
+          "rec9LNcHiHps3azcb"
+        ],
+        "Purposes": [
+          "Results framework"
+        ],
+        "Type": "Related resource",
+        "Name": "Programme of work results framework 2026–2027"
+      }
+    },
+    {
       "id": "recrzwjLCuR9CU9xd",
       "fields": {
+        "Review notes": "Entity: ILO\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://webapps.ilo.org/DevelopmentCooperationDashboard/",
         "Entities": [
           "rectSWiGQEmZwFpam"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "Development Cooperation Dashboard"
       }
     },
     {
+      "id": "recS3QCPC1diaYb67",
+      "fields": {
+        "Review notes": "Entity: UNCDF\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual UNCDF hub identifies the 2026–2029 framework as core policy, investment and operational framework and links full text. Institution-wide Period: 2026–2029.",
+        "URL": "https://www.uncdf.org/strategic-framework",
+        "Entities": [
+          "rechT5Kq5PvgEg3ki"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "Strategic framework - UN Capital Development Fund (UNCDF)"
+      }
+    },
+    {
       "id": "recShItx5PjKYMGXM",
       "fields": {
-        "URL": "https://www.icao.int/events/a41/resolutions",
+        "Review notes": "Entity: ICAO\nPurpose: Documents\nStatus: Approved\nNote: Doc 10227: Assembly resolutions in force as of 3 October 2025. Applicability is specific to that compilation date. The Assembly-session landing page did not expose the asserted compilation links.\nPrevious URL: https://www.icao.int/events/a41/resolutions (previous label: Assembly Resolutions in Force (as of 7 October 2022)).",
+        "URL": "https://www.icao.int/publications/doc-10227",
         "Entities": [
           "recoWyTcy03jBMarj"
         ],
+        "Purposes": [
+          "Documents"
+        ],
         "Type": "Resolutions in Force",
-        "Name": "Assembly Resolutions in Force (as of 7 October 2022)",
+        "Name": "Assembly Resolutions in Force (as of 3 October 2025)",
         "Registry Assessment": "Budget: No — Budget Doc 10229 (2026–2028) opens with the budget resolution A42-27 and prioritizes activities \"mandated by the Assembly and/or Council\", but amounts are organized by Strategic Goals with no per-resolution figures\nDocuments: Yes\nImplementation: No — no per-resolution implementation reporting found across three rounds\nMandates: Yes — Doc 10184 is a whole-corpus in-force consolidation of Assembly resolutions, re-issued each triennium; the 42nd Assembly closed 3 October 2025, so the current edition is within its refresh cycle\nResults: No — performance reporting runs against the Business Plan / Strategic Objectives framework; the triennial consolidation is an editorial review, not results reporting\nInteroperability: Not assessed"
       }
     },
     {
       "id": "recslkSDrlzNmf8AW",
       "fields": {
+        "Review notes": "Entity: ITLOS\nPurpose: Additional resources\nStatus: Approved\nNote: List of cases before the International Tribunal for the Law of the Sea.",
         "URL": "https://www.itlos.org/en/main/cases/list-of-cases/",
         "Entities": [
           "rec0JYTIt0d2UirTG"
@@ -2121,6 +3879,7 @@
     {
       "id": "recSnSqpj8Cq5Mjxi",
       "fields": {
+        "Review notes": "Entity: UNV\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded Executive Board-tag resource from UNV resource listings; this does not remove the governing body or its legitimate relationships.",
         "URL": "https://www.unv.org/tags/undpunfpaunops-executive-board",
         "Entities": [
           "rect4lFOJ3JsQDYxJ"
@@ -2132,6 +3891,7 @@
     {
       "id": "recsRbn8XYAoso9dR",
       "fields": {
+        "Review notes": "Entity: UNIDIR\nPurpose: Additional resources\nStatus: Excluded\nNote: Funding/support information does not provide the financial transparency required for this directory.",
         "URL": "https://unidir.org/who-we-are/funding-and-support/",
         "Entities": [
           "recDcJPvmMUbIVM71"
@@ -2143,6 +3903,7 @@
     {
       "id": "recT5HdZm5q4gd8Pq",
       "fields": {
+        "Review notes": "Entity: UNIDO\nPurpose: Additional resources\nStatus: Excluded\nNote: Redundant policymaking-organs overview; the specific General Conference and Industrial Development Board pages remain linked on their governing-body entries.",
         "URL": "https://www.unido.org/resources/policymaking-organs-and-other-related-bodies",
         "Entities": [
           "recqvDvB4CrX1b91c"
@@ -2154,20 +3915,90 @@
     {
       "id": "rectApCz9EThMo03w",
       "fields": {
+        "Review notes": "Entity: WIPO\nPurpose: Strategic plan\nStatus: Approved\nNote: Institutional strategic planning.\n\nEntity: WIPO\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.\n\nEntity: WIPO\nPurpose: Annual report\nStatus: Approved\nNote: Institutional annual reporting.",
         "URL": "https://www.wipo.int/en/web/about-wipo/budget/index",
         "Entities": [
           "rec3qLxtWnB24gTMn"
+        ],
+        "Purposes": [
+          "Strategic plan",
+          "Finances",
+          "Annual report"
         ],
         "Type": "Related resource",
         "Name": "Results, Budget and Performance"
       }
     },
     {
+      "id": "recTdJEoLTw1L6qta",
+      "fields": {
+        "Review notes": "Entity: WFP\nPurpose: Results framework\nStatus: Approved\nNote: Corporate results framework for 2026–2029, defining measurement of programme and organizational performance. Official publication records November 2025 Board approval.",
+        "URL": "https://groups.wfp.org/publications/wfp-corporate-results-framework-2026-2029",
+        "Entities": [
+          "recCSIo9wPQRNDSGh"
+        ],
+        "Purposes": [
+          "Results framework"
+        ],
+        "Type": "Related resource",
+        "Name": "WFP Corporate Results Framework"
+      }
+    },
+    {
+      "id": "rectr2XqztfUDAqXR",
+      "fields": {
+        "Review notes": "Entity: UNIDO\nPurpose: Strategic plan\nStatus: Approved\nNote: GC.21/27 PDF says Proposal, so that alone is insufficient. Independently read November 2026 IDB.54 annotated agenda: identifies that exact framework and implementation reporting. Institutional framework is in use; a separate final/adopted edition is not established. Institution-wide PDF title says proposal; 2026 Board agenda records the Conference took note and implementation proceeded. Preferred final-edition destination remains unconfirmed. Period: 2026–2029.",
+        "URL": "https://downloads.unido.org/ot/39/95/39959643/2517908E.pdf",
+        "Entities": [
+          "recqvDvB4CrX1b91c"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNIDO Medium-term programme framework 2026–2029"
+      }
+    },
+    {
+      "id": "rectsuTa80CGBAISo",
+      "fields": {
+        "Review notes": "Entity: ICAO\nPurpose: Strategic plan\nStatus: Approved\nNote: Full PDF is ICAO Strategic Plan 2026–2050 with institutional goals and direction; not an annual work programme. Institution-wide Period: 2026–2050.",
+        "URL": "https://www.icao.int/sites/default/files/2025-08/ICAO-Strategic-Plan-2026-2050-V2.pdf",
+        "Entities": [
+          "recoWyTcy03jBMarj"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "ICAO Strategic Plan 2026–2050"
+      }
+    },
+    {
+      "id": "rectylh9jlFejTjx3",
+      "fields": {
+        "Review notes": "Entity: IOM\nPurpose: Strategic plan\nStatus: Approved\nNote: IOM institution-wide Strategic Plan 2024–2028.",
+        "URL": "https://publications.iom.int/books/iom-strategic-plan-2024-2028",
+        "Entities": [
+          "recAvkx0Bp6WUtbyA"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "IOM Strategic Plan 2024–2028"
+      }
+    },
+    {
       "id": "recu0cVlOTFy1V781",
       "fields": {
+        "Review notes": "Entity: WIPO\nPurpose: Documents\nStatus: Approved\nNote: Actual page organizes decision-making bodies leading to meeting documentation. Governance document navigation, no current/replaced mandate proof.",
         "URL": "https://www.wipo.int/meetings/en/topic_bodies.jsp",
         "Entities": [
           "rec3qLxtWnB24gTMn"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "Browse by decision-making and negotiating bodies",
@@ -2175,8 +4006,24 @@
       }
     },
     {
+      "id": "recuKvXEUQv8GOq95",
+      "fields": {
+        "Review notes": "Entity: UN Women\nPurpose: Finances\nStatus: Approved\nNote: Actual UN Women portal has Financial flows (expenses) in 2025 with data export links. Financial-data purpose established; widget interactions untested. Institution-wide Period: 2025 / 2026–2029.",
+        "URL": "https://open.unwomen.org/en",
+        "Entities": [
+          "rec0erUWOFiUWydZt"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "Home | UN Women Transparency Portal"
+      }
+    },
+    {
       "id": "recuLAQbQZCdMfAwv",
       "fields": {
+        "Review notes": "Entity: ITU\nPurpose: Additional resources\nStatus: Excluded\nNote: Redundant Council 2026 session snapshot. The separate annual activities report and strategic targets dashboard remain available with their original reporting period.",
         "URL": "https://www.itu.int/reports/council/",
         "Entities": [
           "recXdCZaQNk8fN6pC"
@@ -2186,11 +4033,30 @@
       }
     },
     {
+      "id": "recURrY3ev5KS6RFj",
+      "fields": {
+        "Review notes": "Entity: ICAO\nPurpose: Annual report\nStatus: Approved\nNote: Council annual-report collection visibly lists 2025 and prior editions, with aviation statistics separately linked. Institutional annual reporting established. Institution-wide Period: 2025.",
+        "URL": "https://www.icao.int/annual-reports-council",
+        "Entities": [
+          "recoWyTcy03jBMarj"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "Annual Reports of the Council"
+      }
+    },
+    {
       "id": "recUsn59R9ScBhWcc",
       "fields": {
+        "Review notes": "Entity: ITC\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://open.intracen.org/",
         "Entities": [
           "reclfZOhn467DV17Q"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "ITC Open Data Portal"
@@ -2199,6 +4065,7 @@
     {
       "id": "recuSOyVJ3HKlVeMO",
       "fields": {
+        "Review notes": "Entity: UNAIDS\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://www.unaids.org/en/whoweare/governance",
         "Entities": [
           "rec7h7mAuF6fpgZUm"
@@ -2210,9 +4077,13 @@
     {
       "id": "recUttbwRNbMtIILJ",
       "fields": {
+        "Review notes": "Entity: ICC\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://asp.icc-cpi.int/resolutions",
         "Entities": [
           "rec0bNSqNgqo95dai"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "ASP Resolutions",
@@ -2222,6 +4093,7 @@
     {
       "id": "recUvAEih6iAMmDnb",
       "fields": {
+        "Review notes": "Entity: UNIDIR\nPurpose: Additional resources\nStatus: Excluded\nNote: Standalone constitutive text is outside the selected resource scope; treaty and legal-instrument collections are retained.",
         "URL": "https://unidir.org/unidir-statute/",
         "Entities": [
           "recDcJPvmMUbIVM71"
@@ -2233,9 +4105,13 @@
     {
       "id": "recuVI1Y3o2rGtziA",
       "fields": {
+        "Review notes": "Entity: UN Women\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=UN-Women",
         "Entities": [
           "rec0erUWOFiUWydZt"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -2245,9 +4121,13 @@
     {
       "id": "recUzs20XGXLTkLI1",
       "fields": {
+        "Review notes": "Entity: ITC\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=ITC",
         "Entities": [
           "reclfZOhn467DV17Q"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -2255,8 +4135,40 @@
       }
     },
     {
+      "id": "recVI65kijfGdrKXE",
+      "fields": {
+        "Review notes": "Entity: ITU\nPurpose: Annual report\nStatus: Approved\nNote: Actual page covers May 2023–April 2024 and links C24/35 plus strategic-targets dashboard. Both annual-report and results-hub purposes qualify historically. URL’s 2025 is session year, not results year; dashboard interaction untested. Institution-wide 2025-labelled session page describes May 2023–April 2024 activities; a newer 2026 four-year report was found. Retain its older period, never relabel as 2025 results. Period: May 2023–April 2024.\n\nEntity: ITU\nPurpose: Results\nStatus: Approved\nNote: Actual page covers May 2023–April 2024 and links C24/35 plus strategic-targets dashboard. Both annual-report and results-hub purposes qualify historically. URL’s 2025 is session year, not results year; dashboard interaction untested. Institution-wide 2025-labelled session page describes May 2023–April 2024 activities; a newer 2026 four-year report was found. Retain its older period, never relabel as 2025 results. Period: May 2023–April 2024.",
+        "URL": "https://council.itu.int/2025/en/resources/annual-activities-report/",
+        "Entities": [
+          "recXdCZaQNk8fN6pC"
+        ],
+        "Purposes": [
+          "Results",
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "ITU annual activities report and strategic targets dashboard"
+      }
+    },
+    {
+      "id": "recvz7vr2ObXjfNOg",
+      "fields": {
+        "Review notes": "Entity: UNDP\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual UNDP microsite identifies Strategic Plan 2026–2029 and supplies full-document downloads. Institution-wide Period: 2026–2029.",
+        "URL": "https://strategicplan.undp.org/",
+        "Entities": [
+          "reciqPKthtKwAt9ko"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "Strategic Plan | UNDP"
+      }
+    },
+    {
       "id": "recW0eRcPeCkuTAZX",
       "fields": {
+        "Review notes": "Entity: ECLAC\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://www.cepal.org/en/about/subsidiary-bodies",
         "Entities": [
           "recSG3XLBq8T1ODHA"
@@ -2266,8 +4178,24 @@
       }
     },
     {
+      "id": "recW7ZkSXu6kF1Liy",
+      "fields": {
+        "Review notes": "Entity: ITC\nPurpose: Strategic plan\nStatus: Approved\nNote: ITC institutional strategic plan.",
+        "URL": "https://www.intracen.org/about-us/governance/corporate-documents/itc-strategic-plan",
+        "Entities": [
+          "reclfZOhn467DV17Q"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "ITC Strategic Plan"
+      }
+    },
+    {
       "id": "recW8Uz86fkTPmtsI",
       "fields": {
+        "Review notes": "Entity: ESCAP\nPurpose: Additional resources\nStatus: Excluded\nNote: Excluded from this entity’s resource listings following review: outside the selected resource scope or redundant with specific governing-body links. Canonical record retained.",
         "URL": "https://www.unescap.org/events/commission82",
         "Entities": [
           "rec4cT8fdTPBWIdLF"
@@ -2279,17 +4207,67 @@
     {
       "id": "recWhXvHPWUy3XNuN",
       "fields": {
+        "Review notes": "Entity: World Bank\nPurpose: Results\nStatus: Approved\nNote: Institutional results reporting.",
         "URL": "https://scorecard.worldbank.org/",
         "Entities": [
           "recZyqVrECd08Bhyu"
+        ],
+        "Purposes": [
+          "Results"
         ],
         "Type": "Related resource",
         "Name": "WBG Scorecard"
       }
     },
     {
+      "id": "recWVBIaxqQjM06eT",
+      "fields": {
+        "Review notes": "Entity: UN-Habitat\nPurpose: Annual report\nStatus: Approved\nNote: UN-Habitat Annual Report 2025. The reviewed destination includes its page=1 query.",
+        "URL": "https://unhabitat.org/knowledge/publications/annual-report-2025?page=1",
+        "Entities": [
+          "recX6tEWXoIrfBpYt"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "UN-Habitat Annual Report 2025"
+      }
+    },
+    {
+      "id": "recwwgGsuQZwzfZtk",
+      "fields": {
+        "Review notes": "Entity: WFP\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual WFP publication identifies Strategic Plan 2026–2029 and organization-wide direction, with plan download. Institution-wide Period: 2026–2029.",
+        "URL": "https://www.wfp.org/publications/wfp-strategic-plan",
+        "Entities": [
+          "recCSIo9wPQRNDSGh"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "WFP Strategic Plan 2026-2029 | World Food Programme"
+      }
+    },
+    {
+      "id": "recx1OJUD3MO8DXFQ",
+      "fields": {
+        "Review notes": "Entity: ICAO\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Actual collection links current parties, individual State status, composite tables and depositary actions; ICAO association established. Organized air-law treaties with lists of parties, country status, composite status table and depositary actions. Includes treaties with other depositaries; national participation does not identify current ICAO Assembly mandates.",
+        "URL": "https://www.icao.int/secretariat/legal/treaty-collection",
+        "Entities": [
+          "recoWyTcy03jBMarj"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "ICAO Treaty Collection"
+      }
+    },
+    {
       "id": "recxBAWqrK4gu4bNF",
       "fields": {
+        "Review notes": "Entity: UN Tourism\nPurpose: Additional resources\nStatus: Excluded\nNote: Redundant twenty-sixth General Assembly session landing page (Riyadh, 2025); the retained E-Library General Assembly document collection covers the relevant period.",
         "URL": "https://ga.untourism.int/",
         "Entities": [
           "recnvjNBmhubzvWIl"
@@ -2301,20 +4279,58 @@
     {
       "id": "recxBdXBtT85fJNNu",
       "fields": {
+        "Review notes": "Entity: WHO\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://www.who.int/about/accountability/budget/programme-budget-digital-platform-2026-2027",
         "Entities": [
           "recmlYC8rd0jdC1O0"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "Programme Budget Digital Platform"
       }
     },
     {
+      "id": "recxcZLOOBeKYQFHU",
+      "fields": {
+        "Review notes": "Entity: IOM\nPurpose: Treaties and conventions\nStatus: Approved\nNote: IOM’s searchable migration-law database includes international, regional and bilateral treaties, non-binding instruments, resolutions, declarations and case law.",
+        "URL": "https://imldb.iom.int/",
+        "Entities": [
+          "recAvkx0Bp6WUtbyA"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "International Migration Law Database"
+      }
+    },
+    {
+      "id": "recXHbi9n26Yezscg",
+      "fields": {
+        "Review notes": "Entity: UNITAR\nPurpose: Strategic plan\nStatus: Approved\nNote: Full UNITAR PDF identifies institutional Strategic Framework 2026–2029, objectives and operating direction. Exact PDF works. Institution-wide Period: 2026–2029.",
+        "URL": "https://unitar.org/sites/default/files/media/file/UNITAR%20Strategic%20framework%202026-29.pdf",
+        "Entities": [
+          "reckpBKtUMGE1GoCX"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNITAR Strategic Framework 2026–2029"
+      }
+    },
+    {
       "id": "recxHjjobv4yvzIkv",
       "fields": {
+        "Review notes": "Entity: ESCWA\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=ESCWA",
         "Entities": [
           "recRbBKnLKQ1SCqiu"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -2322,11 +4338,30 @@
       }
     },
     {
+      "id": "recxlMmP1377z8i8w",
+      "fields": {
+        "Review notes": "Entity: ISA\nPurpose: Strategic plan\nStatus: Approved\nNote: Stakeholder consultation and first draft of the 2024–2028 strategic plan. Adoption is unconfirmed; this link is retained as planning material, not a claim of an adopted current strategy. The predecessor 2019–2023 plan is historical.",
+        "URL": "https://isa.org.jm/strategic-plan-2024-2028/",
+        "Entities": [
+          "recGpY4POIb9tjpcd"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "ISA Strategic Plan 2024–2028 consultation"
+      }
+    },
+    {
       "id": "recxMZV7epk9RviTb",
       "fields": {
+        "Review notes": "Entity: UNIDO\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.unido.org/resources/policymaking-organs/general-conference",
         "Entities": [
           "recqvDvB4CrX1b91c"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "General Conference — sessions and documents",
@@ -2336,9 +4371,13 @@
     {
       "id": "recxv3bydkcgDUYG0",
       "fields": {
+        "Review notes": "Entity: IOM\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://governingbodies.iom.int/council-resolutions",
         "Entities": [
           "recAvkx0Bp6WUtbyA"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions Database",
         "Name": "Council Resolutions Database",
@@ -2348,9 +4387,13 @@
     {
       "id": "recxxiG2hBGxduY7O",
       "fields": {
+        "Review notes": "Entity: ITU\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "https://www.itu.int/pub/R-RES",
         "Entities": [
           "recXdCZaQNk8fN6pC"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Resolutions in Force",
         "Name": "ITU-R Resolutions",
@@ -2360,6 +4403,7 @@
     {
       "id": "recY3j7Wb5nnjULIz",
       "fields": {
+        "Review notes": "Entity: UN Women\nPurpose: Additional resources\nStatus: Excluded\nNote: Subject-level global indicators do not report the entity performance required for this directory.",
         "URL": "https://data.unwomen.org/data-portal",
         "Entities": [
           "rec0erUWOFiUWydZt"
@@ -2371,11 +4415,15 @@
     {
       "id": "recy4TQfvddnMbYnm",
       "fields": {
+        "Review notes": "Entity: UNCDF\nPurpose: Documents\nStatus: Excluded\nNote: UNDP Executive Board resource does not explicitly establish UNCDF coverage; excluded from UNCDF resource listings. Governing-body relationships remain distinct.\n\nEntity: UNDP\nPurpose: Documents\nStatus: Approved\nNote: Actual UNDP Board page supplies annual decision documents and status-table links. Implementation/decision status is not automatically corpus-level mandate applicability.\n\nEntity: UNV\nPurpose: Documents\nStatus: Excluded\nNote: Excluded from UNV resource listings following review of the decision-tracking resource. The shared Executive Board governing-body relationship is retained.",
         "URL": "https://www.undp.org/executive-board/decisions-of-the-board",
         "Entities": [
           "rechT5Kq5PvgEg3ki",
           "reciqPKthtKwAt9ko",
           "rect4lFOJ3JsQDYxJ"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Decision Tracking",
         "Name": "Executive Board Decision Tracking Tables",
@@ -2385,20 +4433,43 @@
     {
       "id": "recyb32IPvHUtrqR4",
       "fields": {
+        "Review notes": "Entity: ITC\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.",
         "URL": "https://dashboard.iatistandard.org/publishers/itc/",
         "Entities": [
           "reclfZOhn467DV17Q"
+        ],
+        "Purposes": [
+          "Finances"
         ],
         "Type": "Related resource",
         "Name": "ITC on the IATI Dashboard"
       }
     },
     {
+      "id": "recYLJYzXyx1EgI6x",
+      "fields": {
+        "Review notes": "Entity: FAO\nPurpose: Strategic plan\nStatus: Approved\nNote: Actual strategy hub supplies FAO Strategic Framework 2022–2031 and identifies Conference endorsement in June 2021. Institution-wide Period: 2022–2031.",
+        "URL": "https://www.fao.org/strategic-framework/en",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "Strategic Framework | FAO | Food and Agriculture Organization of the United Nations"
+      }
+    },
+    {
       "id": "recYMkwq3N6oGDs3I",
       "fields": {
+        "Review notes": "Entity: UNV\nPurpose: Annual report\nStatus: Approved\nNote: Institutional annual reporting.",
         "URL": "https://www.unv.org/annual-reports",
         "Entities": [
           "rect4lFOJ3JsQDYxJ"
+        ],
+        "Purposes": [
+          "Annual report"
         ],
         "Type": "Related resource",
         "Name": "UNV annual reports"
@@ -2407,20 +4478,59 @@
     {
       "id": "recYuYGjihLk2HXK5",
       "fields": {
+        "Review notes": "Entity: UNIDO\nPurpose: Finances\nStatus: Approved\nNote: Institutional financial transparency.\n\nEntity: UNIDO\nPurpose: Results\nStatus: Approved\nNote: Institutional results reporting.",
         "URL": "https://compass.unido.org/",
         "Entities": [
           "recqvDvB4CrX1b91c"
+        ],
+        "Purposes": [
+          "Finances",
+          "Results"
         ],
         "Type": "Related resource",
         "Name": "UNIDO COMPASS"
       }
     },
     {
+      "id": "recYX9TCyXLVxxLKO",
+      "fields": {
+        "Review notes": "Entity: FAO\nPurpose: Treaties and conventions\nStatus: Approved\nNote: Database explicitly provides texts, participation, entry into force, reservations, withdrawals and amendments for FAO-deposited treaties. Treaty texts, participation, entry into force, reservations, withdrawals, amendments and depositary notifications for treaties deposited with the FAO Director-General. Includes instruments inside and outside the FAO framework; not institutional resolution status.",
+        "URL": "https://www.fao.org/treaties/en/",
+        "Entities": [
+          "rec34mTr76akEumoS"
+        ],
+        "Purposes": [
+          "Treaties and conventions"
+        ],
+        "Type": "Related resource",
+        "Name": "FAO Treaties Database"
+      }
+    },
+    {
+      "id": "recZ7rSYpGns7XXsK",
+      "fields": {
+        "Review notes": "Entity: UNFPA\nPurpose: Strategic plan\nStatus: Approved\nNote: Full UNFPA DP/FPA/2025/9 PDF identifies 2026–2029 institutional roadmap and outcomes; exact direct PDF works. Institution-wide Period: 2026–2029.",
+        "URL": "https://www.unfpa.org/sites/default/files/board-documents/main-document/UNFPA%20Strategic%20Plan%202026-2029%20-%20FINAL%20-%2014Jul25.pdf",
+        "Entities": [
+          "recEUmuDCpJgwW6nX"
+        ],
+        "Purposes": [
+          "Strategic plan"
+        ],
+        "Type": "Related resource",
+        "Name": "UNFPA Strategic Plan 2026–2029"
+      }
+    },
+    {
       "id": "reczCbtKUYCZ4v3SJ",
       "fields": {
+        "Review notes": "Entity: ESCAP\nPurpose: Documents\nStatus: Approved\nNote: Institutional documents and decisions.",
         "URL": "/secretariat?entity=ESCAP",
         "Entities": [
           "rec4cT8fdTPBWIdLF"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Mandate Registry",
         "Name": "Mandate Registry",
@@ -2428,11 +4538,45 @@
       }
     },
     {
+      "id": "reczglc5Vjzq5xBnr",
+      "fields": {
+        "Review notes": "Entity: IFAD\nPurpose: Annual report\nStatus: Approved\nNote: Actual 2025 report describes investment, financing, impact and institutional activity. Annual report qualification established. Institution-wide Period: 2025.",
+        "URL": "https://www.ifad.org/en/annual-report-2025",
+        "Entities": [
+          "recq8le2JmCvOVZUj"
+        ],
+        "Purposes": [
+          "Annual report"
+        ],
+        "Type": "Related resource",
+        "Name": "IFAD Annual Report 2025"
+      }
+    },
+    {
+      "id": "reczXkW9CUmHjWUmv",
+      "fields": {
+        "Review notes": "Entity: IFAD\nPurpose: Finances\nStatus: Approved\nNote: Financial collection includes consolidated statements across years and corporate financial disclosures. Qualifies under the stated broad financial-hub definition; not an interactive budget dashboard. Institution-wide Period: 2025.",
+        "URL": "https://www.ifad.org/en/financial-documents",
+        "Entities": [
+          "recq8le2JmCvOVZUj"
+        ],
+        "Purposes": [
+          "Finances"
+        ],
+        "Type": "Related resource",
+        "Name": "IFAD financial documents"
+      }
+    },
+    {
       "id": "recZXon3Fa8iH72HT",
       "fields": {
+        "Review notes": "Entity: OPCW\nPurpose: Documents\nStatus: Approved\nNote: Actual catalogue explicitly organizes Conference, Council and Secretariat documents. Document availability does not establish current mandates.",
         "URL": "https://www.opcw.org/resources/documents",
         "Entities": [
           "recxthOEnic68zag0"
+        ],
+        "Purposes": [
+          "Documents"
         ],
         "Type": "Session Documents",
         "Name": "Documents Catalogue",

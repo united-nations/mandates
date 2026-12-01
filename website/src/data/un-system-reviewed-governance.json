@@ -1,0 +1,2014 @@
+{
+  "description": "Approved November 2026 governance/contact audit refresh. Hashes pin reviewed canonical fields and their display projection; the pre-export baseline remains unchanged.",
+  "bodySourceHashes": {
+    "receeAHQP2Jg8qQFJ": "19facceb8d08c4c80ce009aef7b19d79de67cc07d46f8cc533bcd80d106b64ca",
+    "recgqDLoOhSPDAYtR": "f2a968012533b385f79446403a0ec69d548399a76b9f6476b3011e78241b2aa5",
+    "recgKk0fIMHC4qZbi": "3689bd416c08f21bc1b5caca07ce7cda34df860cfa2b0a9cefcb9989c07d681f",
+    "recebUpiCKydcHCGM": "f07b81b19098a5f20c3e4658efef336c86314da25840eefdb4c611898898e267",
+    "recQKeVtS5XwDTckv": "ffc9d6d5d9a2db8dee21e3f1cc0307f04ab9e49ae61bfe245ebb907d7ebef1e9",
+    "recIhNJVKlO15aPrW": "c47bfda625859ad57b86a1fed27d372ba3fe4c1b29f846546fa49b59a69b87c5",
+    "reczDB6d5FHdRTpOf": "e59640d03b7c1206cb9dccaaed3e12d0fd61df9a998ee456ab055aba12f609d5",
+    "receiWKKQsaPqrK1E": "c0d4b5dc9337162c00727d92849d621cc61197c177d162e1e6edb9899b811279",
+    "reckhjoUhIxEGyEes": "66df0a851787fd2f517b58d00f85e8e510a0f84abd253eb56c7da3a3c978ea07",
+    "recsklvpbJneyg186": "a0efed6c3ec51743a71878191c3ce0411e769266569cd38509a20d7325e755de",
+    "recRuFxpvxkRk79vS": "a93434a691eec1203d302ba1dcfd82d92a3ab4803c2c87d49b926f2d1e2ccd67",
+    "recTM0nemaJJmGSdp": "7b64e525f21213ae967f8bb161a91820408b406075959e10e050a25d78df64d8",
+    "recmG6tKEKccGoBfw": "b776b20d251d34a1e96b09f283f62a8f4fe92d0046a1fd701ffd49a0bfaba048",
+    "reccQ5JwUidIRGBee": "c6c02fd704c2c209547d8cdf02b5a4eb53e05f90e912d64bd0c74180cc626489",
+    "recXOL0NyZiBgkUCn": "dcbec99e067653e0963f1454de12c503f5a252aa5bd6f09efad0282d3b2f4547",
+    "recu6ykfiCSeM1Boy": "78343fa50039a217355bf553da54c671fc73823f26a1a037e0f7318eae5b1b4e",
+    "recBf39InFORamA0e": "34087e9b9960b59c94a677f6183d9ee9b8c4a2066d9cde3badccdcc7b4772dbc",
+    "recx9iE8eTrNMwIJv": "3ac10e1eac5e30af44270e5c6e1191e1f2c70527a8d9e1f3d62822cd8c9ff183",
+    "recqBRqF9AnUUVNWq": "af32a536ef9d08274607b282716a5dc3a4db290b185bff25e9dba33f8932d193",
+    "rec04wC3z5dHHxn0b": "9389aed3869f2f6412526c10f58200e5ecffe3da6be34af987616be69def4f0b",
+    "reczw04X2OhYOqHnr": "7ca1b8b0ae613e4292d31df0961bb7b9ddfad878eaf4c85ae633007401937327",
+    "recFGJVIST0GSnx7K": "e4451147267f515ec8376f54b29067d6ae827bc29aa597d08887c35bb1a3e5a6",
+    "rect07TflhEAuEX3n": "09f1b2070791893ab135e4bc91a3431ae1d9dbde9420b92aec4079498a2caeec",
+    "recyz8SQumZi4BfLm": "02dbe684d80eb91b2d5e9b9c4b8bdac1645d2410ddda0c0d0e4b78b44d23c04c",
+    "recvU5MiBHHT2jJVD": "d73b7721b26179c4801ba60bf398c7fa07427af4333717fc4cd488ec72101f08",
+    "rec8KPi70zhXJa0gj": "499fd6aaf3af83fd14cd686509fb44f156cb6f037450f42740df02647188328f",
+    "recC51SIk2gi2Q7DV": "8d2326461c894e6216219597c7cacfcc141cb597793a84f9512f4b5bb11bd111",
+    "recs7l8xlCWE6jZvO": "7bce435629ae97ac6e050feeeb1fac2d02b7f3e27d4e33b268f939345ee75a16",
+    "recLYRhhOCGA2bC6T": "2f2c8983d0d3bf1e48954f97df898cb4357845718dc36632f4e30ddf5f1009bd",
+    "recpOfiHZx5leINTN": "4a973780850b90643626692cf7c0776384ba17134bfbddb94a246a4fed6cb85f",
+    "receD5eJAuicTNDB7": "82959127a7fe83e5192677286a43cee15e26c44c4e487d513c69124e0810a3a6",
+    "rechUWkZMYsvmA3TU": "118f8a43aad53a48ffc40e6b9f910324244c358ca961c42f43668fc35e09b9df",
+    "recJN5EVW2rtYO0Za": "a7c04caa415bbf27e9098bcfd82ef5e9803eae62fc55c24e87abd3f55b21e674",
+    "recdlKGa3S1P7UHlG": "00a1c6c623eb859f37e32a632d00955b7de46edbd424b30d73454cd029bcc299",
+    "recxpkGGdL2ldHwL6": "4b6037e6314d74e1f1ddb342de2330946f68ef707600b9467426d20d6b7f8656",
+    "recOsYvaOCA6jQ2SC": "37866b51350ec210485a8c8c1eb95182a1bc8df18edf481fdb1ea1575ab41ab8",
+    "recpSG6UWxiOS6oiR": "2a3a76ab4a41c5f8811a44db7647f54cdbdf31c530e9b709e901fedef8993993",
+    "recgiE4lJbe5MI2ba": "285ce95d572da0c9cac356437ed1093ac357fd2998fa0f0ea37d9a70dae77dd8",
+    "recABJaIhswf5KXL0": "0391aa54ea22a3446e2609e88a1ba603f413b81fd8c089890b8e3d7f20ab56da",
+    "recXGZ67BiFldIFXM": "869cbda86a90cd4895b0d839c1c5a222e372a8d0d9d2e37ccce431d262a966eb",
+    "rec1GQoqClDQniwg0": "863f5b8b88046d395e8dd237202973ef4eab150268088e4daced29b0e45e9e13",
+    "rec48WlFqOcsWFrQg": "2953d2198f8c688fe405beae268d85416b2d758e87b02686c3122b5a358d2371",
+    "rec5cpEdOinqxzOR8": "cab968123e7d99c3ed7b7b182cbe3026dad57e14cd51a03d87f412e5992a61ad",
+    "reciVdZUgFs6S9GCS": "b94715678fded52c453ab01569c223a58fbd37fda716bc27350fd05f74cf7098",
+    "rec2TPnxpCjscip6m": "374c1db0c44e41a7504d00e6378ae9763cc1152c6b2a774803acc76055e70b54",
+    "recXv7UoX9EIpLV8H": "906cf2f3b316b2a110c572e77b1a19aed4f55746933e011e2ae65140bd1784a7",
+    "recpgKZzTsSl55LL5": "3701d55051743d81f91228a1156fecf78688069c14ea6ea654a767c03ed53892",
+    "recfsuObUaOheCVpL": "6553e5c0a710d37d5b8bb7b2e823e14bdf52d4f8f3528626b6ffa131fa52611d",
+    "recrSG07jSP6iObVu": "af5067e30b0ff6dfe30d9958b0c478bb2c16fb2ee320cd0993317342a9e5c8a0",
+    "recczBx0lBppZiEFF": "def34d2abf24f2b798ac0378b9e5b31f6e391289ba3937d8df7655ee6a57b478",
+    "rec2yTqYc2cAnUxqR": "23fcd92c63150c785a8f413183291a367ce47eb00aae905c38aebb687bed354f",
+    "recqCHDGDk60137IU": "7f6a4514636f18b8e64656f4b2f18c0fa6de56364c6027424c5a0efcb3631914",
+    "recDoZoY0SimddmIz": "a94f921e9ab82feb9ec8bba4c6ac50bad6d6301fee6f932505b5187fe331efe7",
+    "recARVsUt8HoLIV8J": "d63164d59bb239a021fa5f3b1f77d2af4e76e24226619f56a6593d77f38c7c4e",
+    "rec65asjQZ042IGQM": "de3629df5cceaf20cf80c491ec36d609587e77397b165f773cd67ab12f370878",
+    "recv174EB3V4mPulv": "8047674110642e37d708b60fb078b74b10176165e463f954c00c594e5fb2c9b7",
+    "recYJfpjLikrAW9dm": "09d6ef8bb5359fd26da66105c89a56b7d00bfd4cd3ab7f7dac0a3080a1870641",
+    "rec3IMo7UVhssUauB": "c849dc01fffb6166044c5d4b876fe3728f8d5e80e871c13c61d13f58af8bafb3",
+    "rec3zKOWP8KWIkfKA": "3382264f63e04972557b0980ac98bc1ae4c0e12a3a667ea8b38c145856640fef",
+    "recfyWV2lOCG4R0go": "d220f2ed2d1b31d1321699b3ddb8de432c60d1a2c95807d8ab54afbc31dd2448",
+    "reckbZRAO6MCkzQU3": "b806acc1d38c05724cdf7efc9968479c6654316227ded7a2073b0febb627dbb0",
+    "recN28BD8Io8rqjRl": "68d35a9e317a0a65ae9342e9e2a0f2118ba221a9b92606027f3fde46d441d7d0",
+    "recAWEWzCeTY3wH4b": "3c157403fea91156e70db9ee770625bea51837c59f56c47a6fc4c4e275db7d10",
+    "recQVMonzJl5ZpqAT": "94bf40cefa59f5861013553d7b0a0b5665dd4ae153eee13c6f0038bc6b679d84",
+    "rec7vNpPGcarOYip0": "9477e2b800194f6d2b37556d41c957362c678bd7a116da34c982679c37a2059c",
+    "recH7ATblhLVW0XhX": "b76a06718a8fb98c82c1240a40eab3a025b740f4c6ffe27acf997f606953191c",
+    "recwGTcPMnt5pdGuI": "f70bba6944e8d6dfc0379bfc6c0abf00bef28cc1a480d84918e91d5a179bea57",
+    "recCf5oxcneFwb4gx": "6f79a3dcbde0812ddcb4eb47539f328fd8874520253363b84bc11509ebf22a25",
+    "recEJIIUZr9RqreOQ": "b91645b7c3682857a8708774c3448125876c69c91dc7e3b63fa83c088dfca8ba",
+    "recddEAobhno8GR4Y": "dd3216ec55b37897e21f54f7b14d7ee12ddefe19dfe44c8cdcd32b19b4e4af29",
+    "rec8kM568VijSWsV0": "ad4484ef27703c22396deaefd97dca7c110f3f3354198706bb8526cd97f186b3",
+    "rec65vr8S9PGseSIc": "0257d1fd86c24e9816d7fc038969e1c1741b28063ca764abd386d79bf9607e75",
+    "recPK691UkZjaTGwM": "47f76d6006586f751d1b328d7fe9ca98757ad5e628f89a3c116be614a94db651",
+    "recQhw0Vll6UNL3IK": "198394c148aec04328486c1ad34416359e05fba677545d2e41309fdcba57289c",
+    "recclvKfBi0EuHaak": "c6dab7f978f5cefc89b797eb7d7c812f33acd290fa52680c30eddcc9be77fcfb",
+    "recTDnVPSo8cTEH0k": "e5f4ba7dba7ba4b7f4ca8ba310957e42780ebdba14d812789b146c888ba82ba2",
+    "recBjGTmjAYYaFPyN": "747671621d254e20df1e36488f24d81e9fc3bcd98cc42ea3bce5cf0a5a15d681",
+    "recqfBkXKsxQ7l7BO": "e78eb012deac6e1e2d40ece742e5dc99f125ef9e4d61a58cc5b8c3ff8936e0b5",
+    "rec1bn2kz3NZfQT7v": "7d2fb1a20f5f828a735cbd47c3b9d622a4530bcbb3153b40b509a50166272cff",
+    "rece8uvBW25vR6P3w": "fb6833f849b88b35e85df2abf29addbddea722fb2d571cd290bab9c886e39040",
+    "reccNPW73Paa06nfZ": "3f5e1456d1e4efb38cb62cf0bb064f9d7e046946db3e812a191f3631f94fc93b",
+    "recvGwG4wSMqqmFsp": "3b823a1776d475e45cb633e26822d01584834ef654079d03681d1b64a3417658",
+    "recv9Sj9wPio7c9Ft": "b7f30da6245402d06bba5d96b596eb7e6fbcbf67be271e896213a2a9e1b6f9d0",
+    "rec2HtwTtcGUHwVbZ": "8be804868a6c46231364b99adfebd4252ee4f57ab4b9e64f2f37adbc764aa6a6",
+    "rec24DG3OrhuUFSzx": "a5970583d9cf240921d475c09d966316278f07099fe0afe792758f3676fd8aaf",
+    "recBp6eusd928P0ky": "a694d7a8488928fd780455b7f2c6df9235dcde5341a5bb31092994456ecab433",
+    "rec2UBfzlsY1ndIHH": "3e80191d96420e6c7684e13ff2cad7a355bde08a6bfff49cec51e782ed866724"
+  },
+  "entityGovernanceHashes": {
+    "CTBTO": "5f2bcec963671b25378c7224c7099f2703b85c2ed72d3da3a225c19e8287eb8c",
+    "ECA": "b71b39ed8841b013d0f73f78675c56200714fb85cb67dd057145c12f196f9020",
+    "ECE": "c3d386cf2161077af48545878eee95b17c3d3f00cb53118482db3f6c5f2e9dca",
+    "ECLAC": "15b1b15554dd3dc55120306bc8531f853ff3ea91a66e94528f34d3cfaed79356",
+    "ESCAP": "4d63317a070518bac0b9e63ec1c3fbdee22c481cdc49c226803d6c82a30729b4",
+    "ESCWA": "7f29b4fad66dfb8a9a6507c2e77dfd1a5bd096583b4a25cdf808f4d30e183ef9",
+    "FAO": "103c0cff0784c90fa9c0a3e8c1d96c613a5f231645034288666f0a1745c65976",
+    "IAEA": "ec587a97e5e5870304d1377d41f263e05a06d75ffcc3eaa32f7d658e7be14d09",
+    "ICAO": "b74f2f6c73bc5122af73f77708c69aec64761ce7a8dfdeb7101ae2f78c37e31b",
+    "ICC": "105f47439098dafb57ed3f3b25c66ac70f3f82ffc368fa0a2568c2665e50bbd7",
+    "IFAD": "6feea33cd04719edce0e705ed60ebc8d99c50f5c959838d864c6f6a74d1385e3",
+    "ILO": "b75365fc3aa175fea23c7d4e51ff96653cedc8e3af241093f1f5e67afc26e994",
+    "IMF": "215a2704a3f221519e11358beda00229ffc31acc9d8291b9839b668495918b75",
+    "IMO": "450ac4fbab1bfae74079ab929ec37b51dc534c923bd1fefe1d04f3e14db98407",
+    "IOM": "93fe6ef1f056fb5d4f0fefcd3e6b2a9dbb61c3d28204af0aeb669cefceedae80",
+    "ISA": "70e8ef9bd4b970215cad293b68ca4834492d09b24b730b903f17c636b0dc004d",
+    "ITC": "b83c5777bdf8261312333890350fca2ee2fbd710af5be32159e69906f2258647",
+    "ITLOS": "e99087ece6a2b524bb6a1e192d4ff2ef42ea3385554851459331bbf227edf861",
+    "ITU": "53d73c11052087c079e5c102b8e1354f36868b9c47db9bae9b643d3da463d511",
+    "OPCW": "ff4d652f9c8be015de08728566e7a3f459afdc28efd52a21de64cb0bf80ae7fb",
+    "UN Secretariat": "7eb6d941a5b74a9a01ff6bdb2d362a3ef01af1937eb3a197020d4fac575c58ac",
+    "UN Tourism": "f6d5e469bc394c61b947f0bbbd5f1c453a23bc4ab9031951d624cb71f5ec6720",
+    "UN Women": "5557eed9d58ea3ee2bf818786b603bd6b5200996eb6a2d74c9c749caf7b15fc6",
+    "UN-Habitat": "64a1094ac4fd7cf4b21bfeb9137fc132eacd02ff223e395a26c250c4534cfe27",
+    "UNAIDS": "fa2e59f726bc08dbe5521b04ea426dda418305425432bebab132974838504d30",
+    "UNCDF": "4bd93254eb486ea0843c8425369163691888e8f3db2973573283b390438e60c5",
+    "UNCTAD": "e73d599aca8cabcf744ec08a2c49998e818ffb9f216197338bdba846964dae72",
+    "UNDP": "c6b13ce4c1beb96b593d96ff85ecf21bf3201e1d9678ac0e47c6a17df79aafea",
+    "UNEP": "c8455330d27de7a79acc5bb04ee0f47734e42df474df926de3cd9c063321acde",
+    "UNESCO": "8b40ac011268ba60438ef065264edc1b29a18dedfbc4941d60ea97c4334a4426",
+    "UNFPA": "44c52c76b829608c8b8b15d6e271d0d7afd0c95d5b81218a9664cb6c42e020e9",
+    "UNHCR": "5c8cbb795030711e52895f012021addaa2719ceb8a0f648552b4e99330b1cca6",
+    "UNICEF": "19366ff04e196ca26745a857b2f6b768d00ae4d89f172e7b8aacf73dc478c17d",
+    "UNICRI": "10527f773b13bd08b91eeab45ac1e8c807eb4549e6037bd1357dcf679a068098",
+    "UNIDIR": "fe5fff0bd8b8b8604fdc4c7e0dc2f4c5e2e43a3dfe8d8ecdcb3420fd1ece9d06",
+    "UNIDO": "6662b25c7371ad6ed40c8be85c3ef4101fab3e89019a352fe91f8e6e448fa7eb",
+    "UNITAR": "6e1caadc03cdf4bc0f79ca8e08b1dbf30868a20e02ebd50b5d96bf52992add78",
+    "UNOPS": "1f04efff9b63921d1a36fb0a1d4c11b7390ef60b7a0209a5bd8864cce5f95d59",
+    "UNRISD": "b9d2b9062f4b34e237a07ca398890ef1b8828942b41e62b883eb6cdb412e2f03",
+    "UNRWA": "e44f1474af680430cd50e36545fa39094b765844481afedac3d960ee7894450a",
+    "UNSSC": "74a8c891d5812d07f7abfef463b851d51383de1e6a7c0fe31b92e3d635e60457",
+    "UNU": "3f1390f9cd779bdedbd73b4fe029cbc849cc70451c08eaaa562b6608197c3ec2",
+    "UNV": "f7a85837083108d128ed619691540433882ca881fc8bd871b88a5a2f6e4ff696",
+    "UPU": "b2de1a1bc666717c00f36d965185d50ea080d744ae433b09792458b97489e43c",
+    "WFP": "93fe3353d2b5511af57eac3669ad882f13aa7b8e02d04add5ea019e301a6b57e",
+    "WHO": "3d806b774ca46676ddc2919ede6c82824f8fdffe9f4f448e5a689b06cbe63006",
+    "WIPO": "c9d8e695c0df686f40e30249966d4ad4bb28178c444b2ff3f5bc8d808e195218",
+    "WMO": "e32a394bc745ee2bcaae1d3fd644dcea894fc6edc304158589524d1716b32e4d",
+    "World Bank": "88f94a95b379a1526453981305fc3db573f0a26c3bd0b1088070532f12025d19",
+    "WTO": "9cc238442a00c523217dcc8a1ee6971619a508c7bbc66ae9de5dc1221bddbed7"
+  },
+  "addedRelationships": [
+    {
+      "entity": "recX6tEWXoIrfBpYt",
+      "body": "receeAHQP2Jg8qQFJ"
+    },
+    {
+      "entity": "rechT5Kq5PvgEg3ki",
+      "body": "receeAHQP2Jg8qQFJ"
+    },
+    {
+      "entity": "reciqPKthtKwAt9ko",
+      "body": "receeAHQP2Jg8qQFJ"
+    },
+    {
+      "entity": "rec9LNcHiHps3azcb",
+      "body": "receeAHQP2Jg8qQFJ"
+    },
+    {
+      "entity": "recEUmuDCpJgwW6nX",
+      "body": "receeAHQP2Jg8qQFJ"
+    },
+    {
+      "entity": "recJHYfjKsCmaAsiv",
+      "body": "receeAHQP2Jg8qQFJ"
+    },
+    {
+      "entity": "recCSIo9wPQRNDSGh",
+      "body": "receeAHQP2Jg8qQFJ"
+    },
+    {
+      "entity": "recX6tEWXoIrfBpYt",
+      "body": "reccNPW73Paa06nfZ"
+    },
+    {
+      "entity": "rec9LNcHiHps3azcb",
+      "body": "recvGwG4wSMqqmFsp"
+    },
+    {
+      "entity": "rec34mTr76akEumoS",
+      "body": "recv9Sj9wPio7c9Ft"
+    },
+    {
+      "entity": "rec34mTr76akEumoS",
+      "body": "rec2HtwTtcGUHwVbZ"
+    },
+    {
+      "entity": "rec34mTr76akEumoS",
+      "body": "rec24DG3OrhuUFSzx"
+    },
+    {
+      "entity": "recnvjNBmhubzvWIl",
+      "body": "recBp6eusd928P0ky"
+    },
+    {
+      "entity": "recnvjNBmhubzvWIl",
+      "body": "rec2UBfzlsY1ndIHH"
+    },
+    {
+      "entity": "rect4lFOJ3JsQDYxJ",
+      "body": "receeAHQP2Jg8qQFJ"
+    }
+  ],
+  "resourceSourceHashes": {
+    "rec0JJyITab0cDvE1": "da8ca667f21de10be24802336130e178c85f414087a15d6a59b37789cbf8249d",
+    "rec0MjEoEZSYPfnNG": "ba0f57345f210b19cf72f11c7e9725d99ee70e6461ed7b7d7e1ef3a0ae4fff29",
+    "rec0mQ0u4PcbhAXYs": "d5463830880d81b7bdcfe1bb1902a2fc8215c47a5a48bcb930c04315f2b966f9",
+    "rec0P4uTrYFRmOuya": "5f5d00acd8b4f73c30d9643b6126acb759a1d79383695618bad07f6ef249f256",
+    "rec10P8HHmPLUfHQl": "e13e382bc9e3b57c232d7bb89bd59796b503642cc7478f3c84550152400a2298",
+    "rec1XG4yMBtU0VgVG": "1362fb7c711cab2bf4c5c7cfe0e570166d33cd4d24198f82e3de09690c3d235d",
+    "rec1zUuKJ3OMVlXby": "0b013a2faf159861674c6ec01a35426113cdb1d9b4480625e9ccd07f8a196022",
+    "rec2g4FZ6sKCENwkT": "ebb4775ec97cc4cbabc4102dd801837f70e7a85148a33b0d3dcebbbcacbb8b70",
+    "rec2GtcPGLg6DdHVz": "b7750e4e4fe3ff88938b814073480234cf842f66ee917225b24e88dfced6972d",
+    "rec2I7RHcX2j49GPd": "ae3426fadd62869bdb53881d8b2f14bd39f00c6307c5661501bfd59469121c98",
+    "rec3HxkYz13tBkk3p": "18a7285f4c87eb3d3d672fce798b4f79a5d2f397a63832449a092f349d1c0da4",
+    "rec3JbBROyTDzdimM": "aac9880934e803d04fc5241c004025db9ccba53362bdf64bd708e7ca7c74ea79",
+    "rec3lGcqt1NslU9FZ": "5204f60863050a33c9908d98a0441b9cc8b0f5c79d1797c4f46f4529021d4f68",
+    "rec3pFERB2oghPfCn": "b06f5f51bc92201e25fdc46581c2cbc78f18dc8cbd018419fb42d66dc3448928",
+    "rec3WEtABZxMzXYCn": "2c0d0615f0a069de2c49c8a57fc63ac2ecca93b2abb785ee7ff1dbb536ade5ed",
+    "rec3XOhqwU52RaKsh": "4523afc5582d12ea133b88ac65dc6641a6c4f712edfef142f9dd95e216d6f527",
+    "rec4lDAu58cvKi82W": "cb069c71ee59f37227bc2fb775ed27e4bd52d943ec0d0c768fa324861dc733fc",
+    "rec4r0xRx3Pyvoc07": "7b246700eb3ee39ce6c3c11afbfcd3fc670f4bb2f2e6f6aff6c68a9e60db6588",
+    "rec4xiTWBVcrRyDGz": "42f356dc886181d4c0fe1aaa7ec76aa44665f6f83e38a99328ea563ea97ac920",
+    "rec5B66fOVLr1UGdJ": "a0f3e4a97a57ace6eccce2268cf0c081abac95316f3375de44788b2b73c14a2f",
+    "rec5E3XfDemDSZlH8": "aef9a2ef01f2f5d3361dba6b5510bbcaf63fe9128ff23fb9613b471870b22bfa",
+    "rec5fqR0aHBvtSSDg": "84e7ad3b99f615f0029dbac0e3a1b55a76ee1c6473249ae134b2baaf35c4fe39",
+    "rec6RsdQOco0oPW2S": "224fe58968a1922e17f9b4929946f2ba2a7253b755b3edcf9c4e519a064d0bec",
+    "rec70Nyt6NHBvKJ5j": "83e59616b690efabe13c9ea8e6a82347fb6326c24559e8f172b181d97a60afd8",
+    "rec71lcXFEG48GM4H": "113d2434628502f87f4e5db71001435f3f45e5457c066a0b0ae6a10d443d7bdc",
+    "rec72RIspeNjWjoUf": "30856e8ffeb15c8ced0cc9c132eca22d1a74e2711d3a86468754a3bfd2f59e61",
+    "rec7FM2SI1UeKhJHE": "92db43c165fa4b5eabcbeea4fa6dacf6aa074fd2df301bdf914ae71e2e620a7f",
+    "rec7GobyPFlmTfGyM": "633d4986047bad876233a456b90e73b9c17530b325e3cdf89c4d625ab8416410",
+    "rec7i8V43H1jqYgnh": "b4d1e7d857dfefdf97c56f53cea60b772bbdab1f6bd871202e87ce0d05fe2dd5",
+    "rec7s3xtAE7E0AdVd": "ba6c817a7d2c2b4ca9af192a3ce8a6b9b0f44dfa7aef99765375052a4bc8e84e",
+    "rec7tqeV0G9INQJgm": "2a0ca1c41bc68ef3dd367defb72f8a24452e08497f72211edb451b31fa51b8cd",
+    "rec8dDj65b6pz59K7": "0551c6d837ece4fea349983b73972c078c828a637a3a64301559dbd445e6facc",
+    "rec93SWA0HYSen1KX": "e9f4be5510f81b783ad1b9efde8980ac258e2f384d5783ada3a3d4e511ca5e6d",
+    "rec9CVsIAr7MU88LJ": "44573fc8949323fef70c6d605b0709816f6632aa4cc3d6578df27f59c3990fec",
+    "rec9ibghjQmtlYUzD": "22d83d04c7ed39cf775bf623683d145e0719b6f01072637dccf36ddd4e2f38e5",
+    "rec9LnX1JDJwvuplN": "e807cb72e2bfcad3370accf3c27b834879c92436c91679da283ad2a6bf108304",
+    "rec9nj9ZeHvq3xd1C": "6b8108d1618560867eda4cd2bf80bffdd490f340924c91500b09e6fa8dc7ee6a",
+    "rec9OWricwXMvNimq": "a868d5bc2d1e11ca34c9f272f8d345c3626a0f9934aa87204027c1b42dcca523",
+    "recAfV2IUjEQG0qdn": "eb15d3e4bf46106cf376047207a46c01d25b47c79613dcf00e4e4dd8c60195b2",
+    "recAGwnqMU1sRNMmb": "0d534c5618430da74239e9ccb2d1c8a9636ae45a243788e5dc8b6790f59ba513",
+    "recaJaiGYWHK2eknI": "fa951593d2d89b9bbb10a8a5eb9051995b9c81a973f7aca46ce8f1799a7bc1c0",
+    "recAMDDqwF4acg8N0": "3459f5c979fff5374a14728f4d0699c51ef5fa29017e3f3b160566dcd1debbca",
+    "recaMiWY8srkgTT6Z": "ae0b0f08db307dc6bf0a8f4ad3a0093d616d4f9aa592c61c50a6aeb47925bce6",
+    "recAn3pgde36XpbLZ": "c3976cca37b8ba5be92597d8d726df0fc0cbe3caaee64cb4f8531e72c807f1c6",
+    "recAo1YJzArvpSnvL": "f6bfc4e55d35c32933bd37bd3aefe4a7e88ed0300baed5a8e5fc234fd78dee13",
+    "recAOcQ0ln4SSlU79": "e62c005ae0462a94ee6c9fad7bd34dfb2b58151be68099e367925afe721ff4a7",
+    "recAqR23syrRK6FIx": "8c48bc8b108513d0a299044645de3fcefe3d6f1888eee284dee0dba2f75587a3",
+    "recaqwWwdNLmkGoWE": "5f9084f34855972581da02b32ee44e046302b2bfe7e9273e1a02880670d81d90",
+    "recArfr2s9V7q56GM": "b5d2d217f60a87a0d9bbbbace3a54256ba6192163c7d01ee0bc4e60c95af66c8",
+    "recaRG61AlGTdBg4j": "7970469efd778e4884dfa4b8b4312132fe8446623b6d699fea4a2dd84b7b455c",
+    "recAwAoIJy7KM8wOI": "8835a3b7539b32b058789c8be3b31684d45c92b9981a038c65046b0924b73911",
+    "recbeJc3ArirtL6iQ": "492b4794e0974eb2e46be24aa49c9dbf3a7a890594ea1bc3652db4f94621854c",
+    "recBiI10SXUbNpwbH": "e29203a0377fa221ed942b0658fd4efbf4daa9ce493ec69b5257ee8f781b8180",
+    "recbJ4agXgBuiuHHg": "c4467aa33a3c81ca3dffbdc35ec88431bc906f28820be8ec032fed62c8011010",
+    "recBKez4wsUWHaBnG": "8b6aa9bb8ad88ed3977610c880eeaf3be01809afc32384eb0fbc325bcde71635",
+    "recBXAd5wpYLSDCfo": "d7ac7b7d17de7d1e462105832a74bde5dc85a784d6fec5198321790155f9c5fe",
+    "recbZ4tOFMtxdvpxy": "fa9881fa70cd689b2a8574421781f039a22b32a951bb3fa098f337388721bb19",
+    "recCaFyFWsbIiOLA7": "3a4d0173130e11a3c6d21d12ca59b517aaa265bee210bd8a28b9ca2e595ca18a",
+    "recCB8tP08FVnQXAb": "7f877d9e9dc340d4d59511b0f89b5f51e64e27d6061009b5cab7a89dc8834947",
+    "recCDk1soR2veNgQI": "0cd359158e6157c8a49ac571d88ded338ccf9c41601734f44d9c14b22f49e120",
+    "recCee3Tv31tlB4YV": "563f1883d3c2b5cab154d96f789ab98a7940b973c3127ea56a94ea93fe471ef5",
+    "reccgj0cc4eyItHXx": "755ddde90b7d94ac879d96f15151f7f66411ba65628c30bf1cb98250014df105",
+    "recCmnelTzsq3HaVK": "8ee7109d755e4ddc349314c2c78d430ebfd3d34bc682a31457596cd0a0e3798b",
+    "recCOHpDp4Kl5MGKZ": "da9bf5b03412dde5f3ec19a1274a69661f43c0315d989451544fe81ceff9068c",
+    "recCuIRjKXUok31oU": "10938af0962ca9eebb50427a04a01459f6731a27e0f9171dcd8730b4ce74edb6",
+    "recddmNyBp5MpVBFC": "0bea80fdb29a18b49071d24794d8e5de8d835fa8b82bedcebd5b3d8852d58369",
+    "recdeIHoy2BdRJ6wU": "6d38283e9d54a30ed689510cf22475d8e4556baf2f4de5f15737c280e5bf1b7d",
+    "recDO4xjrvkPvpqsZ": "fa966d8ed57078f5bf73bd9c18ad73b798a15690e1db49966ae0225eb6bcc81a",
+    "recDTRn5ySauvfRG6": "c900d076355fd48d795d2cf24d64a58693e78ad04505a08b662efb2e8f8415e3",
+    "recE40OMG7p6tKysv": "0f14f46ae65d64bd39446cd4362af5d5fd0bfe71622f919b6576259a1e67e943",
+    "recE7ukI8p6EuxJzT": "26aab0bad28abb5e458d652b573fe625b9f528d2992c0f61f1718a0b53b0275a",
+    "receHAbEKZiMRHUOS": "a1b0509aacb0b59ed9667f2e95d43e1d027b08f5fe91bfa25a9df053831f6a76",
+    "recEhnzxMaJMFxPkF": "247275ba410094b45904ffe2e8a539363e42181dabe763c026b8884ef13c09d0",
+    "receKcqvvCE4E8Heu": "d0cfd1dfe9a96023cf15aef2196245ce7bbd4c4e417faf097011baf7644d3cbc",
+    "recENt943fFLNLCRF": "06dab27d180b6a1cea81fcfd81719b7f7ec9d6e46d93259f8eeba0a06d0d69ca",
+    "recEv2KLZyU34nHTE": "fec22bd5bf901e5947984eb84ca76a07a7225997e0b78e154be96c4fc248777f",
+    "recEYRb5Y03NcLh7K": "d73dc1f530263c91c76b934d4b0b9bf1a6ca8e270646779eb9bbdac0bc045ad0",
+    "recF0O3TcKW3JbrMd": "e47c51fa49f219a1829fb625225e943ae696dfd7e5e7f5f596bd31c0400583bf",
+    "recf1LnAxsXbcHZeY": "cfdf5cebcdae0dcd6e807078ae460e75595709c6b512d1e81f0580e2a7ce8355",
+    "recF9VFy7v2gCm2OI": "8e31f8a5a5a4e370301b8b85c8feddbc23131cbc2e320bcc26a2f239c0636610",
+    "recfk0aJ8LZ7ELovi": "e1c8b83168b4d577ed397a37e1847f430362ff9aa18ca20c4fe10873acad66c0",
+    "recfKkY36hdPH527F": "364321f898271f98f2a3dad6c3d46367933c2a7ea7c991766653c9f280a339da",
+    "recfLFzAZffW3Vqw3": "bc19d01011462bd10a34f2503a2ad5a23e3aded2b7eddcdcccab591e3fff3313",
+    "recfrjl60xc3qIsQd": "84ca944abe280c725f412217fe7fecdb333d088ce898af03f74d8fd0fefb599b",
+    "recFwG4hJRLODG5zC": "2a4dc5b94a653ac5c815c7cfd915e3f51e26605341aa3ad8d65073ac20dc8532",
+    "recfzeFtcbJ89QigM": "e8aa3a63380bfbc684c8f446a3ca64c39edcf3733fa6957579b817311d17abc1",
+    "recFZhJpxnQG8amGp": "729afd55c0dd8270033ddee6bfd26e4df04410cfe2de352b04d1ac554c7586cf",
+    "recG2mYoicNIxgV3G": "306b7cfa075fd35f152da58642cff4d9c60b58808ecec52a8223d0ec8cbec400",
+    "recgg0kQ1Q7xeblev": "483a9338d25409678530a0d0edc4165166e22b069b41068dc6c79b05076eaacc",
+    "recgoU2FZQ6wN8n3n": "8b28b6ed850608fc0eb71099305102d0d94e3dd2e472e2fde566ecaa78c3a4b4",
+    "recGPO95zxdQqrU8z": "00c18dd3cd038e2c1fb740a16c7ae4ad32c44723c39df18e743d3cf234d30651",
+    "recgudBbTw0o6R19u": "8795ab85df580d887c41c6d2e823a9f8bd700b251d4ffa9d4791c9685c5a52ea",
+    "recgZqokY9bTxP4QI": "e6c4d81f609df2422d82e7485aac66fd708d5e0d8420a0383abec9a8e94b4a5a",
+    "recGzVJlATJTjpHye": "677ad5273820d8d4c80ffdfce6163f325d06fd90cd60d2b7160ab1abf3cd7e4f",
+    "rech00olqmr211BnD": "cbf71b173608f0a23a45ecc3d823eb213e5813042ebec8dc492190d26396dc3d",
+    "rech0jzGEmSNEzIzT": "fb17aca24fca37763c6b18ba3dcc67c78d22de2368fccda4bdc119decbe3d3bd",
+    "rech8ttKIggZiSviO": "ab15b3067f4631c6f1c8039b91bedbf7fb80707c2ee048095dbf73a3907a04b3",
+    "recHAd8SAKudDl7Zt": "64f660339960c771825475a1b1aed8a3796afcd2aa64f6deb5e59e2704dcc4dd",
+    "recHBMA4PYsklCLGI": "3099dc7efff4f2d1aad79d24748dd0c56ad47e0bbb7b3017e43fb5c28f3dd243",
+    "rechbRxuksIJA9Mhk": "00a67ef314a2e99dff9ad4e94b5afc3d670513a9e164c41e861ed91145d717c5",
+    "recHJ4LkXG6YUT1LT": "7902cef81bb86f30f9cef9bfca68a2d0fd5101f1c93eb80385df029df2c277c6",
+    "recHmxJ8K0bJhlWRy": "12caa7e8d00ff43051cc5a5593e9edd537018c08e963424eb4ff5d378ab57242",
+    "rechpvTl80sIrsP5z": "4c28e0fb8eb909b087bf652231962df53125cfb542b64f0526eb69ac9b22b3e6",
+    "reci1uhXHanA2QBf9": "3193a8dd1990b759918548412f4fa11a7bf85d8098233246679dc64007b6f487",
+    "recI7yqWFy9zLw4Y6": "c84b600dc871a2eb16e34bd731354d4cc36bccb65ea57b24a79b3208b810301a",
+    "recIAHMPpnpkcNix6": "ff0ec15b7336870bbf195d5a41a31dc3be2b393cbec2620c88130c5d220271f0",
+    "recIeQ35R66UpMIbi": "87ef6e3fa138199d22f3d82a41c423ec6297e9ed444799783cbc76d8065c36b2",
+    "recifsCSQW8ZmIwrA": "05211b768eaf89ed8e09f7dbc6c3ac8a9d1f58aa668256dd85e6312b3ffa4607",
+    "recIgy3hYz3uauWfU": "c04ba3302b94cef984dbd98a07f482f97ee31d546c575b2615dc9d0401731d62",
+    "recImjE90mV5hnIuF": "4291031f3d005b2ae09d8d9e86fb93fafaa415c4d381e9004e0dc970cc7cdec4",
+    "recIng45BCRpf3cFx": "ed4ff265093e9b9ca6ea71798c9e650e616cb9f91d4b2d19be0caf454bd3d8f9",
+    "recj8Q6nSiVCAYf2V": "8abee2b4f6fa5fe39b8e8f43ab4bb4ba879c6cdd226ae1e9ed72afc6b3e1b685",
+    "recJAqBbZdvMpk2vL": "4d6f7c4e7aca34cacde4d69dac9558b9d7dcb6dc0787e00dabe57f74f24848db",
+    "recJawH8FRycHiIya": "5c748cd290b38be3dda184869274a8304acb5dee0df1f15da24beff941b333d8",
+    "recJdvjEf4vM9ucvo": "97d1c20b660f654d69788857058a7168ed128d31d13442f981cd915a7f1068ca",
+    "recjEdyNcJWkhElBr": "6ac366d5c6ebdddbf0e3fcf730d323ede4b87ee2fb489c1593cf9e43c37de69a",
+    "recJepMB9nkujLpmR": "cb514ca9d08cae05a4a0e8a3d9b6a535d9bf0caa215cf95a80917a47f4fd2b5d",
+    "recJhLpe9AI3YOPFF": "fed23f6cce5cd07b680155bf014e0270711d17f73660b5d3e8dc1f2487259973",
+    "recJNsdALbxFFq2Bb": "d3a0c36ab9c77d7cf892df266fb217e7bc063249eca127e6a4c0275912361194",
+    "recjoHc85oAnr0oXB": "5fc0b4f564af9ee82fc476679c446f543df94745c74c44b6785279a6dae726ce",
+    "recjvWPF9NrwhIrQB": "5a119117c17cb5d65ccec1d7130aaa0764dbe739283058eab8eb64e70ceead19",
+    "recjysVbrYVR6JRBB": "1351741e0b4f96f93f374ec6a4ff9b1e8f78c4ae6348ff038bf22a0e4cfa8a4d",
+    "recjYuLzMbpiIAUGO": "423a7c6e6aeaecf524960c918dcec49f7dd46f2a8e6479f1df82bf3095dfb58c",
+    "recK4edMsBFqBupJd": "54c6561969c4acf24e33ecb6ec31e7111c856c7f055a17f40962fd2b1aabad34",
+    "recK4K8aHlk6Haa3y": "513829cb3e80294665b1c2ab514f35772eadede4e7882b30b27702097087ff25",
+    "reckaopkUWomexAau": "b011fc74a58e21a4788de0c78f0fb56171a05062901b6044712d1769887befbd",
+    "reckISQitbWaST23e": "51d548e7c0c47aba7012f8dd1f07eacf371d4ef22b9cacd5839fb6f2f8ca3db0",
+    "reckJQ3r5zDhFarS3": "adb0f03c5009cd19d1f8b3bcd7b42dad614fb58df92c33eb93344ff9f48ff35d",
+    "reckrdd1gkghXGWqS": "4f5910f183ec9c0f46b65b4d2efbb39b5d349228b3f06a799815092dd851ffbe",
+    "recKworuikpLTOEVx": "c07c08a787e214bd15d72570cf317d5f2f7ab2c0ed0c8862acbe3e80aa5878e9",
+    "recL0p3W7SlIkX0Fq": "7d33e985eba1906e27e2d8412568ee0cbbf3c4d6592480a803c685cf84aa6126",
+    "recLd3I50vVu4eFbl": "da1bb7fdfd1a46dc0ddbdc113bf4b406d074449ef99a723f60f68a4065281dcb",
+    "reclITzMopRqMGp5r": "a8682bb82346aae48d042cf353d47f75cc33c2e2c8ad25135ab5bea38ae1539f",
+    "reclN9N10OB9bhZuB": "dfd2e6bdbc466833e39b022c7bad46542239e2661f1f39fe903a9b9b66aee233",
+    "reclPBh2w8qxT02Vp": "b87d44da25ebfa7b8782749936b25aa937c17693bda4038c6a8fbeb964e2465a",
+    "reclsfsXdaWMAan8u": "ac64cd43da0e9830572b64ec64cd13681ecebedcc18ade9d2f368abc208dcc68",
+    "reclUv1mWQRu2xu2R": "a1c74364182749674d3f343b4425f5e3429c9c9345479617ce098925fc8bb927",
+    "recLwfnh7A3Q1gxA0": "c69d5fa118f11d6119febbab2fa01ca60d75063e86f03257476d0ca477ffbe4b",
+    "recM08yBlkd7DBQWt": "bffeae1d27b0a0296d2bda0326940787f198d0b930f57b788f68db55c9685c89",
+    "recm2Fqe8K7YclEae": "ae1e55ba644e61e569fd41cfec04cfe09ee662d4f00e6bbcdd22b0ac99b0d6e3",
+    "recm6ipYEK0dadERF": "1ad9024987f2579f073df9fbcb8a7000a73967e675ffafd09ff7d8b6ec9cad55",
+    "recMAXE1Zwb0xN63a": "cf5565fe5a7a1e0ec3719aec7449b26ee12b793b7ffb1ffe7c103737b71a290d",
+    "recMDQwKkzEcJtNEr": "00a94a994c2fdacbfb5f5d109ea75fb6ed60b54ac33522f8b8d981df3a65b7e7",
+    "recmhNO7Fdk54bMVC": "d217c00b28b421a2d8942179dd21431d2bdce484a8dd88e591a231ce17e04950",
+    "recMHwOYwuvXD58xL": "9c9c570aed8469db10b0cadfc54017a715fefe6687a66b30d4ca6fc1859ac0cb",
+    "recMlUbisArHGoP5q": "3650574419fa17c20467748ca8b8ec18408e5ef785271dd948bc7d22af6ef082",
+    "recmpALrYskMgyFU0": "17d2a999689f5e74fc2ae5fe106a5407975c2f2e057afa88fb894fb96f393dd1",
+    "recmqG9H4n1uUsFih": "fb509baeceeaedd79be87caedf7def5953e04ede3a7fa5b8185d1445cbb06c7b",
+    "recmTQe0WHehuGRur": "c9d0735cf231f62160aaf2c082804dba4d67d984fc4e84213ac1b6ea7418dd8f",
+    "recmTrG3N3ZQ7QthJ": "a3cd4795511faf5a9f3129aba3dba67f7ae30ac9219dfb44cabe9b9fe1117405",
+    "recMXbeoQGT1mXbmi": "d27b8bdbd0b409aca077197f6865239a8240c133541dc0819989c7aa514eb788",
+    "recN2yexZoOzYmK31": "36643b48b7c85eb46f8120321cd2ab775fd97dadc28a261e8c7882079d1e971a",
+    "recNeoU6bb6tuetvE": "a911f14b0106f5241b155c4d3893b182251c731c03d3a44148eb8891a5eb86dd",
+    "recNfL6qlsCpGuQZm": "2006ddc3bf05bf65f9966e74db0f9416fb5eff9a8cf30dd644cdf3c158ee6e39",
+    "recNKP2Mp7QfAi1av": "35cb1bb91dfea8f62520bd64641ef422646995a206c637a74560f63340cbf2ee",
+    "recNoymF1EwtonPF8": "3c8996b6b1229f34de6b89417d86793edb04245a8a8dba2b5b5fbc8814fb3e4b",
+    "recnTNrKDpTIvMrH3": "b169055679b83f1b063a93efac642e3977cf3b9c0d1b580337c7141b4379bf62",
+    "recO4ZXmwnEdkOONm": "9c7cc4e9c9d91f7cf879a852d06c254b22d4c4eb7396c4556b8f7474a131efeb",
+    "recOLJWo1V3BdmezF": "613daa2e59b855742623a15acc4244030baca9510ed65c274cb2318a4461e2ca",
+    "recp3uKD09qpdC2Fn": "74cb94f75adb6f95394637735efa1e3546b2660b03838924fba888aed8c84f49",
+    "recpdn9LnDaY0IMoD": "df5c7de9f42da40d1a12cea0050f33d143167415503bdc4a7c6f3c0d020091ca",
+    "recPdouo33dtWVP2b": "c3d7533dc21a4dae1d79c098723f2f41a45ea6a8f9e8750d22299bf8a68f848a",
+    "recPMCVIoMsUKWaqd": "d59bbe38c55fe3254b054be414066db4e0a2ed2cf5394c7a6a8d082ec84387b3",
+    "recpwpXrRmyLYkxps": "a75bb2708bb353c51b639f2f2c5e5d60e3c16afd83a34d61f89fb7c1a29c6c79",
+    "recPyVuXfmYVqjRtS": "9ae979a243aad7ae5c8e1a569f3c07d1428daedc6451d6f8b6d3510a74d93fef",
+    "recq0ZuBHgTAl4hqM": "aae8e3fd96b59f6d9cd8bc45e077852d1306aa7e7d232d3f291476eff3cc83f6",
+    "recq5Y6YpSwx5f3tA": "5ddcc9a3e96e6e7812c52fd943716b3078f447b2e35e36979a0656909ad599a7",
+    "recqCJ2sLh1a7mV63": "fc787e1deee0b0cc36e1dfe85cf76ae72acd5f8feb4a4b6e6831732a20c8e70e",
+    "recQdyjJQXEJ35dVl": "ca57e47bbd7216c93317d170a00004111b504d8c9e9f887c97042396819824cb",
+    "recQfhZL8b9MNfwpZ": "1146bab31f45b7a56e88899af1e453e81b78cbbe311e762628af1a94be288965",
+    "recQJSVQMU11Ogs1x": "03b724eacccdcfbeb37a4d59c1ece55f2d0b8b287a5bb5a2acc0ebd71948920b",
+    "recQK5kK6c6TUbXyx": "e3e3c14eb61007f54fe8382d4116aeb248c1bd998d589bbe341e47f293da8110",
+    "recqli1HsbhOwdZEl": "cff49f1ff7de1aff4a05327592ad7a721ae36c2a1daff6e15f5357b8942f1895",
+    "recqNlCBzR109IYFS": "6e898ab63e4c3c91731ade65274a8f26ed726a0160a9957c6fb758ec604b2833",
+    "recQtZKIU7oMTKKPC": "67fa6e34900fa144e71e11fdf635a8fbb1fd309bab58f67c4dfb12ea7ec74b43",
+    "recQx4CYMbKL61BrS": "1039f48ee5659f0e5a3426a025b5190122f9d2e8159ec56a26d580944da587b4",
+    "recqY6Eu6PiYD77W0": "776807a19862c4d953303aae7889e77ca0a41151969ca9f6dd8be71c37169549",
+    "recrbcJTZX5ETbFGw": "416320fb562457b39a1505bb90369f552536e2e0c5c1684319027f55212ef5c5",
+    "recrgSypg6iKveBk0": "b6c073e80ec9664c69eb0ef7aab2da57f580f96644a5d31174ef15eba36fe6ed",
+    "recrjyMlTDOm4mpmQ": "95c416c1947924174c3f652379a29708548ed3a9aba7be15a42d19628d8b1a16",
+    "recrqplq7Tuo0iM3T": "9ea8cecea717b59d127d5ddf2f1763cbeab9612ad469e1eeec6b248caedea472",
+    "recrThE5ueGYpCmLP": "4c393c5cc1c77a15d0a6c88020ed0ffc84a7da81afcb18f89735a7ab914e403b",
+    "recRttwDKaWJw1GTz": "2a9660e88706a5b7e146dc19d6b59e05b4b7ba7c7d92545647624fc1d01695a0",
+    "recrUesIR217n7ui5": "f92e50c106e5168af9ce07c13c765806d5426416b983f34eceee16c8dd1eac85",
+    "recrzwjLCuR9CU9xd": "7e9f04bca544630f1fa37c42a0aca65566d6afab43061fec7e6fa2f6623c03f3",
+    "recS3QCPC1diaYb67": "85afd7f3f885b122a19e31299c32f3aafd5ee58643d876df02b2c5e5750bb369",
+    "recShItx5PjKYMGXM": "68715d9d44ee777914b6405ceefa553e4cdaf7c54cc89caf9d02002147fb96eb",
+    "recslkSDrlzNmf8AW": "2d04bc2258d4d02d0c0bd20456571fba285f948ecbea2406efb942b23077bd95",
+    "recSnSqpj8Cq5Mjxi": "74314b8b2d7cecc7270897fd83a863baf9fe4466326acacf74643b62d4b0cf2d",
+    "recsRbn8XYAoso9dR": "3597c40b1f369f589024a92f894901730ec4fc70dae41e2f9926098bf3b1c577",
+    "recT5HdZm5q4gd8Pq": "936f4062907cb2d218dd04d24a8540c0072a2106a23dfda35b55cdc01c825ef6",
+    "rectApCz9EThMo03w": "e78717504246e8e5189c628fcfbadd96d89f6b3f1d70acf7e933e4125238b43e",
+    "recTdJEoLTw1L6qta": "d7b9bbfceceda995cd944792b1f3cc2cfbf7fb4c958ff3466922386e65ac4597",
+    "rectr2XqztfUDAqXR": "26f176ca36ffaf8b9830fd7ecb30397a952da9a22a4aa5086ff349d9ff38884c",
+    "rectsuTa80CGBAISo": "315dc990eaf71e1d7eaacd0c6a947da0ac14d1fcc9550f8bb30e484a3e89574d",
+    "rectylh9jlFejTjx3": "6fbbae3de571f18f919511316f7427520c1e87705963cd14e0297d14203092f8",
+    "recu0cVlOTFy1V781": "085218eab1146e1318c37a26dfc8bc144d21416f64fc7912d1c1e1b108d6330d",
+    "recuKvXEUQv8GOq95": "489ee5eae192d3ac2518aab203cbecfcc62f7dbd09560c8cc69924c638f8cd5d",
+    "recuLAQbQZCdMfAwv": "6b78a15640e82cef6f42071937fcbe2f8439326fc851d8545047eaea5a6fc9c5",
+    "recURrY3ev5KS6RFj": "309af0821a677f9f626120f86a65c8ff59ae3cbfb95bdde74bf4cf3b7f234aa3",
+    "recUsn59R9ScBhWcc": "35ac00426e75e9704ded148f1e75114dc6ff243912831f066090b2fcea5b6751",
+    "recuSOyVJ3HKlVeMO": "9e7e21113ce8fa4986007a8220b4a5ddf202b9650a51728d5db93a5e33d31ed8",
+    "recUttbwRNbMtIILJ": "d206b18d47f26fbcb75d8ddf3536625b8762b32b73c7d80dfbb1889411aa990e",
+    "recUvAEih6iAMmDnb": "b11d78989aa708b6538f3c6a3eb4b910d749a8af5a4a166f11e22440212c25eb",
+    "recuVI1Y3o2rGtziA": "0e484f12de2c1440dd7763b236fd6433c5ca3bdb7570d57116d91305c827cf78",
+    "recUzs20XGXLTkLI1": "3b5efe81c82e344bc937c61e3db92e60b39e9d1becf2ff9001f20164a2a6c7f3",
+    "recVI65kijfGdrKXE": "e4bf1c652a29a986126827339e8bb02fe03b7d7fbe8595af79817bc83f1259f5",
+    "recvz7vr2ObXjfNOg": "b303fe3dce5632ee13a82b0cca47c280b1325c674a864ad813f7f70d9bc9c920",
+    "recW0eRcPeCkuTAZX": "f0b13239d239d1a7cd04e7232e3e210ebc13949efc2cd3b0a827d1e8b93fc011",
+    "recW8Uz86fkTPmtsI": "3bd7155c194e32b49999f7134c5fe93d8a18d075c485524781e921d8980e8291",
+    "recWhXvHPWUy3XNuN": "14c110ceefc416a78ae05f88d6d5dc0abc50578fcae5b4ba96d017679c2e209f",
+    "recWVBIaxqQjM06eT": "6dce1ed5372de26e8eb18d3d5b870ec40c7674f5f3f0150fbf38a0c9f890a87e",
+    "recwwgGsuQZwzfZtk": "56a743326199f21ab7d8d59be584f20b98e2f362e6ff18e383afb2a6ac633c52",
+    "recx1OJUD3MO8DXFQ": "89ee3552e109cdb912916ce33cb016b567c570a261ad9346e37e664cfb8e7574",
+    "recxBAWqrK4gu4bNF": "aee100c6e678a7a6fa72c28a13457d1da6cd33c3e381e3111e1434c7c372a77f",
+    "recxBdXBtT85fJNNu": "4cb5e34f8f5beea254f89703c79b393de73312a77d111e9eb601b81b8d182ef0",
+    "recxcZLOOBeKYQFHU": "0e6fba514cc308897063d0363a0e041299e657a4b92696517392d431f0465fc3",
+    "recXHbi9n26Yezscg": "2cd59072a0a9370ac19d2ce8797d8d3227a5ce98915769ef84f3943fb9630b18",
+    "recxHjjobv4yvzIkv": "f756789b7ed0613faa75da986d7b1d4711b6435b3692e79d009f1a824760b309",
+    "recxlMmP1377z8i8w": "e9c062bdcc6b87b195381378df41dee2e8a0902ca1db3c05a0092cb8b7966dc3",
+    "recxMZV7epk9RviTb": "27f99b8cddf322aaa68acefd26b4234267a53c4e233db3ce599cdf913783d05b",
+    "recxv3bydkcgDUYG0": "91682e8e175af23104eef24dd9cc3c6d2646ac3ef9d02704bd0f6d3da4ba19f4",
+    "recxxiG2hBGxduY7O": "fe2ec8318aef6b4f1b865d5563278cf3deeeaa6b5b251812fc319818a1deefce",
+    "recY3j7Wb5nnjULIz": "57598f1eee1b74b168e93195c0265f0098eed75d29849528837f38bbbb3bfd9c",
+    "recy4TQfvddnMbYnm": "dc9b0ea1d88ec58b14e9b6ffe1361b43d1d4df69fb0bb9fe56dd840ce07eef26",
+    "recyb32IPvHUtrqR4": "98a60b030488c0833901ec93b760758aa0a22130dfddd9a176c5f7370f984ef1",
+    "recYLJYzXyx1EgI6x": "f193bfe5be015d0b8eebcb97389143f47ccab4515b94f50e37c60d8ebc8159b5",
+    "recYMkwq3N6oGDs3I": "89bd1ae00a422bf7cba12c9364bee945282a3162a876e5d82a5a31469514be75",
+    "recYuYGjihLk2HXK5": "980b7d3a90f8252b758fb15eb02e45d7110886a345df43072861312324d90cb3",
+    "recYX9TCyXLVxxLKO": "dabe89371ff1621e45f39223dd6e8ab0f76ca80657a49a83e84cdb5bea645488",
+    "recZ7rSYpGns7XXsK": "ef4c986fa5525c2005ef58e920487cec105a4817499e6d01a081cda29aa8f29a",
+    "reczCbtKUYCZ4v3SJ": "af25b1ba3baa69dce83eda3e1c4265ddf957dad5ded193895cb9f47356f075aa",
+    "reczglc5Vjzq5xBnr": "95071fef1b862bc6ddcbeee57c93ffe0664473f0346bfc594ef1bd4b67fd6c34",
+    "reczXkW9CUmHjWUmv": "06f29dc89907b62d74c2bde9e329832cd129432a6ae924f478fa8a029b98b4b9",
+    "recZXon3Fa8iH72HT": "edc71b75d9b3a3424c5a7976e3413b69a601d77a649f287868d58cef99bced1c",
+    "recRum5rwEmaRy3rc": "f9b384459313f7ff571503350f35b6474902dd73e10f2883148d8bcc149a66a1",
+    "recW7ZkSXu6kF1Liy": "547fea8197b833e101f3d1c857b36d5e9460ab7c55bd5224f8b8219d1c17b290",
+    "recKFyenvIjoRxyzh": "ecd6410d5131bc4028bb5d0d6b14a00ec2ccecb9db0236a5a4536efa720db322",
+    "recqGNBmNmkpGdpGU": "95be8a2cdaf1f30ccbc4adaf95dba24211b0350803ad8ea3f4a6636969a5839c"
+  },
+  "contactsSourceHash": "153ce4b53847f2a2b754f0c2b35f454a880db53f0762694c1a2cb28c6d28f664",
+  "resourcePresentationHashes": {
+    "CTBTO": "a0f5d2e953ae86d2f009914aa55ebd65d929a3da1aec7b72a054d2d7e34f0f4c",
+    "ECA": "bab27eb7d1bd5bf9b1491e21a424590190eeefef985659b3540b295dfede1205",
+    "ECE": "cc1ed1ee9b58553f16b8c0b31721470060fdd65e12d8ea6f3e2764df9aad228c",
+    "ECLAC": "d248a6a855c638665275c106f8d1f24e316825c2cb309b19b809d9528814f4a6",
+    "ESCAP": "235fe8dfeeb76c54a1995ca77ef8f7888e2126e5c2cdcb15ee1fc929d334ce2f",
+    "ESCWA": "130270c1ea118f8d5f3fa27fa37e6c8f6d6ace20be019357def12bcf1eef63f9",
+    "FAO": "1a7424f2f71cb543e6b8647d65bf130f3cd3f33cafba7265c2ba97352546334e",
+    "IAEA": "3676228d125d8609bb4fb8d1a6eb133d5a85659681301a90c1c0aa61bf1271e4",
+    "ICAO": "c77b620551c7b554bfa1aa7273525a35d1570da6d4c26d93196af35ab7b22610",
+    "ICC": "c4ea7128ee0f45bccc3f086c40dcdc12a66cce4d4658f4467b45cd48ae49cad8",
+    "IFAD": "c6228d217da78c885c80686ed598d8630b8b24a6f8a8d3bd489ee5d838e48134",
+    "ILO": "930b47725b5124c84818468729ad9f2fe7a455d1c473735f7d14070ea4368b69",
+    "IMF": "2360fc9a94a5de8208008262e6de421200db6679c3d8b913265a5ab9f1555179",
+    "IMO": "8efd4baa707ff6107e4d896164fb63ce57924f7df74bf62c07e8ac013306ad27",
+    "IOM": "6d370c9f48dc6f1bba1d8d58c021b4c7861ebb9ace8f2605387862bc04880087",
+    "ISA": "9a9d46f0cb31c7ec88acce6d7e5c7465786319ed3dce0370008990acb8459713",
+    "ITC": "e7253c9a206d7fc349d5d84092ed96380116d91f928824eaf92fa34d00fe056c",
+    "ITLOS": "e05d3c2e4208e390fe4a70903ccfcda3861ad02be8f326866449c4a0f1cc3c22",
+    "ITU": "7e427dc56a7727e9dca27edd1b0849a4d541722f33f4ae059b73f29e27dcdb60",
+    "OPCW": "343f3f798de697754a9bbd7ef3c7ad5d33fdbac9e823cd4d431aa63f190f6c90",
+    "UN Secretariat": "1a8a0ed827ea92060006524725c197fc96acdf4bf86ceda677c30ee867ca05d0",
+    "UN Tourism": "4e7b7513a5ebb6f35287f727dd4098e846d58c7446d92fd691ae4913f88f1e31",
+    "UN Women": "5f5d18f06957ee8353c3be68e65d4afb53e12d3b398138bc23e0ada45828c2cc",
+    "UN-Habitat": "8264429ca04fd75c5e5f82aac26dda257a714786e2f166d5630974309b9c291f",
+    "UNAIDS": "4893f2e5ebb40cd3b974a0f172d7d10b128c43a25a8123c9078c5d6c4e49c4ad",
+    "UNCDF": "dbc31684cb3bf66e533b56a885b7bb0e011a4e3706e591132738b3ce0402f55d",
+    "UNCTAD": "88bfac9598170819d6af9725bec291d1e2f320ba67946e71c77f418eb523a0e7",
+    "UNDP": "03f67550e3d413a93032549c615d97c9c6df0ee2132f9fd47e27e1f1016a548c",
+    "UNEP": "84d07f21bb7ff6676ed6ee7d86c9ad995d74b3cacfaea0c679884cf84d7b71bc",
+    "UNESCO": "08a407044e31d1d7f84d0151567786b71933b2cde91bea7bc90af69044667ef5",
+    "UNFPA": "a63714f2201a784a4d47013ca0b620e0952eefa6d6caefd7eaec63a40460501c",
+    "UNHCR": "553cb7667e8f5e4a40d84d331fc99a3e4a60ff16540632cbd6a164b1f935a327",
+    "UNICEF": "843c6e68a6132f0372be84cbae49cdc748a79a294ff3a0f5922108ace24415bb",
+    "UNICRI": "2908cc9ece428e34665a07019ad73c437aeb844c048e9309eeb0e7516fc9fefd",
+    "UNIDIR": "70f3b6db1cf54d0eedfb262ed948915f531ea5016c87c17172769a3217b0f56c",
+    "UNIDO": "39eb933c7a582f83f87defaa499fba9cb42ab0b48b972349d71af9c1a3bf5563",
+    "UNITAR": "ee85a21fecbaf86031c4d42fa0dd52d01d6ea55dfbd4b8abece2c1901e7e8159",
+    "UNOPS": "0e1bee2a8f01fcb15189e3b0c660fda618f386f590f0dd81d1ff4ad94c108900",
+    "UNRISD": "0037c085a2f333bcb02b3dcbf74bea78ea0d120d5c689e06a9dc36519a3fd951",
+    "UNRWA": "b1a0f3b749f17456a5a259b9f8a29de03abe4f15bbe329b8798dcd5eb6001204",
+    "UNSSC": "1b4a543cf3808432de0bc552142b88abff1e068bab1f10addad54440d52a297a",
+    "UNU": "bffd2cde21f4b476767025b9600ad5b0a865bfa069553fc6e81abcd0a64d33dc",
+    "UNV": "88f436ff7d6bffff53cbefa8a0058cfacb649397f9c3589871a16263b4346258",
+    "UPU": "254757cce82d3f8af34a5a9e344e7248b045f9e8a605471d6b8bb03c1e8c12a5",
+    "WFP": "33c8bb676a96495fc41df21cc1d4cb22d97343c9cd937c6ef16ae1966f0bc713",
+    "WHO": "b29c7c0056b64f22570d9482fd2001d58b15a2061b3525256fa6626634aa7ed0",
+    "WIPO": "493c9f33545b44fc6ea1946e1c8ec74336c75732ae34b67e340d756c158ae2e3",
+    "WMO": "336bfb919705e3131ad27ab68aaf488b3df3ab81003df01724bdfd73b32af965",
+    "World Bank": "5b5024ec049a529a514dbe1c94772e4923169ea2996536e1996e2a917dcc9c0c",
+    "WTO": "f060a99f4fbf59e5022fed07b4bfb45dacac1441746d8e23a7f6168d3d54ec92"
+  },
+  "resourceCounts": {
+    "records": 239,
+    "occurrences": 201,
+    "contactOccurrences": 1,
+    "bodyPageOccurrences": 3,
+    "excludedOccurrences": 37,
+    "associations": 242
+  },
+  "legacyResourceUpdates": [
+    {
+      "id": "rec0P4uTrYFRmOuya",
+      "url": "https://members.ifad.org/"
+    },
+    {
+      "id": "recO4ZXmwnEdkOONm",
+      "name": "UNIDIR Director’s Reports",
+      "url": "https://unidir.org/who-we-are/about-unidir/"
+    },
+    {
+      "id": "recShItx5PjKYMGXM",
+      "name": "Assembly Resolutions in Force (as of 3 October 2025)",
+      "url": "https://www.icao.int/publications/doc-10227"
+    }
+  ],
+  "resourceCoverage": {
+    "candidates": [
+      {
+        "instructionId": "registry:candidate-001",
+        "recordId": "recF0O3TcKW3JbrMd",
+        "entity": "UN Secretariat",
+        "url": "https://treaties.un.org/",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-002",
+        "recordId": "recYX9TCyXLVxxLKO",
+        "entity": "FAO",
+        "url": "https://www.fao.org/treaties/en/",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-003",
+        "recordId": "recx1OJUD3MO8DXFQ",
+        "entity": "ICAO",
+        "url": "https://www.icao.int/secretariat/legal/treaty-collection",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-004",
+        "recordId": "rech00olqmr211BnD",
+        "entity": "ILO",
+        "url": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=1000:1::::::",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-005",
+        "recordId": "reclUv1mWQRu2xu2R",
+        "entity": "IMO",
+        "url": "https://www.imo.org/en/about/conventions/pages/statusofconventions.aspx",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-006",
+        "recordId": "recfKkY36hdPH527F",
+        "entity": "ITU",
+        "url": "https://www.itu.int/en/membership/Pages/member-states-position.aspx",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-007",
+        "recordId": "rec4lDAu58cvKi82W",
+        "entity": "UNESCO",
+        "url": "https://www.unesco.org/en/legal-affairs/legal-texts/unesco-specific-conv?hub=66535",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-008",
+        "recordId": "recNfL6qlsCpGuQZm",
+        "entity": "WIPO",
+        "url": "https://www.wipo.int/en/web/treaties",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:recq0ZuBHgTAl4hqM",
+        "recordId": "recq0ZuBHgTAl4hqM",
+        "entity": "UPU",
+        "url": "https://www.upu.int/en/Universal-Postal-Union/About-UPU/Acts",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-009",
+        "recordId": "recGPO95zxdQqrU8z",
+        "entity": "UNEP",
+        "url": "https://www.informea.org/en",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-010",
+        "recordId": "recCuIRjKXUok31oU",
+        "entity": "UNCTAD",
+        "url": "https://investmentpolicy.unctad.org/international-investment-agreements",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-011",
+        "recordId": "rec7tqeV0G9INQJgm",
+        "entity": "UNCTAD",
+        "url": "https://unctad.org/about/unctad-legal-instruments",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-012",
+        "recordId": "recQdyjJQXEJ35dVl",
+        "entity": "UNHCR",
+        "url": "https://rimap.unhcr.org/refugee-treaty-legislation-dashboard",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-013",
+        "recordId": "rec2I7RHcX2j49GPd",
+        "entity": "IAEA",
+        "url": "https://ola.iaea.org/Applications/FactSheets/",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-014",
+        "recordId": "recj8Q6nSiVCAYf2V",
+        "entity": "ECE",
+        "url": "https://unece.org/transport/list-united-nations-transport-legal-instruments",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-015",
+        "recordId": "recCOHpDp4Kl5MGKZ",
+        "entity": "WTO",
+        "url": "https://www.wto.org/english/docs_e/legal_e/legal_e.htm",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-016",
+        "recordId": "recNeoU6bb6tuetvE",
+        "entity": "ESCAP",
+        "url": "https://www.unescap.org/tadb",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-017",
+        "recordId": "recxcZLOOBeKYQFHU",
+        "entity": "IOM",
+        "url": "https://imldb.iom.int/",
+        "purposes": [
+          "Treaties and conventions"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-018",
+        "recordId": "rec3pFERB2oghPfCn",
+        "entity": "ITU",
+        "url": "https://www.itu.int/pub/S-CONF-PLEN/en",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:review-update-recShItx5PjKYMGXM",
+        "recordId": "recShItx5PjKYMGXM",
+        "entity": "ICAO",
+        "url": "https://www.icao.int/publications/doc-10227",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:review-update-recaqwWwdNLmkGoWE",
+        "recordId": "recPdouo33dtWVP2b",
+        "entity": "IMF",
+        "url": "https://www.imf.org/-/media/files/selecteddecisions/current/9798229008426-web.pdf",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Excluded"
+      },
+      {
+        "instructionId": "registry:recCmnelTzsq3HaVK",
+        "recordId": "recCmnelTzsq3HaVK",
+        "entity": "WMO",
+        "url": "https://tools.wmo.int/wmo-resolutions/index.php",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-019",
+        "recordId": "recEhnzxMaJMFxPkF",
+        "entity": "ILO",
+        "url": "https://www.ilo.org/resource/conference-paper/resolutions-adopted-international-labour-conference",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-020",
+        "recordId": "reckJQ3r5zDhFarS3",
+        "entity": "UNITAR",
+        "url": "https://unitar.org/about/unitar/resolutions-and-other-reports",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:review-update-recO4ZXmwnEdkOONm",
+        "recordId": "recO4ZXmwnEdkOONm",
+        "entity": "UNIDIR",
+        "url": "https://unidir.org/who-we-are/about-unidir/",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:recqli1HsbhOwdZEl",
+        "recordId": "recqli1HsbhOwdZEl",
+        "entity": "UNICRI",
+        "url": "https://unicri.org/institute/about_unicri/ecosoc_report",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-022",
+        "recordId": "recImjE90mV5hnIuF",
+        "entity": "UNV",
+        "url": "https://www.unv.org/publications",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "registry:candidate-023",
+        "recordId": "recddmNyBp5MpVBFC",
+        "entity": "UNHCR",
+        "url": "https://www.unhcr.org/about-unhcr/governance-and-oversight/united-nations-general-assembly",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R109",
+        "recordId": "recqCJ2sLh1a7mV63",
+        "entity": "FAO",
+        "url": "https://www.fao.org/transparency/en",
+        "purposes": [
+          "Results"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R135",
+        "recordId": "recYLJYzXyx1EgI6x",
+        "entity": "FAO",
+        "url": "https://www.fao.org/strategic-framework/en",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R136",
+        "recordId": "rectsuTa80CGBAISo",
+        "entity": "ICAO",
+        "url": "https://www.icao.int/sites/default/files/2025-08/ICAO-Strategic-Plan-2026-2050-V2.pdf",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R137",
+        "recordId": "recURrY3ev5KS6RFj",
+        "entity": "ICAO",
+        "url": "https://www.icao.int/annual-reports-council",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R138",
+        "recordId": "reczglc5Vjzq5xBnr",
+        "entity": "IFAD",
+        "url": "https://www.ifad.org/en/annual-report-2025",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R139",
+        "recordId": "reczXkW9CUmHjWUmv",
+        "entity": "IFAD",
+        "url": "https://www.ifad.org/en/financial-documents",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R140",
+        "recordId": "rec7GobyPFlmTfGyM",
+        "entity": "ILO",
+        "url": "https://www.ilo.org/resource/conference-paper/gb/gb352/ilo%E2%80%99s-strategic-plan-2026%E2%80%9329",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R141",
+        "recordId": "rec9ibghjQmtlYUzD",
+        "entity": "IMF",
+        "url": "https://www.imf.org/annual-report/2026/",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R142",
+        "recordId": "recArfr2s9V7q56GM",
+        "entity": "IMF",
+        "url": "https://www.imf.org/en/data/imf-finances/quarterly-financial-statements",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R143",
+        "recordId": "recAMDDqwF4acg8N0",
+        "entity": "IMO",
+        "url": "https://www.imo.org/en/about/strategy/pages/default.aspx",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R144",
+        "recordId": "recAfV2IUjEQG0qdn",
+        "entity": "IMO",
+        "url": "https://www.imo.org/en/about/pages/annual-report.aspx",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R145",
+        "recordId": "rec4r0xRx3Pyvoc07",
+        "entity": "IMO",
+        "url": "https://www.imo.org/en/ourwork/pages/financial-statements.aspx",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R146",
+        "recordId": "recJAqBbZdvMpk2vL",
+        "entity": "ITU",
+        "url": "https://www.itu.int/en/council/planning/Pages/default.aspx",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R147",
+        "recordId": "recVI65kijfGdrKXE",
+        "entity": "ITU",
+        "url": "https://council.itu.int/2025/en/resources/annual-activities-report/",
+        "purposes": [
+          "Annual report",
+          "Results"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R148",
+        "recordId": "recDTRn5ySauvfRG6",
+        "entity": "UNESCO",
+        "url": "https://www.unesco.org/en/strategic-objectives?hub=171411",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R149",
+        "recordId": "rectr2XqztfUDAqXR",
+        "entity": "UNIDO",
+        "url": "https://downloads.unido.org/ot/39/95/39959643/2517908E.pdf",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R150",
+        "recordId": "rec9LnX1JDJwvuplN",
+        "entity": "UNIDO",
+        "url": "https://www.unido.org/publications/annual-reports",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R151",
+        "recordId": "recjysVbrYVR6JRBB",
+        "entity": "UPU",
+        "url": "https://www.upu.int/en/universal-postal-union/about-upu/strategy",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R152",
+        "recordId": "recJepMB9nkujLpmR",
+        "entity": "UPU",
+        "url": "https://www.upu.int/en/universal-postal-union/about-upu/finance",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R153",
+        "recordId": "recpwpXrRmyLYkxps",
+        "entity": "WHO",
+        "url": "https://www.who.int/about/general-programme-of-work",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R154",
+        "recordId": "rec6RsdQOco0oPW2S",
+        "entity": "WHO",
+        "url": "https://www.who.int/about/accountability/results",
+        "purposes": [
+          "Results"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R155",
+        "recordId": "recHBMA4PYsklCLGI",
+        "entity": "WMO",
+        "url": "https://wmo.int/site/knowledge-hub/planning-and-budgeting",
+        "purposes": [
+          "Strategic plan",
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R156",
+        "recordId": "recQJSVQMU11Ogs1x",
+        "entity": "WMO",
+        "url": "https://wmo.int/secretariat/finance-and-accountability",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R157",
+        "recordId": "rec0mQ0u4PcbhAXYs",
+        "entity": "World Bank",
+        "url": "https://www.worldbank.org/en/about/annual-report",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R158",
+        "recordId": "recuKvXEUQv8GOq95",
+        "entity": "UN Women",
+        "url": "https://open.unwomen.org/en",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R159",
+        "recordId": "recI7yqWFy9zLw4Y6",
+        "entity": "UN Women",
+        "url": "https://open.unwomen.org/en/indicator-dashboard",
+        "purposes": [
+          "Results"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R160",
+        "recordId": "recf1LnAxsXbcHZeY",
+        "entity": "UN Women",
+        "url": "https://documents.un.org/api/symbol/access?l=en&s=UNW%2F2025%2F7&t=pdf",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R161",
+        "recordId": "recF9VFy7v2gCm2OI",
+        "entity": "UN-Habitat",
+        "url": "https://unhabitat.org/reports/strategy-2029",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R162",
+        "recordId": "recWVBIaxqQjM06eT",
+        "entity": "UN-Habitat",
+        "url": "https://unhabitat.org/knowledge/publications/annual-report-2025?page=1",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R163",
+        "recordId": "recS3QCPC1diaYb67",
+        "entity": "UNCDF",
+        "url": "https://www.uncdf.org/strategic-framework",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R164",
+        "recordId": "recMlUbisArHGoP5q",
+        "entity": "UNCDF",
+        "url": "https://www.uncdf.org/article/9112/2024-annual-report",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R165",
+        "recordId": "recCB8tP08FVnQXAb",
+        "entity": "UNCTAD",
+        "url": "https://unctad.org/publication/unctad-annual-report-2025",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R166",
+        "recordId": "recvz7vr2ObXjfNOg",
+        "entity": "UNDP",
+        "url": "https://strategicplan.undp.org/",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R167",
+        "recordId": "recq5Y6YpSwx5f3tA",
+        "entity": "UNDP",
+        "url": "https://annualreport.undp.org/",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R168",
+        "recordId": "recEYRb5Y03NcLh7K",
+        "entity": "UNEP",
+        "url": "https://www.unep.org/en/publication-series/unep-medium-term-strategy",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R169",
+        "recordId": "rec4xiTWBVcrRyDGz",
+        "entity": "UNEP",
+        "url": "https://www.unep.org/en/publication-series/uneps-annual-reports",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R170",
+        "recordId": "recZ7rSYpGns7XXsK",
+        "entity": "UNFPA",
+        "url": "https://www.unfpa.org/sites/default/files/board-documents/main-document/UNFPA%20Strategic%20Plan%202026-2029%20-%20FINAL%20-%2014Jul25.pdf",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R171",
+        "recordId": "recjoHc85oAnr0oXB",
+        "entity": "UNFPA",
+        "url": "https://www.unfpa.org/annual-report",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R172",
+        "recordId": "recG2mYoicNIxgV3G",
+        "entity": "UNFPA",
+        "url": "https://www.unfpa.org/data/results",
+        "purposes": [
+          "Results"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R173",
+        "recordId": "recQfhZL8b9MNfwpZ",
+        "entity": "UNHCR",
+        "url": "https://www.unhcr.org/publications/global-report-2025",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R174",
+        "recordId": "reclPBh2w8qxT02Vp",
+        "entity": "UNICEF",
+        "url": "https://www.unicef.org/reports/strategic-plan-2026-2029",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R175",
+        "recordId": "recEv2KLZyU34nHTE",
+        "entity": "UNICEF",
+        "url": "https://www.unicef.org/reports/unicef-annual-report/2025",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R176",
+        "recordId": "rec3JbBROyTDzdimM",
+        "entity": "UNICRI",
+        "url": "https://unicri.org/node/3583",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R177",
+        "recordId": "rec8dDj65b6pz59K7",
+        "entity": "UNIDIR",
+        "url": "https://unidir.org/strategy/",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R178",
+        "recordId": "recXHbi9n26Yezscg",
+        "entity": "UNITAR",
+        "url": "https://unitar.org/sites/default/files/media/file/UNITAR%20Strategic%20framework%202026-29.pdf",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R179",
+        "recordId": "recfk0aJ8LZ7ELovi",
+        "entity": "UNOPS",
+        "url": "https://www.unops.org/about/governance/strategic-plan",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R180",
+        "recordId": "recCDk1soR2veNgQI",
+        "entity": "UNOPS",
+        "url": "https://content.unops.org/documents/libraries/executive-board/documents-for-sessions/2026/annual-session/item-16-annual-report-of-the-executive-director/en/DP-OPS-2026-6_EN.pdf",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R181",
+        "recordId": "recFZhJpxnQG8amGp",
+        "entity": "UNRWA",
+        "url": "https://www.unrwa.org/resources/about-unrwa/unrwa-strategic-plan-2026-29",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R182",
+        "recordId": "rec1XG4yMBtU0VgVG",
+        "entity": "UNRWA",
+        "url": "https://www.unrwa.org/resources/reports/annual-operational-report-2025",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R183",
+        "recordId": "reclN9N10OB9bhZuB",
+        "entity": "UNU",
+        "url": "https://unu.edu/about/unu-strategy",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R184",
+        "recordId": "recMDQwKkzEcJtNEr",
+        "entity": "UNV",
+        "url": "https://www.unv.org/unv-strategic-framework-2026-2029",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R185",
+        "recordId": "recwwgGsuQZwzfZtk",
+        "entity": "WFP",
+        "url": "https://www.wfp.org/publications/wfp-strategic-plan",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R186",
+        "recordId": "rec9nj9ZeHvq3xd1C",
+        "entity": "CTBTO",
+        "url": "https://www.ctbto.org/resources/information-materials/annual-reports",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R187",
+        "recordId": "recfzeFtcbJ89QigM",
+        "entity": "ICC",
+        "url": "https://www.icc-cpi.int/resource-library/reports",
+        "purposes": [
+          "Strategic plan",
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R188",
+        "recordId": "rectylh9jlFejTjx3",
+        "entity": "IOM",
+        "url": "https://publications.iom.int/books/iom-strategic-plan-2024-2028",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R189",
+        "recordId": "recbeJc3ArirtL6iQ",
+        "entity": "IOM",
+        "url": "https://publications.iom.int/es/node/9051",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R190",
+        "recordId": "recxlMmP1377z8i8w",
+        "entity": "ISA",
+        "url": "https://isa.org.jm/strategic-plan-2024-2028/",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R191",
+        "recordId": "recK4edMsBFqBupJd",
+        "entity": "ITLOS",
+        "url": "https://www.itlos.org/en/main/the-tribunal/annual-reports/",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R192",
+        "recordId": "rec2GtcPGLg6DdHVz",
+        "entity": "ITLOS",
+        "url": "https://www.itlos.org/en/main/general-information/finances",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R193",
+        "recordId": "recaMiWY8srkgTT6Z",
+        "entity": "OPCW",
+        "url": "https://www.opcw.org/sites/default/files/documents/2023/08/c28s01%20ec104s01%2B%28e%29_0.pdf",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R194",
+        "recordId": "recJdvjEf4vM9ucvo",
+        "entity": "OPCW",
+        "url": "https://www.opcw.org/resources/documents/annual-reports",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R195",
+        "recordId": "recN2yexZoOzYmK31",
+        "entity": "WTO",
+        "url": "https://www.wto.org/english/res_e/publications_e/anrepiframe/index.html",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R196",
+        "recordId": "receHAbEKZiMRHUOS",
+        "entity": "ECA",
+        "url": "https://papersmart.uneca.org/meeting/343/document/2659",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R197",
+        "recordId": "recHAd8SAKudDl7Zt",
+        "entity": "ECE",
+        "url": "https://unece.org/programme-planning-and-reporting",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Excluded"
+      },
+      {
+        "instructionId": "planning:R198",
+        "recordId": "receKcqvvCE4E8Heu",
+        "entity": "ECLAC",
+        "url": "https://www.cepal.org/en/publications/90335-report-activities-commission-2025",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R199",
+        "recordId": "recJhLpe9AI3YOPFF",
+        "entity": "UNAIDS",
+        "url": "https://open.unaids.org/unaids-results",
+        "purposes": [
+          "Results"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R200",
+        "recordId": "reclITzMopRqMGp5r",
+        "entity": "UN Secretariat",
+        "url": "https://www.un.org/en/annualreport",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R201",
+        "recordId": "rec10P8HHmPLUfHQl",
+        "entity": "IAEA",
+        "url": "https://www.iaea.org/about/overview/medium-term-strategy",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R202",
+        "recordId": "rec3HxkYz13tBkk3p",
+        "entity": "IAEA",
+        "url": "https://www.iaea.org/about/overview/budget",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R203",
+        "recordId": "recNoymF1EwtonPF8",
+        "entity": "IAEA",
+        "url": "https://www.iaea.org/sites/default/files/gc/gc69-3.pdf",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R204",
+        "recordId": "recHmxJ8K0bJhlWRy",
+        "entity": "ISA",
+        "url": "https://isa.org.jm/secretary-general-annual-report-2024/",
+        "purposes": [
+          "Annual report"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R205",
+        "recordId": "reccgj0cc4eyItHXx",
+        "entity": "ISA",
+        "url": "https://isa.org.jm/contributions-dashboard/",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R206",
+        "recordId": "recrjyMlTDOm4mpmQ",
+        "entity": "WFP",
+        "url": "https://www.wfp.org/funding/2026",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R207",
+        "recordId": "recmTrG3N3ZQ7QthJ",
+        "entity": "UNHCR",
+        "url": "https://www.unhcr.org/about-unhcr/planning-funding-and-results/budget-and-expenditure",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "planning:R209",
+        "recordId": "recmqG9H4n1uUsFih",
+        "entity": "UNHCR",
+        "url": "https://www.unhcr.org/publications/unhcr-strategic-directions",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "framework:R210",
+        "recordId": "rec71lcXFEG48GM4H",
+        "entity": "IFAD",
+        "url": "https://www.ifad.org/en/results-management-framework",
+        "purposes": [
+          "Results framework"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "framework:R211",
+        "recordId": "recpdn9LnDaY0IMoD",
+        "entity": "UNICEF",
+        "url": "https://www.unicef.org/executiveboard/documents/update-integrated-results-and-resources-framework-unicef-strategic-plan-2026-2029-as-2026",
+        "purposes": [
+          "Results framework"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "framework:R212",
+        "recordId": "recTdJEoLTw1L6qta",
+        "entity": "WFP",
+        "url": "https://groups.wfp.org/publications/wfp-corporate-results-framework-2026-2029",
+        "purposes": [
+          "Results framework"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "framework:R213",
+        "recordId": "rechpvTl80sIrsP5z",
+        "entity": "WHO",
+        "url": "https://www.who.int/publications/m/item/who-results-framework-delivering-a-measurable-impact-in-countries",
+        "purposes": [
+          "Results framework"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "framework:R179",
+        "recordId": "recfk0aJ8LZ7ELovi",
+        "entity": "UNOPS",
+        "url": "https://www.unops.org/about/governance/strategic-plan",
+        "purposes": [
+          "Results framework"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "framework:R168",
+        "recordId": "recRum5rwEmaRy3rc",
+        "entity": "UNEP",
+        "url": "https://wedocs.unep.org/items/7cfc892c-fa5a-4850-9709-13d0a457add4",
+        "purposes": [
+          "Results framework"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "framework:R199",
+        "recordId": "recJhLpe9AI3YOPFF",
+        "entity": "UNAIDS",
+        "url": "https://open.unaids.org/unaids-results",
+        "purposes": [
+          "Results framework"
+        ],
+        "status": "Approved"
+      }
+    ],
+    "contexts": [
+      {
+        "instructionId": "context:IFAD::mandates",
+        "recordId": "rec0P4uTrYFRmOuya",
+        "entity": "IFAD",
+        "url": "https://members.ifad.org/",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:IMO::mandates",
+        "recordId": "rec7FM2SI1UeKhJHE",
+        "entity": "IMO",
+        "url": "https://www.imo.org/en/knowledgecentre/indexofimoresolutions/pages/default.aspx",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:UNESCO::mandates",
+        "recordId": "reckaopkUWomexAau",
+        "entity": "UNESCO",
+        "url": "https://www.unesco.org/en/legal-affairs/decisions-exb",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:WHO::mandates",
+        "recordId": "rec5fqR0aHBvtSSDg",
+        "entity": "WHO",
+        "url": "https://resolutionsportal.who.int/",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:WIPO::mandates",
+        "recordId": "recu0cVlOTFy1V781",
+        "entity": "WIPO",
+        "url": "https://www.wipo.int/meetings/en/topic_bodies.jsp",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:World Bank::mandates",
+        "recordId": "rec3WEtABZxMzXYCn",
+        "entity": "World Bank",
+        "url": "https://www.worldbank.org/en/about/leadership/governors",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:UNCDF::mandates",
+        "recordId": "recy4TQfvddnMbYnm",
+        "entity": "UNCDF",
+        "url": "https://www.undp.org/executive-board/decisions-of-the-board",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Excluded"
+      },
+      {
+        "instructionId": "context:UNDP::mandates",
+        "recordId": "recy4TQfvddnMbYnm",
+        "entity": "UNDP",
+        "url": "https://www.undp.org/executive-board/decisions-of-the-board",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:UNFPA::mandates",
+        "recordId": "recmhNO7Fdk54bMVC",
+        "entity": "UNFPA",
+        "url": "https://www.unfpa.org/executive-board/decisions-board-listing",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:UNICEF::mandates",
+        "recordId": "recBiI10SXUbNpwbH",
+        "entity": "UNICEF",
+        "url": "https://www.unicef.org/executiveboard/documents/decision-monitoring-tables",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:UNOPS::mandates",
+        "recordId": "recE40OMG7p6tKysv",
+        "entity": "UNOPS",
+        "url": "https://www.unops.org/about/governance/executive-board/executive-board-documents",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:ISA::mandates",
+        "recordId": "recKworuikpLTOEVx",
+        "entity": "ISA",
+        "url": "https://isa.org.jm/sessions/31st-session-2026/",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:OPCW::mandates",
+        "recordId": "recZXon3Fa8iH72HT",
+        "entity": "OPCW",
+        "url": "https://www.opcw.org/resources/documents",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "context:UNAIDS::mandates",
+        "recordId": "recLd3I50vVu4eFbl",
+        "entity": "UNAIDS",
+        "url": "https://www.unaids.org/en/aboutunaids/unaidsprogrammecoordinatingboard/pcbmeetingarchive",
+        "purposes": [
+          "Documents"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "user:ITC:Strategic plan",
+        "recordId": "recW7ZkSXu6kF1Liy",
+        "entity": "ITC",
+        "url": "https://www.intracen.org/about-us/governance/corporate-documents/itc-strategic-plan",
+        "purposes": [
+          "Strategic plan"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "user:ITC:Results framework",
+        "recordId": "recKFyenvIjoRxyzh",
+        "entity": "ITC",
+        "url": "https://www.intracen.org/about-us/governance-and-accountability/results-based-management",
+        "purposes": [
+          "Results framework"
+        ],
+        "status": "Approved"
+      },
+      {
+        "instructionId": "user:ITC:Finances",
+        "recordId": "recqGNBmNmkpGdpGU",
+        "entity": "ITC",
+        "url": "https://www.intracen.org/about-us/funding",
+        "purposes": [
+          "Finances"
+        ],
+        "status": "Approved"
+      }
+    ]
+  },
+  "resourceContactMoves": [
+    {
+      "record": "recIAHMPpnpkcNix6",
+      "entity": "ICAO",
+      "name": "Assembly and Council Secretariat",
+      "url": "https://www.icao.int/assembly-and-council-secretariat"
+    }
+  ],
+  "resourceBodyMoves": [
+    {
+      "record": "recGzVJlATJTjpHye",
+      "entity": "ITU",
+      "body": "recqBRqF9AnUUVNWq",
+      "field": "Official URL",
+      "url": "https://council.itu.int/",
+      "purpose": "Governing body page"
+    },
+    {
+      "record": "rec3lGcqt1NslU9FZ",
+      "entity": "UNESCO",
+      "body": "rect07TflhEAuEX3n",
+      "field": "Contact Pages",
+      "url": "https://www.unesco.org/en/executive-board/secretariat",
+      "purpose": "Body contact page"
+    },
+    {
+      "record": "recMHwOYwuvXD58xL",
+      "entity": "UNOPS",
+      "body": "rec5cpEdOinqxzOR8",
+      "field": "Entity pages",
+      "url": "https://www.unops.org/about/governance/executive-board",
+      "purpose": "Governing body page"
+    }
+  ],
+  "legacyResourceExclusions": [
+    {
+      "record": "recrThE5ueGYpCmLP",
+      "entity": "UNV",
+      "url": "https://knowledge.unv.org/"
+    },
+    {
+      "record": "recSnSqpj8Cq5Mjxi",
+      "entity": "UNV",
+      "url": "https://www.unv.org/tags/undpunfpaunops-executive-board"
+    },
+    {
+      "record": "recT5HdZm5q4gd8Pq",
+      "entity": "UNIDO",
+      "url": "https://www.unido.org/resources/policymaking-organs-and-other-related-bodies"
+    },
+    {
+      "record": "recuLAQbQZCdMfAwv",
+      "entity": "ITU",
+      "url": "https://www.itu.int/reports/council/"
+    },
+    {
+      "record": "recxBAWqrK4gu4bNF",
+      "entity": "UN Tourism",
+      "url": "https://ga.untourism.int/"
+    },
+    {
+      "record": "recy4TQfvddnMbYnm",
+      "entity": "UNCDF",
+      "url": "https://www.undp.org/executive-board/decisions-of-the-board"
+    },
+    {
+      "record": "recy4TQfvddnMbYnm",
+      "entity": "UNV",
+      "url": "https://www.undp.org/executive-board/decisions-of-the-board"
+    },
+    {
+      "record": "recnTNrKDpTIvMrH3",
+      "entity": "UNICRI",
+      "url": "https://unicri.org/publications"
+    },
+    {
+      "record": "recAGwnqMU1sRNMmb",
+      "entity": "UNITAR",
+      "url": "https://unitar.org/about/unitar/governance"
+    },
+    {
+      "record": "recAqR23syrRK6FIx",
+      "entity": "UNSSC",
+      "url": "https://www.unssc.org/sites/default/files/u3/unssc_statute.pdf"
+    },
+    {
+      "record": "recCaFyFWsbIiOLA7",
+      "entity": "UNRISD",
+      "url": "https://cdn.unrisd.org/assets/about/mission-and-mandate/unrisd-statutes.pdf"
+    },
+    {
+      "record": "recCee3Tv31tlB4YV",
+      "entity": "ECA",
+      "url": "https://www.uneca.org/about/terms-of-reference-and-rules-of-procedure-of-the-economic-commission-for-africa"
+    },
+    {
+      "record": "recDO4xjrvkPvpqsZ",
+      "entity": "UNCTAD",
+      "url": "https://unctad.org/topic/transport-and-trade-logistics/trade-facilitation/reform-tracker"
+    },
+    {
+      "record": "recJNsdALbxFFq2Bb",
+      "entity": "UNU",
+      "url": "https://unu.edu/about/unu-charter"
+    },
+    {
+      "record": "recUvAEih6iAMmDnb",
+      "entity": "UNIDIR",
+      "url": "https://unidir.org/unidir-statute/"
+    },
+    {
+      "record": "recY3j7Wb5nnjULIz",
+      "entity": "UN Women",
+      "url": "https://data.unwomen.org/data-portal"
+    },
+    {
+      "record": "recbJ4agXgBuiuHHg",
+      "entity": "UNSSC",
+      "url": "https://www.unssc.org/about/donors"
+    },
+    {
+      "record": "reckrdd1gkghXGWqS",
+      "entity": "ITC",
+      "url": "https://www.intracen.org/about-us/governance/corporate-documents/proposed-programme-budget"
+    },
+    {
+      "record": "recqY6Eu6PiYD77W0",
+      "entity": "UNRISD",
+      "url": "https://www.unrisd.org/en/about/funding-support"
+    },
+    {
+      "record": "recsRbn8XYAoso9dR",
+      "entity": "UNIDIR",
+      "url": "https://unidir.org/who-we-are/funding-and-support/"
+    },
+    {
+      "record": "recuSOyVJ3HKlVeMO",
+      "entity": "UNAIDS",
+      "url": "https://www.unaids.org/en/whoweare/governance"
+    },
+    {
+      "record": "recRttwDKaWJw1GTz",
+      "entity": "UNHCR",
+      "url": "https://data.unhcr.org/"
+    },
+    {
+      "record": "recm6ipYEK0dadERF",
+      "entity": "UNHCR",
+      "url": "https://www.unhcr.org/about-unhcr/governance-and-oversight"
+    },
+    {
+      "record": "rec70Nyt6NHBvKJ5j",
+      "entity": "ECE",
+      "url": "https://unece.org/info/Sessions-of-the-Commission/events/393881"
+    },
+    {
+      "record": "recIeQ35R66UpMIbi",
+      "entity": "ECE",
+      "url": "https://unece.org/open-unece-1"
+    },
+    {
+      "record": "recIgy3hYz3uauWfU",
+      "entity": "ECLAC",
+      "url": "https://www.cepal.org/en/about/accountability-and-evaluation"
+    },
+    {
+      "record": "recW0eRcPeCkuTAZX",
+      "entity": "ECLAC",
+      "url": "https://www.cepal.org/en/about/subsidiary-bodies"
+    },
+    {
+      "record": "recAo1YJzArvpSnvL",
+      "entity": "ECLAC",
+      "url": "https://www.cepal.org/en/about/programme-and-budgeting"
+    },
+    {
+      "record": "recW8Uz86fkTPmtsI",
+      "entity": "ESCAP",
+      "url": "https://www.unescap.org/events/commission82"
+    },
+    {
+      "record": "recfLFzAZffW3Vqw3",
+      "entity": "ESCWA",
+      "url": "https://data.unescwa.org/"
+    },
+    {
+      "record": "rec7i8V43H1jqYgnh",
+      "entity": "ESCWA",
+      "url": "https://www.unescwa.org/about/committees"
+    },
+    {
+      "record": "recgudBbTw0o6R19u",
+      "entity": "ESCWA",
+      "url": "https://archive.unescwa.org/about-escwa/governing-and-advisory-bodies"
+    },
+    {
+      "record": "rec93SWA0HYSen1KX",
+      "entity": "ITC",
+      "url": "https://www.intracen.org/about-us/governance"
+    },
+    {
+      "record": "rech0jzGEmSNEzIzT",
+      "entity": "UNRWA",
+      "url": "https://www.unrwa.org/how-you-can-help/government-partners/funding-trends"
+    },
+    {
+      "record": "rechbRxuksIJA9Mhk",
+      "entity": "UNCTAD",
+      "url": "https://unctad.org/about/evaluation"
+    }
+  ]
+}
