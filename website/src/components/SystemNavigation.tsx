@@ -27,6 +27,7 @@ export function SystemNavigation() {
       label={text.label}
       activeHref={pathname}
       renderLink={renderLink}
+      containerClassName="max-w-6xl min-w-0 flex-wrap px-6 md:px-12 lg:px-16 overflow-x-visible [&>a]:min-w-0 [&>a]:shrink [&>a]:whitespace-normal"
       className="top-[var(--site-header-height,65px)] min-[1408px]:top-[var(--site-header-height,48.83px)]"
     />
   )

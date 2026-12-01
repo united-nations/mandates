@@ -14,7 +14,7 @@ import type { UnSystemBody, UnSystemContact } from '@/types'
 import { ExternalLink, Info, Mail } from 'lucide-react'
 
 const iconButton =
-  'inline-flex h-5 w-5 items-center justify-center rounded text-accent-foreground transition-colors hover:bg-accent'
+  'ml-1 inline-flex h-5 w-5 items-center justify-center rounded align-middle text-accent-foreground transition-colors hover:bg-accent'
 
 function contactHref(contact: UnSystemContact) {
   return contact.email ? `mailto:${contact.email}` : contact.url!
@@ -27,29 +27,32 @@ function contactHref(contact: UnSystemContact) {
  */
 export function UnSystemBodyLine({ body }: { body: UnSystemBody }) {
   const contacts = body.contacts ?? []
+  const bodyLink = (
+    <a
+      href={body.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="min-w-0 break-words text-un-blue-text transition-colors hover:underline"
+    >
+      {body.name}
+    </a>
+  )
   return (
-    <li className="flex items-center gap-1 leading-snug">
+    <li className="min-w-0 leading-snug break-words">
       {/* The body's name is its own link; only extra affordances get an icon. */}
       {body.url ? (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <a
-              href={body.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-un-blue-text transition-colors hover:underline"
-            >
-              {body.name}
-            </a>
-          </TooltipTrigger>
-          <TooltipContent side="top">
-            {body.overview
-              ? 'Governing bodies — overview page'
-              : 'Official page'}
-          </TooltipContent>
-        </Tooltip>
+        body.overview ? (
+          <Tooltip>
+            <TooltipTrigger asChild>{bodyLink}</TooltipTrigger>
+            <TooltipContent side="top">
+              Governing bodies — overview page
+            </TooltipContent>
+          </Tooltip>
+        ) : (
+          bodyLink
+        )
       ) : (
-        <span>{body.name}</span>
+        <span className="min-w-0 break-words">{body.name}</span>
       )}
       {contacts.length === 1 && (
         <Tooltip>
@@ -64,8 +67,13 @@ export function UnSystemBodyLine({ body }: { body: UnSystemBody }) {
               <Mail className="h-3.5 w-3.5" />
             </a>
           </TooltipTrigger>
-          <TooltipContent side="top">
-            {contacts[0].label ?? 'Contact'}
+          <TooltipContent side="top" className="max-w-80 break-words">
+            <div>{contacts[0].label ?? 'Contact'}</div>
+            {contacts[0].scope && (
+              <div className="mt-1 whitespace-pre-wrap">
+                {contacts[0].scope}
+              </div>
+            )}
           </TooltipContent>
         </Tooltip>
       )}
@@ -79,39 +87,70 @@ export function UnSystemBodyLine({ body }: { body: UnSystemBody }) {
           </PopoverTrigger>
           <PopoverContent align="start" className="w-auto max-w-80 p-3">
             <ul className="space-y-1.5">
-              {contacts.map((contact) => (
-                <li key={contactHref(contact)}>
+              {contacts.map((contact, index) => (
+                <li
+                  key={`${contactHref(contact)}-${index}`}
+                  className="min-w-0"
+                >
                   <a
                     href={contactHref(contact)}
                     target={contact.email ? undefined : '_blank'}
                     rel={contact.email ? undefined : 'noopener noreferrer'}
-                    className="inline-flex items-center gap-1.5 text-sm text-un-blue-text hover:underline"
+                    className="inline-flex max-w-full min-w-0 items-start gap-1.5 text-sm text-un-blue-text hover:underline"
                   >
                     {contact.email ? (
                       <Mail className="h-3.5 w-3.5 shrink-0" />
                     ) : (
                       <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                     )}
-                    {contact.label ?? contact.email ?? contact.url}
+                    <span className="min-w-0 break-words">
+                      {contact.label ?? contact.email ?? contact.url}
+                    </span>
                   </a>
+                  {contact.scope && (
+                    <p className="mt-0.5 text-xs whitespace-pre-wrap text-muted-foreground">
+                      {contact.scope}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
           </PopoverContent>
         </Popover>
       )}
-      {body.note && (
-        <Tooltip>
-          <TooltipTrigger
-            aria-label={`${body.name} — note`}
-            className={`${iconButton} text-muted-foreground hover:bg-muted`}
+      {(body.role || body.note) && (
+        <Popover>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <PopoverTrigger
+                type="button"
+                aria-label={`${body.name} — information`}
+                className={`${iconButton} text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none`}
+              >
+                <Info className="h-3.5 w-3.5" aria-hidden="true" />
+              </PopoverTrigger>
+            </TooltipTrigger>
+            <TooltipContent
+              side="top"
+              className="max-w-80 break-words whitespace-pre-wrap"
+            >
+              {body.role && <p>{body.role}</p>}
+              {body.note && (
+                <p className={body.role ? 'mt-2' : undefined}>{body.note}</p>
+              )}
+            </TooltipContent>
+          </Tooltip>
+          <PopoverContent
+            align="start"
+            aria-label={`${body.name} — information`}
+            className="max-w-80 text-sm break-words whitespace-pre-wrap"
           >
-            <Info className="h-3.5 w-3.5" />
-          </TooltipTrigger>
-          <TooltipContent side="top" className="max-w-64">
-            {body.note}
-          </TooltipContent>
-        </Tooltip>
+            {body.role && <p>{body.role}</p>}
+            {body.note && (
+              <p className={body.role ? 'mt-2' : undefined}>{body.note}</p>
+            )}
+          </PopoverContent>
+        </Popover>
       )}
     </li>
   )

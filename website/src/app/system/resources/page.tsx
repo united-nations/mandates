@@ -1,18 +1,12 @@
-import { UnSystemBodyLine } from '@/components/UnSystemBodyLine'
+import { SystemResourcesExplorer } from '@/components/SystemResourcesExplorer'
+import { SystemResourceEditorial } from '@/components/SystemResourceEditorial'
 import {
-  UnSystemRegistryDots,
-  UnSystemRegistryLegend,
-  UnSystemRegistryLink,
-} from '@/components/UnSystemRegistryCell'
-import unSystemData from '@/data/un-system-airtable.json'
+  entities,
+  systemBodyNames,
+} from '@/components/SystemResourceDraftParts'
+import { UnSystemRegistryLegend } from '@/components/UnSystemRegistryCell'
 import { SHOW_MANDATE_REGISTRY_RATING } from '@/lib/feature-flags'
-import type {
-  UnSystemBody,
-  UnSystemBodyEntry,
-  UnSystemData,
-  UnSystemEntity,
-  UnSystemGrouping,
-} from '@/types'
+import type { UnSystemGrouping } from '@/types'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -21,9 +15,7 @@ export const metadata: Metadata = {
     'An overview of the governing bodies of UN system entities — funds, programmes, specialized agencies, related organizations and others — with the resources each publishes on its mandates, documents, finances and results.',
 }
 
-const { bodies, organizations } = unSystemData as UnSystemData
-
-const sections: { grouping: UnSystemGrouping; title: string | null }[] = [
+const sections: { grouping: UnSystemGrouping; title: string }[] = [
   { grouping: 'secretariat', title: 'UN Secretariat' },
   { grouping: 'specialized-agency', title: 'Specialized Agencies' },
   { grouping: 'fund-programme', title: 'Funds and Programmes' },
@@ -34,142 +26,30 @@ const sections: { grouping: UnSystemGrouping; title: string | null }[] = [
   { grouping: 'other-ecosoc-body', title: 'Other ECOSOC Bodies' },
 ]
 
-// Row and header share one column template. Both variants are written out in
-// full rather than composed at runtime: Tailwind only emits classes it can see
-// literally in the source, so a computed class name would never be generated.
-// With the rating hidden its 3.5rem column goes with it.
-const ROW_GRID_COLS = SHOW_MANDATE_REGISTRY_RATING
-  ? 'sm:grid-cols-[minmax(0,2fr)_minmax(0,2.5fr)_3.5rem_minmax(0,1.5fr)]'
-  : 'sm:grid-cols-[minmax(0,2fr)_minmax(0,2.5fr)_minmax(0,1.5fr)]'
-
-const HEADER_GRID_COLS = SHOW_MANDATE_REGISTRY_RATING
-  ? 'grid-cols-[minmax(0,2fr)_minmax(0,2.5fr)_3.5rem_minmax(0,1.5fr)]'
-  : 'grid-cols-[minmax(0,2fr)_minmax(0,2.5fr)_minmax(0,1.5fr)]'
-
-function resolveBody(entry: UnSystemBodyEntry): UnSystemBody {
-  return 'ref' in entry ? bodies[entry.ref] : entry
-}
-
-function EntityRow({ entity }: { entity: UnSystemEntity }) {
-  return (
-    <li
-      className={`grid grid-cols-1 items-baseline gap-x-4 gap-y-2 px-4 py-3 ${ROW_GRID_COLS}`}
-    >
-      <div>
-        {/* The abbreviation is the organization's own link — no separate icon. */}
-        <a
-          href={entity.homepage}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-foreground transition-colors hover:text-un-blue-text"
-        >
-          {entity.code}
-        </a>
-        {entity.name !== entity.code && (
-          <div className="text-sm text-foreground">{entity.name}</div>
-        )}
-      </div>
-      <ul className="space-y-1 text-sm text-foreground">
-        {entity.governingBodies.map(resolveBody).map((body) => (
-          <UnSystemBodyLine key={body.name} body={body} />
-        ))}
-      </ul>
-      {SHOW_MANDATE_REGISTRY_RATING && (
-        <div>
-          {/* One score per organization, merged across every registry that
-              covers it. Who publishes the registry does not change how far
-              the organization's mandates can actually be traced. */}
-          <UnSystemRegistryDots
-            registries={entity.mandateRegistry}
-            note={entity.registryNote}
-          />
-        </div>
-      )}
-      <div>
-        {/* Each registry on its own line — the link itself renders inline. */}
-        {entity.mandateRegistry.map((registry) => (
-          <div key={registry.url}>
-            <UnSystemRegistryLink registry={registry} />
-          </div>
-        ))}
-        {/* Everything else the organization publishes. Rank is carried by size
-            and colour only — no dotted underline, no icon. `prominent` lifts an
-            item to registry weight without scoring it. */}
-        {entity.resources.map((resource) => (
-          <div key={resource.url} className="mt-1 leading-snug">
-            <a
-              href={resource.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={
-                resource.prominent
-                  ? 'text-sm text-un-blue-text hover:underline'
-                  : 'text-sm text-foreground transition-colors hover:text-un-blue-text hover:underline'
-              }
-            >
-              {resource.name}
-            </a>
-          </div>
-        ))}
-      </div>
-    </li>
-  )
-}
-
 export default function UnSystemPage() {
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-system-resources>
       {SHOW_MANDATE_REGISTRY_RATING && (
         <div className="mx-auto max-w-6xl px-6 pt-6 pb-8 md:px-12 lg:px-16">
-          <div className="max-w-3xl">
-            <UnSystemRegistryLegend />
-          </div>
+          <UnSystemRegistryLegend />
         </div>
       )}
-
-      <div className="py-4">
-        {/* Normal page width, like every other content column on the site —
-            the wide break-out is no longer used anywhere. */}
-        <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
-          {sections.map(({ grouping, title }) => (
-            <section key={grouping} className="mb-10">
-              {title && (
-                <>
-                  <h2 className="mb-3 text-lg font-semibold text-foreground">
-                    {title}
-                  </h2>
-                  <div
-                    className={`hidden gap-x-4 px-4 pb-1.5 text-xs font-medium tracking-wide text-foreground uppercase sm:grid ${HEADER_GRID_COLS}`}
-                  >
-                    {/* Pulled out of the box inset so it left-aligns with the section title. */}
-                    <span className="-ms-4">Organization</span>
-                    <span>Governing bodies</span>
-                    <span
-                      className={
-                        SHOW_MANDATE_REGISTRY_RATING ? 'col-span-2' : ''
-                      }
-                    >
-                      {SHOW_MANDATE_REGISTRY_RATING
-                        ? 'Mandate Registry'
-                        : 'Related resources'}
-                    </span>
-                  </div>
-                </>
-              )}
-              <ul className="divide-y divide-gray-200 rounded-lg border border-border bg-white">
-                {organizations
-                  .filter((entity) => entity.grouping === grouping)
-                  .map((entity) => (
-                    <EntityRow key={entity.code} entity={entity} />
-                  ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-
-        {/* Disclaimer, demoted to a footnote — kept honest without being the
-            page's opening statement. Narrow column: the wide format is only
-            for the tables. */}
+      <SystemResourcesExplorer
+        groups={sections.map(({ grouping, title }) => ({
+          id: `system-group-${grouping}`,
+          title,
+          entities: entities
+            .filter((entity) => entity.grouping === grouping)
+            .map((entity) => ({
+              code: entity.code,
+              name: entity.name,
+              bodyNames: systemBodyNames(entity),
+              card: <SystemResourceEditorial entity={entity} />,
+            })),
+        }))}
+      />
+      <div>
+        {/* Keep the existing scope and legal disclaimers below the cards. */}
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
           <p className="mb-3 max-w-3xl text-sm leading-relaxed italic">
             This page presents a selected overview of UN system organizations.
