@@ -195,7 +195,8 @@ export const explainerTexts = {
       entry: 'entry',
       entries: 'entries',
       noEntries: 'No entries',
-      caption: 'UN system entities, governing bodies and resource coverage by category',
+      caption:
+        'UN system entities, governing bodies and resource coverage by category',
     },
     categoryNavigation: 'UN system categories',
     jumpToSection: 'Jump to section',
@@ -214,7 +215,7 @@ export const explainerTexts = {
     },
     resources: 'Resources',
     treaties: 'Treaties and conventions',
-    documents: 'Documents',
+    documents: 'Mandate sources',
     strategicPlan: 'Strategic plan',
     budget: 'Finances',
     results: 'Results',
@@ -223,6 +224,26 @@ export const explainerTexts = {
     needsReview: 'Needs review',
     resourceNotes: 'Resource details and review notes',
     additional: 'Additional resources',
+    categoryDescriptions: {
+      governingBodies:
+        'Bodies responsible for an entity’s governance, oversight or intergovernmental direction.',
+      treaties:
+        'Treaties and conventions relevant to an entity’s mandate, including collections and status information.',
+      mandates:
+        'Sources for finding the resolutions, decisions and other official texts that establish or guide an entity’s mandate.',
+      strategicPlan:
+        'Multiyear priorities and plans that guide an entity’s work.',
+      budget:
+        'Budgets, financial reports and portals showing how an entity’s resources are allocated or spent.',
+      resultsFramework:
+        'Expected results and the indicators, baselines or targets used to measure progress.',
+      results:
+        'Reporting on what an entity has delivered or achieved against its plans.',
+      annualReport:
+        'Yearly reports summarizing an entity’s activities and performance.',
+      additional:
+        'Other institutional resources that provide context beyond the categories above.',
+    },
   },
 
   systemNavigation: {

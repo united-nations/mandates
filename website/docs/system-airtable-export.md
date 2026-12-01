@@ -7,274 +7,228 @@ pnpm export:system
 pnpm check:system
 ```
 
-The exporter uses `AIRTABLE_ACCESS_TOKEN` from the environment, `website/.env.local`
-or the repository `.env`. It only makes GET requests. It fetches all records from
-**Governing Bodies** and **Resources** in **UN System Chart**
-(`appJtP9H7xvsl3yAN`), then only the linked **All Entities** records and their
-`entity`, `entity_long`, and `entity_link` fields. Master display flags and master
-categories belong to another application and are not used. No Airtable records,
-fields, links, or views are changed. No runtime API call or continuous sync exists.
+The exporter uses `AIRTABLE_ACCESS_TOKEN` from the environment,
+`website/.env.local` or the repository `.env`. It makes GET requests only to
+**UN System Chart** (`appJtP9H7xvsl3yAN`). It reads Governing Bodies, Resources and
+the normalized Contacts table, then only linked All Entities records and their
+three identity fields. Master display flags and categories belong to another
+application and never filter this roster. The export changes no Airtable records,
+fields, links or views. There is no runtime API call or continuous sync.
 
-## Files and authority
+The resource import must have an exact `EXECUTED_VERIFIED` manifest and schema
+version 3 acceptance before the exporter can run. It refuses a pending or
+half-migrated source before making API requests or writing output.
 
-- `data/system-airtable.json` is the static source export. It retains all new-table
-  fields, including reviewed contact scopes, but is not imported by the app.
-  It is not a base backup or snapshot. There are 87 bodies (five are standalone
-  contact-only organs), 239 resource records and 50 linked entities. The completed
-  import was read back from saved Airtable records before generating the model.
-- `src/data/un-system-presentation.json` holds the approved 50-entity roster,
-  chart grouping, per-entity resource relationships/order, contextual label trimming,
-  overview flags, and explicit selectors for existing visible contacts and notes.
-  Shared bodies/resources remain shared Airtable records. Resource ordering is
-  per entity; a single ranking on a shared resource cannot represent that.
-  The generated model sorts entities alphabetically by displayed code. The page
-  keeps that order except that UNCDF and UNV appear directly after UNDP with
-  modest indentation; they remain distinct organizations and full cards.
-  UNCDF is labelled autonomous and affiliated; UNV is labelled administered.
-  Filtering precedes this presentation grouping, so either child can match alone.
-  Category order is Secretariat, Specialized Agencies, Funds and Programmes,
-  Related Organizations, Research and Training, Other Entities, Regional
-  Commissions, Other ECOSOC Bodies.
-  Governing bodies follow the **Grid view** (`viw5DKoTQWqdl2on3`) global order:
-  the exporter passes `view` and no overriding `sort`, preserves the API order,
-  and verifies all body IDs against a separate unfiltered fetch. A filtered
-  view cannot silently omit a record. The per-entity mapping selects membership,
-  not body order.
-- `src/data/un-system-airtable.json` is the compiled page model. **This is the
-  Resources page's sole data import.** Bodies are resolved inline, preserving all
-  100 body occurrences (85 original plus 14 reviewed restorations and the approved
-  UNV–GA association), 201 entity-resource occurrences and 213 purpose-specific
-  placements: 213 normal and 0 marked **Needs review**.
-- `src/data/un-system.json` is retained solely as the frozen pre-export parity
-  baseline. Neither the exporter nor the page reads it as a data fallback.
+## Authority and files
 
-The adapter takes body names, official URLs, selected structured contacts,
-resource names/URLs, canonical purposes, scoped review notes and registry
-assessments from the new tables. The imported source is fetched with fresh
-Airtable GET requests after the authorized additions and updates are saved;
-research files or an in-memory import payload are not a substitute for readback.
-Registry assessment headings (`Documents`, `Mandates`, `Budget`, `Implementation`,
-`Results`, `Interoperability`, optional `Scope`) are parsed strictly, including
-entity-specific assessment sections on the shared UNDP/UNCDF/UNV tracking resource.
-Unsupported formats fail the export instead of silently dropping evidence.
+- `scripts/system-airtable-fields.mjs` selects current fields by stable Airtable
+  field IDs and normalizes them to documented JSON keys. A column rename does not
+  change its meaning. Deleted required fields fail clearly. Retired contact text,
+  `Type`, and `Registry Assessment` are not fetched or parsed.
+- `data/system-airtable.json` is the static source export, not a full base backup.
+  It preserves all retained normalized contacts, every visible and hidden resource,
+  checkbox/reviewer metadata, and complete scoped review notes. No unrelated master fields are copied into the repository.
+- `src/data/un-system-presentation.json` owns the approved 50-entity roster,
+  chart grouping, body/resource relationships and resource order, contextual label
+  trimming, body overview flags and the existing body note/role selectors. It
+  contains no contact line selectors or `contactScopes`.
+- `src/data/un-system-airtable.json` is the Resources page's sole data import.
+  It has one plain `resources` list per entity; resource categories come from
+  Purposes and scoped Review notes. It has no registry scoring, registry split
+  or registry-note field.
+- `src/data/un-system-reviewed-governance.json` is the reviewed acceptance fixture,
+  not a competing editable catalogue. Source hashes, the pre-migration contact
+  projection, original-link coverage and reviewed candidate scopes catch
+  unexplained changes. Never regenerate acceptance values simply to make an
+  unexplained delta pass.
+- `src/data/un-system.json` remains the frozen pre-export link/identity baseline.
+  The exporter and page never read it as a fallback. Its old scoring metadata is
+  not part of the normalized validation contract.
 
-## Explicit presentation exceptions
+The source must be fresh GET readback of the saved migration, not an import
+payload or research sidecar. All validation runs before either exported JSON is
+written; the checker also detects stale or interrupted source/model pairs.
 
-Master metadata differs from the established page. Twelve overrides preserve
-existing presentation without changing All Entities: World Bank and UN Women
-codes; ILO, World Bank, UNV and UNAIDS long names; WMO, ITC, UNIDIR, ISA, ECLAC and
-UNAIDS homepages. These are narrow intentional overrides, not a second master
-catalogue. UNDP and UNV retain their contextual “Decision Tracking Tables” label,
-which is also retained in the shared resource's readable assessment field.
+## Normalized contacts
 
-The reviewed body `Notes` and `Governance Role` fields hold substantive context.
-Explicit prefix/line selectors publish only the relevant entity's context from
-shared records. Retired unqualified claims about GA governance and the procedural
-IMF fetch note are no longer selected for the public model. All raw canonical
-fields remain in the static export.
+Contacts has editable `Name`, `Entities`, `Governing Bodies`, `Email`, `URL` and
+`Scope` fields. The user deleted the five hidden rows and `Show on resources`
+column. The exporter never fetches or restores that column or those rows. All
+**51 retained rows** publish through their explicit entity/body links; there are
+no per-row visibility selectors. Name is the contact office/label and scope is
+human context. Entity scope is never inferred from a body's memberships. An
+entity-wide contact has no body link; a body contact has explicit body and entity
+links. Missing entity scope fails. A paired email and page produces two endpoints
+without creating two editable source copies.
 
-`Contact Details` is parsed strictly as office/link/scope tuples. Sixteen tuples
-across eleven records have explicit endpoint-level presentation rules; holding
-body links never determine a contact's scope. Body contacts keep scope text in
-tooltips/popovers; entity-wide contacts appear separately under **Additional contacts**.
-The shared Board contact appears for UNCDF, UNDP and UNFPA only, while WTO's
-entity-wide contact does not appear for ITC. IFAD retains two qualified entity
-contacts and ILO four November 2026 session contacts. Existing structured contact
-selectors remain in use; new or changed tuple formats fail rather than disappear.
-No Contacts page or source is changed. Five principal-organ contact endpoints
-remain conserved in the raw export without inventing entity relationships.
+The unchanged public bar is **55 contact placements: 45 body and 10 entity**.
+`normalizedMigration.contactDeletionExceptions` records the five exact deleted
+record IDs, their previous fields and source hashes. Four of those deleted endpoints occur in the original 29-endpoint ledger; the
+fifth deleted row is UNCITRAL, outside that ledger. Exactly 25 of 29 original
+endpoint occurrences remain in normalized Contacts (24 organization endpoints
+plus ECOSOC), with four authorized absences. All 29 remain on the unchanged
+original Contacts page.
+A frozen projection checks every label, endpoint, scope, entity and body, not just
+counts or the older Contacts-page subset.
 
-## Verification and editing
+The joint Board web contact applies to UNCDF, UNDP and UNFPA, not UNOPS or UNV.
+WTO's entity-wide contact does not appear for ITC. IFAD keeps two qualified entity
+contacts and ILO four November 2026 session contacts. All 29 original Contacts
+endpoint occurrences remain accounted for: 24 organization endpoints are
+reachable. ECOSOC’s principal-organ endpoint also remains normalized; the other
+four principal-organ occurrences remain on the unchanged separate Contacts page,
+independently of the deleted normalized rows.
+The malformed UPU `http://` mailbox is compared by email identity. The separate
+Contacts page and `public/data/organ_contacts.json` remain untouched.
 
-`pnpm check:system` recompiles the source and checks the generated output.
-The frozen pre-export model records the original resource labels, URLs and
-assessments; it is a conservation baseline, not the current resource catalogue.
-Reviewed governance differences are pinned separately in
-`src/data/un-system-reviewed-governance.json`, including all 87 canonical body
-records, each entity's governance/contact projection, the fifteen approved new
-relationships and unchanged Contacts source bytes. The expanded resource import
-requires a separate reviewed acceptance delta covering additions, purpose
-assignments, per-entity/per-purpose review status and the explicitly supported
-canonical URL updates. Previous destinations remain reachable through readable
-review notes; held candidates do not overwrite the original destinations.
-Acceptance fixtures are checks, not a second editable data catalogue. Do not
-regenerate them to silence an unexplained delta.
+## Purposes and review scopes
 
-The unchanged governance bar is 50 entities, 87 source body records / 100
-entity-body occurrences, and all 29 original Contacts endpoint occurrences
-conserved. All 24 organization endpoint occurrences are reachable; five
-principal-organ endpoints remain stored. The endpoint comparison treats the one
-malformed UPU `http://` mailbox link as its email identity; Contacts is untouched.
-The initial resource baseline is 134 unique records / 137 entity occurrences.
-Saved Airtable readback contains 239 resource records / 242 entity associations:
-all 134 original record IDs remain; the initial 101 additions and a separate UNEP framework record plus three user-selected ITC links give 239 records. All 110
-candidates and 14 context items are represented; these are review items, not
-necessarily distinct new URLs. Three approved canonical URL updates retain the
-previous destinations in readable, clickable review notes. Every original
-occurrence remains accounted for. The checker
-also verifies alphabetical entities and saved Grid-view body order. Body ordering
-can change with the view without changing the accepted content.
+Resources uses **Purposes** and **Review notes** for classification, plus a
+record-level **Is displayed** checkbox and **Reviewed by** text metadata:
 
-The exporter validates this reviewed content before writing either output, so an
-unexpected source or contact-scope edit requires explicit review. The checker
-also catches stale/interrupted output pairs. Future intentional Airtable content
-edits need a reviewed acceptance update; they are not silently approved by a
-successful API request. API freshness is only the time of the manual export;
-there is no continuous sync or mailbox/website availability check.
+- The seven normal purposes, in page order, are Treaties and conventions,
+  Mandate sources, Strategic plan, Finances, Results framework, Results, Annual report.
+- Additional resources is an explicit fallback purpose, not a guessed document
+  or mandate registry category.
+- Each readable review block has `Entity`, `Purpose`, `Status` and `Note`.
+  Status is Approved, Needs review or Excluded for that exact association.
+- The multiselect equals the union of the actual review-block purposes. The
+  adapter never expands entity links and purposes into a cross product.
+- A canonical resource can appear under several applicable purposes. A held
+  association does not mark a different approved association as uncertain.
+- `Is displayed` uses stable ID `fldbU0j232tw3LmEd` (checkbox); `Reviewed by`
+  uses `fldPHWfMbgg9IJu6W` (multipleSelects, converted by the user from
+  singleLineText after import). Reviewer metadata stays in the source
+  and never enters the UI.
+- All 235 existing resources retain `Is displayed=true`, including the 35
+  canonical excluded records; their reviewer is blank. Existing exclusions still
+  apply independently of this checkbox. Fifteen approved purpose scopes append to
+  ten existing rows, preserving the old purpose-array prefix and old review text.
+- New imported records are unchecked with `Reviewed by: ["Codex"]`. Empty or
+  omitted reviewer arrays mean no tags on existing records. Comparisons use exact
+  tag-name arrays; no tag is split, coerced or dropped. The acceptance records the
+  user-authorized field type/value conversion and checks every other field exactly. Airtable may omit
+  unchecked values from readback; both absence and boolean `false` mean hidden.
+  Strings, numbers and null are invalid checkbox values.
+- Hidden records are validated for exact entity links, purpose union and readable
+  per-entity/purpose Approved blocks, then omitted before presentation-link
+  comparison. They need no new presentation selectors and produce no visible
+  review warnings. Visibility is per record, including proposals sharing an old URL.
+- Excluded records and their reasons stay canonical and off-page. Exclusions are
+  per entity/purpose, not global deletions of a shared link.
 
-The view-order behavior is documented by
-[Airtable](https://support.airtable.com/articles/1941464361-airtable-web-api-using-filterbyformula-or-sort-parameters).
+There is no replacement Kind or scoring taxonomy. Source Type and the retired
+five-point Registry Assessment are unnecessary even if obsolete empty columns
+remain in Airtable. Deleted assessments are not restored or embedded elsewhere.
+The compiled `resourceType` object is only the purpose/review projection; it does
+not reflect the retired source Type column.
 
-## Canonical resource purposes and review notes
+## Removing redundant transfer records
 
-The new Airtable **Resources** table owns category and review metadata:
+The normalized migration removes exactly four Resources records, leaving **235**
+from the previous 239. Ordinary and excluded resources remain. The four endpoints
+stay canonical in their proper places:
 
-- **Purposes** is the canonical multiselect with seven purposes: Treaties and
-  conventions, Documents, Strategic plan, Finances, Results, Annual report and
-  Results framework. One canonical URL record can have several purposes.
-- **Review notes** uses readable scoped blocks with `Entity`, `Purpose`, `Status`
-  and `Note` entries. Status is approved or needs review for that particular
-  entity/purpose association. A held framework association must not mark the
-  same resource's approved strategic-plan association as uncertain, nor mark
-  another entity's association as uncertain.
+- ITU Council: the Council's Official URL.
+- UNOPS Executive Board: the UNOPS-specific line in the shared Board's Entity
+  pages, without replacing the default UNDP URL or UNFPA's scoped URL.
+- UNESCO Executive Board Secretariat: normalized body contact.
+- ICAO Assembly and Council Secretariat: normalized entity-wide contact; the
+  two body-email associations and separate Languages, Publications and Conference
+  Management contact stay distinct.
 
-Airtable's existing **Type** retains its registry-assessment meaning; it is not a
-competing editable purpose field. The initial classification seed is not retained as a competing source; canonical purposes are read from Airtable. The importer saves new resources, purposes and scoped notes in
-Airtable first; the exporter then reads the saved state through the API. No
-continuous sync is configured.
+No blank-URL transfer marker or contact/service Resource row is required to keep
+these endpoints reachable. The original-link ledger explicitly accounts for the
+moves and checks that the marker IDs do not reappear in Resources.
 
-Resources uses the Editorial layout. Other prototype components remain unrendered
-for comparison during development. A compact, initially closed **Jump to section**
-disclosure directly below the Contacts/Resources tabs and above search lists the eight
-system groupings in the approved order on demand. Its sticky bar shows the
-current group while scrolling; its toggle opens the same vertical list. Manual
-expansion stays open until closed or a group is selected, and Escape closes it.
-The bar sits below the measured app and system headers; native anchors use stable
-section IDs and measured scroll margins. Neither this navigation nor the
-Contacts/Resources row relies on horizontal overflow.
+The public resource bar is **201 entity-resource occurrences and 228
+purpose placements** (213 previous plus 15 authorized additions), all approved. There are **238** remaining entity-resource
+associations: 201 displayed and 37 excluded. All **137** original link occurrences,
+**110** researched candidates, **14** original contexts and **3** user-selected ITC
+links remain accounted for. Canonical URL updates retain prior destinations in
+readable source notes. The later import covers 59 recommended purpose proposals (58 recommended and one
+same-edition link upgrade); four optional recommendations stay outside scope.
+The user chose to merge 15 new purposes into 10 existing displayed links and add
+42 new canonical URL rows unchecked. No duplicate proposal rows are created. All
+59 added review blocks are Approved; 44 scopes belong to the hidden new rows. The
+executed manifest must confirm the exact IDs and scopes before acceptance.
 
-Entity search matches only entity codes, full names and governing-body names,
-ignoring case and surrounding whitespace. Matching cards retain all their bodies
-and resources. Empty groups disappear from both the listing and contents, and
-clearing search restores all 50 entities. Resource titles, URLs, notes and contacts
-are not searched. Navigation and search do not fetch or change data. Group headings
-are larger than entity headings, with all small governance/resource labels using
-the same style.
+## Import acceptance and total conservation
 
-The seven resource sections use the canonical purposes above. Documents combines
-the earlier mandate/document display sections without relabelling a documents
-portal as a mandate registry. Results framework is distinct from achieved
-results. Editorial omits empty sections while keeping all links and qualified
-contacts reachable.
+Do not export until the coordinator publishes `import-manifest.json` with state
+`EXECUTED_VERIFIED`. The coordinator owns API writes and staging files. Acceptance
+changes only after that exact manifest is available; generated source must come
+from a fresh GET readback. Preserve existing resource fields, statuses and all
+public content when accepting checkbox additions and the user-deleted contacts.
 
-Multifunctional resources appear in every applicable section using the same
-canonical resource object. Unmatched or ambiguous purposes remain accessible in
-**Additional resources** instead of being forced into a category. Held candidates
-are included for review, not silently excluded. Only a section's scoped
-`needs-review` status produces restrained amber styling and visible **Needs
-review** text; approved associations retain the normal presentation. Meaningful
-notes are available through the Info tooltip/popover. Previous HTTP(S)
-destinations in notes are clickable in the popover, preserving query strings and
-fragments. Notes contain readable review context, not migration IDs or raw
-provenance payloads.
+Acceptance schema version 3 adds `resourceImport.state`, the exact file's
+`manifestSha256`, `newResourceIds`, `hiddenScopes`, `displayedScopes`,
+`existingResourceHashes` and `previousResourcePresentationHashes`. Each hidden scope contains
+`recordId` plus the parsed `entity`, `purpose`, `category`, `status` and full `note`.
+Existing per-record source hashes still pin every selected field. The contact baseline hash stays unchanged. Reconstructing each existing source
+record by removing only the authorized appendices must recover its previous hash.
+Removing the 15 added categories from the new public projection must recover all
+previous resource presentation hashes; new hashes alone cannot approve a delta.
 
-The exporter projects canonical purposes and scoped review notes into
-`resourceType.categories` and `resourceType.reviewByCategory`. Static source and
-compiled output must agree with actual saved Airtable GET readback. The saved
-current export has 239 resource records, 242 entity associations and 213
-purpose-specific placements (213 normal, 0 **Needs review**). These totals
-distinguish canonical records from repeated placements of multipurpose links;
-previous baseline counts describe the pre-import state. Governance
-and contact content retain their separately reviewed acceptance fixture. Section
-order is fixed, resource order follows the approved adapter, and governing-body
-order follows the saved Airtable view.
+The former Documents purpose is now named Mandate sources in Airtable and on the
+page; its internal category ID remains `mandates`. Only selected purpose names
+and exact `Purpose:` headers changed. Import proofs reconstruct the former label
+at the frozen-hash boundary, preserving the original evidence and all review
+prose. The API cannot rename the select option in place: its unused Documents
+choice remains in Airtable field settings, with no assigned records.
 
-## UNV and UNDP-associated presentation
+`resourceCounts` records `records`, `displayedRecords`, `hiddenRecords`,
+`excludedRecords`, `occurrences`, `excludedOccurrences`, `hiddenAssociations`,
+`associations`, `hiddenPurposes` and `purposePlacements`. Every actual entity/resource association is
+counted exactly once as visible, excluded or hidden; no entity × purpose cross
+product is inferred. The fixed bars are 235 displayed source records, 35 fully
+excluded records, 201 visible links, 37 excluded associations, 228 visible purpose
+placements (213 + 15) and 55 contact placements. Total source rows are 235 plus the manifest's
+42 new hidden rows (277 total), and total associations are 238 plus 42 hidden
+associations (280 total). Hidden scope counts (44) and all 59 added review notes
+must match the exact manifest per record.
 
-The General Assembly record adds only UNV's entity link and an entity-specific
-role bullet describing its founding mandate and overall policy authority. UNDP
-administration and immediate joint Executive Board governance remain distinct.
-No contact selector is added to UNV's GA occurrence. The review fixture accepts
-only this new relationship and role projection; all existing contacts, entity
-identities and resources remain unchanged.
+## Presentation retained
 
-Official references: [UNV founding resolution](https://www.unv.org/publications/unga-resolution-2659-establishment-united-nations-volunteers),
-[UNV administration and reporting](https://www.unv.org/about-unv/who-we-are), and
-[UNCDF autonomy and affiliation](https://www.uncdf.org/governance-and-funding).
+The page defaults to Overview, with a shared Overview/Details toggle beside the
+underline search. Overview uses exact count dots, ten desktop columns and two
+compact columns (entity plus expansion control). Additional resources has no
+summary column but stays in every expanded and Details card. Rows expand in place,
+with keyboard controls, inert closed content and reduced-motion support. Column
+and current-group headers dock below the measured site headers without shadows.
+Details alone has the compact vertical Jump to section disclosure below the
+search toolbar. The top muted disclaimer is unchanged.
 
-## Contact/service links retained in Resources
+Entity search matches only codes, full names and governing-body names. Matching
+cards retain all bodies/resources; hidden groups disappear from navigation.
+Clearing restores all 50 entities. Search does not index resource titles, URLs,
+contact details or notes and makes no API request.
 
-A canonical office URL may stay in the Airtable Resources table without appearing
-as a resource tile. `Type: Contact / service` and confirmed `Purpose: Additional
-contacts` blocks route its Name, URL and readable scope to Additional contacts.
-No endpoint is copied into another table or hardcoded by entity in the website.
-The initial approved move is ICAO's Assembly and Council Secretariat office page;
-both governing-body email associations and its separate Languages, Publications
-and Conference Management contact remain unchanged. There are now 239 source
-records and 242 entity-link associations: 201 resource occurrences, one moved
-contact/service occurrence, three governing-body placements and 37 scoped exclusions. The original 137 URLs remain explicitly conserved,
-including the approved contact placement. The acceptance fixture names the move
-so disappearing or duplicated office links fail the check.
+System groups stay Secretariat, Specialized Agencies, Funds and Programmes,
+Related Organizations, Research and Training, Other Entities, Regional Commissions,
+Other ECOSOC Bodies. Entities remain alphabetical except UNCDF and UNV follow UNDP,
+with their distinct affiliation/administration labels. Search can match either
+without requiring UNDP to match.
 
-## Confirmations and explicit exclusions
+Bodies follow the approved unfiltered Grid view (`viw5DKoTQWqdl2on3`) order. The
+exporter passes the view and no overriding sort, then compares every ID against
+an independent unfiltered fetch so filters cannot silently drop bodies. Twelve
+existing master presentation overrides remain; All Entities values are unchanged.
+Scoped body notes and roles remain stored, as do resource/context notes. Internal
+Info controls are not published in either Resources view; actual contact and
+resource endpoints remain reachable.
 
-The Secretariat annual-report hub, IFAD13 Results Management Framework and ILO
-NORMLEX have confirmed purpose associations. Framework indicators and targets
-remain a separate category from achieved results. NORMLEX retains its precise
-query-bearing URL and standards/ratification scope.
+## Checks and intentional edits
 
-The redundant new IMF Forty-Fourth Issue PDF has `Status: Excluded` with the
-readable reason in its canonical review block. Its URL and entity link remain
-in Airtable; no duplicate is silently deleted. The retained Selected Decisions
-hub is unchanged and remains displayed. Excluded scopes do not enter resource
-sections, while the checker still accounts for the candidate. All 110 candidate
-records are accounted for: 108 displayed and two explicitly excluded (the redundant IMF PDF and reviewed UNECE Finances link). A future
-export cannot resurrect the PDF without changing the reviewed source fixture.
+`pnpm check:system` recompiles and compares the complete generated model, verifies
+50 entity identities/categories, 87 canonical bodies / 100 relationships (85
+original plus 15 approved additions), exact body order, all original link moves
+and exclusions, candidate purpose/review notes, complete contact placement and
+source coverage, and zero visible Needs review markers. Wrong-scope contacts,
+unsupported links, duplicate placements, unexpected fields and unexplained
+content deltas fail before export.
 
-## Reviewed placements and scoped decisions
-
-Governing-body and office navigation pages have explicit placements rather than
-being forced into a resource purpose. ITU Council's URL lives on the Council
-record. UNESCO's Executive Board Secretariat URL lives in the Board's Contact
-Pages; the body link uses its specific Executive Board hub. Each former Resources
-row uses its existing Governing Bodies link and a placement Type; its URL cell is
-empty, leaving one editable endpoint source. The checker resolves those linked
-canonical endpoints and verifies the page actually exposes them.
-
-`Status: Excluded` is scoped to an entity and purpose. UNCDF and UNV no longer
-show the shared decision-tracking resource, while UNDP still does. These resource
-exclusions do not change governing-body memberships, links or contacts. The UNV
-knowledge portal and Board-tag resource, UNICRI Publications, UNIDO overview,
-ITU session snapshot and UN Tourism session landing page are explicitly excluded
-rather than deleted. All 110 candidates and 14 contexts remain accounted for;
-some legacy associations are intentionally excluded and retained canonically.
-
-UN Tourism's E-Library GA collection is confirmed Documents. WHO, IFAD PRISMA,
-UNICEF and WFP frameworks and the other user-reviewed destinations use normal
-styling. WHO's historical GPW alignment and ISA's draft/adoption qualifications
-remain factual notes; approval does not assert a newer adopted edition.
-
-UNEP's strategy landing page remains Strategic plan. Results framework instead
-links to its explicitly linked publication for the 2026–2027 programme of work,
-with the proposed-document/adoption qualification retained. This separates two
-canonical resources and preserves the original plan scope.
-
-The IOM migration-law database uses the working official root
-https://imldb.iom.int/ instead of the obsolete SharePoint path. Direct HTTP checks
-verified the root and a collection record (200), while the old path returned 404.
-The official IOM landing page links to the root; earlier research-tool 403s were
-not treated as proof of universal downtime. No browser testing was used.
-
-## Latest scope review
-
-The reviewed user corrections exclude 12 further entity-resource associations: standalone constitutive texts (UNIDIR, UNRISD, UNSSC, UNU and ECA), UNIDIR/UNRISD funding-support pages, UNSSC Donors, UNITAR governance overview, ITC proposed programme budget, UN Women Data Hub and UNCTAD Reform Tracker. Genuine legal-instrument collections remain. UNIDIR and UNRISD have no Finances links. UNU strategy and the three new UNCTAD legal/annual-report candidates are confirmed. UN Women strategy now points to the retrieved official UNW/2025/7 plan PDF for 2026–2029. The user supplied and confirmed three exact ITC strategic-plan, results-based-management and funding URLs; these are now Approved and replace the generic governance resource. No ITC lookup remains pending.
-
-## Entity-specific shared-board pages and final regional review
-
-The single joint Executive Board retains its identity, default UNDP URL, memberships and contacts. Its readable `Entity pages` field stores official UNOPS and UNFPA page URLs, one scoped line each; the compiler validates scopes against actual linked entities and uses the matching URL only for that entity. The UNOPS resource URL is transferred to this field rather than duplicated in Additional resources. The API backup/readback confirms only the new tables changed.
-
-UNAIDS Results and Transparency Portal is approved under both Results and Results framework. UNHCR candidate resources, ECLAC annual reporting, and UNRWA strategy/annual reporting are confirmed with factual periods retained. UNAIDS/UNHCR redundant governance navigation, UNHCR Operational Data Portal, UNECE Additional resources/Finances, ECLAC evaluation/subsidiary/programme-budget links, ESCAP Additional resources, ESCWA data/committee/overview links, and UNRWA Funding Trends are explicitly excluded per entity. UNECE/ESCAP treaty collections, governing bodies and UNRWA transparency portal remain. Evaluation research is not imported.
-
-## Completed whole-page review
-
-Every page-visible review marker was enumerated: seven remained. Six retained resource purposes are now Approved according to the user’s completed review; UNCTAD evaluation is explicitly excluded because evaluation coverage is outside the current scope. ECE and ESCAP treaties, UNHCR planning/funding overview, UNOPS framework purpose on the strategy hub, UNEP framework, and ICC committee context no longer carry obsolete review-pending styling. Factual scope/period notes remain available: ESCAP’s earlier empty listing, UNEP’s proposed programme and unestablished subsequent adoption, UNOPS’s shared strategy/framework destination, and ICC’s contextual governance function. The checker now fails on any page-visible pending purpose or stale aggregate review flag; the current total is zero.
+Future intentional Airtable edits need a reviewed acceptance update. Successful
+GET requests alone do not approve new content. Freshness is the time of the manual
+export; neither mailbox/site availability nor visual rendering is verified by the
+exporter. No browser testing is implied.

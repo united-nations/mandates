@@ -587,9 +587,8 @@ export interface UnSystemRegistry {
 }
 
 /**
- * Anything else the organization publishes that helps trace its work: document
- * and session indexes, governance and statute pages, budget/results/transparency
- * portals. Rendered smaller than the scored registries, in the same column.
+ * A canonical resource link classified by explicit scoped purposes and review
+ * notes; no legacy registry scoring or source Type is required.
  */
 export interface UnSystemResource {
   resourceType?: UnSystemResourceType
@@ -611,14 +610,6 @@ export interface UnSystemEntity {
   contacts?: UnSystemContact[]
   governingBodies: UnSystemBodyEntry[]
   note: string | null
-  /**
-   * Every registry covering this organization's mandates, the organization's
-   * own first and this site's (`scope: 'this-site'`) last. Empty when none
-   * exists — see registryNote.
-   */
-  mandateRegistry: UnSystemRegistry[]
-  /** Shown when the organization runs no registry itself: why there is none (or where it lives instead). */
-  registryNote: string | null
   resources: UnSystemResource[]
 }
 

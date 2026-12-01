@@ -1,20 +1,21 @@
 import assert from 'node:assert/strict'
 import {
-  isContactResource,
-  isBodyPageResource,
   isExcludedResource,
   parseResourcePurposes,
-  resourceTypeFor,
+  resourcePurposesFor,
 } from './system-resource-purposes.mjs'
 
-const POINTS = ['documents', 'mandates', 'budget', 'implementation', 'results']
+import { compileContacts } from './system-airtable-contacts.mjs'
+import { isHiddenResource } from './system-airtable-resources.mjs'
 export const TABLES = {
   'All Entities': 'tblUbh0OZdOiZyrZ3',
   'Governing Bodies': 'tbloknBksvAjU1sOr',
   Resources: 'tblctZs4YgIHCsD0I',
+  Contacts: 'tblbyKhM631X10fij',
 }
 export const BASE = 'appJtP9H7xvsl3yAN'
 export const BODY_VIEW = 'viw5DKoTQWqdl2on3'
+export const CONTACT_VIEW = 'viw4TgNwGrAs6V7tl'
 
 /** Compile approved relationships; body order follows the explicitly fetched Grid view. */
 export function compileSystem(source, presentation) {
@@ -29,9 +30,10 @@ export function compileSystem(source, presentation) {
   // Reject it until it is explicitly represented; record counts alone cannot catch it.
   for (const [table, keys] of [
     ['Governing Bodies', ['bodies']],
-    ['Resources', ['registries', 'resources']],
+    ['Resources', ['resources']],
   ]) {
     for (const row of source[table]) {
+      if (table === 'Resources' && isHiddenResource(row.fields)) continue
       const expected = presentation.entities
         .filter((entity) =>
           keys.some((key) => entity[key].some((item) => item.record === row.id))
@@ -45,6 +47,7 @@ export function compileSystem(source, presentation) {
     }
   }
   for (const row of source.Resources) {
+    isHiddenResource(row.fields) // Validate checkbox types even on excluded rows.
     const scoped = parseResourcePurposes(row.fields)
     const linkedCodes = (row.fields.Entities ?? []).map((id) => {
       const selection = presentation.entities.find(
@@ -91,38 +94,12 @@ export function compileSystem(source, presentation) {
   // Explicit exclusions stay canonical and linked; they are intentionally not page links.
   for (const row of source.Resources) {
     if (
+      isHiddenResource(row.fields) ||
       parseResourcePurposes(row.fields).every(
         (block) => block.status === 'Excluded'
       )
     )
       used.resources.add(row.id)
-  }
-  for (const row of source.Resources) {
-    const placements = parseResourcePurposes(row.fields).filter((block) =>
-      ['body-page', 'body-contact'].includes(block.category)
-    )
-    if (!placements.length) continue
-    const bodyId = row.fields['Governing Bodies'][0]
-    const fields = tables['Governing Bodies'].get(bodyId)
-    assert(fields, 'Missing transferred governing-body destination')
-    assert(
-      (row.fields.Entities ?? []).every(
-        (entity) =>
-          fields.Entities?.includes(entity) &&
-          presentation.entities
-            .find((selection) => selection.entity === entity)
-            ?.bodies.some((body) => body.record === bodyId)
-      ),
-      'Transferred body page has unsupported entity/body scope'
-    )
-    for (const placement of placements)
-      assert(
-        placement.category === 'body-page'
-          ? bodyOfficialUrl(fields, placement.entity)
-          : fields['Contact Pages'],
-        'Missing canonical transferred endpoint'
-      )
-    used.resources.add(row.id)
   }
   const get = (table, id) => {
     const fields = tables[table]?.get(id)
@@ -138,7 +115,10 @@ export function compileSystem(source, presentation) {
   }
   function note(selection) {
     if (!selection) return null
-    const text = required(get('Governing Bodies', selection.body), 'Notes')
+    const text = required(
+      get('Governing Bodies', selection.body),
+      'Notes by AI'
+    )
     const paragraphs = text.split('\n\n')
     const matches = selection.prefix
       ? paragraphs.filter((paragraph) => paragraph.startsWith(selection.prefix))
@@ -161,60 +141,16 @@ export function compileSystem(source, presentation) {
     }
     return result
   }
-  const scopedContacts = new Map()
-  for (const row of source['Governing Bodies']) {
-    const rules = presentation.contactScopes?.[row.id] ?? {}
-    const parsed = (row.fields['Contact Details'] ?? '')
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => {
-        const match = /^- (.+?) — \[([^\]]+)\]\(([^)]+)\) — Scope: (.+)$/.exec(
-          line
-        )
-        assert(match, `Unrecognized Contact Details tuple on ${row.id}`)
-        const [, label, , endpoint, scope] = match
-        assert(
-          /^(https?:\/\/|mailto:)/.test(endpoint),
-          'Unsupported contact endpoint'
-        )
-        const rule = rules[endpoint]
-        assert(rule, `Unreviewed contact scope on ${row.id}`)
-        assert(
-          ['entity', 'body'].includes(rule.placement),
-          'Invalid contact placement'
-        )
-        assert(
-          rule.entities.length &&
-            rule.entities.every((code) =>
-              presentation.entities.some((entity) => {
-                const fields = tables['All Entities'].get(entity.entity)
-                return (
-                  (entity.displayOverrides?.code ?? fields?.entity) === code &&
-                  row.fields.Entities?.includes(entity.entity)
-                )
-              })
-            ),
-          `Contact scope references an unlinked entity on ${row.id}`
-        )
-        return {
-          endpoint,
-          ...rule,
-          contact: {
-            label,
-            ...(endpoint.startsWith('mailto:')
-              ? { email: endpoint.slice(7) }
-              : { url: endpoint }),
-            scope,
-          },
-        }
-      })
-    assert.equal(
-      parsed.length,
-      Object.keys(rules).length,
-      `Stale contact scope selector on ${row.id}`
+  const contacts = compileContacts(
+    source.Contacts,
+    tables['Governing Bodies'],
+    new Map(
+      presentation.entities.map((entity) => [
+        entity.entity,
+        new Set(entity.bodies.map((body) => body.record)),
+      ])
     )
-    scopedContacts.set(row.id, parsed)
-  }
+  )
   const entityCode = (entity) => {
     const selection = presentation.entities.find(
       (item) => item.entity === entity
@@ -222,14 +158,6 @@ export function compileSystem(source, presentation) {
     return (
       selection.displayOverrides?.code ?? get('All Entities', entity).entity
     )
-  }
-  const contactEndpoint = (contact) =>
-    contact.email ? `mailto:${contact.email}` : contact.url
-  function contactValue(fields, selection) {
-    if (selection === null) return null
-    const line = required(fields, selection.field).split('\n')[selection.line]
-    assert(line, `Missing selected ${selection.field} contact line`)
-    return line
   }
   function body(selection, entity) {
     used.bodies.add(selection.record)
@@ -253,26 +181,7 @@ export function compileSystem(source, presentation) {
       )
       name = name.slice(0, -selection.nameSuffix.length)
     }
-    const contacts = (selection.contacts ?? []).map((contact) =>
-      Object.fromEntries(
-        Object.entries(contact).map(([key, value]) => [
-          key,
-          contactValue(fields, value),
-        ])
-      )
-    )
-    for (const tuple of scopedContacts.get(selection.record)) {
-      if (
-        tuple.placement !== 'body' ||
-        !tuple.entities.includes(entityCode(entity))
-      )
-        continue
-      const previous = contacts.findIndex(
-        (contact) => contactEndpoint(contact) === tuple.endpoint
-      )
-      if (previous >= 0) contacts[previous] = tuple.contact
-      else contacts.push(tuple.contact)
-    }
+    const bodyContacts = contacts.forBody(entity, selection.record)
     const notes = (selection.notes ?? []).map((entry) =>
       note({ ...entry, body: selection.record, preservePrefix: true })
     )
@@ -291,114 +200,25 @@ export function compileSystem(source, presentation) {
       ...(selection.overview === undefined
         ? {}
         : { overview: selection.overview }),
-      ...(contacts.length ? { contacts } : {}),
+      ...(bodyContacts.length ? { contacts: bodyContacts } : {}),
       ...(role ? { role } : {}),
       ...(notes.length ? { note: notes.join('\n\n') } : {}),
     }
   }
 
-  function assessment(text, selection) {
-    // This is the readable assessment format in the new table, not a legacy JSON copy.
-    let content = text.split('\n\nAlso titled:')[0]
-    if (selection.assessmentFor) {
-      const sections = content
-        .split(/(?:^|\n\n)Assessment for /)
-        .filter(Boolean)
-      const section = sections.find((item) =>
-        item.startsWith(`${selection.assessmentFor}:\n`)
-      )
-      assert(section, `Missing assessment for ${selection.assessmentFor}`)
-      content = section.slice(section.indexOf('\n') + 1)
-    } else
-      assert(
-        !content.includes('Assessment for '),
-        'Shared assessment needs an entity selector'
-      )
-    const entries = [
-      ...content.matchAll(
-        /^(Scope|Budget|Documents|Implementation|Mandates|Results|Interoperability): ([\s\S]*?)(?=^(?:Scope|Budget|Documents|Implementation|Mandates|Results|Interoperability): |$(?![\s\S]))/gm
-      ),
-    ]
-    const values = Object.fromEntries(
-      entries.map((match) => [match[1].toLowerCase(), match[2].trimEnd()])
-    )
-    assert.equal(
-      entries.length,
-      Object.keys(values).length,
-      'Duplicate assessment headings'
-    )
-    assert.equal(
-      values.interoperability,
-      'Not assessed',
-      'Unsupported interoperability assessment'
-    )
-    const points = Object.fromEntries(
-      POINTS.map((key) => {
-        const match = /^(Yes|No|Partial)(?: — ([\s\S]*))?$/.exec(
-          values[key] ?? ''
-        )
-        assert(match, `Invalid ${key} assessment in ${selection.record}`)
-        return [
-          key,
-          {
-            value: match[1] === 'Partial' ? 'partial' : match[1] === 'Yes',
-            note: match[2] ?? null,
-          },
-        ]
-      })
-    )
-    assert.equal(
-      Object.keys(values).length,
-      values.scope ? 7 : 6,
-      'Unrecognized assessment headings'
-    )
-    if (values.scope) assert.equal(values.scope, 'This registry / website')
-    // Reject unparsed prose instead of silently dropping an assessment edit.
-    assert.equal(
-      entries
-        .map((match) => match[0])
-        .join('')
-        .trim(),
-      content.trim(),
-      'Unrecognized assessment text'
-    )
-    return {
-      ...(values.scope ? { scope: 'this-site' } : {}),
-      points,
-      interoperability: null,
-    }
-  }
-  function resource(selection, entity, registry) {
+  function resource(selection, entity) {
     used.resources.add(selection.record)
     const fields = get('Resources', selection.record)
     assert(
       fields.Entities?.includes(entity),
-      `Resource ${selection.record} not linked to entity ${entity}`
+      'Resource not linked to page entity'
     )
-    if (selection.displayName)
-      assert(
-        fields['Registry Assessment']?.includes(selection.displayName),
-        'Missing contextual resource label'
-      )
-    const result = {
+    return {
       name: selection.displayName ?? required(fields, 'Name'),
       url: required(fields, 'URL'),
-      resourceType: resourceTypeFor(fields, entityCode(entity)),
+      resourceType: resourcePurposesFor(fields, entityCode(entity)),
+      ...(selection.prominent ? { prominent: true } : {}),
     }
-    if (registry) {
-      assert.notEqual(
-        fields.Type,
-        'Related resource',
-        'Registry changed to related resource'
-      )
-      return {
-        ...result,
-        category: required(fields, 'Type'),
-        ...assessment(required(fields, 'Registry Assessment'), selection),
-      }
-    }
-    assert.equal(fields.Type, 'Related resource')
-    return { ...result, ...(selection.prominent ? { prominent: true } : {}) }
   }
   function orderedBodies(selection) {
     const selected = new Map(
@@ -427,74 +247,20 @@ export function compileSystem(source, presentation) {
         ? { secretariatAdministered: true }
         : {}),
       governingBodies: orderedBodies(selection),
-      ...(() => {
-        const contacts = [...scopedContacts.values()]
-          .flat()
-          .filter(
-            (tuple) =>
-              tuple.placement === 'entity' &&
-              tuple.entities.includes(entityCode(selection.entity))
-          )
-          .map((tuple) => tuple.contact)
-        for (const row of source.Resources) {
-          if (
-            !(row.fields.Entities ?? []).includes(selection.entity) ||
-            !isContactResource(row.fields, entityCode(selection.entity))
-          )
-            continue
-          used.resources.add(row.id)
-          const scope = parseResourcePurposes(row.fields).find(
-            (block) =>
-              block.entity === entityCode(selection.entity) &&
-              block.category === 'contact'
-          ).note
-          const contact = {
-            label: required(row.fields, 'Name'),
-            url: required(row.fields, 'URL'),
-            scope,
-          }
-          assert(
-            !contacts.some(
-              (existing) => contactEndpoint(existing) === contact.url
-            ),
-            'Duplicate entity contact endpoint'
-          )
-          contacts.push(contact)
-        }
-        return contacts.length ? { contacts } : {}
-      })(),
+      ...(contacts.forEntity(selection.entity).length
+        ? { contacts: contacts.forEntity(selection.entity) }
+        : {}),
       note: note(selection.note),
-      mandateRegistry: selection.registries
-        .filter(
-          (item) =>
-            !isExcludedResource(
-              get('Resources', item.record),
-              entityCode(selection.entity)
-            ) &&
-            !isBodyPageResource(
-              get('Resources', item.record),
-              entityCode(selection.entity)
-            )
-        )
-        .map((item) => resource(item, selection.entity, true)),
-      registryNote: note(selection.registryNote),
       resources: selection.resources
         .filter(
           (item) =>
-            !isContactResource(
-              get('Resources', item.record),
-              entityCode(selection.entity)
-            ) &&
+            !isHiddenResource(get('Resources', item.record)) &&
             !isExcludedResource(
-              get('Resources', item.record),
-              entityCode(selection.entity)
-            ) &&
-            !isBodyPageResource(
               get('Resources', item.record),
               entityCode(selection.entity)
             )
         )
-        .map((item) => resource(item, selection.entity, false)),
+        .map((item) => resource(item, selection.entity)),
     }
   })
   assert.equal(

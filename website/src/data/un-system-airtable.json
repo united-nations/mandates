@@ -20,8 +20,6 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [],
-      "registryNote": "Preparatory Commission documents are distributed through a members-only system; no public compilation.",
       "resources": [
         {
           "name": "Annual Reports | CTBTO",
@@ -53,7 +51,7 @@
         }
       ],
       "note": "The session of the Commission is the annual meeting of the Conference of African Ministers of Finance, Planning and Economic Development; resolutions are transmitted to ECOSOC for endorsement.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "ECA Institutional Repository",
           "url": "https://repository.uneca.org/",
@@ -67,31 +65,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Document Repository",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "DSpace with search UI and REST API; holds the per-session resolution compilations (e.g. 54th session, handle 10855/49087); current-session resolutions also on the session site"
-            },
-            "mandates": {
-              "value": false,
-              "note": "document archive only — no in-force/replaced/lapsed status"
-            },
-            "budget": {
-              "value": false,
-              "note": "the programme plan and proposed programme budget put to the Conference are organized by subprogramme; no amounts attach to individual resolutions"
-            },
-            "implementation": {
-              "value": "partial",
-              "note": "annual 'Report on the follow-up to the resolutions of the Conference of African Ministers' (E/ECA/COE/44/8, 10 Dec 2025) walks each resolution and operative paragraph, but is a PDF covering only the preceding session's five resolutions"
-            },
-            "results": {
-              "value": false,
-              "note": "the follow-up report narrates secretariat action, not outcomes measured against the decision"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Mandate Registry",
@@ -106,36 +80,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Previous sessions of the Commission",
           "url": "https://www.uneca.org/eca-events/cfm2026/previous-sessions",
@@ -200,7 +146,7 @@
         }
       ],
       "note": "EXCOM acts on behalf of the Commission between biennial sessions and approves the sectoral committees' programmes of work; each sectoral committee approves its own subprogramme work programme before EXCOM endorses it.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Mandate Registry",
           "url": "/secretariat?entity=ECE",
@@ -214,36 +160,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": "UNECE publishes no compilation of Commission or EXCOM decisions. It is the only regional commission that does not adopt a continuing series of numbered resolutions: the Commission adopts lettered per-session decisions — A (71), B (71), … — whose texts appear only inside Chapter IV of the biennial report (E/ECE/1512), reached through the session documentation tab. No decisions list, no in-force status, no decision-linked budget, implementation or results reporting.",
-      "resources": [
+          }
+        },
         {
           "name": "RSRS repository (right-sizing the subsidiary architecture)",
           "url": "https://unece.org/excom/RSRS",
@@ -293,7 +211,7 @@
         }
       ],
       "note": "The programme of work is approved 'during the Session of the Commission or the Committee of the Whole'; the Committee of the Whole meets in alternate years and adopts resolutions in its own (PLEN.nn) series.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "ECLAC Digital Repository",
           "url": "https://repositorio.cepal.org/",
@@ -307,31 +225,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Document Repository",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "faceted DSpace, 1948–2026; facets for UN subject ('Resolutions and Decisions', 461) and event type ('NU. CEPAL. Periodo de Sesiones', 530); collection 'Resoluciones y acuerdos de los principales organos de la Comision' (handle 11362/15902) covers both the Commission and the Committee of the Whole"
-            },
-            "mandates": {
-              "value": false,
-              "note": "one continuing resolution series (769(XL)-782(XL) at the 40th session) with no in-force/replaced status"
-            },
-            "budget": {
-              "value": false,
-              "note": "the proposed programme budget follows the approved programme of work and is structured by subprogramme; mandates appear as recitals only"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-resolution follow-up report found; statutory reporting is the activities report and LC/SES.40/DDR/1, both programme-level"
-            },
-            "results": {
-              "value": false,
-              "note": "accountability and evaluation materials are listed by year and project, never by resolution"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Mandate Registry",
@@ -346,36 +240,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Report on the activities of the Commission, 2025 | Economic Commission for Latin America and the Caribbean",
           "url": "https://www.cepal.org/en/publications/90335-report-activities-commission-2025",
@@ -412,7 +278,7 @@
         }
       ],
       "note": "The Commission meets annually at ministerial level, decides on the recommendations of its subsidiary bodies, and reviews and endorses the proposed strategic framework and programme of work.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "ESCAP Resolutions",
           "url": "https://www.unescap.org/resolutions",
@@ -426,31 +292,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Resolutions Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "complete series in one web table — 717 resolutions, columns Date / Session / Title / Symbol plus a hidden subject-keyword column; every symbol links to full text on undocs.org; current to E/ESCAP/RES/82/6 (24 April 2026)"
-            },
-            "mandates": {
-              "value": false,
-              "note": "no in-force/replaced status; the keyword column is subject indexing"
-            },
-            "budget": {
-              "value": false,
-              "note": "no financial field; the strategic framework and programme of work are structured by subprogramme"
-            },
-            "implementation": {
-              "value": "partial",
-              "note": "annual 'Summary of progress made in the implementation of the resolutions of ESCAP' (ESCAP/82/19, 17 Dec 2025) is organized per resolution and per operative paragraph, but is a session PDF outside the database and covers only resolutions with a standing reporting request"
-            },
-            "results": {
-              "value": false,
-              "note": "progress against operative paragraphs is implementation status, already credited under point 4"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Mandate Registry",
@@ -465,36 +307,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Official Documents",
           "url": "https://www.unescap.org/official-documents",
@@ -544,7 +358,7 @@
         }
       ],
       "note": "The Commission sits once every two years in two segments (senior officials and ministerial); the Executive Committee steers activities between sessions and adopts the subsidiary committees' programme of work.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Ministerial Session Materials",
           "url": "https://www.unescwa.org/about/ms/materials",
@@ -558,31 +372,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Resolutions Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "faceted browser filtering by material type (incl. 'Resolution'), session and year with free-text search, current to 342(XXXI)-347(XXXI) of December 2023; the legacy archive database adds an ~85-term subject facet plus title/number search for the series up to 336 (S-VI), 2019"
-            },
-            "mandates": {
-              "value": false,
-              "note": "no in-force/replaced status in either system; the subject facet is topical indexing"
-            },
-            "budget": {
-              "value": false,
-              "note": "the programme plan is adopted as a single resolution (343(XXXI)) and structured by subprogramme; no per-resolution amounts"
-            },
-            "implementation": {
-              "value": "partial",
-              "note": "'Implementation of the resolutions of the Commission at its thirty-first session' (E/ESCWA/EC.9/2024/3, 17 Nov 2024) is a standing Executive Committee item structured resolution by resolution with an 'Actions taken' section for each; a biennial PDF, not a system"
-            },
-            "results": {
-              "value": false,
-              "note": "the 'Actions taken' sections narrate secretariat activity, already credited under point 4"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Mandate Registry",
@@ -597,36 +387,9 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
+          }
         }
-      ],
-      "registryNote": null,
-      "resources": []
+      ]
     },
     {
       "code": "FAO",
@@ -683,7 +446,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Conference Resolutions Portal",
           "url": "https://resolutionsportal.fao.org/",
@@ -697,35 +460,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Resolutions Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "1,287 resolutions, Akoma Ntoso, six languages — but frozen at the 42nd Session (2021); the 43rd (2023) and 44th (2025) sessions are only in the older GSB index"
-            },
-            "mandates": {
-              "value": "partial",
-              "note": "the \"type of modification\" facet (insertion/substitution/repeal) tags the resolution that performs a change to the Basic Texts, not the one superseded — ?modtype=repeal returns 19 of 1,287, all amending acts. It drives a versioned Constitution view, but the remaining ~1,268 resolutions carry no current/replaced status"
-            },
-            "budget": {
-              "value": false,
-              "note": "the portal has a \"Budget\" subcategory but no financial data per resolution; budget resolutions carry their own appropriation as text. Transparency Portal data is organized by PWB/Strategic Framework, not resolutions"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-resolution implementation status in any FAO system, found across three rounds"
-            },
-            "results": {
-              "value": false,
-              "note": "the Programme Implementation Report (incl. the PIR Results View) reports against Strategic Framework results; the PIR regime was created by Conference Res 10/2009 but reporting is not per-resolution"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "FAO Transparency Portal",
           "url": "https://www.fao.org/transparency/en",
@@ -817,7 +553,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "GC Resolutions Archive",
           "url": "https://www.iaea.org/gc-archives/type/resolutions",
@@ -831,35 +567,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Resolutions Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "GC archive to GC70 (2026) plus three special sessions; 4,086 resolutions; search by title and by symbol"
-            },
-            "mandates": {
-              "value": false,
-              "note": "re-confirmed round 3; the archive is a session/type document list with no status (current/replaced) metadata"
-            },
-            "budget": {
-              "value": false,
-              "note": "budget lives in the programme-level \"Agency's Programme and Budget\" document (e.g. GC(69)/6), adopted by a GC resolution but with no system linking resolutions to resourcing"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no evidence of per-decision implementation tracking"
-            },
-            "results": {
-              "value": false,
-              "note": "the DG issues individual reports pursuant to specific GC resolutions as GC documents, but no system connects resolutions to outcome reporting"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Medium Term Strategy | IAEA",
           "url": "https://www.iaea.org/about/overview/medium-term-strategy",
@@ -910,12 +619,17 @@
           "url": "https://www.iaea.org/sites/default/files/gc/gc69-3.pdf",
           "resourceType": {
             "categories": [
+              "results",
               "annual-report"
             ],
             "reviewByCategory": {
               "annual-report": {
                 "status": "approved",
                 "note": "IAEA institutional Annual Report 2024. Retain its 2024 reporting period without claiming this is the latest edition."
+              },
+              "results": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: The IAEA Annual Report 2024 reports achieved Agency programme delivery and institutional management results for 2024 The IAEA Annual Report 2024 reports achieved Agency programme delivery and institutional management results for 2024. Historical published annual report covering 1 January–31 December 2024 (GC(69)/3). Retain this edition and year; no latest-edition or 2025 replacement claim. No adoption claim is made. No latest-edition claim is made."
               }
             }
           }
@@ -963,7 +677,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Assembly Resolutions in Force (as of 3 October 2025)",
           "url": "https://www.icao.int/publications/doc-10227",
@@ -977,35 +691,8 @@
                 "note": "Doc 10227: Assembly resolutions in force as of 3 October 2025. Applicability is specific to that compilation date. The Assembly-session landing page did not expose the asserted compilation links.\nPrevious URL: https://www.icao.int/events/a41/resolutions (previous label: Assembly Resolutions in Force (as of 7 October 2022))."
               }
             }
-          },
-          "category": "Resolutions in Force",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": true,
-              "note": "Doc 10184 is a whole-corpus in-force consolidation of Assembly resolutions, re-issued each triennium; the 42nd Assembly closed 3 October 2025, so the current edition is within its refresh cycle"
-            },
-            "budget": {
-              "value": false,
-              "note": "Budget Doc 10229 (2026–2028) opens with the budget resolution A42-27 and prioritizes activities \"mandated by the Assembly and/or Council\", but amounts are organized by Strategic Goals with no per-resolution figures"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-resolution implementation reporting found across three rounds"
-            },
-            "results": {
-              "value": false,
-              "note": "performance reporting runs against the Business Plan / Strategic Objectives framework; the triennial consolidation is an editorial review, not results reporting"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "ICAO Strategic Plan 2026–2050",
           "url": "https://www.icao.int/sites/default/files/2025-08/ICAO-Strategic-Plan-2026-2050-V2.pdf",
@@ -1075,7 +762,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "ASP Resolutions",
           "url": "https://asp.icc-cpi.int/resolutions",
@@ -1089,35 +776,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "per-session resolution listings, 1st session (2002-03) to 24th session (2025-26) plus a 2025 special session"
-            },
-            "mandates": {
-              "value": false,
-              "note": "no system — but nuance: the annual omnibus resolution (currently ICC-ASP/24/Res.6, 5 Dec 2025) carries Annex I \"Mandates of the Assembly of States Parties for the intersessional period\", a refreshed list of currently-active ASP mandates (document practice, not a registry)"
-            },
-            "budget": {
-              "value": false,
-              "note": "the ASP adopts an annual budget resolution with programme-level appropriations (Proposed Programme Budget 2026 = ICC-ASP/24/10, EUR 197.5M), but no system links mandates to their resourcing"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no evidence of per-decision implementation tracking"
-            },
-            "results": {
-              "value": false,
-              "note": "no system — but a paper-based mandate cycle exists: most annex items carry \"to report thereon to the Assembly at its twenty-fifth session\", answered by Bureau/facilitator reports published as session documents only"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Committee on Budget and Finance",
           "url": "https://asp.icc-cpi.int/CBF",
@@ -1182,7 +842,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Members Platform",
           "url": "https://members.ifad.org/",
@@ -1196,35 +856,8 @@
                 "note": "Members Platform provides official meeting and document links, with a November 2026 platform transition. Some access requires sign-in.\nPrevious URL: https://webapps.ifad.org/members/."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "publicly readable, but coarse: each session publishes one compiled PDF (GC-49-Resolutions.pdf), not per-resolution records, and some session documents are members-only"
-            },
-            "mandates": {
-              "value": false,
-              "note": "re-confirmed in round 3: no consolidated in-force/replaced list, no status index, no cross-session search"
-            },
-            "budget": {
-              "value": false,
-              "note": "no system links resolutions to budget data. Inherent overlap only: the annual budget and each replenishment are themselves adopted by GC resolutions carrying amounts"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-decision implementation tracking found across three rounds"
-            },
-            "results": {
-              "value": false,
-              "note": "results are reported against the per-replenishment Results Management Framework (RIDE report), not against specific GC resolutions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Operations Dashboard",
           "url": "https://www.ifad.org/en/operations-dashboard",
@@ -1340,7 +973,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Governing Body Documents",
           "url": "https://www.ilo.org/governing-body/all-gb-documents",
@@ -1354,35 +987,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Document Repository",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "faceted search over GB sessions 284-358 (2002–2026) by section, document type incl. \"Record of decisions\", and date; individual decisions have their own stable pages"
-            },
-            "mandates": {
-              "value": false,
-              "note": "re-confirmed in round 3: no in-force/replaced/lapsed facet or field, on either the GB search or the ILC resolutions table"
-            },
-            "budget": {
-              "value": false,
-              "note": "no system links decisions to amounts; decision pages carry no financial fields. GB papers contain ad-hoc financing clauses as document text only"
-            },
-            "implementation": {
-              "value": "partial",
-              "note": "the standing \"Follow-up to Governing Body decisions\" report series gives the GB an overview of action taken on decisions from earlier sessions — a document series, not a database, and no instance after 2024 was located in round 3"
-            },
-            "results": {
-              "value": false,
-              "note": "nothing reports outcomes achieved against a specific decision; the follow-up reports describe Office action taken, which is why they score under implementation"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Development Cooperation Dashboard",
           "url": "https://webapps.ilo.org/DevelopmentCooperationDashboard/",
@@ -1471,7 +1077,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Selected Decisions",
           "url": "https://www.imf.org/en/publications/selected-decisions/selected-decisions-list",
@@ -1485,35 +1091,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Decisions Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "per-decision web pages for Executive Board and Board of Governors decisions, browsable by subject and by number"
-            },
-            "mandates": {
-              "value": true,
-              "note": "compiles decisions currently applicable; lapsed and replaced decisions are deleted from each issue. \"Selected\" means curated, not exhaustive"
-            },
-            "budget": {
-              "value": false,
-              "note": "no system connects decisions to budget or financial information; decision pages are text-only"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-decision implementation reporting found across three rounds"
-            },
-            "results": {
-              "value": false,
-              "note": "no results or outcome reporting against specific Board decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "The 2026 IMF Annual Report: Navigating a Precarious World",
           "url": "https://www.imf.org/annual-report/2026/",
@@ -1584,7 +1163,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Index of IMO Resolutions",
           "url": "https://www.imo.org/en/knowledgecentre/indexofimoresolutions/pages/default.aspx",
@@ -1598,35 +1177,8 @@
                 "note": "Actual index organizes resolutions by organ/committee; meeting reports use a separate registered service. Documents index, not all in-force mandates."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "static per-organ pages (Assembly, Council, FAL, LEG, LC/LP, MEPC, MSC, TC), current through the 34th Assembly; full texts sit in meeting reports on IMODOCS behind free registration"
-            },
-            "mandates": {
-              "value": false,
-              "note": "re-confirmed in round 3: resolutions are listed by session and decade with no in-force, revoked or replaced field, though revocation is routine (A.658(16), A.739(18), A.789(19))"
-            },
-            "budget": {
-              "value": false,
-              "note": "the results-based budget is itself adopted by Assembly resolution and structured by strategic directions; no system links individual resolutions to financial data"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-resolution implementation status published"
-            },
-            "results": {
-              "value": false,
-              "note": "no public results reporting against specific resolutions; financial statements and budget documents only"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "IMO Financial Statements",
           "url": "https://www.imo.org/en/ourwork/pages/financial-statements.aspx",
@@ -1662,12 +1214,17 @@
           "url": "https://www.imo.org/en/about/strategy/pages/default.aspx",
           "resourceType": {
             "categories": [
-              "strategic-plan"
+              "strategic-plan",
+              "results-framework"
             ],
             "reviewByCategory": {
               "strategic-plan": {
                 "status": "approved",
                 "note": "Actual IMO strategy page links revised 2024–2029 plan, A.1196(34). Institution-wide strategy established. Institution-wide Period: 2024–2029."
+              },
+              "results-framework": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: Add Results framework purpose to the existing IMO strategy hub Add Results framework purpose to the existing IMO strategy hub: resolution A.1196(34) embeds organizational performance indicators and an output schedule. Revised 2024–2029 Strategic Plan adopted 3 December 2025; outputs for 2026–2027 and later stated completion years. Table1 is not a universal numeric target matrix; do not invent baselines or target columns. Consolidate on existing strategy resource."
               }
             }
           }
@@ -1709,7 +1266,7 @@
         }
       ],
       "note": "IOM presents the Council and the Standing Committee on Programmes and Finance together as its governing bodies. The Constitution establishes only two organs, the Council and the Administration; the Standing Committee is a subcommittee of the Council under article 10, but adopts resolutions in its own series, including revisions to the Programme and Budget.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Council Resolutions Database",
           "url": "https://governingbodies.iom.int/council-resolutions",
@@ -1723,35 +1280,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Resolutions Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "queryable table: search by resolution number, title and category, sortable, one PDF per resolution; runs to res. 1423, 116th session (2025)"
-            },
-            "mandates": {
-              "value": false,
-              "note": "re-confirmed round 3; the category facet (Admin/Financial/Membership/Observership/Other) is a subject classification, not a current/replaced status"
-            },
-            "budget": {
-              "value": false,
-              "note": "the Programme and Budget is adopted by Council resolution (e.g. C-116/RES/1419 for 2026) and revised by SCPF resolutions, but the database links only to the resolution PDF; no system connects resolutions to amounts"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no evidence of per-decision implementation tracking"
-            },
-            "results": {
-              "value": false,
-              "note": "financial reports and Director General reporting go to SCPF/Council as session documents; no reporting against specific resolutions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Annual Report 2025",
           "url": "https://publications.iom.int/es/node/9051",
@@ -1822,7 +1352,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Session Documents",
           "url": "https://isa.org.jm/sessions/31st-session-2026/",
@@ -1836,35 +1366,8 @@
                 "note": "Actual 31st-session 2026 page contains extensive official session documents. Scope is one session, not general current/replaced mandate status."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "per-session pages listing Assembly/Council/Finance Committee documents by agenda item in six languages; individual documents also have permalinks under isa.org.jm/documents/<symbol>/"
-            },
-            "mandates": {
-              "value": false,
-              "note": "re-confirmed round 3; session pages are plain document lists per agenda item, no distinction between current and replaced decisions"
-            },
-            "budget": {
-              "value": false,
-              "note": "budget decisions exist as session documents (paired Assembly/Council decisions for 2027–2028) but financial statements are standalone; no system links decisions to amounts"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no evidence of per-decision implementation tracking"
-            },
-            "results": {
-              "value": false,
-              "note": "Secretary-General annual reporting is generic; the site's dashboards track contributions and capacity development, not outcomes per decision"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Contributions Dashboard - International Seabed Authority",
           "url": "https://isa.org.jm/contributions-dashboard/",
@@ -1938,7 +1441,7 @@
         }
       ],
       "note": "Joint subsidiary organ of the UN (via UNCTAD) and the WTO. Its Regular Budget is funded in equal parts by the UN and the WTO and approved by the UN General Assembly (programme budget section 13) and the WTO General Council. The Joint Advisory Group is advisory: it makes recommendations to the UNCTAD Trade and Development Board and the WTO Committee on Trade and Development.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Mandate Registry",
           "url": "/secretariat?entity=ITC",
@@ -1952,36 +1455,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": "No decision-tracking system. The Joint Advisory Group is advisory: it reviews the annual report and makes recommendations to the UNCTAD Trade and Development Board and the WTO Committee on Trade and Development. Per-session JAG documents are published on the governance pages (2019-2026 archive) but not compiled or statused as a register.",
-      "resources": [
+          }
+        },
         {
           "name": "ITC Open Data Portal",
           "url": "https://open.intracen.org/",
@@ -2071,7 +1546,7 @@
         }
       ],
       "note": "The Tribunal's own output is case law — judgments, advisory opinions and orders — which is not a mandate corpus and is not scored. Its governing body, the Meeting of States Parties, adopts budgetary, administrative and electoral decisions, which are published as a document series.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Meetings of States Parties documents (SPLOS)",
           "url": "https://www.un.org/Depts/los/meeting_states_parties/SPLOS_documents.htm",
@@ -2085,35 +1560,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "standing cross-meeting index, 1st (1994) to 36th (2026); decisions are issued under their own symbols (e.g. SPLOS/36/12, \"Decision on budgetary matters ... 2027–2028\"), each linked to undocs.org"
-            },
-            "mandates": {
-              "value": false,
-              "note": "chronological per-meeting listings with no in-force/replaced status"
-            },
-            "budget": {
-              "value": false,
-              "note": "budgetary decisions are themselves session documents; nothing links a decision to financial reporting"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-decision implementation status published"
-            },
-            "results": {
-              "value": false,
-              "note": "no outcome reporting against specific SPLOS decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "List of Cases",
           "url": "https://www.itlos.org/en/main/cases/list-of-cases/",
@@ -2182,7 +1630,7 @@
         }
       ],
       "note": "The Union's governing bodies are the Plenipotentiary Conference and the Council. Each of the three Sectors also holds its own conference or assembly — the World Radiocommunication Conference and Radiocommunication Assembly, the World Telecommunication Standardization Assembly and the World Telecommunication Development Conference — which adopt resolutions governing that Sector's work.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "ITU-R Resolutions",
           "url": "https://www.itu.int/pub/R-RES",
@@ -2196,31 +1644,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Resolutions in Force",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "web list of all Radiocommunication Assembly resolutions with titles and links"
-            },
-            "mandates": {
-              "value": true,
-              "note": "per-resolution status notes on the page itself — \"Note - Suppressed (RA-1993)\", \"Note - Suppressed (RA-23)\" — a web-native current/replaced flag. Found in round 3; missed by rounds 1-2"
-            },
-            "budget": {
-              "value": false,
-              "note": "no financial data of any kind on the compilation"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no implementation status per resolution"
-            },
-            "results": {
-              "value": false,
-              "note": "no results reporting per resolution"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "WTSA Resolutions, Opinions and Actions",
@@ -2235,31 +1659,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Resolutions in Force",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "per-resolution consolidated texts of the World Telecommunication Standardization Assembly"
-            },
-            "mandates": {
-              "value": true,
-              "note": "each entry is stamped with the assembly that last revised it (\"Rev. New Delhi, 2024\", \"Rev. Dubai, 2012\"), so the live version of each resolution is identifiable. Found in round 3"
-            },
-            "budget": {
-              "value": false,
-              "note": "no financial data on the compilation"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no implementation status per resolution"
-            },
-            "results": {
-              "value": false,
-              "note": "no results reporting per resolution"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Council Resolutions and Decisions 2025",
@@ -2274,35 +1674,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Resolutions in Force",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "annual free compilation, 2025 edition current, editions back to 2002"
-            },
-            "mandates": {
-              "value": "partial",
-              "note": "an in-force compilation, but a PDF publication rather than a queryable system; ITU's overall mandates credit rests on the ITU-R and ITU-T web lists instead"
-            },
-            "budget": {
-              "value": false,
-              "note": "includes budget resolutions as documents but carries no financial data; Council reporting mentions budget only at aggregate level"
-            },
-            "implementation": {
-              "value": false,
-              "note": "the \"web-based platform reporting on implementation of PP Decisions and Resolutions\" (itu.int/net4/Search/CL24/Main/Reader) is dead — it and the CL25/CL26 variants all redirect to an ASP.NET 500 error page"
-            },
-            "results": {
-              "value": false,
-              "note": "the annual report to Council per PP Res 71 has a \"Status of Implementation of PP Resolutions\" section, but that is narrative status inside a document"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "WTDC-22 resolutions and recommendations",
           "url": "https://www.itu.int/en/ITU-D/Pages/Resolutions.aspx",
@@ -2353,12 +1726,17 @@
           "url": "https://www.itu.int/en/council/planning/Pages/default.aspx",
           "resourceType": {
             "categories": [
-              "strategic-plan"
+              "strategic-plan",
+              "results-framework"
             ],
             "reviewByCategory": {
               "strategic-plan": {
                 "status": "approved",
                 "note": "Official ITU page identifies Strategic Plan 2024–2027 and institutional goals. Plan horizon includes review date; no claim about subsequent conference revisions. Institution-wide Period: 2024–2027."
+              },
+              "results-framework": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: The retained strategy hub links Resolution 71 (Rev The retained strategy hub links Resolution 71 (Rev. Bucharest, 2022), whose 2024–2027 plan includes an institutional outcome–indicator framework for ITU technical assistance, capacity development and standards work. Coverage is limited to those institutional rows in Annex 1 section 3.B. 2024–2027 plan; Resolution 71, Rev. Bucharest 2022, in the official basic-texts-2023 PDF. No latest or successor assertion. The document mixes institutional indicators and global/sector outcomes. Connect 2030/global connectivity indicators do not independently qualify; no attribution of global progress to ITU alone. This is embedded framework coverage, not a claim that every indicator is institutional, that every table is exhaustive, or that baselines and numerical targets are populated. Intended outcome indicators are not achieved results, an annual report, or proof of effectiveness. No 2028–2031 or latest-strategy assertion; the canonical strategy hub and existing resource are retained. The excluded ITU Council snapshot remains excluded; no new budget, governance or Documents purpose is recommended. No adoption claim is made. No latest-edition claim is made."
               }
             }
           }
@@ -2403,7 +1781,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Documents Catalogue",
           "url": "https://www.opcw.org/resources/documents",
@@ -2417,35 +1795,8 @@
                 "note": "Actual catalogue explicitly organizes Conference, Council and Secretariat documents. Document availability does not establish current mandates."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "confirmed round 2; documents catalogue is a per-session PDF list with no current/replaced status metadata"
-            },
-            "budget": {
-              "value": false,
-              "note": "the Programme and Budget is itself a CSP decision (e.g. C-26/DEC.11, <https://www.opcw.org/sites/default/files/documents/2021/12/c26dec11(e).pdf>) with results-based programme figures, but no system links other decisions/mandates to resourcing"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": "annual \"Report on the Implementation of the Convention\" and programme performance monitoring are programme-level, not reported against specific CSP/EC decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Note by the Technical Secretariat: Medium-Term Plan of the Organisation for the Prohibition of Chemical Weapons 2024-2028",
           "url": "https://www.opcw.org/sites/default/files/documents/2023/08/c28s01%20ec104s01%2B%28e%29_0.pdf",
@@ -2531,7 +1882,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Mandate Registry",
           "url": "/secretariat",
@@ -2545,35 +1896,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": "no results reporting linked to mandates on this site; Secretariat performance reporting (programme performance reports, results.un.org) is not mandate-linked"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Transparency Gateway",
           "url": "https://open.un.org/",
@@ -2672,7 +1996,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "E-Library GA Documents",
           "url": "https://www.e-unwto.org/loi/unwtogad",
@@ -2686,35 +2010,9 @@
                 "note": "General Assembly document series, 1975–2025, with DOIs and a parallel Executive Council series. Organized chronological documents; no claim that this is an in-force mandate registry."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "GA series 1975–2025 with DOIs, plus a parallel Executive Council series; supplemented by per-session microsites at ga.untourism.int"
-            },
-            "mandates": {
-              "value": false,
-              "note": "purely chronological per-session compilations, no in-force/replaced distinction; the session microsites post working documents but not the adopted resolutions"
-            },
-            "budget": {
-              "value": false,
-              "note": "the GA approves the programme of work and budget as documents (A/26/4(e) I and II); no system connects specific resolutions to financial data"
-            },
-            "implementation": {
-              "value": false,
-              "note": "nothing tracks implementation per resolution"
-            },
-            "results": {
-              "value": false,
-              "note": "the Secretariat reports on implementation of the general Programme of Work (A/26/4(b)), not against individual resolutions; same pattern at Executive Council level (CE126/04)"
-            }
-          },
-          "interoperability": null
+          }
         }
-      ],
-      "registryNote": null,
-      "resources": []
+      ]
     },
     {
       "code": "UN Women",
@@ -2728,7 +2026,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Decision Monitoring Matrix",
           "url": "https://www.unwomen.org/en/executive-board/decisions",
@@ -2742,31 +2040,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Decision Tracking",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "matrix sorts requests across sheets (Time-Bound / Ongoing / Completed / Non-Requests) by lifecycle, per paragraph; per-request status only, not an current-vs-replaced registry of decisions"
-            },
-            "budget": {
-              "value": false,
-              "note": "no monetary amounts tied to decisions; \"SPRED (Budget)\" appears only as a responsible division"
-            },
-            "implementation": {
-              "value": true,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": "Progress and follow-up action column records actions taken, not outcomes; results reporting is Strategic-Plan-based"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Mandate Registry",
@@ -2781,36 +2055,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Executive Board documents",
           "url": "https://www.unwomen.org/en/executive-board/documents",
@@ -2916,7 +2162,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Resolution Tracker",
           "url": "https://unhabitat.org/unhabitat-resolutions",
@@ -2930,31 +2176,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Implementation Tracker",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "the only status labels are \"Under implementation\" (13 resolutions) and \"Implemented\" (2); nothing marks a resolution as replaced or lapsed"
-            },
-            "budget": {
-              "value": true,
-              "note": "per-resolution resource requirements, resources mobilized and funding gap (res 2/1: $1,085K required, $384K mobilized, $701K gap)"
-            },
-            "implementation": {
-              "value": true,
-              "note": null
-            },
-            "results": {
-              "value": "partial",
-              "note": "each resolution carries an \"Implementation Summary\" reporting narrative outcomes, not a structured results framework"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Mandate Registry",
@@ -2969,36 +2191,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Strategic plan 2026-2029 | UN-Habitat",
           "url": "https://unhabitat.org/reports/strategy-2029",
@@ -3043,7 +2237,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "PCB Meeting Archive",
           "url": "https://www.unaids.org/en/aboutunaids/unaidsprogrammecoordinatingboard/pcbmeetingarchive",
@@ -3057,35 +2251,8 @@
                 "note": "Actual PCB archive organizes meeting documentation across years. Archive function only; not a mandate-status service."
               }
             }
-          },
-          "category": "Meeting archive",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "Per-session 'decisions, recommendations and conclusions' documents and all agenda documents posted per meeting back to 1995; a PDF-per-meeting archive with no cross-meeting index"
-            },
-            "mandates": {
-              "value": false,
-              "note": "No in-force/replaced registry of decision points; chronological session archive only"
-            },
-            "budget": {
-              "value": false,
-              "note": "Financial data (open.unaids.org) organized by UBRAF results area/cosponsor/country, not by PCB decision"
-            },
-            "implementation": {
-              "value": false,
-              "note": "Follow-up via UBRAF workplan/results reporting and ad-hoc decision-point papers, not a per-decision status system"
-            },
-            "results": {
-              "value": false,
-              "note": "UBRAF indicators report at output level against the strategy, not against specific PCB decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNAIDS Financial Dashboard",
           "url": "https://open.unaids.org/",
@@ -3106,7 +2273,9 @@
           "url": "https://open.unaids.org/unaids-results",
           "resourceType": {
             "categories": [
+              "strategic-plan",
               "results",
+              "annual-report",
               "results-framework"
             ],
             "reviewByCategory": {
@@ -3117,6 +2286,14 @@
               "results-framework": {
                 "status": "approved",
                 "note": "Results and Transparency Portal includes the 2022–2026 Unified Budget, Results and Accountability Framework alongside achieved-results reporting. No successor beyond 2026 is implied."
+              },
+              "annual-report": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: The retained UNAIDS Results hub hosts the annual Performance Monitoring Report The retained UNAIDS Results hub hosts the annual Performance Monitoring Report. The inspected 2025 PMR reports Joint Programme implementation and UBRAF achievements and is dated 11 June 2026. 2025 performance; issue date 11 June 2026. No adoption claim is made. No latest-edition claim is made."
+              },
+              "strategic-plan": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: The retained Results/UBRAF resource provides the Joint Programme’s 2022–2026 institutional strategic-planning material The retained Results/UBRAF resource provides the Joint Programme’s 2022–2026 institutional strategic-planning material. The inspected UBRAF Board-submission body sets multiyear priorities, programme choices, capacity alignment and division of labour for the 11 Cosponsors and Secretariat together. This is embedded strategic/joint-planning coverage, distinct from the Global AIDS Strategy and from detailed annual/biennial budgets; it is not a separately verified final corporate Strategic Plan. 2022–2026 UBRAF cycle. Inspected document UNAIDS/PCB (EM)/4.2, issued 22 September 2021 for the 6 October 2021 PCB meeting, requests approval. Exact approved PDF identity is unproven. No adopted, final, latest or successor assertion. Functional material coverage only: not a standalone final corporate strategy, not approval of these PDF bytes, and not a claim that the UBRAF is formally titled Strategic Plan. The portal reports generic 2021 UBRAF approval, but that does not establish the exact approved PDF edition. The accepted document is explicitly the inspected Board submission requesting approval; do not remove this qualification. The portal describes a changed transitional 2026 workplan, including changed result areas/functions. Do not present the 2021 submission’s detailed design as unchanged through 2026 or as the current/latest operating design. The Global AIDS Strategy and global HIV targets supply context; they are not substituted for the Joint Programme’s own intervention choices and institutional capacities. Joint Programme scope includes 11 Cosponsors plus Secretariat for their joint HIV work, not a Secretariat-only plan or institution-wide plans for each Cosponsor. A portal-hosted /2024/ PDF copy returned HTTP 403 and was not inspected or equated with approved bytes. The official media_asset PDF was retrieved and inspected successfully. No donor, generic governance, standalone statute, evaluation, new budget or additional physical PDF resource is recommended; the excluded UNAIDS Governance resource stays excluded. No adoption claim is made. No latest-edition claim is made."
               }
             }
           }
@@ -3149,8 +2326,6 @@
         }
       ],
       "note": "the Executive Board approves the institutional budget; GA constitutional and policy authority remains distinct. The full extent of GA appropriation authority is not established here.",
-      "mandateRegistry": [],
-      "registryNote": "No system of its own: UNCDF is governed by the Executive Board of UNDP, UNFPA and UNOPS, and is tracked inside UNDP's decision tracking tables.",
       "resources": [
         {
           "name": "UNCDF Transparency Portal",
@@ -3216,7 +2391,7 @@
         }
       ],
       "note": "Permanent GA-established intergovernmental body; reports to the General Assembly through ECOSOC. The quadrennial Conference sets the four-year mandate (UNCTAD16, Oct 2025 → Bridgetown Covenant).",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Meetings archive",
           "url": "https://unctad.org/meetings",
@@ -3230,31 +2405,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Meeting documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "TDB decisions, commission agreed conclusions and Conference outcomes published as UN documents, browsable by session"
-            },
-            "mandates": {
-              "value": false,
-              "note": "no in-force/replaced registry; each quadrennial Conference outcome resets the mandate framework"
-            },
-            "budget": {
-              "value": false,
-              "note": "funded via the UN regular programme budget; no money attached to specific decisions"
-            },
-            "implementation": {
-              "value": false,
-              "note": "Working Party tracks programme performance and evaluation-recommendation follow-up at subprogramme level, not per decision"
-            },
-            "results": {
-              "value": false,
-              "note": "evaluation overviews and performance reporting are subprogramme/project level, not against specific decisions"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Mandate Registry",
@@ -3269,36 +2420,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNCTAD legal instruments (1964–2025)",
           "url": "https://unctad.org/about/unctad-legal-instruments",
@@ -3372,7 +2495,7 @@
         }
       ],
       "note": "the Executive Board approves the institutional budget and appropriations; the approved budget is provided to the GA for information. This does not exclude other GA authority.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Decision Tracking Tables",
           "url": "https://www.undp.org/executive-board/decisions-of-the-board",
@@ -3386,35 +2509,8 @@
                 "note": "Actual UNDP Board page supplies annual decision documents and status-table links. Implementation/decision status is not automatically corpus-level mandate applicability."
               }
             }
-          },
-          "category": "Decision Tracking",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "tracking tables mark each request N/A / In Progress / Ongoing / Completed; per-request status only, no current-vs-replaced registry of decisions"
-            },
-            "budget": {
-              "value": false,
-              "note": "columns are Decision / Category / Responsible divisions / Request / Deadline / Progress and follow up actions / Status; the 2025 and 2024 PDFs contain no monetary values at all"
-            },
-            "implementation": {
-              "value": true,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": "the progress column records follow-up actions taken, not outcomes; results reporting is strategic-plan-based"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNDP Transparency Portal",
           "url": "https://open.undp.org/",
@@ -3497,7 +2593,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "UNEA Monitoring and Reporting Portal",
           "url": "https://unea.unep.org/monitoring/",
@@ -3511,31 +2607,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Implementation Tracker",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "all 150 outcomes carry a page-anchored deep link to their official text on docs.un.org"
-            },
-            "mandates": {
-              "value": false,
-              "note": "Closed / Completed / In progress is reporting status, not legal standing: the portal's own closure form defines 'Closed for Secretariat Reporting' as the Secretariat being done 'but there may be pending actions requested for other actors', and 'Integrated with POW reporting' as the mandate continuing under the Programme of Work. The reason for closure is not exposed publicly, so a reader cannot tell an achieved mandate from a superseded or still-live one"
-            },
-            "budget": {
-              "value": false,
-              "note": "each outcome maps to the Programme of Work, and reports carry a free-text resources field, but the field is narrative resource-adequacy prose and never a per-resolution monetary amount"
-            },
-            "implementation": {
-              "value": true,
-              "note": "550 reports across 13 reporting periods, Dec-2019 to Dec-2025"
-            },
-            "results": {
-              "value": "partial",
-              "note": "a per-outcome results field populated in 264 of 550 reports, holding narrative achievements with source links; narrative, not a structured indicator framework"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Mandate Registry",
@@ -3550,36 +2622,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNEA documents and resolutions repository",
           "url": "https://www.unep.org/environmentassembly/documents-and-resolutions",
@@ -3695,7 +2739,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Executive Board Decisions",
           "url": "https://www.unesco.org/en/legal-affairs/decisions-exb",
@@ -3709,35 +2753,8 @@
                 "note": "Actual Board decisions/documents are organized by sessions through 2026. Session chronology does not establish current/replaced applicability."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "standing session index, 158th session (1999) to 228th (2027), with a dedicated \"NNN EX/Decisions\" document per session in UNESDOC and an \"All the decisions\" collection link"
-            },
-            "mandates": {
-              "value": false,
-              "note": "no in-force/replaced tracking anywhere; only per-session decision listings"
-            },
-            "budget": {
-              "value": false,
-              "note": "the Core Data Portal organizes budget/expenditure by project, output, country and IATI field; nothing links to GC resolutions or EB decisions"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-decision implementation status published"
-            },
-            "results": {
-              "value": false,
-              "note": "C/5 implementation is reported at programme/output level, not against specific decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNESCO Core Data Portal",
           "url": "https://core.unesco.org/",
@@ -3816,7 +2833,7 @@
         }
       ],
       "note": "the Executive Board exercises institutional-budget approval and appropriation powers under financial regulations effective in 2014. The current extent of GA financial authority is not established here.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Decision Tracking Tables",
           "url": "https://www.unfpa.org/executive-board/decisions-board-listing",
@@ -3830,35 +2847,8 @@
                 "note": "Actual page lists decision-tracking tables for 2026 and prior years. Documents/implementation tracking purpose only."
               }
             }
-          },
-          "category": "Decision Tracking",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "per-request status legend: green = \"completed\" (action done or decision no longer relevant) or \"ongoing\"; yellow = \"partially completed\"; an explicit obsolescence marker, but at request level with no corpus-level in-force registry"
-            },
-            "budget": {
-              "value": false,
-              "note": "2026 table verified directly: columns Decision / Category / Responsible division(s) / Request / Deadline / Progress and follow-up action / Status, no financial amounts"
-            },
-            "implementation": {
-              "value": true,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": "\"Progress and follow-up action\" records actions taken, not outcomes"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNFPA Transparency Portal",
           "url": "https://www.unfpa.org/data/transparency-portal",
@@ -3958,7 +2948,7 @@
         }
       ],
       "note": "UNHCR's Statute directs the High Commissioner to follow policy directives given by the General Assembly or ECOSOC, and the Assembly adopts an annual resolution on the Office and appropriates its regular-budget section. Its Executive Committee — a subsidiary organ of the Assembly, reporting to the Third Committee — approves the annual programme budget target and adopts Conclusions on International Protection.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "ExCom Documentation Collection",
           "url": "https://www.unhcr.org/about-unhcr/governance-and-oversight/executive-committee/excom-plenary-sessions",
@@ -3972,31 +2962,7 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Documents Collection",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "ExCom session documents (conclusions, decisions, reports) compiled and browsable by session; ExCom Conclusions on International Protection also compiled thematically (7th ed., 2014, PDF) and indexed in Refworld. Access is a session dropdown only — no structured search or export"
-            },
-            "mandates": {
-              "value": false,
-              "note": "ExCom Conclusions are cumulative soft-law guidance; no in-force vs replaced/lapsed tracking of conclusions or decisions"
-            },
-            "budget": {
-              "value": false,
-              "note": "ExCom approves an annual programme budget target, but published budget/funding data is organized by operation, category and funding source, not by decision"
-            },
-            "implementation": {
-              "value": false,
-              "note": "Implementation reported via the COMPASS results framework and Global Report at operational level, not per decision"
-            },
-            "results": {
-              "value": false,
-              "note": "Outcomes reported against the five Strategic Directions / COMPASS indicators, not against specific ExCom decisions"
-            }
-          },
-          "interoperability": null
+          }
         },
         {
           "name": "Mandate Registry",
@@ -4011,36 +2977,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNHCR Planning, funding and results",
           "url": "https://www.unhcr.org/about-unhcr/planning-funding-and-results",
@@ -4156,7 +3094,7 @@
         }
       ],
       "note": "Overall GA/ECOSOC policy guidance accompanies Executive Board programme/budget approval. The current consolidated financial-regulation position on GA appropriations is not established here.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Decision Monitoring Tables",
           "url": "https://www.unicef.org/executiveboard/documents/decision-monitoring-tables",
@@ -4170,35 +3108,8 @@
                 "note": "Actual page explicitly describes monitoring specific time-bound requests and links decision texts. This is implementation tracking, not a mandate-in-force registry."
               }
             }
-          },
-          "category": "Decision Tracking",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "monitoring tables mark each request green \"completed\" / yellow \"in progress or partially completed\", with non-action paragraphs greyed \"no action required\"; per-request status only, no current-vs-replaced registry"
-            },
-            "budget": {
-              "value": false,
-              "note": "matrices track time-bound requests with status; no financial fields identified"
-            },
-            "implementation": {
-              "value": true,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": "tables record implementation actions/status, not outcomes"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNICEF Transparency Portal",
           "url": "https://open.unicef.org/",
@@ -4273,8 +3184,6 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [],
-      "registryNote": "No mandate registry. The Board of Trustees approves the work programme and budget but publishes no decisions or session records. It does publish a complete symboled six-language PDF series of its annual reports to ECOSOC (E/CN.15/YYYY/9, 2012-2024) - a results narrative structured against the Strategic Programme Framework, not a compilation of Board decisions.",
       "resources": [
         {
           "name": "Board of Trustees reports to ECOSOC",
@@ -4325,20 +3234,33 @@
         }
       ],
       "note": "UNIDIR has no board of its own: its statute (article III.1) makes the Secretary-General's Advisory Board on Disarmament Matters function as the Institute's Board of Trustees, adopting its work programme and budget estimates.",
-      "mandateRegistry": [],
-      "registryNote": "No mandate registry. The Advisory Board on Disarmament Matters, which serves as UNIDIR's Board of Trustees, adopts the annual work programme and budget estimates, but publishes no decisions, agendas or session records. Public governance reporting is limited to a PDF series of annual reports to the General Assembly (Board report and Director's report, 2019-2025).",
       "resources": [
         {
           "name": "UNIDIR Director’s Reports",
           "url": "https://unidir.org/who-we-are/about-unidir/",
           "resourceType": {
             "categories": [
-              "mandates"
+              "mandates",
+              "budget",
+              "results",
+              "annual-report"
             ],
             "reviewByCategory": {
               "mandates": {
                 "status": "approved",
                 "note": "UNIDIR Director’s Reports, 2019–2026, covering activities, work programme and financial plan. Collection embedded in the About page; these are Director’s Reports, not Board-only reports or a mandate registry.\nPrevious URL: https://unidir.org/report-of-the-director (previous label: Report of the Director / Board reports to the General Assembly)."
+              },
+              "annual-report": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: The retained UNIDIR Director’s Reports hub provides annual institution-wide reporting, including A/81/256 on January–December 2025 activities, dated 21 July 2026 and endorsed by the Board on 24 June 2026 The retained UNIDIR Director’s Reports hub provides annual institution-wide reporting, including A/81/256 on January–December 2025 activities, dated 21 July 2026 and endorsed by the Board on 24 June 2026. 2025 activities; document dated 21 July 2026. A/81/256 cover explicitly records Board endorsement on 24 June 2026; no General Assembly adoption claim. No adoption claim is made. No latest-edition claim is made."
+              },
+              "results": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: UNIDIR’s Director’s Reports hub links A/81/256, reporting the Institute’s January–December 2025 performance, delivered research, convening and institutional outreach outputs UNIDIR’s Director’s Reports hub links A/81/256, reporting the Institute’s January–December 2025 performance, delivered research, convening and institutional outreach outputs. January–December 2025 activities; report dated 21 July 2026; later programmes/plans distinguished No adoption claim is made. No latest-edition claim is made."
+              },
+              "budget": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: The retained Director’s Reports hub links A/81/256, whose Annex I Table 1 reports institution-wide 2025 actual revenue and expenses separately from projections The retained Director’s Reports hub links A/81/256, whose Annex I Table 1 reports institution-wide 2025 actual revenue and expenses separately from projections. January–December 2025 actuals in the report dated 21 July 2026; first-quarter 2026 actuals and full-year 2026–2027 projections are outside the accepted claim. Audit status not stated in the inspected report or explanatory note; no audit opinion supplied. Treat as self-reported financial tables without established audit assurance."
               }
             }
           }
@@ -4377,7 +3299,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "General Conference — sessions and documents",
           "url": "https://www.unido.org/resources/policymaking-organs/general-conference",
@@ -4391,35 +3313,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "one compilation document per session in six languages (current: GC.21/INF/4, 21st session, Riyadh 2025)"
-            },
-            "mandates": {
-              "value": false,
-              "note": "per-session compilation PDFs only; no in-force/replaced distinction and no cross-session search"
-            },
-            "budget": {
-              "value": false,
-              "note": "budget/funding transparency lives in COMPASS at project level, not linked to GC/IDB decisions"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-decision status reporting; follow-up is by narrative Director General reports per agenda item"
-            },
-            "results": {
-              "value": false,
-              "note": "results are reported per project and per MTPF 2026–2029 results indicator in COMPASS/IATI, not against governing-body decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNIDO COMPASS",
           "url": "https://compass.unido.org/",
@@ -4490,8 +3385,6 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [],
-      "registryNote": "No decision-tracking or mandate-registry system. The Board of Trustees publishes a complete chronological PDF series of session reports (sessions 40–66, 2002–2025, symboled e.g. UNITAR/BT/66/5) plus Finance Committee reports — the governance record, but a document series rather than a queryable system. Results Reports are organized by strategic-framework programme areas, not by Board decisions.",
       "resources": [
         {
           "name": "Board of Trustees session reports",
@@ -4513,12 +3406,17 @@
           "url": "https://unitar.org/results-evidence-learning/results-reports-and-other-reports",
           "resourceType": {
             "categories": [
+              "results",
               "annual-report"
             ],
             "reviewByCategory": {
               "annual-report": {
                 "status": "approved",
                 "note": "Institutional annual reporting."
+              },
+              "results": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: UNITAR’s official collection supplies annual results reports and biennial programme performance reports measuring the Institute’s delivered outputs and outcomes UNITAR’s official collection supplies annual results reports and biennial programme performance reports measuring the Institute’s delivered outputs and outcomes. Collection; inspected 2025 annual results and 2022–2023 programme performance reports. No adoption claim is made. No latest-edition claim is made."
               }
             }
           }
@@ -4568,7 +3466,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Executive Board Documents",
           "url": "https://www.unops.org/about/governance/executive-board/executive-board-documents",
@@ -4582,35 +3480,8 @@
                 "note": "Actual Executive Board hub organizes decisions, reports, statements and session documents from 1994 onward. No applicability coverage asserted."
               }
             }
-          },
-          "category": "Document Repository",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "document archive only; no in-force/replaced status for decisions"
-            },
-            "budget": {
-              "value": false,
-              "note": "no financial amounts tied to specific decisions"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no UNOPS decision-tracking table; the joint-board tracking tables track only their own agency's requests (UNDP's, UNFPA's), not the UNOPS segment"
-            },
-            "results": {
-              "value": false,
-              "note": "no outcome reporting against specific decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "UNOPS Data Portal",
           "url": "https://data.unops.org/",
@@ -4631,12 +3502,17 @@
           "url": "https://content.unops.org/documents/libraries/executive-board/documents-for-sessions/2026/annual-session/item-16-annual-report-of-the-executive-director/en/DP-OPS-2026-6_EN.pdf",
           "resourceType": {
             "categories": [
+              "results",
               "annual-report"
             ],
             "reviewByCategory": {
               "annual-report": {
                 "status": "approved",
                 "note": "Full DP/OPS/2026/6 PDF is Executive Director’s Report for 2025, with institution-wide implementation and management results. Annual session label alone was not used as proof. Institution-wide Period: 2025."
+              },
+              "results": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: DP/OPS/2026/6 reports UNOPS 2025 implementation and management results against its expanded results framework and reviews the restated Strategic Plan 2022–2025 DP/OPS/2026/6 reports UNOPS 2025 implementation and management results against its expanded results framework and reviews the restated Strategic Plan 2022–2025. 2025 results and cycle-end review; dated 9 April 2026. No adoption claim is made. No latest-edition claim is made."
               }
             }
           }
@@ -4675,8 +3551,6 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [],
-      "registryNote": "No mandate registry. The Board reviews and approves the work programmes and budgets, and a numbered Board document series exists (Board/17/3, BOARD/2025/4-a), but it is not published as a browsable series: the site has no governance page and only stray legacy PDFs survive on the CDN.",
       "resources": [
         {
           "name": "Annual reports and evaluations",
@@ -4708,7 +3582,7 @@
         }
       ],
       "note": "UNRWA has no executive board. The General Assembly is its governing body: it renews the mandate by resolution (most recently A/RES/80/78 of 5 December 2025, extending it to 30 June 2029) and approves the Programme Budget, which the Commissioner-General submits after consulting the Advisory Commission. The Advisory Commission advises the Commissioner-General and adopts no binding decisions.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Mandate Registry",
           "url": "/secretariat?entity=UNRWA",
@@ -4722,36 +3596,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Mandate Registry",
-          "scope": "this-site",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "covers only the mandates this organization is cited for in the UN programme budget, not its full decision corpus"
-            },
-            "mandates": {
-              "value": true,
-              "note": null
-            },
-            "budget": {
-              "value": false,
-              "note": "budget structure linked, but no monetary amounts shown (project decision)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": null
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": "No decision-tracking system. UNRWA has no executive board; its mandate is renewed en bloc by periodic GA resolution (currently through 30 June 2029) and the Advisory Commission is purely advisory, adopting no binding decisions. The Advisory Commission 'Key Documents' page collects foundational texts (GA res 302(IV), Rules of Procedure, membership resolutions) and a chronological run of Commissioner-General statements to the Commission - not a compilation of adopted decisions, and with no in-force/replaced status.",
-      "resources": [
+          }
+        },
         {
           "name": "UNRWA Transparency Portal",
           "url": "https://open.unrwa.org/",
@@ -4826,20 +3672,28 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [],
-      "registryNote": "No mandate registry. The Board of Governors approves the work programme and budget and reports annually to the CEB, but the Staff College publishes no session records, decisions or board-document series - only occasional news items announcing that a session has concluded.",
       "resources": [
         {
           "name": "Annual reports",
           "url": "https://www.unssc.org/annual-reports",
           "resourceType": {
             "categories": [
+              "budget",
+              "results",
               "annual-report"
             ],
             "reviewByCategory": {
               "annual-report": {
                 "status": "approved",
                 "note": "Institutional annual reporting."
+              },
+              "results": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: UNSSC’s retained Annual reports URL redirects to Our Results, explaining progress against long-term outcomes and linking the 2025 report’s institutional learning delivery and outcome reporting UNSSC’s retained Annual reports URL redirects to Our Results, explaining progress against long-term outcomes and linking the 2025 report’s institutional learning delivery and outcome reporting. Collection with inspected 2025 annual report. No adoption claim is made. No latest-edition claim is made."
+              },
+              "budget": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: The retained annual-report hub links the 2025 report with institution-wide expenditure and financial-position/performance tables, explicitly awaiting audit and certification The retained annual-report hub links the 2025 report with institution-wide expenditure and financial-position/performance tables, explicitly awaiting audit and certification. 2025 financial reporting; 2024 comparatives. No latest-edition claim. Explicitly unaudited and uncertified at publication; no audited-accounts claim."
               }
             }
           }
@@ -4858,8 +3712,6 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [],
-      "registryNote": "No decision-tracking or mandate-registry system. The UNU Council (two sessions/year; reports annually to the GA, ECOSOC and the UNESCO Executive Board) does not publish its session records or decisions as a public series; the only public governance artifacts are chronological annual reports (2012–2025).",
       "resources": [
         {
           "name": "UNU Annual Reports",
@@ -4926,8 +3778,6 @@
         }
       ],
       "note": "Administered by UNDP and governed by the Executive Board of UNDP, UNFPA and UNOPS, which takes a UNV decision each year at its annual session.",
-      "mandateRegistry": [],
-      "registryNote": null,
       "resources": [
         {
           "name": "UNV annual reports",
@@ -5029,7 +3879,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Acts of the Union",
           "url": "https://www.upu.int/en/Universal-Postal-Union/About-UPU/Acts",
@@ -5048,35 +3898,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "Congress decisions published as chronological compilations (Abidjan 2021, Riyadh 2023, Dubai 2025 PDFs) with no in-force marking"
-            },
-            "budget": {
-              "value": false,
-              "note": "no system connects Congress/Council decisions to budget or financial information"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-decision status reporting found; CA and POC decisions are circulated to member countries, and session documents sit behind the credential-gated UPU Documentation Centre"
-            },
-            "results": {
-              "value": false,
-              "note": "no public results reporting against specific Congress decisions found"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Finance",
           "url": "https://www.upu.int/en/universal-postal-union/about-upu/finance",
@@ -5138,7 +3961,7 @@
         }
       ],
       "note": "WFP is jointly governed by the UN and FAO. Its 36-member Board—18 elected by ECOSOC and 18 by the FAO Council—approves programmes and management-plan budgets and reports annually to those bodies. The GA exercises policy and constitutional authority, including approval of General Regulations amendments jointly with FAO Conference.",
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Executive Board Documents",
           "url": "https://executiveboard.wfp.org/documents",
@@ -5152,46 +3975,24 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Documents Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "no evidence of any current-vs-replaced tracking of Board decisions"
-            },
-            "budget": {
-              "value": false,
-              "note": "no public linkage of Board decisions to budget amounts; oversight-recommendation dashboards and the Board's financial/performance portal are members-only"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no evidence of per-decision implementation tracking in public reach"
-            },
-            "results": {
-              "value": false,
-              "note": "the Annual Performance Report reports against the strategic plan / corporate results framework, not against Board decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Annual Performance Report dashboards",
           "url": "https://www.wfp.org/publications/annual-performance-report",
           "resourceType": {
             "categories": [
+              "results",
               "annual-report"
             ],
             "reviewByCategory": {
               "annual-report": {
                 "status": "approved",
                 "note": "Institutional annual reporting."
+              },
+              "results": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: WFP’s Annual Performance Report is corporate accountability reporting on programme and management performance against its strategic plan and corporate results framework WFP’s Annual Performance Report is corporate accountability reporting on programme and management performance against its strategic plan and corporate results framework. The inspected edition covers 2025. 2025 report; PDF dated 29 May 2026, technically reissued 9 June 2026; hub dated 24 June 2026. No adoption claim is made. No latest-edition claim is made."
               }
             }
           }
@@ -5273,7 +4074,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Resolutions Portal",
           "url": "https://resolutionsportal.who.int/",
@@ -5287,35 +4088,8 @@
                 "note": "Actual resolutions portal lists governing-body sessions and decision/resolution counts through 2026; no applicability field established."
               }
             }
-          },
-          "category": "Resolutions Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "EB101-EB159 and WHA51-WHA79 (1998–2026) plus regional committees; sessions from 2026 are listed but still empty, so content lags the governing bodies by about a year"
-            },
-            "mandates": {
-              "value": false,
-              "note": "no in-force/current status field; a chronological archive with rich topical metadata (categories, entity, action terms, SDG alignment)"
-            },
-            "budget": {
-              "value": "partial",
-              "note": "WHO costs specific resolutions/decisions in its programme budget: the 2024-25 \"List of resolutions and decisions\" page (29 resolutions + 23 decisions approved 2017–2022, US$ 1.75bn base) and its PDF explainer, which lists the items but gives no amount per item; 2026-27 mandates are put at \"at least US$ 2.3 billion\" in the budget document only, and no 2026-27 costing explainer has been published; not a queryable system and not linked from the Resolutions Portal"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-decision implementation status is published; the AKN4UN mandate-tracking tool (EB154/33 para 26) is internal agenda management"
-            },
-            "results": {
-              "value": "partial",
-              "note": "consolidated WHA \"Progress reports\" documents (e.g. A78/34) report progress against specific named resolutions each Assembly; a document series covering only resolutions that requested periodic reporting, not a tracking system"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "WHO Programme Budget Web Portal",
           "url": "https://open.who.int/",
@@ -5440,7 +4214,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Browse by decision-making and negotiating bodies",
           "url": "https://www.wipo.int/meetings/en/topic_bodies.jsp",
@@ -5454,35 +4228,8 @@
                 "note": "Actual page organizes decision-making bodies leading to meeting documentation. Governance document navigation, no current/replaced mandate proof."
               }
             }
-          },
-          "category": "Session Documents",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "annual decision lists per body; no in-force/replaced distinction"
-            },
-            "budget": {
-              "value": false,
-              "note": "the Program of Work and Budget is structured by expected results and, from 2026/27, by 8 sectors replacing 31 programs; never by Assemblies decisions"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-decision status reporting found"
-            },
-            "results": {
-              "value": false,
-              "note": "WIPO Performance Report reports annually against expected results, not against specific Assemblies decisions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Results, Budget and Performance",
           "url": "https://www.wipo.int/en/web/about-wipo/budget/index",
@@ -5490,7 +4237,9 @@
             "categories": [
               "strategic-plan",
               "budget",
-              "annual-report"
+              "results",
+              "annual-report",
+              "results-framework"
             ],
             "reviewByCategory": {
               "strategic-plan": {
@@ -5504,6 +4253,14 @@
               "annual-report": {
                 "status": "approved",
                 "note": "Institutional annual reporting."
+              },
+              "results": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: The WIPO performance-report collection reports organizational achievements against expected results The WIPO performance-report collection reports organizational achievements against expected results. WO/PBC/40/6 REV. is a Secretariat self-assessment for 2024–2025, dated 2 June 2026. No adoption assertion is made. 2024–2025 biennium; 2 June 2026 document. No adoption claim is made. No latest-edition claim is made."
+              },
+              "results-framework": {
+                "status": "approved",
+                "note": "Codex research recommendation. Suggested title: Add Results framework purpose to the existing WIPO Results, Budget and Performance hub Add Results framework purpose to the existing WIPO Results, Budget and Performance hub: 2026/27 programme-budget tables give expected results, indicators, baselines and targets. 2026/27 programme budget; hub states Member-State approval July 2025. Linked strategic-plan period remains 2022–2026. Not all target cells are populated. Do not infer a successor strategic plan from the 2026/27 budget period."
               }
             }
           }
@@ -5545,7 +4302,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Resolutions & Decisions Database",
           "url": "https://tools.wmo.int/wmo-resolutions/index.php",
@@ -5559,35 +4316,8 @@
                 "note": "WMO database of resolutions, decisions and recommendations in force. Periodic relevance reviews remove obsolete mandates and consolidate still-relevant resolutions; this is applicability coverage, beyond implementation tracking."
               }
             }
-          },
-          "category": "Implementation Tracker",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "696 entries, 1953–2025, last updated 8 December 2025"
-            },
-            "mandates": {
-              "value": true,
-              "note": "the list of resolutions in force is published through the database and as an annex to an official publication, reviewed at each session; JIU/REP/2026/2 notes the Executive Council stopped reviewing the status of its decisions after EC-78 (2024), so the in-force list is reliable for resolutions but not for decisions"
-            },
-            "budget": {
-              "value": false,
-              "note": "the database filters by Long-Term Goals/Strategic Objectives (plan linkage only); neither resolution entries nor the requests tracker carry any budget or financial field"
-            },
-            "implementation": {
-              "value": true,
-              "note": "545 requests with addressee, deadline and status (including \"Delayed\"), covering Cg-Ext(2021) to EC-79 (2025) and Cg-Ext(2025)"
-            },
-            "results": {
-              "value": false,
-              "note": "per-resolution \"Progress\"/\"Recommendation\" narratives and tracker statuses are implementation status, not outcome reporting; already scored under point 4"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "WMO Planning and Budgeting",
           "url": "https://wmo.int/site/knowledge-hub/planning-and-budgeting",
@@ -5650,7 +4380,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Governors' Resolutions",
           "url": "https://www.worldbank.org/en/about/leadership/governors",
@@ -5664,35 +4394,8 @@
                 "note": "World Bank Group Board-of-Governors page links a resolution collection. Preserve Group/IBRD scope distinctions; institutional applicability status is not established. Observed redirect destination: https://www.worldbank.org/ext/en/who-we-are/board-of-governors."
               }
             }
-          },
-          "category": "Resolutions Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": "1,396 Governors resolutions in Documents & Reports across four collections (IBRD 732, IFC 286, IDA 256, MIGA 122), current to Resolution No. 720 of 14 July 2026"
-            },
-            "mandates": {
-              "value": false,
-              "note": "records carry disclosure class and dates, never an in-force/replaced status"
-            },
-            "budget": {
-              "value": false,
-              "note": "financial transparency (Finances One) is organized by institution and dataset, not by Governors or Board resolutions; resolution texts (IDA replenishments, the FY26 administrative budget) contain amounts but no system links them"
-            },
-            "implementation": {
-              "value": false,
-              "note": "no per-resolution implementation status published; Board and Committee minutes are referenced but not issued as a decision series"
-            },
-            "results": {
-              "value": false,
-              "note": "the WBG Scorecard tracks corporate-strategy indicators, not results against specific resolutions"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "Finances One",
           "url": "https://financesone.worldbank.org/",
@@ -5763,7 +4466,7 @@
         }
       ],
       "note": null,
-      "mandateRegistry": [
+      "resources": [
         {
           "name": "Documents Online",
           "url": "https://docs.wto.org/dol2fe/Pages/FE_Search/FE_S_S001.aspx",
@@ -5777,35 +4480,8 @@
                 "note": "Institutional documents and decisions."
               }
             }
-          },
-          "category": "Documents Database",
-          "points": {
-            "documents": {
-              "value": true,
-              "note": null
-            },
-            "mandates": {
-              "value": false,
-              "note": "confirmed round 2; Documents Online is a document archive with no in-force/replaced status for decisions"
-            },
-            "budget": {
-              "value": false,
-              "note": "budget page publishes org-wide consolidated budgets and member contributions 2001–2025 with no link to the approving decisions (<https://www.wto.org/english/thewto_e/secre_e/budget_e.htm>, verified)"
-            },
-            "implementation": {
-              "value": false,
-              "note": null
-            },
-            "results": {
-              "value": false,
-              "note": "Budget/Finance gateway catalogues oversight and performance reports but nothing reports outcomes against specific General Council/Ministerial decisions (<https://docs.wto.org/gtd/Default.aspx?langue=e&pagename=Budget_4>, verified)"
-            }
-          },
-          "interoperability": null
-        }
-      ],
-      "registryNote": null,
-      "resources": [
+          }
+        },
         {
           "name": "WTO legal texts",
           "url": "https://www.wto.org/english/docs_e/legal_e/legal_e.htm",

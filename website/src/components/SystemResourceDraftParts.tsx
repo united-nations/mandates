@@ -1,12 +1,7 @@
 import { SystemResourceReview } from '@/components/SystemResourceReview'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { UnSystemBodyLine } from '@/components/UnSystemBodyLine'
-import {
-  UnSystemRegistryDots,
-  UnSystemRegistryLink,
-} from '@/components/UnSystemRegistryCell'
 import unSystemData from '@/data/un-system-airtable.json'
-import { SHOW_MANDATE_REGISTRY_RATING } from '@/lib/feature-flags'
 import { getEntityResourceSections } from '@/lib/system-resource-categories'
 import type { UnSystemData, UnSystemEntity } from '@/types'
 
@@ -48,15 +43,6 @@ export function SystemEntityTitle({
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
           {entity.name}
         </p>
-      )}
-      {SHOW_MANDATE_REGISTRY_RATING && (
-        <div className="mt-2">
-          <UnSystemRegistryDots
-            registries={entity.mandateRegistry}
-            note={entity.registryNote}
-            showInfo={false}
-          />
-        </div>
       )}
     </div>
   )
@@ -107,25 +93,18 @@ export function SystemResourceLinks({
               review={review}
               showInfo={false}
             >
-              {item.registry ? (
-                <UnSystemRegistryLink
-                  registry={item.resource}
-                  showInfo={false}
-                />
-              ) : (
-                <a
-                  href={item.resource.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={
-                    needsReview
-                      ? `${item.resource.name} — ${explainerTexts.systemResources.needsReview}`
-                      : undefined
-                  }
-                >
-                  {item.resource.name}
-                </a>
-              )}
+              <a
+                href={item.resource.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  needsReview
+                    ? `${item.resource.name} — ${explainerTexts.systemResources.needsReview}`
+                    : undefined
+                }
+              >
+                {item.resource.name}
+              </a>
             </SystemResourceReview>
           </li>
         )

@@ -2,12 +2,13 @@ import assert from 'node:assert/strict'
 
 export const PURPOSES = {
   'Treaties and conventions': 'treaties',
-  Documents: 'mandates',
+  'Mandate sources': 'mandates',
   'Strategic plan': 'strategic-plan',
   Finances: 'budget',
   Results: 'results',
   'Annual report': 'annual-report',
   'Results framework': 'results-framework',
+  'Additional resources': 'other',
 }
 
 /** One readable block per actual entity/purpose; never infer a shared-link cross product. */
@@ -23,7 +24,7 @@ export function parseResourcePurposes(fields) {
     'Duplicate resource purpose'
   )
   assert(
-    purposes.every((purpose) => purpose in PURPOSES),
+    purposes.every((purpose) => Object.hasOwn(PURPOSES, purpose)),
     'Unknown resource purpose'
   )
   assert(
@@ -40,25 +41,8 @@ export function parseResourcePurposes(fields) {
         )
       assert(match, 'Invalid readable resource review block')
       const [, entity, purpose, status, note] = match
-      assert(
-        purpose in PURPOSES ||
-          [
-            'Additional resources',
-            'Additional contacts',
-            'Governing body page',
-            'Body contact page',
-          ].includes(purpose),
-        'Unknown scoped purpose'
-      )
-      assert(
-        [
-          'Additional resources',
-          'Additional contacts',
-          'Governing body page',
-          'Body contact page',
-        ].includes(purpose) || purposes.includes(purpose),
-        'Scoped purpose missing from Purposes'
-      )
+      assert(Object.hasOwn(PURPOSES, purpose), 'Unknown scoped purpose')
+      assert(purposes.includes(purpose), 'Scoped purpose missing from Purposes')
       assert(
         !seen.has(`${entity}/${purpose}`),
         'Duplicate entity/purpose review block'
@@ -67,15 +51,7 @@ export function parseResourcePurposes(fields) {
       return {
         entity,
         purpose,
-        category:
-          PURPOSES[purpose] ??
-          (purpose === 'Additional contacts'
-            ? 'contact'
-            : purpose === 'Governing body page'
-              ? 'body-page'
-              : purpose === 'Body contact page'
-                ? 'body-contact'
-                : 'other'),
+        category: PURPOSES[purpose],
         status,
         note,
       }
@@ -84,70 +60,14 @@ export function parseResourcePurposes(fields) {
     [
       ...new Set(
         blocks
-          .filter((block) => block.purpose in PURPOSES)
+          .filter((block) => Object.hasOwn(PURPOSES, block.purpose))
           .map((block) => block.purpose)
       ),
     ].sort(),
     [...purposes].sort(),
     'Purposes and scoped notes disagree'
   )
-  if (
-    blocks.some((block) =>
-      ['body-page', 'body-contact'].includes(block.category)
-    )
-  ) {
-    assert(
-      !fields.URL,
-      'Transferred URL must have one canonical source on the governing-body record'
-    )
-    assert.equal(
-      fields['Governing Bodies']?.length,
-      1,
-      'Transferred page needs one linked governing body'
-    )
-    assert(
-      blocks.every(
-        (block) =>
-          ['body-page', 'body-contact'].includes(block.category) &&
-          block.status === 'Approved' &&
-          fields.Type === block.purpose
-      ),
-      'Transferred page needs an explicit confirmed placement'
-    )
-  }
-  if (blocks.some((block) => block.category === 'contact')) {
-    assert.equal(
-      fields.Type,
-      'Contact / service',
-      'Contact page must have contact/service Type'
-    )
-    assert(
-      blocks.every(
-        (block) => block.category === 'contact' && block.status === 'Approved'
-      ),
-      'Contact/service links need explicit confirmed contact-only scopes'
-    )
-  } else
-    assert.notEqual(
-      fields.Type,
-      'Contact / service',
-      'Contact/service link lacks contact scope'
-    )
   return blocks
-}
-
-export function isContactResource(fields, entity) {
-  return parseResourcePurposes(fields).some(
-    (block) => block.entity === entity && block.category === 'contact'
-  )
-}
-
-export function isBodyPageResource(fields, entity) {
-  return parseResourcePurposes(fields).some(
-    (block) =>
-      block.entity === entity &&
-      ['body-page', 'body-contact'].includes(block.category)
-  )
 }
 
 export function isExcludedResource(fields, entity) {
@@ -158,18 +78,16 @@ export function isExcludedResource(fields, entity) {
   return blocks.every((block) => block.status === 'Excluded')
 }
 
-export function resourceTypeFor(fields, entity) {
+export function resourcePurposesFor(fields, entity) {
   const blocks = parseResourcePurposes(fields).filter(
     (block) => block.entity === entity && block.status !== 'Excluded'
   )
   assert(blocks.length, `Resource has no scoped purpose for ${entity}`)
-  assert(
-    blocks.every((block) => block.category !== 'contact'),
-    'Contact-only link cannot become a resource section'
-  )
   return {
-    categories: Object.values(PURPOSES).filter((category) =>
-      blocks.some((block) => block.category === category)
+    categories: Object.values(PURPOSES).filter(
+      (category) =>
+        category !== 'other' &&
+        blocks.some((block) => block.category === category)
     ),
     ...(blocks.some((block) => block.status === 'Needs review')
       ? { needsReview: true }

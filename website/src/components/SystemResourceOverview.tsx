@@ -6,7 +6,11 @@ import {
 } from '@/lib/system-overview-layout'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { buildSystemEntityPresentation } from '@/lib/system-entity-presentation'
-import { RESOURCE_SECTIONS } from '@/lib/system-resource-categories'
+import {
+  GOVERNING_BODIES_SECTION,
+  RESOURCE_SECTIONS,
+} from '@/lib/system-resource-categories'
+import { SystemResourceCategoryLabel } from '@/components/SystemResourceCategoryLabel'
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 
 interface OverviewGroup {
@@ -22,15 +26,10 @@ export function SystemResourceOverview({
 }) {
   const text = explainerTexts.systemResources
   const compact = useCompactSystemOverview()
-  const columns = [
-    text.overview.entity,
-    ...(!compact
-      ? [
-          text.governingBodies,
-          ...RESOURCE_SECTIONS.map((section) => section.label),
-        ]
-      : []),
-    '',
+  const columns: { label: string; description?: string }[] = [
+    { label: text.overview.entity },
+    ...(!compact ? [GOVERNING_BODIES_SECTION, ...RESOURCE_SECTIONS] : []),
+    { label: '' },
   ]
   const root = useRef<HTMLDivElement>(null)
   const header = useRef<HTMLDivElement>(null)
@@ -103,7 +102,7 @@ export function SystemResourceOverview({
   const widths = (
     <colgroup>
       <col className={compact ? undefined : 'w-36'} />
-      {columns.slice(1, -1).map((label) => (
+      {columns.slice(1, -1).map(({ label }) => (
         <col key={label} />
       ))}
       <col className="w-14" />
@@ -112,8 +111,8 @@ export function SystemResourceOverview({
   return (
     <SystemOverviewCompactContext.Provider value={compact}>
       <div ref={root}>
-        {/* Keep sticky visuals outside the horizontal scroller; the real table retains accessible headers. */}
-        <div ref={header} aria-hidden="true" className="sticky z-20 bg-white">
+        {/* Keep sticky controls accessible outside the horizontal scroller; the real table retains its headers. */}
+        <div ref={header} className="sticky z-20 bg-white">
           <div
             className={`overflow-hidden border-x border-border bg-white ${docked ? 'rounded-none border-t-0' : 'rounded-t-lg border-t'}`}
           >
@@ -126,15 +125,22 @@ export function SystemResourceOverview({
                 {widths}
                 <thead>
                   <tr>
-                    {columns.map((label, index) => (
+                    {columns.map(({ label, description }, index) => (
                       <th
                         key={label || 'expand'}
                         className={`border-b border-border py-3 text-xs font-medium text-muted-foreground ${index === 0 ? 'sticky left-0 z-10 bg-white px-3 text-left' : index === columns.length - 1 ? 'sticky right-0 w-14 bg-white' : 'px-3 text-center'}`}
                       >
-                        {label || (
-                          <span className="sr-only">
-                            {text.overview.details}
-                          </span>
+                        {description ? (
+                          <SystemResourceCategoryLabel
+                            label={label}
+                            description={description}
+                          />
+                        ) : (
+                          label || (
+                            <span className="sr-only">
+                              {text.overview.details}
+                            </span>
+                          )
                         )}
                       </th>
                     ))}
@@ -165,7 +171,7 @@ export function SystemResourceOverview({
             {widths}
             <thead className="sr-only">
               <tr>
-                {columns.map((label) => (
+                {columns.map(({ label }) => (
                   <th key={label || 'expand'} scope="col">
                     {label || text.overview.details}
                   </th>

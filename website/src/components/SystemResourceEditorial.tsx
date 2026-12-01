@@ -5,7 +5,8 @@ import {
   resourceSections,
 } from '@/components/SystemResourceDraftParts'
 import { UnSystemEntityContacts } from '@/components/UnSystemEntityContacts'
-import { explainerTexts } from '@/lib/en_text_contents'
+import { SystemResourceCategoryLabel } from '@/components/SystemResourceCategoryLabel'
+import { GOVERNING_BODIES_SECTION } from '@/lib/system-resource-categories'
 import type { UnSystemEntity } from '@/types'
 
 export function SystemResourceEditorial({
@@ -32,7 +33,7 @@ export function SystemResourceEditorial({
       <div className="grid gap-7 p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="min-w-0 border-un-blue/20 md:border-r md:pr-6">
           <h4 className="mb-2 text-xs font-medium text-muted-foreground">
-            {explainerTexts.systemResources.governingBodies}
+            <SystemResourceCategoryLabel {...GOVERNING_BODIES_SECTION} />
           </h4>
           <SystemGoverningBodies entity={entity} />
           <UnSystemEntityContacts contacts={entity.contacts} showInfo={false} />
@@ -41,7 +42,10 @@ export function SystemResourceEditorial({
           {sections.map((section) => (
             <section key={section.id} className="min-w-0">
               <h4 className="mb-2 text-xs font-medium text-muted-foreground">
-                {section.label}
+                <SystemResourceCategoryLabel
+                  label={section.label}
+                  description={section.description}
+                />
               </h4>
               <SystemResourceLinks section={section} tone="plain" />
             </section>

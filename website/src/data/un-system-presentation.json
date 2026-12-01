@@ -11,44 +11,10 @@
           ]
         },
         {
-          "record": "recgqDLoOhSPDAYtR",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "url": {
-                "field": "Contact Pages",
-                "line": 0
-              }
-            },
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ]
+          "record": "recgqDLoOhSPDAYtR"
         },
         {
           "record": "recgKk0fIMHC4qZbi",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "The two office labels refer to the same Security Council Secretariat Branch (DPPA). The em"
@@ -57,28 +23,6 @@
         },
         {
           "record": "recebUpiCKydcHCGM",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            },
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "url": {
-                "field": "Contact Pages",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "A subsidiary organ of the General Assembly, established by resolution 60/251 (2006) to rep"
@@ -89,12 +33,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recrqplq7Tuo0iM3T"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "rec7s3xtAE7E0AdVd"
         },
@@ -116,18 +58,6 @@
         {
           "record": "recQKeVtS5XwDTckv",
           "namePrefix": "FAO — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Shared governance overview: https://www.fao.org/governing-bodies/en"
@@ -143,18 +73,6 @@
         {
           "record": "recIhNJVKlO15aPrW",
           "namePrefix": "FAO — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Current operation of the Secretary-General of the Conference and the Council mailbox is un"
@@ -201,12 +119,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recLwfnh7A3Q1gxA0"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recqCJ2sLh1a7mV63"
         },
@@ -228,18 +144,6 @@
         {
           "record": "reczDB6d5FHdRTpOf",
           "namePrefix": "ICAO — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Historical context: Committees of the Conference at https://www.icao.int/committees-confer"
@@ -248,29 +152,12 @@
         },
         {
           "record": "receiWKKQsaPqrK1E",
-          "namePrefix": "ICAO — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ]
-        }
-      ],
-      "registries": [
-        {
-          "record": "recShItx5PjKYMGXM"
+          "namePrefix": "ICAO — "
         }
       ],
       "resources": [
         {
-          "record": "recIAHMPpnpkcNix6"
+          "record": "recShItx5PjKYMGXM"
         },
         {
           "record": "rectsuTa80CGBAISo"
@@ -301,12 +188,10 @@
           "namePrefix": "IFAD — "
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "rec0P4uTrYFRmOuya"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recbZ4tOFMtxdvpxy"
         },
@@ -346,12 +231,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recqNlCBzR109IYFS"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recrzwjLCuR9CU9xd"
         },
@@ -374,18 +257,6 @@
           "record": "recmG6tKEKccGoBfw",
           "namePrefix": "IMF — ",
           "overview": true,
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Official URL is a shared governing-bodies overview rather than a page specific to this bod"
@@ -403,12 +274,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recaqwWwdNLmkGoWE"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "rec9ibghjQmtlYUzD"
         },
@@ -428,18 +297,6 @@
           "record": "recXOL0NyZiBgkUCn",
           "namePrefix": "IMO — ",
           "overview": true,
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Official URL is a shared governing-bodies overview rather than a page specific to this bod"
@@ -450,18 +307,6 @@
           "record": "recu6ykfiCSeM1Boy",
           "namePrefix": "IMO — ",
           "overview": true,
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Official URL is a shared governing-bodies overview rather than a page specific to this bod"
@@ -479,12 +324,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "rec7FM2SI1UeKhJHE"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "rec4r0xRx3Pyvoc07"
         },
@@ -514,26 +357,14 @@
         },
         {
           "record": "recqBRqF9AnUUVNWq",
-          "namePrefix": "ITU — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ]
+          "namePrefix": "ITU — "
         }
       ],
       "note": {
         "body": "recx9iE8eTrNMwIJv",
         "prefix": "Entity note for ITU: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "recxxiG2hBGxduY7O"
         },
@@ -542,17 +373,12 @@
         },
         {
           "record": "rec9CVsIAr7MU88LJ"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recuLAQbQZCdMfAwv"
         },
         {
           "record": "rec5B66fOVLr1UGdJ"
-        },
-        {
-          "record": "recGzVJlATJTjpHye"
         },
         {
           "record": "rec3pFERB2oghPfCn"
@@ -575,18 +401,6 @@
         {
           "record": "rec04wC3z5dHHxn0b",
           "namePrefix": "UN Tourism — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Shared governance overview: https://www.untourism.int/structure"
@@ -628,12 +442,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recFwG4hJRLODG5zC"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recxBAWqrK4gu4bNF"
         }
@@ -647,28 +459,6 @@
           "record": "recFGJVIST0GSnx7K",
           "namePrefix": "UNESCO — ",
           "overview": true,
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            },
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "url": {
-                "field": "Contact Pages",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Official URL is a shared governing-bodies overview rather than a page specific to this bod"
@@ -677,42 +467,15 @@
         },
         {
           "record": "rect07TflhEAuEX3n",
-          "namePrefix": "UNESCO — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            },
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "url": {
-                "field": "Contact Pages",
-                "line": 0
-              }
-            }
-          ]
-        }
-      ],
-      "registries": [
-        {
-          "record": "reckaopkUWomexAau"
+          "namePrefix": "UNESCO — "
         }
       ],
       "resources": [
         {
-          "record": "recOLJWo1V3BdmezF"
+          "record": "reckaopkUWomexAau"
         },
         {
-          "record": "rec3lGcqt1NslU9FZ"
+          "record": "recOLJWo1V3BdmezF"
         },
         {
           "record": "rec4lDAu58cvKi82W"
@@ -740,12 +503,10 @@
           "namePrefix": "UNIDO — "
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recxMZV7epk9RviTb"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recYuYGjihLk2HXK5"
         },
@@ -781,18 +542,6 @@
           "record": "recC51SIk2gi2Q7DV",
           "namePrefix": "UPU — ",
           "overview": true,
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Official URL is a shared governing-bodies overview rather than a page specific to this bod"
@@ -803,18 +552,6 @@
           "record": "recs7l8xlCWE6jZvO",
           "namePrefix": "UPU — ",
           "overview": true,
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Official URL is a shared governing-bodies overview rather than a page specific to this bod"
@@ -822,12 +559,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recq0ZuBHgTAl4hqM"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recJepMB9nkujLpmR"
         },
@@ -843,18 +578,6 @@
         {
           "record": "recLYRhhOCGA2bC6T",
           "namePrefix": "WHO — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Contact scope: protocol/registration, not general governance or programmatic enquiries."
@@ -864,18 +587,6 @@
         {
           "record": "recpOfiHZx5leINTN",
           "namePrefix": "WHO — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Contact scope: protocol/registration, not general governance or programmatic enquiries."
@@ -883,12 +594,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "rec5fqR0aHBvtSSDg"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "reclsfsXdaWMAan8u"
         },
@@ -934,12 +643,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recu0cVlOTFy1V781"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "rectApCz9EThMo03w"
         },
@@ -979,12 +686,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recCmnelTzsq3HaVK"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recHBMA4PYsklCLGI"
         },
@@ -1004,18 +709,6 @@
         {
           "record": "recxpkGGdL2ldHwL6",
           "namePrefix": "World Bank — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Corporate Secretariat Conference Office contact scope: Annual Meetings, not the sole gover"
@@ -1033,12 +726,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "rec3WEtABZxMzXYCn"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recQx4CYMbKL61BrS"
         },
@@ -1081,16 +772,10 @@
         "body": "receeAHQP2Jg8qQFJ",
         "prefix": "Entity note for ITC: "
       },
-      "registryNote": {
-        "body": "receeAHQP2Jg8qQFJ",
-        "prefix": "Registry coverage note for ITC: "
-      },
-      "registries": [
+      "resources": [
         {
           "record": "recUzs20XGXLTkLI1"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recUsn59R9ScBhWcc"
         },
@@ -1126,15 +811,13 @@
           "namePrefix": "UN Women — "
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "rec1zUuKJ3OMVlXby"
         },
         {
           "record": "recuVI1Y3o2rGtziA"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recY3j7Wb5nnjULIz"
         },
@@ -1160,18 +843,6 @@
         {
           "record": "rec1GQoqClDQniwg0",
           "namePrefix": "UN-Habitat — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "Shared governance overview:\nhttps://unhabitat.org/governance (UN-Habitat)"
@@ -1184,18 +855,6 @@
         {
           "record": "rec48WlFqOcsWFrQg",
           "namePrefix": "UN-Habitat — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "roleLines": [
             0
           ]
@@ -1220,15 +879,13 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recE7ukI8p6EuxJzT"
         },
         {
           "record": "recIng45BCRpf3cFx"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recF9VFy7v2gCm2OI"
         },
@@ -1264,17 +921,10 @@
         "body": "rec5cpEdOinqxzOR8",
         "prefix": "UNCDF: "
       },
-      "registryNote": {
-        "body": "rec5cpEdOinqxzOR8",
-        "prefix": "Registry coverage note for UNCDF: "
-      },
-      "registries": [
-        {
-          "record": "recy4TQfvddnMbYnm",
-          "assessmentFor": "UNCDF"
-        }
-      ],
       "resources": [
+        {
+          "record": "recy4TQfvddnMbYnm"
+        },
         {
           "record": "recrUesIR217n7ui5"
         },
@@ -1305,15 +955,13 @@
         "body": "recgiE4lJbe5MI2ba",
         "prefix": "Entity note for UNCTAD: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "recPyVuXfmYVqjRtS"
         },
         {
           "record": "recQK5kK6c6TUbXyx"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recDO4xjrvkPvpqsZ"
         },
@@ -1358,14 +1006,11 @@
         "body": "rec5cpEdOinqxzOR8",
         "prefix": "UNDP: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "recy4TQfvddnMbYnm",
-          "displayName": "Decision Tracking Tables",
-          "assessmentFor": "UNDP"
-        }
-      ],
-      "resources": [
+          "displayName": "Decision Tracking Tables"
+        },
         {
           "record": "recgg0kQ1Q7xeblev"
         },
@@ -1385,18 +1030,6 @@
         {
           "record": "rec2TPnxpCjscip6m",
           "namePrefix": "UNEP — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ],
           "roleLines": [
             0
           ]
@@ -1416,15 +1049,13 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recifsCSQW8ZmIwrA"
         },
         {
           "record": "recjYuLzMbpiIAUGO"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recMAXE1Zwb0xN63a"
         },
@@ -1469,12 +1100,10 @@
         "body": "rec5cpEdOinqxzOR8",
         "prefix": "UNFPA: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "recmhNO7Fdk54bMVC"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recmpALrYskMgyFU0"
         },
@@ -1500,60 +1129,24 @@
           ]
         },
         {
-          "record": "recgqDLoOhSPDAYtR",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "url": {
-                "field": "Contact Pages",
-                "line": 0
-              }
-            },
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ]
+          "record": "recgqDLoOhSPDAYtR"
         },
         {
           "record": "recXv7UoX9EIpLV8H",
-          "namePrefix": "UNHCR — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ]
+          "namePrefix": "UNHCR — "
         }
       ],
       "note": {
         "body": "receeAHQP2Jg8qQFJ",
         "prefix": "Entity note for UNHCR: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "recK4K8aHlk6Haa3y"
         },
         {
           "record": "recAn3pgde36XpbLZ"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recjvWPF9NrwhIrQB"
         },
@@ -1594,18 +1187,6 @@
           ],
           "roleLines": [
             0
-          ],
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "url": {
-                "field": "Contact Pages",
-                "line": 0
-              }
-            }
           ]
         },
         {
@@ -1620,12 +1201,10 @@
         "body": "recpgKZzTsSl55LL5",
         "prefix": ""
       },
-      "registries": [
+      "resources": [
         {
           "record": "recBiI10SXUbNpwbH"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recaRG61AlGTdBg4j"
         },
@@ -1649,11 +1228,6 @@
           "namePrefix": "UNICRI — "
         }
       ],
-      "registryNote": {
-        "body": "recfsuObUaOheCVpL",
-        "prefix": "Registry coverage note for UNICRI: "
-      },
-      "registries": [],
       "resources": [
         {
           "record": "recqli1HsbhOwdZEl"
@@ -1682,11 +1256,6 @@
         "body": "recrSG07jSP6iObVu",
         "prefix": "Entity note for UNIDIR: "
       },
-      "registryNote": {
-        "body": "recrSG07jSP6iObVu",
-        "prefix": "Registry coverage note for UNIDIR: "
-      },
-      "registries": [],
       "resources": [
         {
           "record": "recO4ZXmwnEdkOONm"
@@ -1708,26 +1277,9 @@
       "bodies": [
         {
           "record": "recczBx0lBppZiEFF",
-          "namePrefix": "UNITAR — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ]
+          "namePrefix": "UNITAR — "
         }
       ],
-      "registryNote": {
-        "body": "recczBx0lBppZiEFF",
-        "prefix": "Registry coverage note for UNITAR: "
-      },
-      "registries": [],
       "resources": [
         {
           "record": "recMXbeoQGT1mXbmi"
@@ -1757,17 +1309,12 @@
           ]
         }
       ],
-      "registries": [
-        {
-          "record": "recE40OMG7p6tKysv"
-        }
-      ],
       "resources": [
         {
-          "record": "recL0p3W7SlIkX0Fq"
+          "record": "recE40OMG7p6tKysv"
         },
         {
-          "record": "recMHwOYwuvXD58xL"
+          "record": "recL0p3W7SlIkX0Fq"
         },
         {
           "record": "recCDk1soR2veNgQI"
@@ -1786,11 +1333,6 @@
           "namePrefix": "UNRISD — "
         }
       ],
-      "registryNote": {
-        "body": "rec2yTqYc2cAnUxqR",
-        "prefix": "Registry coverage note for UNRISD: "
-      },
-      "registries": [],
       "resources": [
         {
           "record": "recp3uKD09qpdC2Fn"
@@ -1818,16 +1360,10 @@
         "body": "receeAHQP2Jg8qQFJ",
         "prefix": "Entity note for UNRWA: "
       },
-      "registryNote": {
-        "body": "receeAHQP2Jg8qQFJ",
-        "prefix": "Registry coverage note for UNRWA: "
-      },
-      "registries": [
+      "resources": [
         {
           "record": "recM08yBlkd7DBQWt"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "rec0JJyITab0cDvE1"
         },
@@ -1854,11 +1390,6 @@
           "namePrefix": "UNSSC — "
         }
       ],
-      "registryNote": {
-        "body": "recqCHDGDk60137IU",
-        "prefix": "Registry coverage note for UNSSC: "
-      },
-      "registries": [],
       "resources": [
         {
           "record": "recrbcJTZX5ETbFGw"
@@ -1880,11 +1411,6 @@
           "namePrefix": "UNU — "
         }
       ],
-      "registryNote": {
-        "body": "recDoZoY0SimddmIz",
-        "prefix": "Registry coverage note for UNU: "
-      },
-      "registries": [],
       "resources": [
         {
           "record": "recAOcQ0ln4SSlU79"
@@ -1921,14 +1447,11 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recy4TQfvddnMbYnm",
-          "displayName": "Decision Tracking Tables",
-          "assessmentFor": "UNV"
-        }
-      ],
-      "resources": [
+          "displayName": "Decision Tracking Tables"
+        },
         {
           "record": "recYMkwq3N6oGDs3I"
         },
@@ -1961,28 +1484,6 @@
         {
           "record": "recARVsUt8HoLIV8J",
           "namePrefix": "WFP — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            },
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "url": {
-                "field": "Contact Pages",
-                "line": 0
-              }
-            }
-          ],
           "notes": [
             {
               "prefix": "WFP is jointly governed by the UN and FAO. Its 36-member Board—18 elected by ECOSOC and 18"
@@ -2004,12 +1505,10 @@
         "body": "recARVsUt8HoLIV8J",
         "prefix": ""
       },
-      "registries": [
+      "resources": [
         {
           "record": "rec9OWricwXMvNimq"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recm2Fqe8K7YclEae"
         },
@@ -2033,11 +1532,6 @@
           "namePrefix": "CTBTO — "
         }
       ],
-      "registryNote": {
-        "body": "rec65asjQZ042IGQM",
-        "prefix": "Registry coverage note for CTBTO: "
-      },
-      "registries": [],
       "resources": [
         {
           "record": "rec9nj9ZeHvq3xd1C"
@@ -2062,12 +1556,10 @@
           "namePrefix": "IAEA — "
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recgZqokY9bTxP4QI"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "rec10P8HHmPLUfHQl"
         },
@@ -2088,37 +1580,13 @@
       "bodies": [
         {
           "record": "rec3IMo7UVhssUauB",
-          "namePrefix": "ICC — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "url": {
-                "field": "Contact Pages",
-                "line": 0
-              }
-            },
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ]
-        }
-      ],
-      "registries": [
-        {
-          "record": "recUttbwRNbMtIILJ"
+          "namePrefix": "ICC — "
         }
       ],
       "resources": [
+        {
+          "record": "recUttbwRNbMtIILJ"
+        },
         {
           "record": "rec0MjEoEZSYPfnNG"
         },
@@ -2160,12 +1628,10 @@
         "body": "rec3zKOWP8KWIkfKA",
         "prefix": "Entity note for IOM: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "recxv3bydkcgDUYG0"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recbeJc3ArirtL6iQ"
         },
@@ -2193,12 +1659,10 @@
           "namePrefix": "ISA — "
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recKworuikpLTOEVx"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "reccgj0cc4eyItHXx"
         },
@@ -2223,12 +1687,10 @@
         "body": "recAWEWzCeTY3wH4b",
         "prefix": "Entity note for ITLOS: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "rec3XOhqwU52RaKsh"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recslkSDrlzNmf8AW"
         },
@@ -2259,12 +1721,10 @@
           ]
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recZXon3Fa8iH72HT"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recaMiWY8srkgTT6Z"
         },
@@ -2286,12 +1746,10 @@
           "namePrefix": "WTO — WTO "
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "rech8ttKIggZiSviO"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recCOHpDp4Kl5MGKZ"
         },
@@ -2314,15 +1772,13 @@
         "body": "recwGTcPMnt5pdGuI",
         "prefix": "Entity note for ECA: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "reckISQitbWaST23e"
         },
         {
           "record": "rec5E3XfDemDSZlH8"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recCee3Tv31tlB4YV"
         },
@@ -2355,16 +1811,10 @@
         "body": "recCf5oxcneFwb4gx",
         "prefix": "Entity note for ECE: "
       },
-      "registryNote": {
-        "body": "recCf5oxcneFwb4gx",
-        "prefix": "Registry coverage note for ECE: "
-      },
-      "registries": [
+      "resources": [
         {
           "record": "recgoU2FZQ6wN8n3n"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recIeQ35R66UpMIbi"
         },
@@ -2403,15 +1853,13 @@
         "body": "recddEAobhno8GR4Y",
         "prefix": "Entity note for ECLAC: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "recJawH8FRycHiIya"
         },
         {
           "record": "rec2g4FZ6sKCENwkT"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recIgy3hYz3uauWfU"
         },
@@ -2433,34 +1881,20 @@
       "bodies": [
         {
           "record": "rec65vr8S9PGseSIc",
-          "namePrefix": "ESCAP — ",
-          "contacts": [
-            {
-              "label": {
-                "field": "Contact Office / Role",
-                "line": 0
-              },
-              "email": {
-                "field": "Emails",
-                "line": 0
-              }
-            }
-          ]
+          "namePrefix": "ESCAP — "
         }
       ],
       "note": {
         "body": "rec65vr8S9PGseSIc",
         "prefix": "Entity note for ESCAP: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "recPMCVIoMsUKWaqd"
         },
         {
           "record": "reczCbtKUYCZ4v3SJ"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recNKP2Mp7QfAi1av"
         },
@@ -2490,15 +1924,13 @@
         "body": "recPK691UkZjaTGwM",
         "prefix": "Entity note for ESCWA: "
       },
-      "registries": [
+      "resources": [
         {
           "record": "recQtZKIU7oMTKKPC"
         },
         {
           "record": "recxHjjobv4yvzIkv"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recfLFzAZffW3Vqw3"
         },
@@ -2523,12 +1955,10 @@
           "namePrefix": "UNAIDS — "
         }
       ],
-      "registries": [
+      "resources": [
         {
           "record": "recLd3I50vVu4eFbl"
-        }
-      ],
-      "resources": [
+        },
         {
           "record": "recjEdyNcJWkhElBr"
         },
@@ -2540,127 +1970,5 @@
         }
       ]
     }
-  ],
-  "contactScopes": {
-    "rec65asjQZ042IGQM": {
-      "https://www.ctbto.org/our-mission/the-organization/the-provisional-technical-secretariat": {
-        "placement": "entity",
-        "entities": [
-          "CTBTO"
-        ]
-      }
-    },
-    "recQKeVtS5XwDTckv": {
-      "mailto:fao-conference@fao.org": {
-        "placement": "body",
-        "entities": [
-          "FAO"
-        ]
-      }
-    },
-    "recv174EB3V4mPulv": {
-      "mailto:MTCD-CSS-Exhibitions.Contact-Point@iaea.org": {
-        "placement": "entity",
-        "entities": [
-          "IAEA"
-        ]
-      }
-    },
-    "reczDB6d5FHdRTpOf": {
-      "https://www.icao.int/languages-publications-and-conference-management": {
-        "placement": "entity",
-        "entities": [
-          "ICAO"
-        ]
-      }
-    },
-    "reckhjoUhIxEGyEes": {
-      "mailto:gms@ifad.org": {
-        "placement": "entity",
-        "entities": [
-          "IFAD"
-        ]
-      },
-      "mailto:conferencestaff@ifad.org": {
-        "placement": "entity",
-        "entities": [
-          "IFAD"
-        ]
-      }
-    },
-    "recTM0nemaJJmGSdp": {
-      "mailto:governingbody@ilo.org": {
-        "placement": "body",
-        "entities": [
-          "ILO"
-        ]
-      },
-      "mailto:reloff@ilo.org": {
-        "placement": "body",
-        "entities": [
-          "ILO"
-        ]
-      },
-      "mailto:interpreterspeeches@ilo.org": {
-        "placement": "body",
-        "entities": [
-          "ILO"
-        ]
-      },
-      "mailto:cmu@ilo.org": {
-        "placement": "body",
-        "entities": [
-          "ILO"
-        ]
-      }
-    },
-    "reckbZRAO6MCkzQU3": {
-      "https://isa.org.jm/organs/the-secretariat/": {
-        "placement": "entity",
-        "entities": [
-          "ISA"
-        ]
-      }
-    },
-    "rec2TPnxpCjscip6m": {
-      "https://www.unep.org/environmentassembly/unea7/contacts": {
-        "placement": "body",
-        "entities": [
-          "UNEP"
-        ]
-      }
-    },
-    "receD5eJAuicTNDB7": {
-      "https://www.wipo.int/en/web/about-wipo/activities-by-unit/details?id=1018": {
-        "placement": "entity",
-        "entities": [
-          "WIPO"
-        ]
-      },
-      "https://www.wipo.int/contact/en/area.jsp?area=dea": {
-        "placement": "entity",
-        "entities": [
-          "WIPO"
-        ]
-      }
-    },
-    "recpSG6UWxiOS6oiR": {
-      "https://www.wto.org/english/info_e/cont_e.htm": {
-        "placement": "entity",
-        "entities": [
-          "WTO"
-        ]
-      }
-    },
-    "rec5cpEdOinqxzOR8": {
-      "https://www.undp.org/executive-board/secretariat-board": {
-        "placement": "body",
-        "entities": [
-          "UNCDF",
-          "UNDP",
-          "UNFPA"
-        ]
-      }
-    }
-  }
+  ]
 }

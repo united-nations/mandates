@@ -5,8 +5,6 @@ import {
   entities,
   systemBodyNames,
 } from '@/components/SystemResourceDraftParts'
-import { UnSystemRegistryLegend } from '@/components/UnSystemRegistryCell'
-import { SHOW_MANDATE_REGISTRY_RATING } from '@/lib/feature-flags'
 import type { UnSystemGrouping } from '@/types'
 import type { Metadata } from 'next'
 
@@ -46,11 +44,6 @@ export default function UnSystemPage() {
           </p>
         </aside>
       </div>
-      {SHOW_MANDATE_REGISTRY_RATING && (
-        <div className="mx-auto max-w-6xl px-6 pt-6 pb-8 md:px-12 lg:px-16">
-          <UnSystemRegistryLegend />
-        </div>
-      )}
       <SystemResourcesExplorer
         groups={sections.map(({ grouping, title }) => ({
           id: `system-group-${grouping}`,
