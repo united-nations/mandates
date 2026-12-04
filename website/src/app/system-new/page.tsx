@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
 
-export default function SystemNewPage() {
-  redirect('/system')
+export default function LegacySystemPage() {
+  redirect('/system/resources')
 }

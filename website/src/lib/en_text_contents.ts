@@ -200,12 +200,99 @@ export const explainerTexts = {
     title: 'Technical Briefing on the Mandate Registry 2026',
     introduction:
       'A recorded briefing on how to use the Mandate Registry, prepared as part of the UN80 Initiative. It walks through specific examples of what the registry can be used for and how to get the most from it.',
-    watchOnYouTube: 'Watch on YouTube',
+    chaptersHeading: 'Chapters',
+    chapters: [
+      { seconds: 0, title: 'Introduction' },
+      { seconds: 361, title: 'Demonstration' },
+      {
+        seconds: 414,
+        title: 'Filtering by mandating bodies and implementing entities',
+      },
+      { seconds: 462, title: 'Searching resolutions and their evolution' },
+      { seconds: 556, title: 'Finding programmes citing the resolution' },
+      { seconds: 661, title: 'Finding reports related to the resolution' },
+      { seconds: 690, title: 'Searching the full text of the resolution' },
+      { seconds: 738, title: 'Other features' },
+      { seconds: 791, title: 'Comparing text of successive resolutions' },
+      { seconds: 886, title: 'Finding Focal Points' },
+      { seconds: 962, title: 'Filtering by programmes and agenda' },
+      { seconds: 1119, title: 'Other tools' },
+    ],
   },
 
-  // /system page hero
+  // Shared UN system header and navigation
   systemHeader: {
-    headline: 'Trace mandates across the UN System.',
+    headline: 'Understand mandates across the UN system',
+    introduction: 'Beyond the',
+    secretariat: 'UN Secretariat',
+    description:
+      ', the UN system comprises dozens of funds, programmes, specialized agencies, related organizations, and other entities. Explore their governing bodies, find contact information, and access resources that provide transparency over mandates, finances and results.',
+  },
+
+  systemResources: {
+    overview: {
+      viewLabel: 'Resources view',
+      details: 'Details',
+      table: 'Overview',
+      entity: 'Entity',
+      entry: 'entry',
+      entries: 'entries',
+      noEntries: 'No entries',
+      caption:
+        'UN system entities, governing bodies and resource coverage by category',
+    },
+    categoryNavigation: 'UN system categories',
+    jumpToSection: 'Jump to section',
+    searchLabel: 'Search entities and governing bodies',
+    searchPlaceholder: 'Search entities or governing bodies',
+    clearSearch: 'Clear search',
+    matchingEntities: 'matching entities',
+    noMatches: 'No matching entities or governing bodies.',
+    governingBodies: 'Governing bodies',
+    entityContacts: 'Additional contacts',
+    contactScope: 'Contact scope',
+    undpAssociates: 'Associated with UNDP',
+    undpRelationships: {
+      UNCDF: 'Autonomous organization affiliated with UNDP',
+      UNV: 'Programme administered by UNDP',
+    },
+    resources: 'Resources',
+    treaties: 'Treaties and conventions',
+    documents: 'Mandate sources',
+    strategicPlan: 'Strategic plan',
+    budget: 'Finances',
+    results: 'Results',
+    annualReport: 'Annual report',
+    resultsFramework: 'Results framework',
+    needsReview: 'Needs review',
+    resourceNotes: 'Resource details and review notes',
+    additional: 'Additional resources',
+    categoryDescriptions: {
+      governingBodies:
+        'Bodies responsible for an entity’s governance, oversight or intergovernmental direction.',
+      treaties:
+        'Treaties and conventions relevant to an entity’s mandate, including collections and status information.',
+      mandates:
+        'Sources for finding the resolutions, decisions and other official texts that establish or guide an entity’s mandate.',
+      strategicPlan:
+        'Multiyear priorities and plans that guide an entity’s work.',
+      budget:
+        'Budgets, financial reports and portals showing how an entity’s resources are allocated or spent.',
+      resultsFramework:
+        'Expected results and the indicators, baselines or targets used to measure progress.',
+      results:
+        'Reporting on what an entity has delivered or achieved against its plans.',
+      annualReport:
+        'Yearly reports summarizing an entity’s activities and performance.',
+      additional:
+        'Other institutional resources that provide context beyond the categories above.',
+    },
+  },
+
+  systemNavigation: {
+    label: 'UN system navigation',
+    contacts: 'Contacts',
+    resources: 'Resources',
   },
 
   // Page metadata (reuses mainHeader content)

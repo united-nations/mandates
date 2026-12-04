@@ -94,12 +94,12 @@ const nextConfig: NextConfig = {
       // Old routes folded into the new navigation structure.
       {
         source: '/contact',
-        destination: '/system',
+        destination: '/system/contacts',
         permanent: false,
       },
       {
         source: '/contacts',
-        destination: '/system',
+        destination: '/system/contacts',
         permanent: false,
       },
       // Legacy directory routes point to the matching Secretariat sections.

@@ -25,10 +25,10 @@ A document page shows:
 Budget citations are recorded references in the programme budget, not a determination of legal in-force status. "Latest version" is a registry annotation, not legal status. When citing a document, give its page URL and, for the original text, the document's own link.
 
 ## Finding a document
-Search the registry at ${SITE_URL}/secretariat, for example ${SITE_URL}/secretariat?keyword=climate. Results can be narrowed by citing entity (entity=DESA), issuing body (organ), year (start_year, end_year) and document type (document_type). Each result links to its document page.
+For a keyword lookup, use ${SITE_URL}/api/v1/documents?keyword=climate to retrieve a short list of matching documents. For interactive browsing, visit ${SITE_URL}/secretariat. Explorer results can be narrowed by citing entity (entity=DESA), issuing body (organ), year (start_year, end_year) and document type (document_type). Each result links to its document page.
 
 ## Structured data
-Basic metadata for a single document is also available as JSON at ${SITE_URL}/api/v1/documents/{symbol}. A simple search, ${SITE_URL}/api/v1/documents?keyword=climate, returns short lists of matching documents.
+Basic metadata for a single document is also available as JSON at ${SITE_URL}/api/v1/documents/{symbol}.
 
 ## Use and limits
 ${API_FAIR_USE} ${VOLUME_LIMITS} ${DIGITAL_LIBRARY_POINTER}
