@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { DisplayTitle, Eyebrow, SectionTitle } from '@/components/look'
 import home from '@/components/look/home.module.css'
@@ -9,7 +10,7 @@ import { getAllOrgans } from '@/lib/data/organs'
 import { getBodyOverview, type BodyOverview } from '@/lib/data/programme-bodies'
 import { readableTitle } from '@/lib/readable-title'
 import { mandatePath } from '@/lib/seo'
-import { bodyName, bodyNames, type BodyNames } from './bodies'
+import { bodyName, bodyNames, instrumentNote, type BodyNames } from './bodies'
 import { WhatIsAMandate } from './WhatIsAMandate'
 import styles from './redesign.module.css'
 
@@ -18,44 +19,56 @@ const container = 'mx-auto max-w-6xl px-4 sm:px-6 md:px-12 lg:px-16'
 /** The four bodies with agenda-item pages on this site, shown first. */
 const PRINCIPAL = ['GA', 'SC', 'ECOSOC', 'HRC'] as const
 
+/** The Search first version with the body (and office) chosen. */
 const explorer = (params: Record<string, string>) =>
-  `/secretariat?${new URLSearchParams({ view: 'current', cited: '1', ...params })}`
+  `/secretariat?${new URLSearchParams({ view: 'search', ...params })}`
 
-function TimeStrip({ body }: { body: BodyOverview }) {
+/** Adoption decades of one body's cited documents, on the decade range
+ * shared by all four strips, with the count above each bar. */
+function TimeStrip({
+  body,
+  range,
+}: {
+  body: BodyOverview
+  range: { first: number; last: number; max: number }
+}) {
   if (!body.decades.length) return null
-  const first = body.decades[0].decade
-  const last = body.decades.at(-1)!.decade
-  const max = Math.max(...body.decades.map((entry) => entry.count))
   const all = Array.from(
-    { length: (last - first) / 10 + 1 },
-    (_, index) => first + index * 10
+    { length: (range.last - range.first) / 10 + 1 },
+    (_, index) => range.first + index * 10
   )
   const counts = new Map(
     body.decades.map((entry) => [entry.decade, entry.count])
   )
+  const peak = body.decades.reduce((a, b) => (b.count > a.count ? b : a))
+  const dated = body.decades.reduce((sum, entry) => sum + entry.count, 0)
   return (
     <figure>
       <div
         className={styles.strip}
         role="img"
-        aria-label={`Adopted between ${first} and ${last + 9}; most in the ${
-          body.decades.reduce((a, b) => (b.count > a.count ? b : a)).decade
-        }s.`}
+        aria-label={`${dated.toLocaleString('en')} with a year: adopted from the ${body.decades[0].decade}s to the ${body.decades.at(-1)!.decade}s, most in the ${peak.decade}s (${peak.count}).`}
       >
-        {all.map((decade) => (
-          <span
-            key={decade}
-            title={`${decade}s: ${counts.get(decade) ?? 0}`}
-            style={{
-              height: `${Math.max(((counts.get(decade) ?? 0) / max) * 100, counts.get(decade) ? 4 : 0)}%`,
-            }}
-          />
-        ))}
+        {all.map((decade) => {
+          const count = counts.get(decade) ?? 0
+          return (
+            <span key={decade} title={`${decade}s: ${count}`}>
+              {count > 0 && <small>{count}</small>}
+              <i
+                style={
+                  {
+                    '--share': count ? Math.max(count / range.max, 0.04) : 0,
+                  } as CSSProperties
+                }
+              />
+            </span>
+          )
+        })}
       </div>
       <figcaption className={styles.stripAxis}>
-        <span>{first}s</span>
-        <span>Year adopted</span>
-        <span>{last}s</span>
+        <span>{range.first}s</span>
+        <span>Year adopted, by decade</span>
+        <span>{range.last}s</span>
       </figcaption>
     </figure>
   )
@@ -65,10 +78,12 @@ function PrincipalBody({
   body,
   names,
   year,
+  range,
 }: {
   body: BodyOverview
   names: BodyNames
   year: number
+  range: { first: number; last: number; max: number }
 }) {
   const code = body.body!
   return (
@@ -88,7 +103,7 @@ function PrincipalBody({
           {body.offices} {body.offices === 1 ? 'office' : 'offices'}.
         </p>
         <div className="mt-6">
-          <TimeStrip body={body} />
+          <TimeStrip body={body} range={range} />
         </div>
         <p className="mt-6 grid gap-1 text-sm">
           <Link href={explorer({ organ: code })} className={styles.link}>
@@ -167,8 +182,15 @@ export async function ByBodyView() {
     overview.find((body) => body.body === code)
   ).filter((body): body is BodyOverview => Boolean(body))
   const others = overview.filter(
-    (body) => !PRINCIPAL.some((code) => code === body.body)
+    (body) => body.body && !PRINCIPAL.some((code) => code === body.body)
   )
+  const unrecorded = overview.find((body) => !body.body)?.documents ?? 0
+  const decades = principal.flatMap((body) => body.decades)
+  const range = {
+    first: Math.min(...decades.map((entry) => entry.decade)),
+    last: Math.max(...decades.map((entry) => entry.decade)),
+    max: Math.max(...decades.map((entry) => entry.count)),
+  }
   const total = overview.reduce((sum, body) => sum + body.documents, 0)
   const principalShare = Math.round(
     (principal.reduce((sum, body) => sum + body.documents, 0) / total) * 100
@@ -202,12 +224,13 @@ export async function ByBodyView() {
             body={body}
             names={names}
             year={year}
+            range={range}
           />
         ))}
       </div>
 
       <section aria-labelledby="other-bodies" className="mt-20 border-t pt-10">
-        <SectionTitle id="other-bodies" light=" and commissions">
+        <SectionTitle id="other-bodies" light=", commissions and texts">
           Other bodies
         </SectionTitle>
         <ul className={`${styles.rows} mt-8`}>
@@ -216,16 +239,20 @@ export async function ByBodyView() {
               key={body.body ?? 'none'}
               className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 py-4"
             >
-              {body.body ? (
+              <span>
                 <Link
-                  href={explorer({ organ: body.body })}
+                  href={explorer({ organ: body.body! })}
                   className="font-semibold hover:underline"
                 >
                   {bodyName(body.body, names)}
                 </Link>
-              ) : (
-                <span className="font-semibold">{bodyName(null, names)}</span>
-              )}
+                {instrumentNote(body.body) && (
+                  <span className={`${styles.muted} text-sm`}>
+                    {' '}
+                    ({instrumentNote(body.body)})
+                  </span>
+                )}
+              </span>
               <span
                 className={`${styles.number} row-span-2 self-center text-2xl font-light`}
               >
@@ -242,6 +269,12 @@ export async function ByBodyView() {
             </li>
           ))}
         </ul>
+        {unrecorded > 0 && (
+          <p className={`${styles.muted} mt-6 text-sm`}>
+            For {unrecorded.toLocaleString('en')} of the cited documents, the
+            source names no body.
+          </p>
+        )}
       </section>
 
       <div className="mt-24">

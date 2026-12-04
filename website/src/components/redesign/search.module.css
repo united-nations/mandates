@@ -24,6 +24,21 @@
   font-weight: 300;
   outline: none;
 }
+.query[data-size='medium'] input {
+  font-size: 1.125rem;
+}
+
+/* The search box on top of a version: field and one button on a line. */
+.box {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  max-width: 40rem;
+}
+.box > .query {
+  flex: 1;
+  min-width: 0;
+}
 
 .sentence {
   font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);

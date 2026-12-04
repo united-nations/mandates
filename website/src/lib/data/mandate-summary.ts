@@ -2,8 +2,8 @@
  * The offices that cite one mandate, with their subprogrammes and the
  * "Across the sites" links, for the "Summary first" detail version.
  * Joins the mandate's budget locations to the programme structure of
- * ./secretariat-programmes.ts (latest budget cycle, PPB). Peacekeeping and
- * plan-outline citations are listed without facet links.
+ * ./secretariat-programmes.ts (latest budget cycle: programme budget and
+ * peacekeeping budget). Plan-outline citations are listed without links.
  */
 
 import { BUDGET_STREAM_LABELS } from '@/lib/filter-constants'
@@ -40,7 +40,13 @@ export async function getCitingOffices(mandate: Mandate) {
   const index = new Map<string, OfficeEntry>()
   for (const area of programmes.areas)
     for (const office of [...area.offices, ...area.withoutMandates])
-      index.set(JSON.stringify([office.section, office.code]), office)
+      index.set(
+        JSON.stringify([
+          office.stream === 'pko' ? 'pko' : office.section,
+          office.code,
+        ]),
+        office
+      )
   const byCode = new Map<string, CitingOffice>()
   for (const location of locations) {
     if (!location.entity) continue
@@ -54,6 +60,16 @@ export async function getCitingOffices(mandate: Mandate) {
       otherStreams: [],
     }
     byCode.set(location.entity, entry)
+    if (location.stream === 'pko') {
+      const office = index.get(JSON.stringify(['pko', location.entity]))
+      if (office) {
+        entry.office ??= office
+        entry.area = office.area
+        entry.name = office.name
+        entry.general = true
+        continue
+      }
+    }
     if (location.stream !== 'ppb') {
       const label = location.stream
         ? BUDGET_STREAM_LABELS[location.stream]
@@ -77,10 +93,13 @@ export async function getCitingOffices(mandate: Mandate) {
       entry.general = true
       continue
     }
+    // An untitled citation ("Subprogramme 6") matches the one titled
+    // subprogramme of that number it was merged into.
+    const title = stripLabel(label)
     const programme = office?.subprogrammes.find(
       (candidate) =>
         candidate.number === location.subprogramme_number &&
-        candidate.title === stripLabel(label)
+        (candidate.title === title || !title)
     )
     if (programme) {
       if (!entry.subprogrammes.includes(programme))

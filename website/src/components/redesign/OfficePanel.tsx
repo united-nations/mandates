@@ -1,11 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { SidePanel } from '@/components/look/SidePanel'
 import { areaColor, areaShortName, areaStyle } from '@/components/look/area'
 import type { OfficeEntry } from '@/lib/data/secretariat-programmes'
+import {
+  officeBudgetPlace,
+  officeBudgetPlaceShort,
+} from '@/lib/office-budget-place'
 import { AcrossSites, AcrossSitesInline } from './AcrossSites'
-import { bodyName, bodySummary, type BodyNames } from './bodies'
+import { bodyName, bodySummary, instrumentNote, type BodyNames } from './bodies'
 import styles from './redesign.module.css'
 
 const plural = (count: number, one: string, many = `${one}s`) =>
@@ -22,7 +26,24 @@ export function OfficeRows({
   names: BodyNames
   budgetYear: number
 }) {
-  const [open, setOpen] = useState<OfficeEntry | null>(null)
+  // The open office is in the URL (`?office=DESA`), so a panel can be
+  // shared. Native history updates keep useSearchParams in step without a
+  // server round trip.
+  const pathname = usePathname()
+  const params = useSearchParams()
+  const open =
+    offices.find((office) => office.code === params.get('office')) ?? null
+  const setOpen = (office: OfficeEntry | null) => {
+    const next = new URLSearchParams(params.toString())
+    if (office) next.set('office', office.code)
+    else next.delete('office')
+    const query = next.toString()
+    window.history.replaceState(
+      null,
+      '',
+      `${pathname}${query ? `?${query}` : ''}`
+    )
+  }
   return (
     <>
       <ul className={styles.rows}>
@@ -42,7 +63,7 @@ export function OfficeRows({
               <span className={styles.rowMeta}>
                 {[
                   office.code !== office.name ? office.code : null,
-                  `Section ${office.section}`,
+                  officeBudgetPlaceShort(office),
                   office.subprogrammes.length
                     ? plural(office.subprogrammes.length, 'subprogramme')
                     : null,
@@ -68,7 +89,15 @@ export function OfficeRows({
         color={open ? areaColor(open.area) : undefined}
         meta={
           open
-            ? `${open.code} · Section ${open.section}: ${open.sectionTitle}`
+            ? [
+                open.code !== open.name ? open.code : null,
+                officeBudgetPlace(open),
+                open.otherSections.length
+                  ? `also Section ${open.otherSections.join(', ')}, with no mandate cited`
+                  : null,
+              ]
+                .filter(Boolean)
+                .join(' · ')
             : undefined
         }
         style={open ? areaStyle(open.area) : undefined}
@@ -90,29 +119,47 @@ function OfficeDetail({
   names: BodyNames
   budgetYear: number
 }) {
-  const total = office.bodies.reduce((sum, entry) => sum + entry.count, 0)
+  const bodies = office.bodies.filter((entry) => entry.body)
+  const unrecorded = office.bodies.find((entry) => !entry.body)?.count ?? 0
+  const max = Math.max(...bodies.map((entry) => entry.count))
   return (
     <div className="grid gap-10">
       <p className={styles.prose}>
-        In the proposed programme budget for {budgetYear}, this office cites{' '}
-        <strong>{plural(office.count, 'mandate')}</strong>: the decisions of UN
-        bodies that ask it to do its work.
+        In the{' '}
+        {office.stream === 'pko'
+          ? 'peacekeeping budget'
+          : `proposed programme budget for ${budgetYear}`}
+        , this office cites <strong>{plural(office.count, 'mandate')}</strong>:
+        the decisions of UN bodies that ask it to do its work.
       </p>
       <AcrossSites count={office.count} links={office.links} />
-      {office.bodies.length > 0 && (
+      {bodies.length > 0 && (
         <section>
           <h3 className="text-base font-semibold">Who asks</h3>
           <ul className={`${styles.bodies} mt-4`}>
-            {office.bodies.map((entry) => (
+            {bodies.map((entry) => (
               <li key={entry.body ?? 'none'}>
-                <span>{bodyName(entry.body, names)}</span>
+                <span>
+                  {bodyName(entry.body, names)}
+                  {instrumentNote(entry.body) && (
+                    <span className={styles.muted}>
+                      {' '}
+                      ({instrumentNote(entry.body)})
+                    </span>
+                  )}
+                </span>
                 <span className={styles.number}>{entry.count}</span>
                 <span className={styles.bar} aria-hidden>
-                  <span style={{ width: `${(entry.count / total) * 100}%` }} />
+                  <span style={{ width: `${(entry.count / max) * 100}%` }} />
                 </span>
               </li>
             ))}
           </ul>
+          {unrecorded > 0 && (
+            <p className={`${styles.muted} mt-3 text-sm`}>
+              For {plural(unrecorded, 'mandate')}, the source names no body.
+            </p>
+          )}
         </section>
       )}
       {office.subprogrammes.length > 0 && (

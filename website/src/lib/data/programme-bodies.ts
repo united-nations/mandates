@@ -12,6 +12,10 @@ import { cache } from 'react'
 import { versionPredicateSql } from '@/lib/mandate-membership'
 import { queryMany } from '../db/query'
 
+/** Section key of the peacekeeping budget's offices (missions and support
+ * offices have no budget section). */
+export const PKO_SECTION = 'pko'
+
 /** Same NULLIF as subProgrammeExpr in ./mandates.ts. */
 const GENERIC_SUBPROGRAMME_LABEL = 'All Subprogrammes'
 
@@ -42,14 +46,17 @@ interface LocationBodyRow {
 }
 
 /** Distinct cited documents per mandating body, for each office in a section
- * and for each of its subprogrammes (PPB only). */
+ * and for each of its subprogrammes (programme budget), and for each office
+ * of the peacekeeping budget (section key PKO_SECTION). */
 export const getProgrammeBodyCounts = cache(
   unstable_cache(
     async (): Promise<Record<string, BodyCount[]>> => {
       const rows = await queryMany<LocationBodyRow>(
         `/* trace:redesign.programme-bodies */
         WITH cites AS MATERIALIZED (
-          SELECT c.ppb_full_document_symbol AS sym, c.section, c.entity,
+          SELECT c.ppb_full_document_symbol AS sym,
+                 CASE WHEN bd.doc_type = 'pko' THEN $2 ELSE c.section END AS section,
+                 c.entity,
                  c.sub_programme_number AS sp_number,
                  NULLIF(c.sub_programme, $1) AS sub_programme,
                  d.ppb_body AS body
@@ -57,7 +64,7 @@ export const getProgrammeBodyCounts = cache(
           JOIN ppb2026.budget_documents bd ON c.origin_document ~ bd.match_pattern
           JOIN public.unified_documents d
             ON d.ppb_full_document_symbol = c.ppb_full_document_symbol
-          WHERE bd.doc_type = 'ppb'
+          WHERE bd.doc_type IN ('ppb', 'pko')
             AND c.entity IS NOT NULL AND c.entity <> ''
             AND ${versionPredicateSql('c', 'NULL::text')}
         )
@@ -70,7 +77,7 @@ export const getProgrammeBodyCounts = cache(
           (section, entity, sp_number, sub_programme, body)
         )
         HAVING GROUPING(sp_number, sub_programme) = 3 OR sub_programme IS NOT NULL`,
-        [GENERIC_SUBPROGRAMME_LABEL]
+        [GENERIC_SUBPROGRAMME_LABEL, PKO_SECTION]
       )
       const result: Record<string, BodyCount[]> = {}
       for (const row of rows) {
@@ -87,7 +94,7 @@ export const getProgrammeBodyCounts = cache(
         list.sort((a, b) => b.count - a.count)
       return result
     },
-    ['redesign-programme-bodies-v1'],
+    ['redesign-programme-bodies-v2'],
     { revalidate: 3600 }
   )
 )
@@ -192,6 +199,50 @@ export const getBodyOverview = cache(
       }))
     },
     ['redesign-body-overview-v1'],
+    { revalidate: 3600 }
+  )
+)
+
+export interface CitationTotals {
+  /** Distinct documents cited in any budget document of the version. */
+  all: number
+  /** Of these, cited by an office in the programme budget or the
+   * peacekeeping budget (the base of "By priority area"). */
+  byOffices: number
+  /** Distinct offices that cite them. */
+  offices: number
+}
+
+/** One base for the counts of the prototypes: the same documents as the
+ * "Current" explorer's cited count (default budget version, all budget
+ * documents), split by whether an office cites them. The plan outline
+ * names no office. */
+export const getCitationTotals = cache(
+  unstable_cache(
+    async (): Promise<CitationTotals> => {
+      const rows = await queryMany<{
+        all: string
+        by_offices: string
+        offices: string
+      }>(
+        `/* trace:redesign.citation-totals */
+        SELECT COUNT(DISTINCT c.ppb_full_document_symbol)::text AS all,
+               COUNT(DISTINCT c.ppb_full_document_symbol)
+                 FILTER (WHERE c.entity <> '')::text AS by_offices,
+               COUNT(DISTINCT c.entity) FILTER (WHERE c.entity <> '')::text AS offices
+        FROM ppb2026.source_document_citations c
+        WHERE ${versionPredicateSql('c', 'NULL::text')}`,
+        []
+      )
+      const row = rows[0]
+      if (!row) throw new Error('No citation totals')
+      return {
+        all: Number(row.all),
+        byOffices: Number(row.by_offices),
+        offices: Number(row.offices),
+      }
+    },
+    ['redesign-citation-totals-v1'],
     { revalidate: 3600 }
   )
 )

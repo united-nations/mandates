@@ -1,6 +1,11 @@
 import Link from 'next/link'
-import { Search } from 'lucide-react'
-import { DisplayTitle, Eyebrow } from '@/components/look'
+import {
+  areaShortName,
+  DisplayTitle,
+  Eyebrow,
+  priorityAreas,
+} from '@/components/look'
+import { getSecretariatProgrammes } from '@/lib/data/secretariat-programmes'
 import home from '@/components/look/home.module.css'
 import {
   getBudgetVersions,
@@ -19,6 +24,7 @@ import type { FilterOptions } from '@/types'
 import { bodyName, bodyNames } from './bodies'
 import styles from './redesign.module.css'
 import search from './search.module.css'
+import { SearchQueryField } from './SearchQueryField'
 
 const container = 'mx-auto max-w-6xl px-4 sm:px-6 md:px-12 lg:px-16'
 const PAGE_SIZE = 20
@@ -28,6 +34,17 @@ const text = (params: Params, key: string) => {
   const value = params[key]
   return (Array.isArray(value) ? value[0] : value)?.trim() ?? ''
 }
+
+/** The subject domains of the library thesaurus, in four plain groups. */
+const SUBJECT_GROUPS = [
+  { label: 'Peace, law and the UN', codes: ['01', '18'] },
+  {
+    label: 'Economy and development',
+    codes: ['02', '04', '05', '06', '07', '12', '16'],
+  },
+  { label: 'Environment and places', codes: ['03', '09', '17'] },
+  { label: 'People and society', codes: ['08', '10', '11', '13', '14', '15'] },
+] as const
 
 /** The sentence keys this version reads; all are existing explorer keys. */
 const KEYS = [
@@ -54,13 +71,29 @@ export async function SearchFirstView({ params }: { params: Params }) {
     page: String(page),
     limit: String(PAGE_SIZE),
   }
-  const [versions, organs, bodyCounts, offices, result] = await Promise.all([
-    getBudgetVersions(),
-    getAllOrgans(),
-    getOrganCounts({ cited: '1' }),
-    getEntityCounts({ cited: '1' }),
-    getMandates(filters, { includeMetrics: false }),
-  ])
+  const [versions, organs, bodyCounts, offices, result, programmes] =
+    await Promise.all([
+      getBudgetVersions(),
+      getAllOrgans(),
+      getOrganCounts({ cited: '1' }),
+      getEntityCounts({ cited: '1' }),
+      getMandates(filters, { includeMetrics: false }),
+      getSecretariatProgrammes(),
+    ])
+  // Offices by priority area (as By priority area), names with codes.
+  const areaOf = new Map<string, string | null>()
+  for (const area of programmes.areas)
+    for (const office of area.offices) areaOf.set(office.code, area.name)
+  const officeGroups = [...priorityAreas.map((area) => area.name), null]
+    .map((name) => ({
+      label: name ? areaShortName(name) : 'Other offices',
+      offices: offices
+        .filter((office) => (areaOf.get(office.entity) ?? null) === name)
+        .toSorted((a, b) =>
+          (a.entity_long || a.entity).localeCompare(b.entity_long || b.entity)
+        ),
+    }))
+    .filter((group) => group.offices.length > 0)
   const names = bodyNames(organs)
   const slug = getDefaultVersionSlug(versions)
   const year = versions.find((version) => version.slug === slug)?.ppb_year
@@ -83,6 +116,7 @@ export async function SearchFirstView({ params }: { params: Params }) {
         <DisplayTitle
           as="h1"
           id="page-title"
+          size="hero"
           lead="Find a mandate"
           className="mt-4"
         >
@@ -102,19 +136,7 @@ export async function SearchFirstView({ params }: { params: Params }) {
         className={`${search.form} mt-10`}
       >
         <input type="hidden" name="view" value="search" />
-        <label className={search.query}>
-          <Search
-            aria-hidden
-            className="size-5 shrink-0 text-muted-foreground"
-          />
-          <span className="sr-only">Words in the title or symbol</span>
-          <input
-            type="search"
-            name="keyword"
-            defaultValue={chosen.keyword}
-            placeholder="For example: climate, Haiti, A/RES/70/1"
-          />
-        </label>
+        <SearchQueryField defaultValue={chosen.keyword} />
         <p className={search.sentence}>
           Mandates from{' '}
           <select
@@ -136,17 +158,17 @@ export async function SearchFirstView({ params }: { params: Params }) {
             aria-label="Office"
           >
             <option value="">any office</option>
-            {offices
-              .toSorted((a, b) =>
-                (a.entity_long || a.entity).localeCompare(
-                  b.entity_long || b.entity
-                )
-              )
-              .map((office) => (
-                <option key={office.entity} value={office.entity}>
-                  {office.entity_long || office.entity}
-                </option>
-              ))}
+            {officeGroups.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.offices.map((office) => (
+                  <option key={office.entity} value={office.entity}>
+                    {office.entity_long && office.entity_long !== office.entity
+                      ? `${office.entity_long} (${office.entity})`
+                      : office.entity}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
           </select>{' '}
           about{' '}
           <select
@@ -155,10 +177,20 @@ export async function SearchFirstView({ params }: { params: Params }) {
             aria-label="Subject"
           >
             <option value="">any subject</option>
-            {Object.entries(SUBJECT_DOMAIN_LABELS).map(([code, label]) => (
-              <option key={code} value={code}>
-                {label.toLowerCase()}
-              </option>
+            {SUBJECT_GROUPS.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.codes
+                  .map((code) => ({
+                    code,
+                    label: SUBJECT_DOMAIN_LABELS[code].toLowerCase(),
+                  }))
+                  .toSorted((a, b) => a.label.localeCompare(b.label))
+                  .map(({ code, label }) => (
+                    <option key={code} value={code}>
+                      {label}
+                    </option>
+                  ))}
+              </optgroup>
             ))}
           </select>{' '}
           adopted{' '}

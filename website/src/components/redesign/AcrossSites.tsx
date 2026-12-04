@@ -4,6 +4,9 @@ import { formatBudgetUsd } from '@/lib/format-budget'
 import type { SisterLinks } from '@/lib/data/secretariat-programmes'
 import styles from './redesign.module.css'
 
+/** What the amount is: the whole office or subprogramme, not one mandate. */
+export const EXPENDITURE_NOTE = 'Expenditure 2025, all funding sources'
+
 const countText = (count: number) =>
   count === 1 ? '1 mandate' : `${count.toLocaleString('en')} mandates`
 
@@ -17,7 +20,7 @@ function External({ href, children }: { href: string; children: string }) {
 }
 
 /** The three facets of a programme location, each linking to its home
- * site at the same level. No link where no exact match exists. */
+ * site at the same level. A facet with no exact match is left out. */
 export function AcrossSites({
   count,
   links,
@@ -40,48 +43,49 @@ export function AcrossSites({
             ) : (
               <span className={styles.muted}>No mandate cited</span>
             )}
-            <span className={styles.facetNote}>This site</span>
           </dd>
         </div>
-        <div>
-          <dt>Resources</dt>
-          <dd>
-            {links.resources ? (
+        {links.resources && (
+          <div>
+            <dt>Resources</dt>
+            <dd>
               <External href={links.resources.href}>
-                {`${formatBudgetUsd(links.resources.amount)} expenditure`}
+                {formatBudgetUsd(links.resources.amount)}
               </External>
-            ) : (
-              <span className={styles.muted}>No match</span>
-            )}
-            <span className={styles.facetNote}>Open UN, 2025</span>
-          </dd>
-        </div>
-        <div>
-          <dt>Results</dt>
-          <dd>
-            {links.results ? (
+              <span className={styles.facetNote}>
+                {EXPENDITURE_NOTE} · Open UN
+              </span>
+            </dd>
+          </div>
+        )}
+        {links.results && (
+          <div>
+            <dt>Results</dt>
+            <dd>
               <External href={links.results}>See results</External>
-            ) : (
-              <span className={styles.muted}>No match</span>
-            )}
-            <span className={styles.facetNote}>UN Results</span>
-          </dd>
-        </div>
+              <span className={styles.facetNote}>UN Results</span>
+            </dd>
+          </div>
+        )}
       </dl>
     </section>
   )
 }
 
-/** The same three facets as one line of links (for lists). */
+/** The same three facets as one line of links (for lists). `amounts`
+ * shows the expenditure in the link; off where the amount could be read as
+ * the money of something else (a mandate page). */
 export function AcrossSitesInline({
   count,
   links,
   mandatesLabel,
+  amounts = true,
 }: {
   count: number
   links: SisterLinks
   /** Text of the mandates link; default "n mandates". */
   mandatesLabel?: string
+  amounts?: boolean
 }) {
   return (
     <p className={styles.inlineLinks}>
@@ -94,10 +98,16 @@ export function AcrossSitesInline({
       )}
       {links.resources && (
         <External href={links.resources.href}>
-          {`${formatBudgetUsd(links.resources.amount)} expenditure 2025`}
+          {amounts
+            ? `${formatBudgetUsd(links.resources.amount)} expenditure 2025`
+            : 'Resources on Open UN'}
         </External>
       )}
-      {links.results && <External href={links.results}>Results</External>}
+      {links.results && (
+        <External href={links.results}>
+          {amounts ? 'Results' : 'Results on UN Results'}
+        </External>
+      )}
     </p>
   )
 }

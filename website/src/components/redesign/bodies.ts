@@ -20,14 +20,27 @@ export function bodySummary(
   names: BodyNames,
   limit = 2
 ) {
-  const shown = bodies
+  const named = bodies.filter((entry) => entry.body)
+  const shown = named
     .slice(0, limit)
     .map((entry) => `${bodyName(entry.body, names)} (${entry.count})`)
-  const rest = bodies.length - shown.length
+  const rest = named.length - shown.length
   if (!shown.length) return ''
   return rest > 0
     ? `${shown.join(', ')} and ${rest} more`
     : shown.length > 1
       ? `${shown.slice(0, -1).join(', ')} and ${shown.at(-1)}`
       : shown[0]
+}
+
+/** "Bodies" of the source that are texts, not bodies: the budget cites the
+ * Charter or the Convention itself (see MandatingBodiesDirectory). */
+const INSTRUMENTS: Record<string, string> = {
+  Charter: 'founding text, cited directly',
+  UNCLOS: 'treaty, cited directly',
+}
+
+/** For a text that is not a body: what it is, else null. */
+export function instrumentNote(short: string | null) {
+  return (short && INSTRUMENTS[short]) || null
 }
