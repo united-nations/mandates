@@ -34,7 +34,12 @@ export const CLASS_META: Record<
 
 export const CLASS_ORDER: ChangeClass[] = ['unchanged', 'reworded', 'added', 'removed', 'moved']
 
-export const percent = (share: number) => `${Math.round(share * 100)}%`
+/** 0.997 → ">99%" (never "100%" when something changed), 0.004 → "<1%". */
+export const percent = (share: number) => {
+  if (share < 1 && share >= 0.995) return '>99%'
+  if (share > 0 && share < 0.005) return '<1%'
+  return `${Math.round(share * 100)}%`
+}
 
 /** "79% unchanged · 29 reworded · 21 new · 8 removed · 2 moved" */
 export function summaryLine(summary: DiffSummary) {
