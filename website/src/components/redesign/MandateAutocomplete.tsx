@@ -38,15 +38,19 @@ export function MandateAutocomplete({
   const listId = useId()
   const hintId = useId()
   const [query, setQuery] = useState('')
-  const [groups, setGroups] = useState<SuggestGroup[]>([])
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
-  const [loading, setLoading] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const cache = useRef(new Map<string, SuggestGroup[]>())
+  // Answers by query; 'failed' when the request failed. Kept for the
+  // session, so typing back is instant.
+  const [results, setResults] = useState<Record<string, SuggestGroup[] | 'failed'>>({})
   const input = useRef<HTMLInputElement>(null)
 
   const trimmed = query.trim()
+  const searchable = trimmed.replace(/\s/g, '').length >= 2
+  const answer = searchable ? results[trimmed] : undefined
+  const failed = answer === 'failed'
+  const groups = Array.isArray(answer) ? answer : []
+  const loading = searchable && answer === undefined
   // The last option is always "search all documents" for the words.
   const options: Option[] = [
     ...groups.flatMap((group) => group.items),
@@ -62,22 +66,16 @@ export function MandateAutocomplete({
       : []),
   ]
   const optionId = (index: number) => `${listId}-o${index}`
+  // Index of the first option of each group.
+  const starts = groups.reduce<number[]>(
+    (list, group, i) => [...list, i === 0 ? 0 : list[i - 1] + groups[i - 1].items.length],
+    []
+  )
 
   useEffect(() => {
-    if (trimmed.replace(/\s/g, '').length < 2) {
-      setGroups([])
-      setFailed(false)
-      return
-    }
-    const cached = cache.current.get(trimmed)
-    if (cached) {
-      setGroups(cached)
-      setFailed(false)
-      return
-    }
+    if (!searchable || results[trimmed] !== undefined) return
     const controller = new AbortController()
     const timer = window.setTimeout(async () => {
-      setLoading(true)
       try {
         const response = await fetch(
           `/api/suggest?${new URLSearchParams({ q: trimmed })}`,
@@ -86,25 +84,20 @@ export function MandateAutocomplete({
         if (!response.ok)
           throw new Error(`Suggestions failed: HTTP ${response.status}`)
         const data = (await response.json()) as { groups: SuggestGroup[] }
-        cache.current.set(trimmed, data.groups)
-        setGroups(data.groups)
-        setFailed(false)
+        setResults((all) => ({ ...all, [trimmed]: data.groups }))
       } catch (error) {
         if (controller.signal.aborted) return
         // Visible in the list and in the console; the field still works
         // as a plain search.
         console.error(error)
-        setGroups([])
-        setFailed(true)
-      } finally {
-        if (!controller.signal.aborted) setLoading(false)
+        setResults((all) => ({ ...all, [trimmed]: 'failed' }))
       }
     }, DEBOUNCE_MS)
     return () => {
       controller.abort()
       window.clearTimeout(timer)
     }
-  }, [trimmed])
+  }, [trimmed, searchable, results])
 
   const go = useCallback(
     (href: string) => {
@@ -160,7 +153,6 @@ export function MandateAutocomplete({
   }, [active])
 
   const expanded = open && trimmed.length > 0 && options.length > 0
-  let index = -1
   const count = groups.reduce((sum, group) => sum + group.items.length, 0)
 
   return (
@@ -227,7 +219,7 @@ export function MandateAutocomplete({
               Suggestions are not available. Press Enter to search.
             </p>
           )}
-          {groups.map((group) => (
+          {groups.map((group, groupIndex) => (
             <div
               key={group.id}
               role="group"
@@ -241,9 +233,8 @@ export function MandateAutocomplete({
               >
                 {group.label}
               </div>
-              {group.items.map((item) => {
-                index += 1
-                const at = index
+              {group.items.map((item, itemIndex) => {
+                const at = starts[groupIndex] + itemIndex
                 return (
                   <div
                     key={item.id}

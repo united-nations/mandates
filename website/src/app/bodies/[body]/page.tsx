@@ -44,14 +44,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-/** A session label in plain words. */
+const ordinal = (value: string) => {
+  const number = Number(value)
+  const tens = number % 100
+  const suffix =
+    tens >= 11 && tens <= 13
+      ? 'th'
+      : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[number % 10] ?? 'th'
+  return `${value}${suffix}`
+}
+
+/** A session label in plain words: "80th session, 2025–26", "62nd
+ * session", "2026 session". */
 function sessionLabel(code: ChamberCode, session: string) {
   if (code === 'GA') {
     const start = 1945 + Number(session)
-    return `${session}th session, ${start}–${String(start + 1).slice(2)}`
+    return `${ordinal(session)} session, ${start}–${String(start + 1).slice(2)}`
   }
-  if (code === 'HRC') return `${session}th session`
-  return session
+  if (code === 'HRC') return `${ordinal(session)} session`
+  return `${session} session`
 }
 
 /** Sessions between the first and last available that the source lacks. */
@@ -194,8 +205,10 @@ export default async function BodyPage({ params, searchParams }: Props) {
               </div>
               <div {...src('data', code === 'SC' ? 'lib/data/sc-agenda-years.json' : code === 'HRC' ? 'lib/data/hrc-agenda-snapshot.json' : 'un_daily_mirror.igov_agenda_items')}>
                 <dt>
-                  {code === 'SC' ? 'matters considered' : 'agenda items'} in{' '}
-                  {code === 'SC' ? agenda.session : `the ${sessionLabel(code, agenda.session).split(',')[0]}`}, {withMandates} with mandates
+                  {code === 'SC'
+                    ? `matters considered in ${agenda.session}`
+                    : `agenda items in the ${sessionLabel(code, agenda.session).split(',')[0]}`}
+                  , {withMandates} with mandates
                 </dt>
                 <dd>{n(nodes.length)}</dd>
               </div>
@@ -219,7 +232,7 @@ export default async function BodyPage({ params, searchParams }: Props) {
                   aria-current={session === agenda.session ? 'page' : undefined}
                   scroll={false}
                 >
-                  {code === 'GA' ? session : sessionLabel(code, session).replace('th session', '')}
+                  {session}
                 </Link>
               ))}
             </nav>

@@ -207,7 +207,7 @@ async function build(): Promise<SuggestIndex> {
     entries,
     bodyNames,
   })
-  console.info(
+  console.warn(
     `Suggest index: ${index.docs.length} documents, ${entries.length} other entries in ${Date.now() - started} ms`
   )
   return index
