@@ -1,0 +1,122 @@
+{
+  "source": "Mirrors results/src/components/look/area.ts (vividColors) and results/data/priority-area-photos.json (Report of the Secretary-General on the Work of the Organization 2026, https://www.un.org/en/annualreport). Order: the report's order.",
+  "areas": [
+    {
+      "name": "Promotion of sustained economic growth and sustainable development",
+      "shortName": "Sustainable Development",
+      "color": "#809d69",
+      "photo": {
+        "src": "/images/priority-areas/promotion-of-sustained-economic-growth-and-sustainable-development.jpg",
+        "width": 2000,
+        "height": 1333,
+        "caption": "Students attend class in a classroom newly rehabilitated by UN-Habitat in Herat Province, Afghanistan.",
+        "placeAndDate": "Herat; October 2025",
+        "credit": "© UN-Habitat/Shirin Nikzad"
+      }
+    },
+    {
+      "name": "Maintenance of international peace and security",
+      "shortName": "Peace and Security",
+      "color": "#5272d8",
+      "photo": {
+        "src": "/images/priority-areas/maintenance-of-international-peace-and-security.jpg",
+        "width": 2000,
+        "height": 1333,
+        "caption": "United Nations peacekeepers distribute school supplies at a school in Gobongo, Bangui, Central African Republic.",
+        "placeAndDate": "Bangui; February 2026",
+        "credit": "© MINUSCA/Leonel Grothe"
+      }
+    },
+    {
+      "name": "Development of Africa",
+      "shortName": "Development in Africa",
+      "color": "#d77b1c",
+      "photo": {
+        "src": "/images/priority-areas/development-of-africa.jpg",
+        "width": 2000,
+        "height": 1333,
+        "caption": "Workers review inventory in an avocado-processing facility in Ethiopia, where the United Nations supports agro-industrial parks.",
+        "placeAndDate": "Yirgalem; November 2025",
+        "credit": "© UNIDO Ethiopia"
+      }
+    },
+    {
+      "name": "Promotion and protection of human rights",
+      "shortName": "Human Rights",
+      "color": "#98464b",
+      "photo": {
+        "src": "/images/priority-areas/promotion-and-protection-of-human-rights.jpg",
+        "width": 1000,
+        "height": 666,
+        "caption": "A member of the United Nations protection cluster is greeted by a local resident who runs a shelter in Gaza.",
+        "placeAndDate": "Khan Younis; September 2024",
+        "credit": "© OHCHR/Olga Cherevko"
+      }
+    },
+    {
+      "name": "Effective coordination of humanitarian assistance efforts",
+      "shortName": "Humanitarian Assistance",
+      "color": "#724ea0",
+      "photo": {
+        "src": "/images/priority-areas/effective-coordination-of-humanitarian-assistance-efforts.jpg",
+        "width": 1000,
+        "height": 667,
+        "caption": "Sudanese women and children gather at a humanitarian distribution site near a displacement camp in Tawila, North Darfur.",
+        "placeAndDate": "Tawila; April 2026",
+        "credit": "© OCHA/Giles Clarke"
+      }
+    },
+    {
+      "name": "Promotion of international justice and law",
+      "shortName": "Justice and International Law",
+      "color": "#534b0b",
+      "photo": {
+        "src": "/images/priority-areas/promotion-of-international-justice-and-law.jpg",
+        "width": 1000,
+        "height": 667,
+        "caption": "A view of the sculpture by Danish artist Henrik Starcke in the Trusteeship Council Chamber at United Nations Headquarters.",
+        "placeAndDate": "New York; May 2025",
+        "credit": "© UN Photo/Loey Felipe"
+      }
+    },
+    {
+      "name": "Disarmament",
+      "shortName": "Disarmament",
+      "color": "#174a65",
+      "photo": {
+        "src": "/images/priority-areas/disarmament.jpg",
+        "width": 830,
+        "height": 553,
+        "caption": "A fellow of the Fellowship Training Programme on Small Arms and Light Weapons Control safely destroys a weapon during a training session in Ouidah, Benin.",
+        "placeAndDate": "Ouidah; November 2025",
+        "credit": "© ODA/Manuel Martínez Miralles"
+      }
+    },
+    {
+      "name": "Drug control, crime prevention and combating terrorism",
+      "shortName": "Drugs, Crime and Terrorism",
+      "color": "#916f10",
+      "photo": {
+        "src": "/images/priority-areas/drug-control-crime-prevention-and-combating-terrorism.jpg",
+        "width": 1000,
+        "height": 667,
+        "caption": "United Nations personnel collect data on opium poppy cultivation for the Myanmar Opium Survey.",
+        "placeAndDate": "South Shan; January 2025",
+        "credit": "© UNODC/Saw Moe Kyaw Thu"
+      }
+    },
+    {
+      "name": "Effective functioning of the organization",
+      "shortName": "Effective Functioning",
+      "color": "#15827f",
+      "photo": {
+        "src": "/images/priority-areas/effective-functioning-of-the-organization.jpg",
+        "width": 1000,
+        "height": 667,
+        "caption": "The Deputy Secretary-General, Amina Mohammed (right), in discussion with the Under-Secretary-General for Political and Peacebuilding Affairs, Rosemary DiCarlo.",
+        "placeAndDate": "New York; January 2026",
+        "credit": "© UN Photo/Loey Felipe"
+      }
+    }
+  ]
+}

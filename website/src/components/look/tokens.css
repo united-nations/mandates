@@ -1,0 +1,63 @@
+/* Design tokens of the new look, scoped to [data-look] so existing pages do
+   not change. Mirrors results/src/components/look/tokens.css. Imported once by look/area.ts
+   (and so by every page that uses the look); plain custom properties so any
+   CSS module can use them with var(). Keep values in sync with tokens.ts. */
+
+[data-look] {
+  /* Colour roles (C2). UN blue is ONLY for links, selection and focus. */
+  --link: var(--color-un-blue-text, #00699b);
+  --focus: var(--color-un-blue, #009edb);
+  /* Neutral data colour for bars, plans and progress that belong to no
+     area or goal; soft = remainder and planned parts; track = empty part. */
+  --data-ink: #3b3936;
+  --data-ink-soft: #8a857d;
+  --data-track: #e8e4dc;
+  /* UN System money and maps: SDG 17 navy and its ramp (not UN blue). */
+  --data-navy: #19486a;
+  --data-navy-70: color-mix(in oklab, #19486a 70%, white);
+  --data-navy-45: color-mix(in oklab, #19486a 45%, white);
+  --data-navy-25: color-mix(in oklab, #19486a 25%, white);
+  /* Surfaces. */
+  --surface-warm: #f7f5f1;
+  --surface-warm-strong: #f3efe8;
+
+  /* Status of a result or output against its plan (statusColors in
+     tokens.ts). Dark red → light amber → green → deep petrol, then
+     neutrals; every pair ΔE(OKLab) ≥ 0.12 also under simulated protanopia
+     and deuteranopia (lightness differs where hue cannot). */
+  --status-not-delivered: #710a03;
+  --status-below: #fe9b48;
+  --status-met: #17742c;
+  --status-above: #02525d;
+  --status-words: #8a8580;
+  --status-none: #d9d4cc;
+
+  /* Type scale (C3). One display per page; section titles 700; sub 600.
+     Figures: 300 light and tabular; bold only inside running sentences. */
+  --type-display: clamp(2.25rem, 1.2rem + 3vw, 3.5rem);
+  --type-display-hero: clamp(2.5rem, 1.2rem + 4vw, 4rem);
+  --type-section: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
+  --type-sub: 1.25rem;
+  --type-figure: clamp(2.25rem, 1.6rem + 1.8vw, 3rem);
+
+  /* Shape and depth. */
+  --radius-chip: 999px;
+  --radius-tile: 12px;
+  --radius-card: 16px;
+  --radius-band: 24px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 16px -6px rgb(0 0 0 / 0.1);
+  --shadow-lift:
+    0 2px 4px rgb(0 0 0 / 0.06), 0 14px 32px -12px rgb(0 0 0 / 0.22);
+
+  /* Motion. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration: 250ms;
+  --duration-slow: 400ms;
+  /* The one exception to the 400ms limit: slow ambient photo zoom that nothing waits for. */
+  --duration-ambient: 900ms;
+
+  /* Side panels (C5). 100% (not 100vw) so a fixed panel never sits under
+     a classic scrollbar. */
+  --panel-width: min(40rem, 100%);
+}
