@@ -177,7 +177,7 @@
 .notes li {
   border-bottom: 1px solid var(--data-track);
 }
-.notes a,
+.notes li > a,
 .notes .noteStatic {
   display: grid;
   grid-template-columns: 1.5rem minmax(0, 1fr);
@@ -188,10 +188,10 @@
   color: var(--foreground);
   border-radius: 4px;
 }
-.notes a:hover {
+.notes li > a:hover {
   background: var(--surface-warm);
 }
-.notes a:focus-visible {
+.notes li > a:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
