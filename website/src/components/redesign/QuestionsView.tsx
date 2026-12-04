@@ -35,9 +35,9 @@ import styles from './questions.module.css'
 import { src } from './src-attrs'
 
 /** The example document of the hero: chosen because one real resolution
- * answers all five questions (a request for a report, ten offices that
- * cite it, the report, a newer version). */
-const EXAMPLE_SYMBOL = 'A/RES/79/205'
+ * answers all five questions (a request for a report, nine offices that
+ * cite it in the default budget, a linked report, a previous version). */
+const EXAMPLE_SYMBOL = 'A/RES/80/137'
 
 /** Example pairs of the compare tool: the newer document of each pair; the
  * older one is its previous version in digitallibrary.resolution_series. */
@@ -84,6 +84,7 @@ export async function QuestionsView() {
     reports,
     example,
     pairs,
+    examplePairs,
   ] = await Promise.all([
     getRegistryFigures(),
     getBodyFigures(),
@@ -95,7 +96,9 @@ export async function QuestionsView() {
     getLinkedReports(),
     getExampleDocument(EXAMPLE_SYMBOL),
     getComparePairs(COMPARE_EXAMPLES),
+    getComparePairs([EXAMPLE_SYMBOL]),
   ])
+  const examplePrevious = examplePairs[0]?.older.symbol ?? null
   if (!pairs.length)
     throw new Error('Questions home: no example pair has a previous version')
   const names = bodyNames(organs)
@@ -299,15 +302,15 @@ export async function QuestionsView() {
                     </span>
                   )}
                 </li>
-                {example.newer && (
+                {examplePrevious && (
                   <li>
-                    <Link href={compareHref(example.symbol, example.newer)}>
+                    <Link href={compareHref(examplePrevious, example.symbol)}>
                       <span className={styles.noteNumber}>⇄</span>
                       <span className={styles.noteQuestion}>What changed</span>
                       <span
-                        {...src('data', 'digitallibrary.resolution_series.superseded_by')}
+                        {...src('data', 'digitallibrary.resolution_series (previous in series)')}
                       >
-                        Compare with the newer {example.newer}
+                        Compare with the previous {examplePrevious}
                       </span>
                     </Link>
                   </li>
