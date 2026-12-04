@@ -122,12 +122,14 @@ function PanelBody({ org }: { org: DirectoryOrg }) {
         </section>
       )}
 
-      <section aria-labelledby="panel-across">
-        <h3 id="panel-across" className={styles.panelHeading}>
-          Across the sites
-        </h3>
-        <AcrossSites org={org} />
-      </section>
+      {(org.links.mandates || org.links.open || org.links.results) && (
+        <section aria-labelledby="panel-across">
+          <h3 id="panel-across" className={styles.panelHeading}>
+            Across the sites
+          </h3>
+          <AcrossSites org={org} />
+        </section>
+      )}
 
       <p>
         <a
@@ -235,74 +237,67 @@ function ResourceList({ resources }: { resources: Resource[] }) {
 
 /** The three facets of an organization (the Secretariat panels' "Across
  * the sites"): mandates here, expenditure on Open UN, results on Results.
- * No link where no exact match exists. */
+ * A facet with no exact match is left out. */
 function AcrossSites({ org }: { org: DirectoryOrg }) {
   const goal = org.goals[0]?.[0]
   return (
     <dl className={facets.facets}>
-      <div>
-        <dt>Mandates</dt>
-        <dd>
-          {org.links.mandates ? (
+      {org.links.mandates && (
+        <div>
+          <dt>Mandates</dt>
+          <dd>
             <Link href={org.links.mandates} className={facets.link}>
               {org.links.mandates === '/secretariat'
                 ? 'All Secretariat mandates'
                 : 'Mandates in the UN budget'}
             </Link>
-          ) : (
-            <span className={facets.muted}>No direct link</span>
-          )}
-          <span className={facets.facetNote}>This site</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Resources</dt>
-        <dd>
-          {org.links.open ? (
+          </dd>
+        </div>
+      )}
+      {org.links.open && (
+        <div>
+          <dt>Resources</dt>
+          <dd>
             <a href={org.links.open.href} className={facets.link}>
-              {formatBudgetUsd(org.links.open.expenditure)} expenditure
+              {formatBudgetUsd(org.links.open.expenditure)}
               <ArrowUpRight aria-hidden className="ms-0.5 inline size-3.5" />
             </a>
-          ) : (
-            <span className={facets.muted}>No match</span>
-          )}
-          <span className={facets.facetNote}>
-            {org.links.open ? `Open UN, ${org.links.open.year}` : 'Open UN'}
-          </span>
-        </dd>
-      </div>
-      <div>
-        <dt>Results</dt>
-        <dd>
-          {org.links.results ? (
+            <span className={facets.facetNote}>
+              Expenditure {org.links.open.year} · Open UN
+            </span>
+          </dd>
+        </div>
+      )}
+      {org.links.results && (
+        <div>
+          <dt>Results</dt>
+          <dd>
             <a href={org.links.results} className={facets.link}>
               See on UN Results
               <ArrowUpRight aria-hidden className="ms-0.5 inline size-3.5" />
             </a>
-          ) : (
-            <span className={facets.muted}>No match</span>
-          )}
-          <span className={facets.facetNote}>
-            {goal !== undefined ? (
-              <>
-                <span
-                  aria-hidden
-                  className={styles.goalBadge}
-                  style={{
-                    background: goalColors[goal],
-                    color: inkOn(goalColors[goal]),
-                  }}
-                >
-                  {goal || '–'}
-                </span>
-                Largest: {goalShortNames[goal]}
-              </>
-            ) : (
-              'UN Results'
-            )}
-          </span>
-        </dd>
-      </div>
+            <span className={facets.facetNote}>
+              {goal !== undefined ? (
+                <>
+                  <span
+                    aria-hidden
+                    className={styles.goalBadge}
+                    style={{
+                      background: goalColors[goal],
+                      color: inkOn(goalColors[goal]),
+                    }}
+                  >
+                    {goal || '–'}
+                  </span>
+                  Largest: {goalShortNames[goal]}
+                </>
+              ) : (
+                'UN Results'
+              )}
+            </span>
+          </dd>
+        </div>
+      )}
     </dl>
   )
 }

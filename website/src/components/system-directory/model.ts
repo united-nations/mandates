@@ -101,8 +101,17 @@ function contact(entry: UnSystemContact): Contact {
     href,
     text: entry.email ?? host(href),
     email: Boolean(entry.email),
-    scope: entry.scope,
+    scope: publicScope(entry.scope),
   }
+}
+
+/** The scope note of a contact, for readers: its first sentence, without
+ * the curators' working notes ("… is not established", "unconfirmed"). */
+export function publicScope(scope: string | undefined) {
+  const first = scope?.trim().match(/^.*?\.(?=\s|$)/)?.[0] ?? scope?.trim()
+  if (!first || !/\s/.test(first)) return undefined
+  if (/unresolved|unconfirmed|not established/i.test(first)) return undefined
+  return first.charAt(0).toUpperCase() + first.slice(1)
 }
 
 const bodyOf = (entry: UnSystemEntity['governingBodies'][number]) =>
