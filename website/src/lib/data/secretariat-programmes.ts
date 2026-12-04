@@ -21,6 +21,7 @@ import {
   createResultsMatcher,
   type ResultsSnapshot,
 } from '@/lib/results-programmes'
+import { programmeHref } from '@/lib/programme-backbone'
 import { resultsEntityUrl, resultsSubprogrammeUrl } from '@/lib/sister-sites'
 import { getEntitiesProgrammesData } from './entities-programmes'
 import {
@@ -37,6 +38,9 @@ export type SisterLinks = {
   resources?: { href: string; amount: number }
   /** Results filtered to the matched office or subprogramme. */
   results?: string
+  /** The shared programme page (/programme); absent when the snapshot has
+   * no record for the location (peacekeeping, unmatched). */
+  programme?: string
 }
 
 export type ProgrammeLocation = {
@@ -196,6 +200,14 @@ export const getSecretariatProgrammes = cache(async () => {
             resultsEntity && programme
               ? resultsSubprogrammeUrl(resultsEntity.id, programme.id)
               : undefined,
+          programme:
+            stream === 'ppb'
+              ? programmeHref(code, {
+                  section,
+                  number,
+                  title: stripLabel(label),
+                })
+              : undefined,
         },
       }
     })
@@ -220,6 +232,7 @@ export const getSecretariatProgrammes = cache(async () => {
         mandates: currentView(budgetLocationHref(row, version)),
         resources: resources(row),
         results: resultsEntity ? resultsEntityUrl(resultsEntity.id) : undefined,
+        programme: stream === 'ppb' ? programmeHref(code) : undefined,
       },
       subprogrammes,
     }

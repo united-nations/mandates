@@ -1,6 +1,8 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
+import { ArrowRight } from 'lucide-react'
 import { SidePanel } from '@/components/look/SidePanel'
 import { areaColor, areaShortName, areaStyle } from '@/components/look/area'
 import type { OfficeEntry } from '@/lib/data/secretariat-programmes'
@@ -133,6 +135,9 @@ function OfficeDetail({
         the decisions of UN bodies that ask it to do its work.
       </p>
       <AcrossSites count={office.count} links={office.links} />
+      {office.links.programme && (
+        <ProgrammeLink href={office.links.programme} />
+      )}
       {bodies.length > 0 && (
         <section>
           <h3 className="text-base font-semibold">Who asks</h3>
@@ -193,11 +198,27 @@ function OfficeDetail({
                     links={programme.links}
                   />
                 </div>
+                {programme.links.programme && (
+                  <ProgrammeLink href={programme.links.programme} />
+                )}
               </li>
             ))}
           </ol>
         </section>
       )}
     </div>
+  )
+}
+
+/** The shared programme page of an office or subprogramme: mandates,
+ * resources and results in one place. */
+function ProgrammeLink({ href }: { href: string }) {
+  return (
+    <p className="mt-2 text-sm">
+      <Link href={href} className={`${styles.link} font-semibold`}>
+        Full programme page
+        <ArrowRight aria-hidden className="ms-1 inline size-3.5" />
+      </Link>
+    </p>
   )
 }
