@@ -250,3 +250,21 @@ body {
     scrollbar-color: var(--color-un-blue) transparent;
   }
 }
+
+/* Shared footer (@un-eosg/ui): its social icons and Donate button sit in one
+ * nowrap row that is 17px wider than a 390px screen. Until the package
+ * wraps it, let that row wrap under the logo on narrow screens. */
+@media (max-width: 30rem) {
+  .site-footer-wrap .ms-auto.flex.items-center {
+    flex-wrap: wrap;
+    row-gap: 1.25rem;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+  .site-footer-wrap .ms-auto.flex.items-center > a.ms-7 {
+    margin-inline-start: 0;
+  }
+  .site-footer-wrap .ms-auto.flex.items-center > nav {
+    margin-inline-end: 1.75rem;
+  }
+}

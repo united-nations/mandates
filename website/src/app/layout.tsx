@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE_URL, SITE_NAME } from '@/lib/seo'
 import { RootLayoutClient } from '@/components/RootLayoutClient'
+import { SourceOverlay } from '@/components/look/SourceOverlay'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { Roboto } from 'next/font/google'
 import Script from 'next/script'
@@ -30,12 +31,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={roboto.className}>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="0Xl9bViDi09crVXboSinuzUgRMHHETveHfT4uTwEyco"
+        />
+        <meta name="msvalidate.01" content="4ACB64FEF3817F20817082D8F340ED2C" />
+      </head>
       <GoogleAnalytics gaId="G-HYTYJM0JGC" />
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <RootLayoutClient>
           {children}
           {modal}
         </RootLayoutClient>
+        {/* Developer overlay: where each element comes from (?sources=1). */}
+        <SourceOverlay />
         <Script
           id="umami"
           src="https://cloud.umami.is/script.js"

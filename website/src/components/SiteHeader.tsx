@@ -31,7 +31,10 @@ const secretariatView: MenuEntry = {
   href: '/secretariat',
   label: 'UN Secretariat View',
 }
-const systemView: MenuEntry = { href: '/system', label: 'UN System View' }
+const systemView: MenuEntry = {
+  href: '/system/contacts',
+  label: 'UN System View',
+}
 // The full path, not '/focal-points'. The shared header decides the active
 // entry by exact string equality against `activeHref` (the pathname), so a
 // shorter href would never match and the entry would never light.
@@ -118,7 +121,9 @@ export function SiteHeader() {
   const pathname = usePathname()
   const activeHref = pathname.startsWith('/secretariat/')
     ? '/secretariat'
-    : pathname
+    : pathname.startsWith('/system/')
+      ? '/system/contacts'
+      : pathname
   const headerContainer = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const header = headerContainer.current?.querySelector('header')

@@ -126,9 +126,12 @@ function FilterProviderInner({ children }: { children: ReactNode }) {
   const setOnlyFilter = useCallback(
     (key: FilterParamKey, value: string | undefined) => {
       const newParams = new URLSearchParams()
-      const PRESERVED = CONTROL_PARAMS.filter(
-        (p) => p !== 'sort_by' && p !== 'page'
-      )
+      // `view` is the redesign prototype's version switch; keep it so a
+      // reset stays in the "Current" explorer.
+      const PRESERVED = [
+        ...CONTROL_PARAMS.filter((p) => p !== 'sort_by' && p !== 'page'),
+        'view',
+      ]
       for (const k of PRESERVED) {
         const v = searchParams.get(k)
         if (v) newParams.set(k, v)
@@ -153,7 +156,7 @@ function FilterProviderInner({ children }: { children: ReactNode }) {
     // mode, budget version, pagination) — i.e. CONTROL_PARAMS except sort_by,
     // which is treated as a filter for this purpose. Deriving the set from
     // CONTROL_PARAMS means a new control param can't be silently wiped here.
-    const PRESERVED = CONTROL_PARAMS.filter((p) => p !== 'sort_by')
+    const PRESERVED = [...CONTROL_PARAMS.filter((p) => p !== 'sort_by'), 'view']
     for (const key of PRESERVED) {
       const value = searchParams.get(key)
       if (!value) continue

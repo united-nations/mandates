@@ -134,7 +134,7 @@ test('agent guide covers reading, finding, structured data and use, in that orde
   ])
   for (const text of [
     'https://mandates.un.org/mandate/A/RES/79/1',
-    'https://mandates.un.org/secretariat?keyword=climate',
+    'https://mandates.un.org/secretariat',
     'https://mandates.un.org/api/v1/documents/{symbol}',
     'https://mandates.un.org/api/v1/documents?keyword=climate',
     'This service is for reading the registry and for occasional lookups.',
@@ -144,6 +144,7 @@ test('agent guide covers reading, finding, structured data and use, in that orde
   ])
     assert.ok(guide.includes(text), text)
   for (const absent of [
+    '/secretariat?keyword=',
     'No account',
     'include=details',
     '/exports',
@@ -222,4 +223,21 @@ test('robots.txt allows document lookups and keeps the rest of the API closed', 
     assert.ok(!robotsAllows(robots, 'Claude-User', path), path)
   for (const path of ['/mandate/A/RES/79/1', '/api/v1/documents/A/RES/79/1'])
     assert.ok(!robotsAllows(robots, 'GPTBot', path), path)
+})
+
+test('crawlers skip keyword explorer URLs and can browse topic pages', () => {
+  const robots = readFileSync(
+    new URL('../../public/robots.txt', import.meta.url),
+    'utf8'
+  )
+  for (const agent of ['bingbot', 'Googlebot', 'GPTBot']) {
+    for (const path of [
+      '/secretariat?keyword=gofo',
+      '/secretariat?keyword=climate&page=2',
+      '/secretariat?organ=GA&keyword=climate',
+    ])
+      assert.ok(!robotsAllows(robots, agent, path), path)
+    for (const path of ['/secretariat', '/secretariat?subject=Climate'])
+      assert.ok(robotsAllows(robots, agent, path), path)
+  }
 })

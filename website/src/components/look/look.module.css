@@ -1,0 +1,309 @@
+/* Shared visual language of the Results look (mirrors results/src/components/look/look.module.css). Colours come from the area custom properties (see area.ts) with UN blue for interaction and focus. */
+
+.eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.bigNumber {
+  display: block;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--foreground);
+}
+.bigNumber[data-size='sm'] {
+  font-size: 2rem;
+}
+.bigNumber[data-size='md'] {
+  font-size: 2.75rem;
+}
+.bigNumber[data-size='lg'] {
+  font-size: clamp(2.75rem, 6vw, 4rem);
+}
+.bigNumber[data-weight='bold'] {
+  font-weight: 700;
+}
+.unit {
+  font-size: 0.55em;
+  font-weight: 400;
+  margin-inline-start: 0.04em;
+  color: var(--muted-foreground);
+}
+
+/* Pill: a static rounded label. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+.pill[data-tone='solid'] {
+  background: var(--area-strong, var(--color-un-blue-text));
+  color: white;
+}
+.pill[data-tone='outline'] {
+  border-color: color-mix(
+    in oklab,
+    var(--area-ink, var(--color-un-blue-text)) 45%,
+    transparent
+  );
+  color: var(--area-ink, var(--color-un-blue-text));
+  background: transparent;
+}
+.pill[data-tone='tint'] {
+  background: var(--area-tint, var(--muted));
+  color: var(--area-ink, var(--foreground));
+}
+.pill[data-tone='glass'] {
+  background: rgb(255 255 255 / 0.18);
+  border-color: rgb(255 255 255 / 0.35);
+  color: white;
+  backdrop-filter: blur(6px);
+}
+
+/* PillToggle (E2): thin outline track, ink thumb with white text. No grey
+   fill, no blue: selection is high contrast; UN blue stays for focus. */
+.toggle {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  border-radius: 999px;
+  padding: 0.1875rem;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--data-track, #e8e4dc);
+}
+.toggle[data-tone='onPhoto'] {
+  background: rgb(0 0 0 / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+  backdrop-filter: blur(8px);
+}
+.thumb {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0.1875rem;
+  left: 0;
+  border-radius: 999px;
+  background: #1a1a1a;
+  transition:
+    transform var(--duration-fast, 150ms) var(--ease-out, ease-out),
+    width var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+.toggle[data-tone='onPhoto'] .thumb {
+  background: white;
+}
+.toggleOption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  border-radius: 999px;
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  transition: color var(--duration-fast, 150ms) ease-out;
+  cursor: pointer;
+}
+.toggleOption svg {
+  width: 1rem;
+  height: 1rem;
+}
+.toggleOption:hover {
+  color: var(--foreground);
+}
+.toggleOption[aria-checked='true'] {
+  color: white;
+}
+.toggle[data-tone='onPhoto'] .toggleOption {
+  color: rgb(255 255 255 / 0.85);
+}
+.toggle[data-tone='onPhoto'] .toggleOption[aria-checked='true'] {
+  color: #1a1a1a;
+}
+.toggleOption:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--color-un-blue);
+  outline-offset: 2px;
+}
+
+/* Chip: a selectable filter. Selection is a fill, focus is a ring. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+.chip svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--area-ink, var(--muted-foreground));
+}
+.chip:hover {
+  border-color: color-mix(in oklab, var(--foreground) 30%, white);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--color-un-blue-text, #00699b);
+  background: var(--color-un-blue-text, #00699b);
+  color: white;
+}
+.chip[aria-pressed='true'] svg {
+  color: currentColor;
+}
+.chipCount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.chip[aria-pressed='true'] .chipCount {
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* ActionPill: the one "see more" button style. */
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  border-radius: 999px;
+  padding: 0.5rem 1.125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+.action svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.action[data-variant='primary'] {
+  background: var(--color-un-blue-text, #00699b);
+  color: white;
+}
+.action[data-variant='primary']:hover {
+  background: color-mix(
+    in oklab,
+    var(--color-un-blue-text, #00699b) 85%,
+    black
+  );
+}
+.action[data-variant='secondary'] {
+  background: var(--area-tint, var(--muted));
+  color: var(--area-ink, var(--foreground));
+}
+.action[data-variant='secondary']:hover {
+  background: var(--area-tint-strong, var(--border));
+}
+.action:focus-visible {
+  outline: 2px solid var(--color-un-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .toggleOption,
+  .chip,
+  .action {
+    transition: none;
+  }
+}
+@media (max-width: 30rem) {
+  .toggleOption {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* Type scale (C3). Display: one per page, 300 with an optional 700 lead
+   phrase. Section: every in-page section title, 700. Sub: cards and
+   panels, 600. Figures: 300, tabular. */
+.display {
+  font-size: var(--type-display);
+  line-height: 1.04;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.display[data-size='hero'] {
+  font-size: var(--type-display-hero);
+}
+.display strong,
+.displayLead {
+  font-weight: 700;
+}
+.section {
+  font-size: var(--type-section);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.section .light {
+  font-weight: 300;
+}
+.sub {
+  font-size: var(--type-sub);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.figure {
+  font-size: var(--type-figure);
+  line-height: 1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Surfaces (Results home and cards): a white card with a soft shadow and a
+   warm band for quiet emphasis. No accent borders, no gradients. */
+.card {
+  border-radius: var(--radius-card, 16px);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+.warmBand {
+  border-radius: var(--radius-band, 24px);
+  background: var(--surface-warm, #f7f5f1);
+}

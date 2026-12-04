@@ -23,6 +23,9 @@ import { MandateMetadata } from '@/components/MandateMetadata'
 import { MandatedSgReportsBlock } from '@/components/MandatedSgReportsBlock'
 import { MandateTopics } from '@/components/MandateTopics'
 import { MandateVersionHistory } from '@/components/MandateVersionHistory'
+import { Fold, MandateSummary } from '@/components/redesign/MandateSummary'
+import { mandateVersions, selectVersion } from '@/components/versions/registry'
+import { mandatePath } from '@/lib/seo'
 
 interface ModalMandatePageProps {
   params: Promise<{ segments: string[] }>
@@ -67,6 +70,81 @@ export default async function ModalMandatePage({
     ])
 
   if (!mandate) notFound()
+
+  // Same versions as the full page (keep both in sync). The modal has no
+  // switch: its sheet closes with router.back(), so it links to the full
+  // page for the current version instead.
+  if (selectVersion(mandateVersions, sp.view) === 'summary')
+    return (
+      <div className="pb-12">
+        <MandateSummary
+          mandate={mandate}
+          organs={organs}
+          titleAs={null}
+          folds={
+            <>
+              {series && (
+                <Fold title="Other versions of this mandate">
+                  <MandateVersionHistory
+                    currentSymbol={mandate.full_document_symbol}
+                    series={series}
+                  />
+                </Fold>
+              )}
+              {sgReports && (
+                <Fold title="Reports of the Secretary-General">
+                  <MandatedSgReportsBlock block={sgReports} />
+                </Fold>
+              )}
+              {(mandate.subject_headings?.length ?? 0) + related.length > 0 && (
+                <Fold
+                  title={
+                    related.length
+                      ? 'Subjects and related mandates'
+                      : 'Subjects'
+                  }
+                >
+                  <MandateTopics
+                    subjects={mandate.subject_headings ?? []}
+                    related={related}
+                  />
+                </Fold>
+              )}
+              <Fold title="Full text" note="Show the full text">
+                <Suspense
+                  fallback={
+                    <ParagraphsSection
+                      paragraphs={[]}
+                      documentSymbol={documentSymbol}
+                      isLoading
+                      error={null}
+                      compact
+                      entities={entities}
+                    />
+                  }
+                >
+                  <MandateParagraphs
+                    headingOffset={2}
+                    sourceUrl={mandate.link}
+                    documentSymbol={documentSymbol}
+                    entities={entities}
+                  />
+                </Suspense>
+              </Fold>
+            </>
+          }
+        />
+        <p className="text-sm text-muted-foreground">
+          Prototype.{' '}
+          <a
+            href={`${mandatePath(documentSymbol)}?view=current`}
+            className="text-[var(--color-un-blue-text)] underline underline-offset-2"
+          >
+            Open the current version of this page
+          </a>
+        </p>
+      </div>
+    )
 
   return (
     // The record's name, symbol and source link are in the sheet header, so
@@ -140,7 +218,9 @@ async function MandateParagraphs({
   sourceUrl,
   documentSymbol,
   entities,
+  headingOffset,
 }: {
+  headingOffset?: number
   sourceUrl?: string | null
   documentSymbol: string
   entities: Awaited<ReturnType<typeof getAllEntities>>
@@ -155,6 +235,7 @@ async function MandateParagraphs({
       error={null}
       compact
       entities={entities}
+      headingOffset={headingOffset}
     />
   )
 }

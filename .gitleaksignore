@@ -3,3 +3,14 @@
 a71c398611ecebf6b0490f84ab25cd6a1bdb4b1d:website/src/lib/data/sc-agenda-snapshot.json:grafana-api-key:33
 e1ff305ad9a1587f8ed23421f473d45aaccb28f0:sql/migrations/043_sg_report_page_one_links.sql:generic-api-key:368
 e1ff305ad9a1587f8ed23421f473d45aaccb28f0:sql/schema/mandates.sql:generic-api-key:565
+
+# Reviewed false positives: reproducible SHA-256 data-verification hashes keyed by UN Secretariat.
+b3c61bf75f796b8784cfaff79ad3c0ccd13bb921:website/src/data/un-system-reviewed-governance.json:generic-api-key:113
+b3c61bf75f796b8784cfaff79ad3c0ccd13bb921:website/src/data/un-system-reviewed-governance.json:generic-api-key:469
+
+# Reviewed: three recomputed data-verification hashes and the linked Airtable
+# entity record ID, all keyed by UN Secretariat in the normalized export fixture.
+51631f585651ad7a674eeba1539be97e70524844:website/src/data/un-system-reviewed-governance.json:generic-api-key:113
+51631f585651ad7a674eeba1539be97e70524844:website/src/data/un-system-reviewed-governance.json:generic-api-key:507
+51631f585651ad7a674eeba1539be97e70524844:website/src/data/un-system-reviewed-governance.json:generic-api-key:1831
+51631f585651ad7a674eeba1539be97e70524844:website/src/data/un-system-reviewed-governance.json:generic-api-key:4033
