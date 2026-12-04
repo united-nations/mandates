@@ -28,7 +28,6 @@ import { MandateTopics } from '@/components/MandateTopics'
 import { MandateVersionHistory } from '@/components/MandateVersionHistory'
 import { ScrollToTop } from '@/components/ScrollToTop'
 import { Fold, MandateSummary } from '@/components/redesign/MandateSummary'
-import { PrototypeBar } from '@/components/versions/PrototypeBar'
 import { mandateVersions, selectVersion } from '@/components/versions/registry'
 
 interface MandatePageProps {
@@ -77,18 +76,9 @@ export default async function MandatePage({
   if (!mandate) notFound()
 
   const view = selectVersion(mandateVersions, sp.view)
-  const bar = (
-    <PrototypeBar
-      set={mandateVersions}
-      active={view}
-      pathname={mandatePath(documentSymbol)}
-      className="mb-8 overflow-hidden rounded-lg"
-    />
-  )
   if (view === 'summary')
     return (
       <div className="pb-12">
-        {bar}
         <MandateSummary
           mandate={mandate}
           organs={organs}
@@ -103,30 +93,19 @@ export default async function MandatePage({
                   />
                 </Fold>
               )}
-              <Fold title="All budget citations, in detail">
-                <Suspense
-                  fallback={
-                    <CitationCounts
-                      mandate={mandate}
-                      entities={entities}
-                      budgetVersion={ppbVersion}
-                    />
-                  }
-                >
-                  <CitationCountsWithExpenditure
-                    mandate={mandate}
-                    entities={entities}
-                    budgetVersion={ppbVersion}
-                  />
-                </Suspense>
-              </Fold>
               {sgReports && (
                 <Fold title="Reports of the Secretary-General">
                   <MandatedSgReportsBlock block={sgReports} />
                 </Fold>
               )}
               {(mandate.subject_headings?.length ?? 0) + related.length > 0 && (
-                <Fold title="Subjects and related mandates">
+                <Fold
+                  title={
+                    related.length
+                      ? 'Subjects and related mandates'
+                      : 'Subjects'
+                  }
+                >
                   <MandateTopics
                     subjects={mandate.subject_headings ?? []}
                     related={related}
@@ -154,7 +133,6 @@ export default async function MandatePage({
 
   return (
     <div className="pb-12">
-      {bar}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

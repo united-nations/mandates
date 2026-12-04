@@ -91,30 +91,19 @@ export default async function ModalMandatePage({
                   />
                 </Fold>
               )}
-              <Fold title="All budget citations, in detail">
-                <Suspense
-                  fallback={
-                    <CitationCounts
-                      mandate={mandate}
-                      entities={entities}
-                      budgetVersion={ppbVersion}
-                    />
-                  }
-                >
-                  <CitationCountsWithExpenditure
-                    mandate={mandate}
-                    entities={entities}
-                    budgetVersion={ppbVersion}
-                  />
-                </Suspense>
-              </Fold>
               {sgReports && (
                 <Fold title="Reports of the Secretary-General">
                   <MandatedSgReportsBlock block={sgReports} />
                 </Fold>
               )}
               {(mandate.subject_headings?.length ?? 0) + related.length > 0 && (
-                <Fold title="Subjects and related mandates">
+                <Fold
+                  title={
+                    related.length
+                      ? 'Subjects and related mandates'
+                      : 'Subjects'
+                  }
+                >
                   <MandateTopics
                     subjects={mandate.subject_headings ?? []}
                     related={related}

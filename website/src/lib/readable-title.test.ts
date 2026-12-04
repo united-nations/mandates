@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { readableTitle } from '#lib/readable-title'
+import { documentKind, readableTitle } from '#lib/readable-title'
 
 test('keeps source casing and fixes catalogue colons', () => {
   assert.equal(
@@ -26,4 +26,26 @@ test('sets all-caps titles in sentence case and falls back', () => {
     'A text'
   )
   assert.equal(readableTitle({}), 'Untitled')
+})
+
+test('names the document kind from the type or the symbol', () => {
+  assert.equal(
+    documentKind({ type: null, full_document_symbol: 'S/RES/2814(2026)' }),
+    'Resolution'
+  )
+  assert.equal(
+    documentKind({ type: 'Unknown', full_document_symbol: 'A/DEC/79/550' }),
+    'Decision'
+  )
+  assert.equal(
+    documentKind({
+      type: 'Presidential Statements',
+      full_document_symbol: 'S/PRST/2026/5',
+    }),
+    'Presidential statement'
+  )
+  assert.equal(
+    documentKind({ type: null, full_document_symbol: 'S/2025/15' }),
+    'Document'
+  )
 })

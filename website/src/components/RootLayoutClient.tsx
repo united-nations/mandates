@@ -4,10 +4,12 @@
 import { BackButton } from '@/components/BackButton'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
+import { MandateChrome } from '@/components/versions/MandateChrome'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { FilterProvider } from '@/contexts/FilterContext'
 import dynamic from 'next/dynamic'
+import { Suspense } from 'react'
 import { usePathname, useSelectedLayoutSegment } from 'next/navigation'
 
 // Dynamic import to prevent SSR and eliminate hydration errors
@@ -51,6 +53,9 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
     <TooltipProvider>
       <FilterProvider>
         <SiteHeader />
+        <Suspense fallback={null}>
+          <MandateChrome modalOpen={isModalOpen} />
+        </Suspense>
 
         {/* Back Button - shown on all pages except main page and diff page */}
         {!isMainPage && !isDiffPage && (
