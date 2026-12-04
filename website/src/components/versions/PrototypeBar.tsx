@@ -26,7 +26,10 @@ export function PrototypeBar({
         className
       )}
     >
-      <div className="mx-auto flex max-w-6xl [scrollbar-width:none] items-center gap-1.5 overflow-x-auto px-4 py-2 md:px-12 lg:px-16 [&::-webkit-scrollbar]:hidden">
+      {/* On a phone the versions scroll sideways; the fade at the right
+          edge shows that more follow, and the end padding lets the last
+          one scroll clear of it. */}
+      <div className="mx-auto flex max-w-6xl [scrollbar-width:none] items-center gap-1.5 overflow-x-auto px-4 py-2 max-md:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] max-md:pe-12 md:px-12 lg:px-16 [&::-webkit-scrollbar]:hidden">
         <p className="me-2 flex shrink-0 items-center gap-1.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-white/55 uppercase">
           <FlaskConical aria-hidden className="size-3.5" />
           Prototype

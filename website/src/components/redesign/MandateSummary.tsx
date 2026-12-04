@@ -130,6 +130,8 @@ export async function MandateSummary({
       <section
         aria-label="Summary"
         className={`${styles.example} ${titleAs === 'h1' ? 'mt-6' : ''} grid gap-6 sm:grid-cols-3`}
+        // In the side panel the body is already warm: a white card there.
+        style={titleAs === 'h1' ? undefined : { background: 'white' }}
       >
         <div>
           <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
