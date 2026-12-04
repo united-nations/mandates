@@ -23,6 +23,7 @@ const CHANGE_LEGEND = [
   ['unchanged', 'Unchanged'],
   ['reworded', 'Reworded'],
   ['added', 'New'],
+  ['split', 'Split'],
   ['moved', 'Moved'],
 ] as const
 

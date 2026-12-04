@@ -10,6 +10,8 @@
   --c-removed: #b3261e;
   --c-moved: #6b3fb5;
   --c-moved-bg: #f1ebfb;
+  --c-split: #00748a;
+  --c-split-bg: #e2f3f6;
   --part-pre: #b9b2a6;
   --part-op: #3b3936;
   --part-annex: #19486a;
@@ -118,6 +120,10 @@
 .page [data-cls='moved'] {
   --dot: var(--c-moved);
   --tint: var(--c-moved-bg);
+}
+.page [data-cls='split'] {
+  --dot: var(--c-split);
+  --tint: var(--c-split-bg);
 }
 
 /* Layout: outline + text */
@@ -277,7 +283,8 @@
 }
 .para[data-cls='added']::before,
 .para[data-cls='reworded']::before,
-.para[data-cls='moved']::before {
+.para[data-cls='moved']::before,
+.para[data-cls='split']::before {
   content: '';
   position: absolute;
   left: -0.25rem;

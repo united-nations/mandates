@@ -3,7 +3,7 @@ import { ArrowRight, FileText } from 'lucide-react'
 import { ActionPill, Eyebrow, LookScope, SectionTitle } from '@/components/look'
 import { Src } from '@/components/look/SourceOverlay'
 import { srcAttrs } from '@/components/compare/src-attrs'
-import { CLASS_ORDER, compareHref, percent } from '@/components/compare/classes'
+import { CLASS_META, CLASS_ORDER, compareHref, denominatorNote, headline } from '@/components/compare/classes'
 import type { ReaderData } from '@/lib/diff/reader'
 import { mandatePath } from '@/lib/seo'
 import type { AnchoredParagraph } from '#lib/diff/from-dl'
@@ -157,9 +157,11 @@ export function ReaderView({
                 compare.summary.counts[cls] ? <span key={cls} data-cls={cls} style={{ flexGrow: compare.summary.counts[cls] }} /> : null
               )}
             </span>
-            <span className={styles.compareNumbers} {...srcAttrs('data', 'src/lib/diff summary', `Words kept ${compare.summary.wordsKept} of ${compare.summary.wordsA} → ${compare.summary.wordsB}`)}>
-              {percent(compare.summary.unchangedShare)} of the wording unchanged · {compare.summary.counts.reworded} reworded ·{' '}
-              {compare.summary.counts.added} new · {compare.summary.counts.removed} removed · {compare.summary.counts.moved} moved
+            <span className={styles.compareNumbers} {...srcAttrs('data', 'src/lib/diff summary', `Same numbers as /compare. ${denominatorNote(compare.summary.counts) || 'Paragraphs of the newer version'}. Words kept = 2 × ${compare.summary.wordsKept} / (${compare.summary.wordsA} + ${compare.summary.wordsB})`)}>
+              <b>{headline(compare.summary)}</b>
+              {CLASS_ORDER.slice(1).map((cls) =>
+                compare.summary.counts[cls] ? ` · ${CLASS_META[cls].count(compare.summary.counts[cls])}` : ''
+              )}
             </span>
           </div>
           <ActionPill variant="primary" href={compareHref(compare.previous, doc.symbol)} {...srcAttrs('agent', 'ReaderView')}>
@@ -246,6 +248,11 @@ export function ReaderView({
                       {cls === 'reworded' && (
                         <Link href={`${compareHref(compare!.previous, doc.symbol, 'inline')}#b-${p.id}`} className={styles.badge} data-cls="reworded" {...srcAttrs('data', 'src/lib/diff', `Reworded since ${compare!.previous}`)}>
                           Reworded{was && was !== p.label ? ` (was ${was})` : ''}
+                        </Link>
+                      )}
+                      {cls === 'split' && (
+                        <Link href={`${compareHref(compare!.previous, doc.symbol, 'inline')}#b-${p.id}`} className={styles.badge} data-cls="split" {...srcAttrs('data', 'src/lib/diff (split)', `Most words come from ${was} of ${compare!.previous}, which became several paragraphs`)}>
+                          Split from {was}
                         </Link>
                       )}
                       {cls === 'moved' && (

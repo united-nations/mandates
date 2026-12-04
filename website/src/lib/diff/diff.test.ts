@@ -45,7 +45,7 @@ describe('diffParagraphs on real pairs', () => {
     // The old greedy algorithm (undifferent 795df55) on the .doc lines gave
     // 33 identical / 28 modified / 28 removed / 44 added, with 15 removed
     // paragraphs that had a near-identical partner among the added ones.
-    assert.deepEqual(counts, { unchanged: 33, reworded: 29, added: 21, removed: 8, moved: 2 })
+    assert.deepEqual(counts, { unchanged: 33, reworded: 29, added: 18, removed: 8, moved: 2, split: 3 })
     const removed = result.rows.filter((r) => r.cls === 'removed').map((r) => result.a[r.a!].text)
     const added = new Set(result.rows.filter((r) => r.cls === 'added').map((r) => result.b[r.b!].text))
     for (const text of removed) assert.ok(!added.has(text), `removed and re-added: ${text.slice(0, 60)}`)
@@ -57,6 +57,24 @@ describe('diffParagraphs on real pairs', () => {
     assertSegmentsRebuild(result)
   })
 
+  it('HRC: the long "Extremely concerned" paragraph split into four shows as split, not new', () => {
+    const result = diffParagraphs(HRC_A, HRC_B)
+    const splits = result.rows.filter((r) => r.cls === 'split')
+    assert.equal(splits.length, 3)
+    const source = new Set(splits.map((r) => r.splitFrom))
+    assert.equal(source.size, 1)
+    const from = result.a[[...source][0]!]
+    assert.match(from.text, /^Extremely concerned that, according to the World Health Organization/)
+    assert.deepEqual(
+      splits.map((r) => result.b[r.b!].text.slice(0, 30)),
+      ['Extremely concerned that, acco', 'Extremely concerned also that ', 'Concerned also that non-commun']
+    )
+    // The fourth piece is the in-place partner of the older paragraph.
+    const partner = result.rows.find((r) => r.a === [...source][0])
+    assert.equal(partner?.cls, 'reworded')
+    assert.ok(result.summary.wordsKept <= Math.min(result.summary.wordsA, result.summary.wordsB))
+  })
+
   it('HRC: the paragraph that was extended stays one reworded row', () => {
     const result = diffParagraphs(HRC_A, HRC_B)
     const row = result.rows.find((r) => r.b !== null && result.b[r.b].text.startsWith('Concerned that tropical diseases'))
@@ -66,7 +84,7 @@ describe('diffParagraphs on real pairs', () => {
 
   it('GA 77/29 → 78/120: three reworded, nothing removed or added', () => {
     const result = diffParagraphs(GA_A, GA_B)
-    assert.deepEqual(result.summary.counts, { unchanged: 145, reworded: 3, added: 0, removed: 0, moved: 0 })
+    assert.deepEqual(result.summary.counts, { unchanged: 145, reworded: 3, added: 0, removed: 0, moved: 0, split: 0 })
     // OP 83 "Reaffirms its decision…" → "Recalls its decision…, and in this
     // regard welcomes…" was one removed + one added row before.
     const op83 = result.rows.find((r) => r.b !== null && result.b[r.b].number === '83.')
@@ -76,7 +94,7 @@ describe('diffParagraphs on real pairs', () => {
 
   it('SC 2723 (2024) → 2771 (2025): the title pairs, numbers-only changes are minor', () => {
     const result = diffParagraphs(SC_A, SC_B)
-    assert.deepEqual(result.summary.counts, { unchanged: 32, reworded: 23, added: 1, removed: 1, moved: 0 })
+    assert.deepEqual(result.summary.counts, { unchanged: 32, reworded: 23, added: 1, removed: 1, moved: 0, split: 0 })
     const title = result.rows.find((r) => r.b !== null && result.b[r.b].id === 'title')
     assert.equal(title?.cls, 'reworded')
     assert.equal(title?.minor, true)
@@ -109,8 +127,37 @@ describe('alignment behaviour', () => {
     const a = [1, 2, 3].map((k) => p(`a${k}`, `${k}. ${long(k)}`))
     const b = [p('b0', `1. Welcomes the new thing that happened this year in the field`), ...[1, 2, 3].map((k) => p(`b${k}`, `${k + 1}. ${long(k)}`))]
     const result = diffParagraphs(a, b)
-    assert.deepEqual(result.summary.counts, { unchanged: 3, reworded: 0, added: 1, removed: 0, moved: 0 })
+    assert.deepEqual(result.summary.counts, { unchanged: 3, reworded: 0, added: 1, removed: 0, moved: 0, split: 0 })
     assert.ok(result.rows.filter((r) => r.cls === 'unchanged').every((r) => r.renumbered))
+  })
+
+  it('detects a 1 → 2 split of a long paragraph', () => {
+    const older = [
+      p('pp-1', 'Recalling its earlier resolutions on the matter and the reports of the Secretary-General', 'preambular'),
+      p('pp-2', 'Concerned that the drought affects millions of farmers in the region and that the floods of last year destroyed many schools and hospitals in the coastal provinces', 'preambular'),
+    ]
+    const newer = [
+      p('pp-1', 'Recalling its earlier resolutions on the matter and the reports of the Secretary-General', 'preambular'),
+      p('pp-2', 'Concerned that the drought affects millions of farmers in the region', 'preambular'),
+      p('pp-3', 'Concerned also that the floods of last year destroyed many schools and hospitals in the coastal provinces', 'preambular'),
+    ]
+    const result = diffParagraphs(older, newer)
+    assert.equal(result.summary.counts.split, 1)
+    assert.equal(result.summary.counts.added, 0)
+    const split = result.rows.find((r) => r.cls === 'split')!
+    assert.equal(split.splitFrom, 1)
+  })
+
+  it('does not call a shortened paragraph alone a split', () => {
+    const older = [
+      p('op-1', 'Requests the Secretary-General to submit a report on the implementation of the present resolution to the General Assembly at its eightieth session, including recommendations on the way forward', 'operative'),
+    ]
+    const newer = [
+      p('op-1', 'Requests the Secretary-General to submit a report on the implementation of the present resolution', 'operative'),
+      p('op-2', 'Decides to remain seized of the matter and to consider it again next year', 'operative'),
+    ]
+    const result = diffParagraphs(older, newer)
+    assert.equal(result.summary.counts.split, 0)
   })
 
   it('detects a moved paragraph', () => {

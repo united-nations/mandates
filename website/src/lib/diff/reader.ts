@@ -36,7 +36,8 @@ export interface ReaderData {
     summary: DiffSummary
     /** Change class per paragraph anchor of this document. */
     classes: Record<string, ChangeClass>
-    /** The older anchor label per paragraph, when it moved or was renumbered. */
+    /** The older anchor label per paragraph, when it moved, was renumbered
+     * or was split off a longer older paragraph. */
     was: Record<string, string>
   } | null
   /** Cited symbols that exist in the Digital Library: normalised → printed. */
@@ -141,6 +142,7 @@ export const getReaderData = cache(async (symbol: string): Promise<ReaderData | 
       const id = c.labelsB[row.b].id
       classes[id] = row.cls
       if (row.a !== null && (row.renumbered || row.cls === 'moved')) was[id] = c.labelsA[row.a].label
+      if (row.cls === 'split' && row.splitFrom !== null) was[id] = c.labelsA[row.splitFrom].label
     }
     compare = { previous: previous.symbol, summary: c.result.summary, classes, was }
   }

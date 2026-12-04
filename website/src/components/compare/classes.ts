@@ -30,9 +30,34 @@ export const CLASS_META: Record<
     count: (n) => `${n} moved`,
     meaning: 'The same paragraph at another place; it can also be reworded.',
   },
+  split: {
+    label: 'Split',
+    count: (n) => `${n} split off`,
+    meaning: 'Most of the words come from a longer older paragraph that became several paragraphs.',
+  },
 }
 
-export const CLASS_ORDER: ChangeClass[] = ['unchanged', 'reworded', 'added', 'removed', 'moved']
+export const CLASS_ORDER: ChangeClass[] = ['unchanged', 'reworded', 'added', 'split', 'removed', 'moved']
+
+/** The headline numbers, the same on /compare and in the Reader. A "row" is
+ * one paragraph of the newer version, or one removed paragraph of the older
+ * version: total = paragraphs in the newer version + removed paragraphs. */
+export function changedOf(counts: Record<ChangeClass, number>) {
+  const total = CLASS_ORDER.reduce((sum, cls) => sum + counts[cls], 0)
+  return { changed: total - counts.unchanged, total, removed: counts.removed, newer: total - counts.removed }
+}
+
+/** "60 of 91 paragraphs changed; 79% of words kept" */
+export function headline(summary: DiffSummary) {
+  const { changed, total } = changedOf(summary.counts)
+  return `${changed} of ${total} paragraphs changed; ${percent(summary.unchangedShare)} of words kept`
+}
+
+/** "91 = 83 paragraphs in the newer version + 8 removed" (empty when none removed). */
+export function denominatorNote(counts: Record<ChangeClass, number>) {
+  const { total, removed, newer } = changedOf(counts)
+  return removed ? `${total} = ${newer} paragraphs in the newer version + ${removed} removed from the older one` : ''
+}
 
 /** 0.997 → ">99%" (never "100%" when something changed), 0.004 → "<1%". */
 export const percent = (share: number) => {
@@ -41,9 +66,9 @@ export const percent = (share: number) => {
   return `${Math.round(share * 100)}%`
 }
 
-/** "79% unchanged · 29 reworded · 21 new · 8 removed · 2 moved" */
+/** "60 of 91 paragraphs changed; 79% of words kept · 29 reworded · 18 new · …" */
 export function summaryLine(summary: DiffSummary) {
-  const parts = [`${percent(summary.unchangedShare)} unchanged`]
+  const parts = [headline(summary)]
   for (const cls of CLASS_ORDER.slice(1)) {
     if (summary.counts[cls]) parts.push(CLASS_META[cls].count(summary.counts[cls]))
   }

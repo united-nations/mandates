@@ -36,7 +36,9 @@ export interface PreparedParagraph {
   words: number
 }
 
-export type ChangeClass = 'unchanged' | 'reworded' | 'added' | 'removed' | 'moved'
+/** "split": a newer paragraph that is mostly text from a longer older
+ * paragraph, which became several paragraphs (1 → n). */
+export type ChangeClass = 'unchanged' | 'reworded' | 'added' | 'removed' | 'moved' | 'split'
 
 /** A run of text in a word-level highlight. Segments never split a word. */
 export interface Segment {
@@ -46,7 +48,7 @@ export interface Segment {
 
 export interface DiffRow {
   cls: ChangeClass
-  /** Index into result.a, or null for an added paragraph. */
+  /** Index into result.a, or null for an added or split paragraph. */
   a: number | null
   /** Index into result.b, or null for a removed paragraph. */
   b: number | null
@@ -62,6 +64,10 @@ export interface DiffRow {
   alsoReworded: boolean
   wordsAdded: number
   wordsRemoved: number
+  /** For split rows: the older paragraph (index into result.a) that this
+   * paragraph was split from. That older paragraph keeps its own row
+   * (reworded, moved or removed). Null for all other rows. */
+  splitFrom: number | null
 }
 
 export type ClassCounts = Record<ChangeClass, number>
@@ -76,7 +82,8 @@ export interface DiffSummary {
   minorRewordings: number
   wordsA: number
   wordsB: number
-  /** Words that stay, in aligned and moved paragraphs. */
+  /** Words that stay, in aligned, moved and split paragraphs (at most the
+   * word count of the shorter version). */
   wordsKept: number
   wordsAdded: number
   wordsRemoved: number
@@ -102,4 +109,7 @@ export interface DiffOptions {
   minMoveWords?: number
   /** Minimum similarity to pair the leftovers of one gap in place. */
   gapThreshold?: number
+  /** Minimum share of a new paragraph's words (in order) found in one
+   * longer older paragraph to call it a split piece of that paragraph. */
+  splitThreshold?: number
 }

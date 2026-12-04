@@ -36,7 +36,11 @@ export interface Alignment {
   pairs: [number, number][]
   /** Out-of-order pairs [a, b]. */
   moves: [number, number][]
-  score: (a: number, b: number) => PairScore
+  /** Split pieces [a, b]: b is free (otherwise "added") and most of its
+   * words come from the longer older paragraph a, which became two or more
+   * newer paragraphs. */
+  splits: [number, number][]
+  score: (a: number, b: number, floor?: number) => PairScore
 }
 
 export const DEFAULTS: Required<DiffOptions> = {
@@ -44,6 +48,7 @@ export const DEFAULTS: Required<DiffOptions> = {
   moveThreshold: 0.75,
   minMoveWords: 5,
   gapThreshold: 0.4,
+  splitThreshold: 0.6,
 }
 
 /** Rescales an effective similarity to a DP score, so one identical pair
@@ -216,7 +221,50 @@ export function align(
     pairs.push(...extra)
     pairs.sort((p, q) => p[0] - q[0])
   }
-  return { pairs, moves, score }
+
+  // Splits (1 → n): a free newer paragraph whose words, in order, mostly
+  // come from one clearly longer older paragraph. Cheap: the bag-of-words
+  // bound skips almost every pair before an LCS is computed.
+  const pieceOf = (i: number, j: number) => {
+    const y = tb[j].length
+    if (y < minWords || ta[i].length < 1.5 * y) return 0
+    if (bagOverlap(ba[i], bb[j]) / y < opt.splitThreshold) return 0
+    const share = lcsLength(ta[i], tb[j]) / y
+    return share >= opt.splitThreshold ? share : 0
+  }
+  const candidatesSplit = new Map<number, [number, number][]>() // a → [b, share]
+  for (const j of freeB) {
+    let best = -1
+    let bestShare = 0
+    for (let i = 0; i < n; i++) {
+      const share = pieceOf(i, j)
+      if (share > bestShare) {
+        best = i
+        bestShare = share
+      }
+    }
+    if (best >= 0) {
+      const list = candidatesSplit.get(best) ?? []
+      list.push([j, bestShare])
+      candidatesSplit.set(best, list)
+    }
+  }
+  const partner = new Map<number, number>() // a → its paired or moved b
+  for (const [i, j] of [...pairs, ...moves]) partner.set(i, j)
+  const splits: [number, number][] = []
+  for (const [i, pieces] of candidatesSplit) {
+    // A split needs two or more newer paragraphs from the same older one:
+    // the free pieces plus the paired partner when it is a piece as well.
+    const p = partner.get(i)
+    const partnerIsPiece = p !== undefined && lcsLength(ta[i], tb[p]) / Math.max(1, tb[p].length) >= opt.splitThreshold
+    if (pieces.length + (partnerIsPiece ? 1 : 0) < 2) continue
+    for (const [j] of pieces) {
+      splits.push([i, j])
+      freeB.delete(j)
+    }
+  }
+  splits.sort((p, q) => p[1] - q[1])
+  return { pairs, moves, splits, score }
 }
 
 /** Longest run of pairs increasing in both a and b (pairs sorted by a). */

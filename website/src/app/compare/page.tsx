@@ -16,6 +16,8 @@ import {
   type SeriesNeighbours,
 } from '@/lib/diff/source'
 import { mandatePath } from '@/lib/seo'
+import { voteText } from '@/components/reader/vote'
+import { plainTitle, titleSrc } from '@/lib/plain-title'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
@@ -47,14 +49,14 @@ function adoption(doc: DocumentMeta) {
   return doc.adopted ? `Adopted ${doc.adopted}` : doc.published ? `Published ${doc.published}` : null
 }
 
-function DocMeta({ doc }: { doc: DocumentMeta }) {
+/** One line under each symbol: date, vote, Read. The title shows once, in
+ * the H1; a different title of the older version goes in a tooltip. */
+function DocMeta({ doc, otherTitle }: { doc: DocumentMeta; otherTitle?: string }) {
   const when = adoption(doc)
+  const vote = voteText(doc.vote)
+  const title = plainTitle(doc.title, doc.symbol)
   return (
-    <>
-      <Src kind="data" from={`digitallibrary.documents.display_title (${doc.symbol})`} as="span" className="line-clamp-2 text-foreground">
-        {doc.title}
-      </Src>
-      <br />
+    <span className={styles.docLine} title={otherTitle && title !== otherTitle ? title : undefined}>
       {when && (
         <Src
           kind={doc.adopted ? 'quote' : 'data'}
@@ -64,11 +66,11 @@ function DocMeta({ doc }: { doc: DocumentMeta }) {
           {when}
         </Src>
       )}
-      {doc.vote && (
+      {vote && (
         <>
           {when && ' · '}
-          <Src kind="data" from="digitallibrary.documents.vote_summary">
-            {doc.vote.replace(/,\s*\d+\w*\s+(plenary\s+)?meeting$/i, '')}
+          <Src kind="data" from="digitallibrary.documents.vote_summary" note={`Raw: ${doc.vote}; wording as in the Reader (voteText)`}>
+            {vote}
           </Src>
         </>
       )}
@@ -76,7 +78,8 @@ function DocMeta({ doc }: { doc: DocumentMeta }) {
       <Link href={mandatePath(doc.symbol)} {...srcAttrs('agent', 'compare page')}>
         Read
       </Link>
-    </>
+      {otherTitle && title !== otherTitle && <span className={styles.titleDiffers}> · other title</span>}
+    </span>
   )
 }
 
@@ -124,7 +127,7 @@ async function Landing({ error }: { error?: string }) {
             <span className={styles.exampleSymbols} {...srcAttrs('data', 'digitallibrary.documents.document_symbol')}>
               {c.a.symbol} → {c.b.symbol}
             </span>
-            <h3 {...srcAttrs('data', `digitallibrary.documents.display_title (${c.b.symbol})`)}>{c.b.title}</h3>
+            <h3 {...titleSrc(c.b.title, `digitallibrary.documents.display_title (${c.b.symbol})`)}>{plainTitle(c.b.title, c.b.symbol)}</h3>
             <span className={styles.miniBar} aria-hidden {...srcAttrs('data', 'src/lib/diff summary.counts')}>
               {CLASS_ORDER.map((cls) =>
                 c.result.summary.counts[cls] ? (
@@ -185,15 +188,15 @@ export default async function ComparePage({ searchParams }: { searchParams: Sear
         <Eyebrow {...srcAttrs('agent', 'compare page')}>
           {isPrevious ? 'Compare with the previous version' : 'Compare two documents'}
         </Eyebrow>
-        <SectionTitle as="h1" {...srcAttrs('data', `digitallibrary.documents.display_title (${docB.symbol})`)}>
-          {docB.title}
+        <SectionTitle as="h1" className={styles.compareTitle} {...titleSrc(docB.title, `digitallibrary.documents.display_title (${docB.symbol})`)}>
+          {plainTitle(docB.title, docB.symbol)}
         </SectionTitle>
         <SymbolPicker
           key={`${docA.symbol}|${docB.symbol}`}
           a={docA.symbol}
           b={docB.symbol}
           view={view ?? undefined}
-          metaA={<DocMeta doc={comparison.a} />}
+          metaA={<DocMeta doc={comparison.a} otherTitle={plainTitle(comparison.b.title, comparison.b.symbol)} />}
           metaB={<DocMeta doc={comparison.b} />}
           suggestionsA={suggestionsFor(nA2, docA.symbol, docB.symbol)}
           suggestionsB={suggestionsFor(nB2, docB.symbol, docA.symbol)}

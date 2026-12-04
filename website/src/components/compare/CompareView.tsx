@@ -16,11 +16,16 @@ import { Src } from '@/components/look/SourceOverlay'
 import { srcAttrs } from '@/components/compare/src-attrs'
 import type { ChangeClass, DiffRow, ParagraphKind, Segment } from '#lib/diff/core/types'
 import type { Comparison } from '@/lib/diff/source'
-import { CLASS_META, CLASS_ORDER, percent } from './classes'
+import { CLASS_META, CLASS_ORDER, changedOf, denominatorNote, headline } from './classes'
 import { MiniMap } from './MiniMap'
 import styles from './compare.module.css'
 
 export type CompareViewMode = 'side' | 'inline' | 'changes'
+
+/** In "Side by side" and "Inline", unchanged runs this long fold. */
+const FOLD_MIN = 4
+
+const LONE = new Set(['removed', 'added', 'split'])
 
 const VIEWS: { value: CompareViewMode; label: string; icon: typeof Columns2 }[] = [
   { value: 'side', label: 'Side by side', icon: Columns2 },
@@ -121,7 +126,8 @@ export function CompareView({
     [c]
   )
 
-  // Unchanged runs fold in "Changes only".
+  // Unchanged runs fold: all of them in "Changes only"; in the other views
+  // runs of FOLD_MIN or more, so the first screen shows the first change.
   const runOf = useMemo(() => {
     const out = new Int32Array(rows.length).fill(-1)
     let start = -1
@@ -133,10 +139,33 @@ export function CompareView({
     })
     return out
   }, [rows])
+  const runLength = useMemo(() => {
+    const out = new Map<number, number>()
+    for (let k = 0; k < rows.length; k++) if (runOf[k] >= 0) out.set(runOf[k], (out.get(runOf[k]) ?? 0) + 1)
+    return out
+  }, [rows, runOf])
+  const folds = useCallback(
+    (k: number) =>
+      rows[k].cls === 'unchanged' &&
+      !expanded.has(runOf[k]) &&
+      (shown === 'changes' || (runLength.get(runOf[k]) ?? 0) >= FOLD_MIN),
+    [expanded, rows, runLength, runOf, shown]
+  )
+  /** Older paragraph → labels of the newer paragraphs split off it. */
+  const splitInto = useMemo(() => {
+    const out = new Map<number, string[]>()
+    for (const row of rows) {
+      if (row.cls !== 'split' || row.splitFrom === null) continue
+      const list = out.get(row.splitFrom) ?? []
+      list.push(c.labelsB[row.b!].label)
+      out.set(row.splitFrom, list)
+    }
+    return out
+  }, [c, rows])
 
   const scrollToRow = useCallback(
     (k: number, behavior: ScrollBehavior = 'smooth') => {
-      if (shown === 'changes' && rows[k].cls === 'unchanged') {
+      if (folds(k)) {
         setExpanded((prev) => new Set(prev).add(runOf[k]))
       }
       setCurrent(k)
@@ -147,7 +176,7 @@ export function CompareView({
         window.history.replaceState(window.history.state, '', url)
       })
     },
-    [c, rows, runOf, shown]
+    [c, rows, runOf, folds]
   )
 
   const step = useCallback(
@@ -202,7 +231,7 @@ export function CompareView({
           setVisible([Math.min(...list), Math.max(...list)])
         }
       },
-      { rootMargin: '-56px 0px 0px 0px' }
+      { rootMargin: '-120px 0px 0px 0px' }
     )
     rowRefs.current.forEach((el) => el && observer.observe(el))
     return () => observer.disconnect()
@@ -231,14 +260,25 @@ export function CompareView({
   const quoteB = (row: DiffRow) => `${c.b.symbol} ${labelB(row)}`
 
   const tag = (row: DiffRow) => {
-    if (row.cls === 'unchanged') return null
+    const into = row.a !== null ? splitInto.get(row.a) : undefined
+    if (row.cls === 'unchanged' && !into) return null
     let text: string = CLASS_META[row.cls].label
     if (row.cls === 'moved') text = `Moved from ${labelA(row) || 'elsewhere'}${row.alsoReworded ? ', reworded' : ''}`
+    if (row.cls === 'split') text = `Split from ${c.labelsA[row.splitFrom!].label}`
     return (
-      <span className={styles.tag} {...srcAttrs('data', 'src/lib/diff (diffParagraphs)', `Class "${row.cls}", word similarity ${row.similarity.toFixed(2)}`)}>
-        {text}
-        {row.minor && <span className={styles.minor}>&nbsp;· only numbers or dates</span>}
-      </span>
+      <>
+        {row.cls !== 'unchanged' && (
+          <span className={styles.tag} {...srcAttrs('data', 'src/lib/diff (diffParagraphs)', row.cls === 'split' ? `Most words (in order) come from ${c.labelsA[row.splitFrom!].label} of ${c.a.symbol}, which became several paragraphs` : `Class "${row.cls}", word similarity ${row.similarity.toFixed(2)}`)}>
+            {text}
+            {row.minor && <span className={styles.minor}>&nbsp;· only numbers or dates</span>}
+          </span>
+        )}
+        {into && (
+          <span className={styles.tag} data-cls="split" {...srcAttrs('data', 'src/lib/diff (split)', 'Newer paragraphs that are pieces of this older paragraph')}>
+            Also split into {into.join(', ')}
+          </span>
+        )}
+      </>
     )
   }
 
@@ -246,6 +286,7 @@ export function CompareView({
     if (row.segments) return <Segments segments={row.segments} side="both" />
     if (row.cls === 'removed') return <del>{c.result.a[row.a!].text}</del>
     if (row.cls === 'added') return <ins>{c.result.b[row.b!].text}</ins>
+    if (row.cls === 'split') return c.result.b[row.b!].text
     return c.result.b[row.b!].text
   }
 
@@ -258,6 +299,47 @@ export function CompareView({
         {b && a && a !== b && <s title={`${a} in ${c.a.symbol}`}>{a}</s>}
         {tag(row)}
       </>
+    )
+  }
+
+  const commonOf = (row: DiffRow, k: number) => ({
+    id: rowId(c, row),
+    ref: setRowRef(k),
+    'data-row': k,
+    'data-cls': row.cls,
+    'data-level': (row.b !== null ? c.result.b[row.b] : c.result.a[row.a!]).level ?? 1,
+    'data-current': current === k ? '' : undefined,
+  })
+
+  /** Side by side: a run of removed, new and split paragraphs as two
+   * stacks, removed left and new right, with a thin marker for an empty
+   * side (no full-height blank blocks). */
+  const renderGap = (ks: number[]): ReactNode => {
+    const left = ks.filter((k) => rows[k].cls === 'removed')
+    const right = ks.filter((k) => rows[k].cls !== 'removed')
+    const item = (k: number, side: 'a' | 'b') => {
+      const row = rows[k]
+      const text = side === 'a' ? c.result.a[row.a!].text : c.result.b[row.b!].text
+      return (
+        <div key={k} {...commonOf(row, k)} className={styles.row} data-view="gap">
+          <div>
+            <div className={styles.label}>
+              <span>{side === 'a' ? labelA(row) : labelB(row)}</span>
+              {tag(row)}
+            </div>
+            <p className={styles.text} {...srcAttrs('quote', side === 'a' ? quoteA(row) : quoteB(row), 'Paragraph text from digitallibrary.document_paragraphs')}>
+              {text}
+            </p>
+          </div>
+        </div>
+      )
+    }
+    const marker = (label: string) => <div className={styles.gapMarker} aria-label={label} />
+    return (
+      <div key={`g${ks[0]}`} className={styles.gapBlock} data-auto={auto ? '' : undefined}>
+        <div className={styles.gapCol}>{left.length ? left.map((k) => item(k, 'a')) : marker('Not in the older version')}</div>
+        <div className={styles.gapCol}>{right.length ? right.map((k) => item(k, 'b')) : marker('Not in the newer version')}</div>
+      </div>
     )
   }
 
@@ -323,7 +405,7 @@ export function CompareView({
     )
   }
 
-  // Build the list with part headings and, in "Changes only", folds.
+  // Build the list with part headings and folds.
   const body: ReactNode[] = []
   let part: string | null | undefined
   for (let k = 0; k < rows.length; k++) {
@@ -337,7 +419,7 @@ export function CompareView({
       )
     }
     if (p) part = p
-    if (shown === 'changes' && row.cls === 'unchanged' && !expanded.has(runOf[k])) {
+    if (folds(k)) {
       if (runOf[k] === k) {
         let end = k
         while (end + 1 < rows.length && runOf[end + 1] === k) end++
@@ -360,6 +442,12 @@ export function CompareView({
       }
       continue
     }
+    if (shown === 'side' && LONE.has(row.cls)) {
+      const ks = [k]
+      while (k + 1 < rows.length && LONE.has(rows[k + 1].cls) && partOf(rows[k + 1]) === p) ks.push(++k)
+      body.push(renderGap(ks))
+      continue
+    }
     body.push(renderRow(row, k))
   }
 
@@ -371,13 +459,16 @@ export function CompareView({
   return (
     <div>
       <section className={styles.summary} aria-label="Summary of the changes">
-        <div className={styles.share} {...srcAttrs('data', 'src/lib/diff summary.unchangedShare', `2 × words kept / (words in ${c.a.symbol} + words in ${c.b.symbol}) = 2 × ${summary.wordsKept} / (${summary.wordsA} + ${summary.wordsB})`)}>
-          <span className={styles.shareNumber}>{percent(summary.unchangedShare)}</span>
-          <span className={styles.shareLabel}>of the wording is unchanged</span>
-        </div>
+        <p
+          className={styles.headline}
+          {...srcAttrs('data', 'src/lib/diff summary', `${denominatorNote(summary.counts) || 'Paragraphs of the newer version'}. Words kept = 2 × kept / (words in ${c.a.symbol} + words in ${c.b.symbol}) = 2 × ${summary.wordsKept} / (${summary.wordsA} + ${summary.wordsB}). The Reader shows the same numbers.`)}
+        >
+          {headline(summary)}
+        </p>
         <div className={styles.chips} role="list">
-          {CLASS_ORDER.map((cls) => {
+          {CLASS_ORDER.slice(1).map((cls) => {
             const n = summary.counts[cls]
+            if (!n) return null
             return (
               <button
                 key={cls}
@@ -385,13 +476,12 @@ export function CompareView({
                 role="listitem"
                 className={styles.chipButton}
                 data-cls={cls}
-                disabled={!n || cls === 'unchanged'}
-                onClick={() => n && scrollToRow(firstOf(cls))}
-                title={`${CLASS_META[cls].meaning}${n && cls !== 'unchanged' ? ' Click to go to the first one.' : ''}`}
+                onClick={() => scrollToRow(firstOf(cls))}
+                title={`${CLASS_META[cls].meaning} Click to go to the first one.`}
                 {...srcAttrs('data', 'src/lib/diff summary.counts', `Paragraphs of class "${cls}"`)}
               >
                 <span className={styles.dot} aria-hidden />
-                <b>{n}</b> {CLASS_META[cls].label.toLowerCase()}
+                <b>{n}</b> {CLASS_META[cls].count(n).replace(/^\d+\s/, '')}
                 {cls === 'reworded' && summary.minorRewordings > 0 && (
                   <span className={styles.minor}>({summary.minorRewordings} only numbers or dates)</span>
                 )}
@@ -403,7 +493,7 @@ export function CompareView({
           <div className={styles.parts}>
             {parts.map((kind) => {
               const counts = summary.byKind[kind]
-              const total = CLASS_ORDER.reduce((s, cls) => s + counts[cls], 0)
+              const { changed, total } = changedOf(counts)
               return (
                 <Fragment key={kind}>
                   <span>{PART_NAMES[kind]}</span>
@@ -412,17 +502,22 @@ export function CompareView({
                       counts[cls] ? <span key={cls} data-cls={cls} style={{ flexGrow: counts[cls] }} /> : null
                     )}
                   </span>
-                  <span {...srcAttrs('data', `src/lib/diff summary.byKind.${kind}`)}>
-                    {total - counts.unchanged} of {total} changed
+                  <span {...srcAttrs('data', `src/lib/diff summary.byKind.${kind}`, denominatorNote(counts) || undefined)}>
+                    {changed} of {total} changed
+                    {counts.removed > 0 && <span className={styles.minor}> ({total - counts.removed} + {counts.removed} removed)</span>}
                   </span>
                 </Fragment>
               )
             })}
           </div>
         )}
-        <p className={styles.meaning}>
+        <details className={styles.meaning}>
+          <summary {...srcAttrs('agent', 'CompareView summary legend')}>How to read the numbers</summary>
           <Src kind="agent" from="CompareView summary legend">
-            Compared paragraph by paragraph, {c.a.symbol} → {c.b.symbol}.{' '}
+            Compared paragraph by paragraph, {c.a.symbol} → {c.b.symbol}. A paragraph count is the paragraphs of the
+            newer version plus the paragraphs removed from the older version
+            {denominatorNote(summary.counts) ? ` (${denominatorNote(summary.counts)})` : ''}. Words kept: the words that
+            stay, as a share of the words of both versions.{' '}
             {CLASS_ORDER.map((cls) => (
               <Fragment key={cls}>
                 <b>{CLASS_META[cls].label}:</b> {CLASS_META[cls].meaning.toLowerCase()}{' '}
@@ -430,7 +525,7 @@ export function CompareView({
             ))}
             Paragraph numbers, mastheads, footnotes and vote lists are not compared.
           </Src>
-        </p>
+        </details>
       </section>
 
       <div className={styles.toolbar}>
@@ -449,8 +544,8 @@ export function CompareView({
             {changes.length === 0
               ? 'No changes'
               : changeIndex >= 0
-                ? `Change ${changeIndex + 1} of ${changes.length}`
-                : `${changes.length} changes`}
+                ? `${changeIndex + 1} of ${changes.length} changes`
+                : `– of ${changes.length} changes`}
           </span>
           <button type="button" className={styles.navButton} onClick={() => step(1)} aria-label="Next change">
             <ArrowDown aria-hidden className="size-4" />

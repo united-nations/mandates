@@ -19,3 +19,14 @@ export function parseVote(summary: string | null): Vote | null {
   if (/^Adopted\b/i.test(s)) return { kind: 'adopted', meeting }
   return null
 }
+
+/** One wording for votes on every page: "32 in favour, 0 against,
+ * 15 abstentions", "Adopted without a vote". Falls back to the raw text. */
+export function voteText(summary: string | null): string | null {
+  const vote = parseVote(summary)
+  if (!vote) return summary
+  if (vote.kind === 'recorded') return `${vote.yes} in favour, ${vote.no} against, ${vote.abstain} abstentions`
+  if (vote.kind === 'without') return 'Adopted without a vote'
+  if (vote.kind === 'unanimous') return 'Adopted unanimously'
+  return null
+}
