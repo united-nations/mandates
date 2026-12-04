@@ -64,6 +64,9 @@ interface ParagraphsSectionProps {
   entities?: Entity[]
   /** Standalone pages scroll beneath the global header; sheets scroll locally. */
   standalone?: boolean
+  /** Added to the source heading levels, so the text's headings sit below
+   * the page's own (the redesign keeps one h1 per page). Default 0. */
+  headingOffset?: number
 }
 
 type ParagraphMandate = NonNullable<Paragraph['mandates']>[number]
@@ -754,6 +757,7 @@ export function ParagraphsSection({
   compact = false,
   entities,
   standalone = false,
+  headingOffset = 0,
 }: ParagraphsSectionProps) {
   const footnoteScope = useId()
   const allParagraphs = useMemo(
@@ -2434,7 +2438,7 @@ export function ParagraphsSection({
 
     if (paragraph.type === 'heading') {
       const HeadingTag =
-        `h${Math.min(paragraph.heading_level || 3, 6)}` as keyof JSX.IntrinsicElements
+        `h${Math.min((paragraph.heading_level || 3) + headingOffset, 6)}` as keyof JSX.IntrinsicElements
       const headingClasses = {
         1: 'text-lg font-bold',
         2: 'text-base font-bold',

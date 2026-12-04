@@ -192,7 +192,10 @@ export async function SearchFirstView({ params }: { params: Params }) {
             {result.totalCount === 1 ? 'mandate' : 'mandates'}
             <span className="font-light text-muted-foreground">
               {' '}
-              · {chosen.keyword ? 'best matches first' : 'the most widely cited first'}
+              ·{' '}
+              {chosen.keyword
+                ? 'best matches first'
+                : 'the most widely cited first'}
             </span>
           </h2>
           <Link href={`/secretariat?${tableParams}`} className={styles.link}>

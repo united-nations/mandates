@@ -76,15 +76,18 @@ export function AcrossSites({
 export function AcrossSitesInline({
   count,
   links,
+  mandatesLabel,
 }: {
   count: number
   links: SisterLinks
+  /** Text of the mandates link; default "n mandates". */
+  mandatesLabel?: string
 }) {
   return (
     <p className={styles.inlineLinks}>
       {count > 0 ? (
         <Link href={links.mandates} className={styles.link}>
-          {countText(count)}
+          {mandatesLabel ?? countText(count)}
         </Link>
       ) : (
         <span className={styles.muted}>No mandate cited</span>
