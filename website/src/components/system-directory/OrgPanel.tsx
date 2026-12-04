@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, Globe, Mail } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Globe, Mail } from 'lucide-react'
 import { SidePanel } from '@/components/look/SidePanel'
 import { formatBudgetUsd } from '@/lib/format-budget'
 import {
@@ -152,13 +152,9 @@ function BodyRow({ body }: { body: Body }) {
     <li className={styles.body}>
       <p className={styles.bodyName}>
         {body.url ? (
-          <a
-            href={body.url}
-            target="_blank"
-            rel="noreferrer"
-            className={facets.link}
-          >
+          <a href={body.url} target="_blank" rel="noreferrer">
             {body.name}
+            <ArrowUpRight aria-hidden />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         ) : (
@@ -173,7 +169,10 @@ function BodyRow({ body }: { body: Body }) {
       {body.contacts.length > 0 && <Contacts contacts={body.contacts} />}
       {body.details.length > 0 && (
         <details className={styles.bodyDetails}>
-          <summary>About this body</summary>
+          <summary>
+            About this body
+            <ChevronDown aria-hidden />
+          </summary>
           {body.details.map((text) => (
             <p key={text}>{text}</p>
           ))}

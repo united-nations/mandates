@@ -191,8 +191,11 @@ export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
             {commissions.length > 0 && (
               <>
                 <h3 className={styles.subHeading}>
-                  Regional commissions · part of the UN Secretariat, reporting
-                  to ECOSOC
+                  Regional commissions
+                  <span>
+                    {' '}
+                    · part of the UN Secretariat, reporting to ECOSOC
+                  </span>
                 </h3>
                 <CardGrid
                   orgs={commissions}
@@ -224,7 +227,7 @@ function CardGrid({
 }) {
   if (orgs.length === 0) return null
   return (
-    <ul className={styles.grid}>
+    <ul className={styles.grid} data-single={orgs.length === 1 || undefined}>
       {orgs.map((org) => (
         <li key={org.code}>
           <OrgCard org={org} onOpen={onOpen} />

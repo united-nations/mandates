@@ -51,7 +51,7 @@ test('every organization of the registry has a group and a link entry', () => {
 test('sister-site organization links use the CEB code', () => {
   assert.equal(
     resultsOrganizationUrl('UN Women'),
-    'https://results.un.org/system/organizations/?org=UN%20Women'
+    'https://results.un-two-zero.org/system/organizations/?org=UN%20Women'
   )
   assert.equal(
     openOrganizationUrl('UNDP', 2025),

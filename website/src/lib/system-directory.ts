@@ -11,7 +11,7 @@ export const SYSTEM_GROUPS = [
     name: 'UN Secretariat and peacekeeping',
     color: '#0a6fb0',
     description:
-      'The departments and offices of the UN Secretariat, its peace operations and the five regional commissions. The General Assembly, the Security Council and ECOSOC give most of their mandates.',
+      'The departments and offices of the UN Secretariat and the five regional commissions. Peacekeeping operations and political missions are part of the Secretariat, so they are in its card; their mandates are on the Secretariat side of this site. The General Assembly, the Security Council and ECOSOC give most of their mandates.',
   },
   {
     key: 'Funds and Programmes',
