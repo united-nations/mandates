@@ -6,6 +6,8 @@ import { FILTER_PARAMS, parseSearchParams } from '@/lib/filter-constants'
 
 import { LookScope } from '@/components/look'
 import { ByAreaView } from '@/components/redesign/ByAreaView'
+import { ByBodyView } from '@/components/redesign/ByBodyView'
+import { SearchFirstView } from '@/components/redesign/SearchFirstView'
 import {
   secretariatVersions,
   selectVersion,
@@ -48,7 +50,11 @@ export default async function Page({ searchParams }: PageProps) {
   const view = selectVersion(secretariatVersions, params.view)
   if (view !== 'current')
     return withRequestQueryCache(async () => (
-      <LookScope>{view === 'by-area' && <ByAreaView />}</LookScope>
+      <LookScope>
+        {view === 'by-area' && <ByAreaView />}
+        {view === 'by-body' && <ByBodyView />}
+        {view === 'search' && <SearchFirstView params={params} />}
+      </LookScope>
     ))
   return withRequestQueryCache(async () => {
     const data = await loadSecretariatPageData(parseSearchParams(params))
