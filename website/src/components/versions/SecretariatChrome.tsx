@@ -3,9 +3,9 @@
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useState, type ReactNode } from 'react'
 import { PrototypeBar } from './PrototypeBar'
-import { secretariatVersions, selectVersion } from './registry'
+import { secretariatVersions, selectSecretariatVersion } from './registry'
 
-type ChromeState = { onHome: boolean; view: string | null }
+type ChromeState = { onHome: boolean; query: string }
 
 /** On /secretariat: the prototype switch, and the shared heading and count
  * cards only for the "Current" version (the new versions bring their own
@@ -20,7 +20,7 @@ export function SecretariatChrome({ children }: { children: ReactNode }) {
   const params = useSearchParams()
   const current: ChromeState = {
     onHome: pathname === '/secretariat',
-    view: params.get('view'),
+    query: params.toString(),
   }
   const overlay = pathname.startsWith('/mandate/')
   // The state of the last Secretariat URL (React's "adjust state while
@@ -28,12 +28,12 @@ export function SecretariatChrome({ children }: { children: ReactNode }) {
   const [kept, setKept] = useState(current)
   if (
     !overlay &&
-    (kept.onHome !== current.onHome || kept.view !== current.view)
+    (kept.onHome !== current.onHome || kept.query !== current.query)
   )
     setKept(current)
   const state = overlay ? kept : current
   if (!state.onHome) return children
-  const active = selectVersion(secretariatVersions, state.view)
+  const active = selectSecretariatVersion(new URLSearchParams(state.query))
   return (
     <>
       <PrototypeBar

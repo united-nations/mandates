@@ -8,10 +8,7 @@ import { LookScope } from '@/components/look'
 import { ByAreaView } from '@/components/redesign/ByAreaView'
 import { ByBodyView } from '@/components/redesign/ByBodyView'
 import { SearchFirstView } from '@/components/redesign/SearchFirstView'
-import {
-  secretariatVersions,
-  selectVersion,
-} from '@/components/versions/registry'
+import { selectSecretariatVersion } from '@/components/versions/registry'
 
 import { loadSecretariatPageData } from './page-data'
 import { SecretariatPageView } from './page-view'
@@ -47,7 +44,7 @@ interface PageProps {
 /** Loads the page inside one SQL-deduplication scope. */
 export default async function Page({ searchParams }: PageProps) {
   const params = await searchParams
-  const view = selectVersion(secretariatVersions, params.view)
+  const view = selectSecretariatVersion(params)
   if (view !== 'current')
     return withRequestQueryCache(async () => (
       <LookScope>

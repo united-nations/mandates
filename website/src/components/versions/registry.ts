@@ -1,3 +1,5 @@
+import { FILTER_PARAMS } from '@/lib/filter-constants'
+
 /* Prototype versions of the redesign, chosen with `?view=<id>` (the Results
  * pattern: results/src/components/variants/registry.tsx). The current page
  * stays reachable as "Current"; the default is the recommended new version. */
@@ -94,4 +96,28 @@ export function selectVersion<S extends VersionSet>(
       id: set.defaultId,
     }
   ).id
+}
+
+/** Query keys of the "Current" explorer (its filters, `mode`). Links from
+ * other pages and sites (subject tags, UN Results, saved searches) use them
+ * without `view`; such a URL must keep opening the explorer it was made for. */
+const CURRENT_EXPLORER_KEYS: readonly string[] = [...FILTER_PARAMS, 'mode']
+
+type ParamSource = Record<string, string | string[] | undefined> | URLSearchParams
+
+/** The /secretariat version for a URL: `?view=` when given; otherwise
+ * "Current" when the URL carries an explorer filter, else the default. */
+export function selectSecretariatVersion(params: ParamSource) {
+  const read = (key: string) =>
+    params instanceof URLSearchParams ? params.get(key) : params[key]
+  const view = read('view')
+  const value = Array.isArray(view) ? view[0] : view
+  if (!value) {
+    const legacy = CURRENT_EXPLORER_KEYS.some((key) => {
+      const entry = read(key)
+      return (Array.isArray(entry) ? entry[0] : entry)?.length
+    })
+    if (legacy) return 'current' as const
+  }
+  return selectVersion(secretariatVersions, value)
 }

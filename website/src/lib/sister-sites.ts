@@ -1,8 +1,10 @@
-/** Hosts of the three sister sites, in one place. Open UN runs on its draft
- * host until the redesign ships (production: https://open.un.org). */
+/** Hosts of the sister sites, in one place. Both run on their draft hosts
+ * until the redesign ships; change both at launch (production:
+ * https://open.un.org and https://results.un.org, which today still serves
+ * the old Results dashboard). */
 export const SISTER_SITES = {
   open: 'https://open.un-two-zero.org',
-  results: 'https://results.un.org',
+  results: 'https://results.un-two-zero.org',
 } as const
 
 /** Results, filtered to one subprogramme (Results sentence filter `by`). */
