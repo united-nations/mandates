@@ -7,8 +7,11 @@ import {
 } from '@/components/SystemResourceDraftParts'
 import type { UnSystemGrouping } from '@/types'
 import type { Metadata } from 'next'
+import { SystemVersion } from '@/components/versions/SystemVersion'
+import { selectVersion, systemVersions } from '@/components/versions/registry'
+import { systemMetadata } from '../metadata'
 
-export const metadata: Metadata = {
+const currentMetadata: Metadata = {
   title: 'UN System View',
   description:
     'An overview of the governing bodies of UN system entities — funds, programmes, specialized agencies, related organizations and others — with the resources each publishes on its mandates, documents, finances and results.',
@@ -25,7 +28,7 @@ const sections: { grouping: UnSystemGrouping; title: string }[] = [
   { grouping: 'other-ecosoc-body', title: 'Other ECOSOC Bodies' },
 ]
 
-export default function UnSystemPage() {
+function UnSystemPage() {
   return (
     <div className="pb-16" data-system-resources>
       <div className="mx-auto max-w-6xl px-6 pt-6 md:px-12 lg:px-16">
@@ -60,5 +63,26 @@ export default function UnSystemPage() {
         }))}
       />
     </div>
+  )
+}
+
+export async function generateMetadata({
+  searchParams,
+}: PageProps): Promise<Metadata> {
+  const view = selectVersion(systemVersions, (await searchParams).view)
+  return view === 'current' ? currentMetadata : systemMetadata
+}
+
+interface PageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}
+
+export default async function Page({ searchParams }: PageProps) {
+  return (
+    <SystemVersion
+      view={(await searchParams).view}
+      pathname="/system/resources"
+      current={<UnSystemPage />}
+    />
   )
 }

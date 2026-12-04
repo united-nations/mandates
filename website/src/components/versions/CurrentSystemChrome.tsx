@@ -2,7 +2,10 @@ import { SystemNavigation } from '@/components/SystemNavigation'
 import { explainerTexts } from '@/lib/en_text_contents'
 import Link from 'next/link'
 
-export default function SystemLayout({
+/** The heading and the Contacts/Resources tabs of the "Current" version
+ * (until the redesign: the layout of /system). The directory version brings
+ * its own heading and has no tabs. */
+export function CurrentSystemChrome({
   children,
 }: {
   children: React.ReactNode

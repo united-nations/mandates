@@ -7,7 +7,11 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { ExternalLink, Mail } from 'lucide-react'
+import type { Metadata } from 'next'
 import contactsData from '../../../../public/data/organ_contacts.json'
+import { SystemVersion } from '@/components/versions/SystemVersion'
+import { selectVersion, systemVersions } from '@/components/versions/registry'
+import { systemMetadata } from '../metadata'
 
 interface OrganContact {
   entity: string | null
@@ -152,7 +156,7 @@ function parseRichText(raw: string): React.ReactNode[] {
   })
 }
 
-export default function OrgansPage() {
+function OrgansPage() {
   const allContacts = contactsData as OrganContact[]
 
   // Split into entity-based orgs and standalone UN bodies
@@ -500,5 +504,32 @@ export default function OrgansPage() {
       </div>
       <p className="mt-2 mb-10" />
     </div>
+  )
+}
+
+export async function generateMetadata({
+  searchParams,
+}: PageProps): Promise<Metadata> {
+  const view = selectVersion(systemVersions, (await searchParams).view)
+  return view === 'current'
+    ? {
+        title: 'Mandate Registry — UN system contacts',
+        description:
+          'Official pages and secretariat contacts of the principal UN organs and of the governing bodies of UN system organizations.',
+      }
+    : systemMetadata
+}
+
+interface PageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}
+
+export default async function Page({ searchParams }: PageProps) {
+  return (
+    <SystemVersion
+      view={(await searchParams).view}
+      pathname="/system/contacts"
+      current={<OrgansPage />}
+    />
   )
 }

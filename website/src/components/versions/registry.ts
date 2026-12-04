@@ -61,6 +61,24 @@ export const mandateVersions = {
   defaultId: 'summary',
 } as const satisfies VersionSet
 
+export const systemVersions = {
+  options: [
+    {
+      id: 'current',
+      label: 'Current',
+      description:
+        'The two pages as they are today: Contacts and Resources, as tables.',
+    },
+    {
+      id: 'directory',
+      label: 'Organization directory',
+      description:
+        'One page, grouped as on UN Results: each organization opens a panel with its governing bodies, founding texts, plans, finances and results pages, contacts and links to Open UN and UN Results.',
+    },
+  ],
+  defaultId: 'directory',
+} as const satisfies VersionSet
+
 export type SecretariatVersionId =
   (typeof secretariatVersions.options)[number]['id']
 export type MandateVersionId = (typeof mandateVersions.options)[number]['id']
