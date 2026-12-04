@@ -139,8 +139,8 @@
   border-radius: 999px;
   background: var(--area);
 }
-/* Narrow screens: a smaller size than the site token, and long words
-   ("Intergovernmental") may break, so no title runs past the edge. */
+/* Narrow screens: a smaller size than the site token, so a long word
+   ("Intergovernmental") fits; a word longer than the line still breaks. */
 .title {
   margin-top: 0.875rem;
   max-width: 48rem;
@@ -150,7 +150,6 @@
   letter-spacing: -0.02em;
   text-wrap: balance;
   overflow-wrap: break-word;
-  hyphens: auto;
 }
 @media (min-width: 48rem) {
   .title {
@@ -193,10 +192,28 @@
   gap: 1.25rem;
   align-content: start;
 }
+/* The host's slot: under the host facet on wide screens; after both short
+   facets on narrow ones (DOM order main, side, slot). */
+.slot {
+  min-width: 0;
+}
 @media (min-width: 64rem) {
   .facets {
     grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     gap: 1.5rem;
+  }
+  .main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .side {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .slot {
+    grid-column: 1;
+    grid-row: 2;
   }
 }
 .facet {

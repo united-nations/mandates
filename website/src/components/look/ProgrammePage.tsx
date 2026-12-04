@@ -116,7 +116,6 @@ export function ProgrammePage({
             expanded
             host={host}
           />
-          {children}
         </div>
         <div className={styles.side}>
           {rest.map((id) => (
@@ -130,6 +129,7 @@ export function ProgrammePage({
             />
           ))}
         </div>
+        {children && <div className={styles.slot}>{children}</div>}
       </div>
       {isEntity && (
         <SubprogrammeList

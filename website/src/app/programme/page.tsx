@@ -175,7 +175,10 @@ function CitedDocuments({
         </p>
       )}
       <details className="group mt-6" open={open}>
-        <summary className="cursor-pointer text-sm font-semibold text-[var(--link,#00699b)]">
+        <summary
+          {...src('agent', SELF)}
+          className="cursor-pointer text-sm font-semibold text-[var(--link,#00699b)]"
+        >
           <span className="group-open:hidden">
             Show all {n(documents.length)} documents
           </span>
