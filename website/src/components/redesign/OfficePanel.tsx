@@ -133,7 +133,7 @@ function OfficeDetail({
                   </p>
                 )}
                 <h4 className="mt-1 text-[1.0625rem] leading-snug font-semibold">
-                  {programme.title}
+                  {programme.title || 'No title in the budget'}
                 </h4>
                 {programme.bodies.length > 0 && (
                   <p className={`${styles.muted} mt-1 text-sm`}>

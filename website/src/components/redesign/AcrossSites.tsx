@@ -60,7 +60,7 @@ export function AcrossSites({
           <dt>Results</dt>
           <dd>
             {links.results ? (
-              <External href={links.results}>Results and deliverables</External>
+              <External href={links.results}>See results</External>
             ) : (
               <span className={styles.muted}>No match</span>
             )}

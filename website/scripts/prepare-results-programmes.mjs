@@ -72,6 +72,6 @@ writeFileSync(
   'src/data/results-programmes-2027.json',
   `${JSON.stringify(snapshot, null, 2)}\n`
 )
-console.log(
-  `Results ${snapshot.edition}: ${snapshot.entities.length} entities, ${snapshot.entities.reduce((n, e) => n + e.subprogrammes.length, 0)} subprogrammes.`
+process.stdout.write(
+  `Results ${snapshot.edition}: ${snapshot.entities.length} entities, ${snapshot.entities.reduce((n, e) => n + e.subprogrammes.length, 0)} subprogrammes.\n`
 )

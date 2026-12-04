@@ -30,8 +30,14 @@
   line-height: 2.2;
   font-weight: 300;
 }
+.form > * {
+  min-width: 0;
+}
 .sentence select {
+  /* Size each choice to its chosen option, so the sentence reads as one. */
+  field-sizing: content;
   max-width: 100%;
+  text-overflow: ellipsis;
   appearance: none;
   border: 0;
   border-bottom: 1px solid var(--muted-foreground);

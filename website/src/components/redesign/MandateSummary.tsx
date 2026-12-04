@@ -195,7 +195,8 @@ export async function MandateSummary({
                         <p className="text-[0.9375rem] leading-snug">
                           {programme.number !== null && (
                             <span className="font-semibold">
-                              Subprogramme {programme.number}:{' '}
+                              Subprogramme {programme.number}
+                              {programme.title ? ': ' : ''}
                             </span>
                           )}
                           {programme.title}
