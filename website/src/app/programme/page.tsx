@@ -21,6 +21,7 @@ import {
   mandatesProgrammeLinks as links,
 } from '@/lib/programme-backbone'
 import { mandatePath } from '@/lib/seo'
+import { plainTitle, titleSrc } from '@/lib/plain-title'
 
 type Params = Record<string, string | string[] | undefined>
 const one = (params: Params, key: string) => {
@@ -201,8 +202,8 @@ function CitedDocuments({
               >
                 {document.symbol}
               </Link>
-              <span className="text-sm leading-snug">
-                {document.title ?? (
+              <span className="text-sm leading-snug" {...titleSrc(document.title, 'public.unified_documents.display_title', document.symbol)}>
+                {document.title ? plainTitle(document.title, document.symbol) : (
                   <span className="text-[var(--muted-foreground)]">
                     No title in the registry
                   </span>

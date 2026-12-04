@@ -41,6 +41,8 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
     '/system/resources',
     '/focal-points/directory',
     '/reports',
+    // The shared programme page has its own shell (prototype bar, width).
+    '/programme',
   ].includes(pathname) || pathname.startsWith('/bodies/')
   // Top-level nav destinations don't get a back button — it's reserved for
   // detail pages reached from within the app.

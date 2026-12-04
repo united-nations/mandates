@@ -11,6 +11,8 @@ import { CopyLink } from './CopyLink'
 import { ParagraphText } from './ParagraphText'
 import { ReaderMap, type MapItem } from './ReaderMap'
 import { parseVote, type Vote } from './vote'
+import type { ReaderAnswers } from './answers'
+import { plainTitle, titleSrc } from '@/lib/plain-title'
 import styles from './reader.module.css'
 
 const UNDL_RECORD = (recid: number) => `https://digitallibrary.un.org/record/${recid}`
@@ -68,6 +70,7 @@ export function ReaderView({
   kindLabel,
   pdfUrl,
   summaryHref,
+  answers,
 }: {
   data: ReaderData
   /** "Human Rights Council" */
@@ -76,6 +79,8 @@ export function ReaderView({
   kindLabel: string | null
   pdfUrl: string
   summaryHref: string
+  /** Who asks, who implements, the latest report (from the registry). */
+  answers: ReaderAnswers
 }) {
   const { doc, compare, cited, reports } = data
   const vote = parseVote(doc.vote)
@@ -113,8 +118,8 @@ export function ReaderView({
             {[bodyLabel, kindLabel].filter(Boolean).join(' · ')}
           </Src>
         </Eyebrow>
-        <SectionTitle as="h1" {...srcAttrs('data', 'digitallibrary.documents.display_title')}>
-          {doc.title}
+        <SectionTitle as="h1" {...titleSrc(doc.title, 'digitallibrary.documents.display_title', doc.symbol)}>
+          {plainTitle(doc.title, doc.symbol)}
         </SectionTitle>
         <div className={styles.facts}>
           <span className={styles.symbol} {...srcAttrs('data', 'digitallibrary.documents.document_symbol')}>
@@ -142,6 +147,64 @@ export function ReaderView({
           )}
         </div>
       </header>
+
+      <section id="implements" className={styles.answers} aria-label="Who asks, who implements, how">
+        <div>
+          <h2 {...srcAttrs('agent', 'ReaderView answers')}>Who asks</h2>
+          {answers.body ? (
+            <p>
+              <Link href={answers.body.href} {...srcAttrs('data', 'public.unified_documents.ppb_body')}>
+                {answers.body.label}
+              </Link>
+            </p>
+          ) : (
+            <p className={styles.none}>No body recorded</p>
+          )}
+          {answers.agenda.slice(0, 2).map((item) => (
+            <p key={item.label} className={styles.answerSub} {...srcAttrs('data', 'digitallibrary.documents.agenda_items (doc, item, desc)')}>
+              {item.href ? <Link href={item.href}>{item.label}</Link> : item.label}
+            </p>
+          ))}
+        </div>
+        <div>
+          <h2 {...srcAttrs('agent', 'ReaderView answers')}>Who implements</h2>
+          {answers.offices.length ? (
+            <p className={styles.officeChips} {...srcAttrs('data', 'ppb2026.source_document_citations (entities citing this document)')}>
+              {answers.offices.map((office) => (
+                <Link key={office.code} href={office.href} className={styles.officeChip}>
+                  {office.code}
+                </Link>
+              ))}
+            </p>
+          ) : (
+            <p className={styles.none} {...srcAttrs('data', 'ppb2026.source_document_citations')}>
+              No office cites it in the budget
+            </p>
+          )}
+        </div>
+        <div>
+          <h2 {...srcAttrs('agent', 'ReaderView answers')}>How: latest report</h2>
+          {answers.report ? (
+            <p {...srcAttrs('data', answers.report.fromTitle ? 'src/lib/report-title.ts (derived from the report title)' : 'linked SG reports (catalogue notes ∪ page-one links)')}>
+              <Link href={answers.report.href}>{answers.report.symbol}</Link>
+              {answers.report.date ? <span className={styles.answerSub}> · {answers.report.date.slice(0, 10)}</span> : null}
+              {answers.report.fromTitle && <span className={styles.answerSub}> (from the title)</span>}
+            </p>
+          ) : (
+            <p className={styles.none}>No linked report</p>
+          )}
+        </div>
+        <div>
+          <h2 {...srcAttrs('agent', 'ReaderView answers')}>What changed</h2>
+          {compare ? (
+            <p>
+              <Link href={compareHref(compare.previous, doc.symbol)}>Compare with {compare.previous}</Link>
+            </p>
+          ) : (
+            <p className={styles.none}>No earlier version found</p>
+          )}
+        </div>
+      </section>
 
       {compare ? (
         <section className={styles.compare} aria-label="Changes since the previous version">
@@ -302,8 +365,7 @@ export function ReaderView({
           )}
 
           <p className={styles.more} {...srcAttrs('agent', 'ReaderView')}>
-            Which offices implement this mandate, its reports and its subjects:{' '}
-            <Link href={summaryHref}>see the summary</Link>.
+            Subprogrammes, all reports and subjects: <Link href={summaryHref}>see the summary</Link>.
           </p>
         </article>
       </div>

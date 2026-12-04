@@ -34,6 +34,9 @@ import { bodyName, bodyNames } from '@/components/redesign/bodies'
 import { getReaderData } from '@/lib/diff/reader'
 import { getDocumentPdfUrl } from '@/lib/data/source-links'
 import { documentKind } from '@/lib/readable-title'
+import { agendaHref, type ReaderAnswers } from '@/components/reader/answers'
+import { getLinkedReports, symbolKey } from '@/lib/data/linked-reports'
+import { bodyHref } from '@/lib/suggest/links'
 
 interface MandatePageProps {
   params: Promise<{ segments: string[] }>
@@ -69,12 +72,41 @@ export default async function MandatePage({
   // The reader needs only the registry record and the Digital Library text;
   // a document without parsed text falls back to the summary version.
   if (view === 'reader') {
-    const [mandate, organs, reader] = await Promise.all([
+    const [mandate, organs, reader, linked] = await Promise.all([
       getMandateBySymbol(documentSymbol, ppbVersion),
       getAllOrgans(),
       getReaderData(documentSymbol),
+      getLinkedReports(),
     ])
     if (!mandate) notFound()
+    // The five answers: who asks (body, agenda item), who implements (the
+    // offices that cite it in the budget), the latest linked report.
+    const key = symbolKey(documentSymbol)
+    const latest = linked.reports.find((report) => report.mandates.some((m) => symbolKey(m.symbol) === key))
+    const docs = mandate.agenda_document_symbols ?? []
+    const numbers = mandate.agenda_item_numbers ?? []
+    const titles = mandate.agenda_item_titles ?? []
+    const answers: ReaderAnswers = {
+      body: mandate.body
+        ? { code: mandate.body, label: bodyName(mandate.body, bodyNames(organs)), href: bodyHref(mandate.body) }
+        : null,
+      agenda: numbers.map((item, i) => ({
+        label: `Item ${item}${titles[i] ? `: ${titles[i].replace(/\.$/, '')}` : ''}`,
+        href: docs[i] ? agendaHref(docs[i], item) : null,
+      })),
+      offices: [...new Set(mandate.entities ?? [])].sort().map((code) => ({
+        code,
+        href: `/programme?${new URLSearchParams({ entity: code })}`,
+      })),
+      report: latest
+        ? {
+            symbol: latest.symbol,
+            date: latest.date,
+            href: `/reports?${new URLSearchParams({ q: latest.symbol })}`,
+            fromTitle: latest.mandates.find((m) => symbolKey(m.symbol) === key)?.sources.every((s) => s === 'title') ?? false,
+          }
+        : null,
+    }
     if (reader)
       return (
         <>
@@ -84,6 +116,7 @@ export default async function MandatePage({
             kindLabel={documentKind({ type: mandate.type, full_document_symbol: mandate.full_document_symbol })}
             pdfUrl={mandate.link ?? getDocumentPdfUrl(documentSymbol)}
             summaryHref={`${mandatePath(documentSymbol)}?view=summary`}
+            answers={answers}
           />
           <ScrollToTop />
         </>
