@@ -29,6 +29,11 @@ import { MandateVersionHistory } from '@/components/MandateVersionHistory'
 import { ScrollToTop } from '@/components/ScrollToTop'
 import { Fold, MandateSummary } from '@/components/redesign/MandateSummary'
 import { mandateVersions, selectVersion } from '@/components/versions/registry'
+import { ReaderView } from '@/components/reader/ReaderView'
+import { bodyName, bodyNames } from '@/components/redesign/bodies'
+import { getReaderData } from '@/lib/diff/reader'
+import { getDocumentPdfUrl } from '@/lib/data/source-links'
+import { documentKind } from '@/lib/readable-title'
 
 interface MandatePageProps {
   params: Promise<{ segments: string[] }>
@@ -59,6 +64,31 @@ export default async function MandatePage({
   const sp = await searchParams
   const ppbVersion =
     typeof sp.ppb_version === 'string' ? sp.ppb_version : undefined
+  const view = selectVersion(mandateVersions, sp.view)
+
+  // The reader needs only the registry record and the Digital Library text;
+  // a document without parsed text falls back to the summary version.
+  if (view === 'reader') {
+    const [mandate, organs, reader] = await Promise.all([
+      getMandateBySymbol(documentSymbol, ppbVersion),
+      getAllOrgans(),
+      getReaderData(documentSymbol),
+    ])
+    if (!mandate) notFound()
+    if (reader)
+      return (
+        <>
+          <ReaderView
+            data={reader}
+            bodyLabel={mandate.body ? bodyName(mandate.body, bodyNames(organs)) : null}
+            kindLabel={documentKind({ type: mandate.type, full_document_symbol: mandate.full_document_symbol })}
+            pdfUrl={mandate.link ?? getDocumentPdfUrl(documentSymbol)}
+            summaryHref={`${mandatePath(documentSymbol)}?view=summary`}
+          />
+          <ScrollToTop />
+        </>
+      )
+  }
 
   const [mandate, entities, organs, paragraphs, series, related, sgReports] =
     await Promise.all([
@@ -75,8 +105,7 @@ export default async function MandatePage({
 
   if (!mandate) notFound()
 
-  const view = selectVersion(mandateVersions, sp.view)
-  if (view === 'summary')
+  if (view === 'summary' || view === 'reader')
     return (
       <div className="pb-12">
         <MandateSummary

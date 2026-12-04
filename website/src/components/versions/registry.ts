@@ -49,6 +49,12 @@ export const secretariatVersions = {
 export const mandateVersions = {
   options: [
     {
+      id: 'reader',
+      label: 'Reader',
+      description:
+        'The text first: adoption date and vote, numbered paragraphs with links, cited documents as links, report requests marked, and what changed since the previous version.',
+    },
+    {
       id: 'current',
       label: 'Current',
       description: 'The detail page as it is today.',
@@ -60,7 +66,7 @@ export const mandateVersions = {
         'A short summary on top: what it is, who adopted it, which offices cite it and where to find their resources and results.',
     },
   ],
-  defaultId: 'summary',
+  defaultId: 'reader',
 } as const satisfies VersionSet
 
 export const systemVersions = {
