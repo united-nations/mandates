@@ -1,0 +1,2707 @@
+{
+  "edition": 2027,
+  "source": {
+    "repository": "https://github.com/united-nations/results",
+    "file": "data/ppb-2027.json",
+    "sha256": "ed9d2c67f82537d06788252ccca515482b765fed2c55412ea826d522a4b7aca6"
+  },
+  "preparedAt": "2026-12-04T06:27:44.210Z",
+  "aliases": {
+    "asm-aqmt": [
+      "ASMT"
+    ],
+    "eo": [
+      "Ethics Office",
+      "UNEO"
+    ],
+    "ombud": [
+      "UNOMS"
+    ],
+    "sweo": [
+      "UNSDG-SWEO",
+      "UNSDG SWEO"
+    ],
+    "osrsg-caac": [
+      "SRSG-CAAC"
+    ],
+    "osrsg-svc": [
+      "SRSG-SVC"
+    ],
+    "osrsg-vac": [
+      "SRSG-VAC"
+    ],
+    "unyo": [
+      "UN Youth"
+    ],
+    "rcs": [
+      "RC system"
+    ],
+    "gom-cyprus": [
+      "OSASG-Cyprus"
+    ]
+  },
+  "entities": [
+    {
+      "id": "asm-aqmt",
+      "code": "ASM-AQMT",
+      "name": "Analytical Support and Sanctions Monitoring Team pursuant to resolutions 1526 (2004) and 2253 (2015) concerning Islamic State in Iraq and the Levant (Da’esh), Al-Qaida and the Taliban and associated individuals and entities",
+      "names": [
+        "Analytical Support and Sanctions Monitoring Team pursuant to resolutions 1526 (2004) and 2253 (2015) concerning Islamic State in Iraq and the Levant (Da’esh), Al-Qaida and the Taliban and associated individuals and entities"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "binuh",
+      "code": "BINUH",
+      "name": "United Nations Integrated Office in Haiti",
+      "names": [
+        "United Nations Integrated Office in Haiti"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "ceb",
+      "code": "CEB",
+      "name": "United Nations System Chief Executives Board for Coordination",
+      "names": [
+        "United Nations System Chief Executives Board for Coordination"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "31"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "cnmc",
+      "code": "CNMC",
+      "name": "United Nations Support for the Cameroon-Nigeria Mixed Commission",
+      "names": [
+        "United Nations support for the Cameroon-Nigeria Mixed Commission"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "cted",
+      "code": "CTED",
+      "name": "Counter-Terrorism Committee Executive Directorate",
+      "names": [
+        "Counter-Terrorism Committee Executive Directorate"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "desa",
+      "code": "DESA",
+      "name": "Department of Economic and Social Affairs",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "9"
+      ],
+      "subprogrammes": [
+        {
+          "id": "9-sp-1",
+          "number": 1,
+          "name": "Intergovernmental support and coordination for sustainable development",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "id": "9-sp-2",
+          "number": 2,
+          "name": "Inclusive social development",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "id": "9-sp-3",
+          "number": 3,
+          "name": "Sustainable development",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "id": "9-sp-4",
+          "number": 4,
+          "name": "Statistics",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "id": "9-sp-5",
+          "number": 5,
+          "name": "Population",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "id": "9-sp-6",
+          "number": 6,
+          "name": "Economic analysis and policy",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "id": "9-sp-7",
+          "number": 7,
+          "name": "Institutions and digital transformation",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "id": "9-sp-8",
+          "number": 8,
+          "name": "Sustainable forest management",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "id": "9-sp-9",
+          "number": 9,
+          "name": "Financing for sustainable development",
+          "sections": [
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dgacm",
+      "code": "DGACM",
+      "name": "Department for General Assembly and Conference Management",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "2"
+      ],
+      "subprogrammes": [
+        {
+          "id": "2-sp-1",
+          "number": 1,
+          "name": "General Assembly and Economic and Social Council affairs",
+          "sections": [
+            "2"
+          ]
+        },
+        {
+          "id": "2-sp-2",
+          "number": 2,
+          "name": "Planning and coordination of conference services",
+          "sections": [
+            "2"
+          ]
+        },
+        {
+          "id": "2-sp-3",
+          "number": 3,
+          "name": "Documentation services",
+          "sections": [
+            "2"
+          ]
+        },
+        {
+          "id": "2-sp-4",
+          "number": 4,
+          "name": "Meetings and publishing services",
+          "sections": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dgc",
+      "code": "DGC",
+      "name": "Department of Global Communications",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "28"
+      ],
+      "subprogrammes": [
+        {
+          "id": "28-sp-1",
+          "number": 1,
+          "name": "Campaigns and country operations services",
+          "sections": [
+            "28"
+          ]
+        },
+        {
+          "id": "28-sp-2",
+          "number": 2,
+          "name": "News services",
+          "sections": [
+            "28"
+          ]
+        },
+        {
+          "id": "28-sp-3",
+          "number": 3,
+          "name": "Outreach and knowledge services",
+          "sections": [
+            "28"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dmspc",
+      "code": "DMSPC",
+      "name": "Department of Management Strategy, Policy and Compliance",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "29A"
+      ],
+      "subprogrammes": [
+        {
+          "id": "29a-sp-1",
+          "number": 1,
+          "name": "Enterprise resource planning solution, services to the Fifth Committee of the General Assembly and to the Committee for Programme and Coordination, and management advisory services",
+          "sections": [
+            "29A"
+          ]
+        },
+        {
+          "id": "29a-sp-2",
+          "number": 2,
+          "name": "Programme planning, finance and budget",
+          "sections": [
+            "29A"
+          ]
+        },
+        {
+          "id": "29a-sp-3",
+          "number": 3,
+          "name": "Human resources",
+          "sections": [
+            "29A"
+          ]
+        },
+        {
+          "id": "29a-sp-4",
+          "number": 4,
+          "name": "Business transformation and accountability",
+          "sections": [
+            "29A"
+          ]
+        },
+        {
+          "id": "29a-sp-5",
+          "number": 5,
+          "name": "Addressing racism in the workplace",
+          "sections": [
+            "29A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dos",
+      "code": "DOS",
+      "name": "Department of Operational Support",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "29B"
+      ],
+      "subprogrammes": [
+        {
+          "id": "29b-sp-1",
+          "number": 1,
+          "name": "Support operations",
+          "sections": [
+            "29B"
+          ]
+        },
+        {
+          "id": "29b-sp-2",
+          "number": 2,
+          "name": "Supply chain management",
+          "sections": [
+            "29B"
+          ]
+        },
+        {
+          "id": "29b-sp-3",
+          "number": 3,
+          "name": "Special activities",
+          "sections": [
+            "29B"
+          ]
+        },
+        {
+          "id": "29b-sp-4",
+          "number": 4,
+          "name": "Administration, New York",
+          "sections": [
+            "29B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpo",
+      "code": "DPO",
+      "name": "Department of Peace Operations",
+      "names": [
+        "Department of Peace Operations"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "5"
+      ],
+      "subprogrammes": [
+        {
+          "id": "5-sp-1",
+          "number": 1,
+          "name": "Operations",
+          "sections": [
+            "5"
+          ]
+        },
+        {
+          "id": "5-sp-2",
+          "number": 2,
+          "name": "Military",
+          "sections": [
+            "5"
+          ]
+        },
+        {
+          "id": "5-sp-3",
+          "number": 3,
+          "name": "Rule of law and security institutions",
+          "sections": [
+            "5"
+          ]
+        },
+        {
+          "id": "5-sp-4",
+          "number": 4,
+          "name": "Policy, evaluation and training",
+          "sections": [
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dppa",
+      "code": "DPPA",
+      "name": "Department of Political and Peacebuilding Affairs",
+      "names": [
+        "Department of Political and Peacebuilding Affairs"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": [
+        {
+          "id": "3-sp-1",
+          "number": 1,
+          "name": "Prevention, management and resolution of conflicts",
+          "sections": [
+            "3"
+          ]
+        },
+        {
+          "id": "3-sp-2",
+          "number": 2,
+          "name": "Electoral assistance",
+          "sections": [
+            "3"
+          ]
+        },
+        {
+          "id": "3-sp-3",
+          "number": 3,
+          "name": "Security Council affairs",
+          "sections": [
+            "3"
+          ]
+        },
+        {
+          "id": "3-sp-4",
+          "number": 4,
+          "name": "Decolonization",
+          "sections": [
+            "3"
+          ]
+        },
+        {
+          "id": "3-sp-5",
+          "number": 5,
+          "name": "Question of Palestine",
+          "sections": [
+            "3"
+          ]
+        },
+        {
+          "id": "3-sp-6",
+          "number": 6,
+          "name": "Peacebuilding and Peace Support Office",
+          "sections": [
+            "3"
+          ]
+        },
+        {
+          "id": "3-sp-7",
+          "number": 7,
+          "name": "Cooperation between the United Nations and the League of Arab States",
+          "sections": [
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dss",
+      "code": "DSS",
+      "name": "Department of Safety and Security",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "34"
+      ],
+      "subprogrammes": [
+        {
+          "id": "34-sp-1",
+          "number": 1,
+          "name": "Security and safety services",
+          "sections": [
+            "34"
+          ]
+        },
+        {
+          "id": "34-sp-2",
+          "number": 2,
+          "name": "Field operations",
+          "sections": [
+            "34"
+          ]
+        },
+        {
+          "id": "34-sp-3",
+          "number": 3,
+          "name": "Specialized services",
+          "sections": [
+            "34"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eca",
+      "code": "ECA",
+      "name": "Economic Commission for Africa",
+      "names": [
+        "Economic Commission for Africa"
+      ],
+      "mainPriority": "Development of Africa",
+      "sections": [
+        "18"
+      ],
+      "subprogrammes": [
+        {
+          "id": "18-sp-1",
+          "number": 1,
+          "name": "Macroeconomic policy, finance and governance",
+          "sections": [
+            "18"
+          ]
+        },
+        {
+          "id": "18-sp-2",
+          "number": 2,
+          "name": "Regional integration and trade",
+          "sections": [
+            "18"
+          ]
+        },
+        {
+          "id": "18-sp-3",
+          "number": 3,
+          "name": "Technology, innovation, connectivity and infrastructure development",
+          "sections": [
+            "18"
+          ]
+        },
+        {
+          "id": "18-sp-4",
+          "number": 4,
+          "name": "Data and statistics",
+          "sections": [
+            "18"
+          ]
+        },
+        {
+          "id": "18-sp-5",
+          "number": 5,
+          "name": "Climate change, food security and natural resources",
+          "sections": [
+            "18"
+          ]
+        },
+        {
+          "id": "18-sp-6",
+          "number": 6,
+          "name": "Economic empowerment of women and youth",
+          "sections": [
+            "18"
+          ]
+        },
+        {
+          "id": "18-sp-7",
+          "number": 7,
+          "name": "Subregional activities for development",
+          "sections": [
+            "18"
+          ]
+        },
+        {
+          "id": "18-sp-8",
+          "number": 8,
+          "name": "Economic development and planning",
+          "sections": [
+            "18"
+          ]
+        },
+        {
+          "id": "18-sp-9",
+          "number": 9,
+          "name": "Poverty and socioeconomic policy",
+          "sections": [
+            "18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ece",
+      "code": "ECE",
+      "name": "Economic Commission for Europe",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "20"
+      ],
+      "subprogrammes": [
+        {
+          "id": "20-sp-1",
+          "number": 1,
+          "name": "Environment",
+          "sections": [
+            "20"
+          ]
+        },
+        {
+          "id": "20-sp-2",
+          "number": 2,
+          "name": "Transport",
+          "sections": [
+            "20"
+          ]
+        },
+        {
+          "id": "20-sp-3",
+          "number": 3,
+          "name": "Statistics",
+          "sections": [
+            "20"
+          ]
+        },
+        {
+          "id": "20-sp-4",
+          "number": 4,
+          "name": "Economic cooperation and integration",
+          "sections": [
+            "20"
+          ]
+        },
+        {
+          "id": "20-sp-5",
+          "number": 5,
+          "name": "Sustainable energy",
+          "sections": [
+            "20"
+          ]
+        },
+        {
+          "id": "20-sp-6",
+          "number": 6,
+          "name": "Trade",
+          "sections": [
+            "20"
+          ]
+        },
+        {
+          "id": "20-sp-7",
+          "number": 7,
+          "name": "Forests and the forest industry",
+          "sections": [
+            "20"
+          ]
+        },
+        {
+          "id": "20-sp-8",
+          "number": 8,
+          "name": "Housing, land management and population",
+          "sections": [
+            "20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eclac",
+      "code": "ECLAC",
+      "name": "Economic Commission for Latin America and the Caribbean",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "21"
+      ],
+      "subprogrammes": [
+        {
+          "id": "21-sp-1",
+          "number": 1,
+          "name": "International trade, integration and infrastructure",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-2",
+          "number": 2,
+          "name": "Production and innovation",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-3",
+          "number": 3,
+          "name": "Macroeconomic policies and growth",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-4",
+          "number": 4,
+          "name": "Social development and equality",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-5",
+          "number": 5,
+          "name": "Gender equality and women’s autonomy",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-6",
+          "number": 6,
+          "name": "Population and development",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-7",
+          "number": 7,
+          "name": "Sustainable development and human settlements",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-8",
+          "number": 8,
+          "name": "Natural resources",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-9",
+          "number": 9,
+          "name": "Planning and public management for development",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-10",
+          "number": 10,
+          "name": "Statistics",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-11",
+          "number": 11,
+          "name": "Subregional activities in Central America, Cuba, the Dominican Republic, Haiti and Mexico",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-12",
+          "number": 12,
+          "name": "Subregional activities in the Caribbean",
+          "sections": [
+            "21"
+          ]
+        },
+        {
+          "id": "21-sp-13",
+          "number": 13,
+          "name": "Support for regional and subregional integration and cooperation processes and organizations",
+          "sections": [
+            "21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eo",
+      "code": "EO",
+      "name": "Ethics Office",
+      "names": [
+        "Ethics Office"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "escap",
+      "code": "ESCAP",
+      "name": "Economic and Social Commission for Asia and the Pacific",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "19"
+      ],
+      "subprogrammes": [
+        {
+          "id": "19-sp-1",
+          "number": 1,
+          "name": "Macroeconomic policy, poverty reduction and financing for development",
+          "sections": [
+            "19"
+          ]
+        },
+        {
+          "id": "19-sp-2",
+          "number": 2,
+          "name": "Trade, investment and innovation",
+          "sections": [
+            "19"
+          ]
+        },
+        {
+          "id": "19-sp-3",
+          "number": 3,
+          "name": "Transport",
+          "sections": [
+            "19"
+          ]
+        },
+        {
+          "id": "19-sp-4",
+          "number": 4,
+          "name": "Environment and development and disaster risk reduction and management",
+          "sections": [
+            "19"
+          ]
+        },
+        {
+          "id": "19-sp-5",
+          "number": 5,
+          "name": "Information and communications technology and space applications",
+          "sections": [
+            "19"
+          ]
+        },
+        {
+          "id": "19-sp-6",
+          "number": 6,
+          "name": "Social development",
+          "sections": [
+            "19"
+          ]
+        },
+        {
+          "id": "19-sp-7",
+          "number": 7,
+          "name": "Statistics",
+          "sections": [
+            "19"
+          ]
+        },
+        {
+          "id": "19-sp-8",
+          "number": 8,
+          "name": "Subregional activities for development",
+          "sections": [
+            "19"
+          ]
+        },
+        {
+          "id": "19-sp-9",
+          "number": 9,
+          "name": "Energy",
+          "sections": [
+            "19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escwa",
+      "code": "ESCWA",
+      "name": "Economic and Social Commission for Western Asia",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "22"
+      ],
+      "subprogrammes": [
+        {
+          "id": "22-sp-1",
+          "number": 1,
+          "name": "Climate change and natural resource sustainability",
+          "sections": [
+            "22"
+          ]
+        },
+        {
+          "id": "22-sp-2",
+          "number": 2,
+          "name": "Gender justice, population and inclusive development",
+          "sections": [
+            "22"
+          ]
+        },
+        {
+          "id": "22-sp-3",
+          "number": 3,
+          "name": "Shared economic prosperity",
+          "sections": [
+            "22"
+          ]
+        },
+        {
+          "id": "22-sp-4",
+          "number": 4,
+          "name": "Statistics, the information society and technology",
+          "sections": [
+            "22"
+          ]
+        },
+        {
+          "id": "22-sp-5",
+          "number": 5,
+          "name": "2030 Agenda and SDG coordination",
+          "sections": [
+            "22"
+          ]
+        },
+        {
+          "id": "22-sp-6",
+          "number": 6,
+          "name": "Governance and conflict prevention",
+          "sections": [
+            "22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "focal-point",
+      "code": "Focal Point",
+      "name": "Focal Point for De-listing",
+      "names": [
+        "Office of the Focal Point for Delisting"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "goe-drc",
+      "code": "GoE-DRC",
+      "name": "Group of Experts on the Democratic Republic of the Congo",
+      "names": [
+        "Group of Experts on the Democratic Republic of the Congo"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "gom-cyprus",
+      "code": "GOM-Cyprus",
+      "name": "Office of the Special Adviser to the Secretary-General on Cyprus",
+      "names": [
+        "Mission of the Secretary-General’s Good Offices in Cyprus"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "icj",
+      "code": "ICJ",
+      "name": "International Court of Justice",
+      "names": [
+        "Part III – International justice and law"
+      ],
+      "mainPriority": "Promotion of international justice and law",
+      "sections": [
+        "7"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "icsc",
+      "code": "ICSC",
+      "name": "International Civil Service Commission",
+      "names": [
+        "International Civil Service Commission"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "31"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "iiim",
+      "code": "IIIM",
+      "name": "International, Impartial and Independent Mechanism to Assist in the Investigation and Prosecution of Persons Responsible for the Most Serious Crimes under International Law Committed in the Syrian Arab Republic since March 2011",
+      "names": [
+        "International, Impartial and Independent Mechanism to Assist in the Investigation and Prosecution of Persons Responsible for the Most Serious Crimes under International Law Committed in the Syrian Arab Republic since March 2011"
+      ],
+      "mainPriority": "Promotion of international justice and law",
+      "sections": [
+        "8"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "iima",
+      "code": "IIMA",
+      "name": "Independent Investigative Mechanism for Afghanistan",
+      "names": [
+        "Independent Investigative Mechanism for Afghanistan"
+      ],
+      "mainPriority": null,
+      "sections": [
+        "24"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "iimm",
+      "code": "IIMM",
+      "name": "Independent Investigative Mechanism for Myanmar",
+      "names": [
+        "Independent Investigative Mechanism for Myanmar"
+      ],
+      "mainPriority": "Promotion of international justice and law",
+      "sections": [
+        "8"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "iimp-syria",
+      "code": "IIMP-SYRIA",
+      "name": "Independent Institution on Missing Persons in the Syrian Arab Republic",
+      "names": [
+        "Independent Institution on Missing Persons in the Syrian Arab Republic"
+      ],
+      "mainPriority": "Promotion and protection of human rights",
+      "sections": [
+        "24"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "itc",
+      "code": "ITC",
+      "name": "International Trade Centre",
+      "names": [],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "13"
+      ],
+      "subprogrammes": [
+        {
+          "id": "13-sp-6",
+          "number": 6,
+          "name": "Operational aspects of trade promotion and export development",
+          "sections": [
+            "13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jiu",
+      "code": "JIU",
+      "name": "Joint Inspection Unit",
+      "names": [
+        "Joint Inspection Unit"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "31"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "oaj",
+      "code": "OAJ",
+      "name": "Office of Administration of Justice",
+      "names": [
+        "Office of Administration of Justice"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "ocha",
+      "code": "OCHA",
+      "name": "Office for the Coordination of Humanitarian Affairs",
+      "names": [
+        "Office for the Coordination of Humanitarian Affairs"
+      ],
+      "mainPriority": "Effective coordination of humanitarian assistance efforts",
+      "sections": [
+        "27"
+      ],
+      "subprogrammes": [
+        {
+          "id": "27-sp-1",
+          "number": 1,
+          "name": "Policy and analysis",
+          "sections": [
+            "27"
+          ]
+        },
+        {
+          "id": "27-sp-2",
+          "number": 2,
+          "name": "Coordination of humanitarian action and emergency response",
+          "sections": [
+            "27"
+          ]
+        },
+        {
+          "id": "27-sp-3",
+          "number": 3,
+          "name": "Emergency support services",
+          "sections": [
+            "27"
+          ]
+        },
+        {
+          "id": "27-sp-4",
+          "number": 4,
+          "name": "Humanitarian emergency information and advocacy",
+          "sections": [
+            "27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oct",
+      "code": "OCT",
+      "name": "Office of Counter-Terrorism",
+      "names": [
+        "Office of Counter-Terrorism"
+      ],
+      "mainPriority": "Drug control, crime prevention and combating terrorism",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "oda",
+      "code": "ODA",
+      "name": "Office for Disarmament Affairs",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Disarmament",
+      "sections": [
+        "4"
+      ],
+      "subprogrammes": [
+        {
+          "id": "4-sp-1",
+          "number": 1,
+          "name": "Multilateral negotiations and deliberations on disarmament and arms limitation",
+          "sections": [
+            "4"
+          ]
+        },
+        {
+          "id": "4-sp-2",
+          "number": 2,
+          "name": "Weapons of mass destruction",
+          "sections": [
+            "4"
+          ]
+        },
+        {
+          "id": "4-sp-3",
+          "number": 3,
+          "name": "Conventional arms",
+          "sections": [
+            "4"
+          ]
+        },
+        {
+          "id": "4-sp-4",
+          "number": 4,
+          "name": "Regional disarmament, capacity-building and outreach",
+          "sections": [
+            "4"
+          ]
+        },
+        {
+          "id": "4-sp-4-information-and-outreach",
+          "number": 4,
+          "name": "Information and outreach",
+          "sections": [
+            "4"
+          ]
+        },
+        {
+          "id": "4-sp-5",
+          "number": 5,
+          "name": "Regional disarmament",
+          "sections": [
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odet",
+      "code": "ODET",
+      "name": "Office for Digital and Emerging Technologies",
+      "names": [
+        "Office for Digital and Emerging Technologies"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "odpp",
+      "code": "ODPP",
+      "name": "Office of Data Protection and Privacy",
+      "names": [
+        "Office of Data Protection and Privacy"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "ohchr",
+      "code": "OHCHR",
+      "name": "Office of the United Nations High Commissioner for Human Rights",
+      "names": [
+        "Programme 20 – Human rights",
+        "Office of the United Nations High Commissioner for Human Rights"
+      ],
+      "mainPriority": "Promotion and protection of human rights",
+      "sections": [
+        "24"
+      ],
+      "subprogrammes": [
+        {
+          "id": "24-sp-1",
+          "number": 1,
+          "name": "Human rights mainstreaming, right to development, and research and analysis",
+          "sections": [
+            "24"
+          ]
+        },
+        {
+          "id": "24-sp-2",
+          "number": 2,
+          "name": "Supporting human rights treaty bodies",
+          "sections": [
+            "24"
+          ]
+        },
+        {
+          "id": "24-sp-3",
+          "number": 3,
+          "name": "Advisory services, technical cooperation and field activities",
+          "sections": [
+            "24"
+          ]
+        },
+        {
+          "id": "24-sp-4",
+          "number": 4,
+          "name": "Supporting the Human Rights Council, its subsidiary bodies and mechanisms",
+          "sections": [
+            "24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oict",
+      "code": "OICT",
+      "name": "Office of Information and Communications Technology",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "29C"
+      ],
+      "subprogrammes": [
+        {
+          "id": "29c-sp-1",
+          "number": 1,
+          "name": "Strategy and technology innovation",
+          "sections": [
+            "29C"
+          ]
+        },
+        {
+          "id": "29c-sp-2",
+          "number": 2,
+          "name": "Operations support",
+          "sections": [
+            "29C"
+          ]
+        },
+        {
+          "id": "29c-sp-3",
+          "number": 3,
+          "name": "Enterprise solutions",
+          "sections": [
+            "29C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oios",
+      "code": "OIOS",
+      "name": "Office of Internal Oversight Services",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "30"
+      ],
+      "subprogrammes": [
+        {
+          "id": "30-sp-1",
+          "number": 1,
+          "name": "Internal audit",
+          "sections": [
+            "30"
+          ]
+        },
+        {
+          "id": "30-sp-2",
+          "number": 2,
+          "name": "Inspection and evaluation",
+          "sections": [
+            "30"
+          ]
+        },
+        {
+          "id": "30-sp-3",
+          "number": 3,
+          "name": "Investigations",
+          "sections": [
+            "30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ojsrs",
+      "code": "OJSRS",
+      "name": "Office of the Special Envoy of the Secretary-General for Syria",
+      "names": [
+        "Office of the Special Envoy of the Secretary-General for Syria"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "ola",
+      "code": "OLA",
+      "name": "Office of Legal Affairs",
+      "names": [
+        "Office of Legal Affairs"
+      ],
+      "mainPriority": "Promotion of international justice and law",
+      "sections": [
+        "8"
+      ],
+      "subprogrammes": [
+        {
+          "id": "8-sp-1",
+          "number": 1,
+          "name": "Provision of legal services to the United Nations system as a whole",
+          "sections": [
+            "8"
+          ]
+        },
+        {
+          "id": "8-sp-2",
+          "number": 2,
+          "name": "General legal services provided to United Nations organs and programmes",
+          "sections": [
+            "8"
+          ]
+        },
+        {
+          "id": "8-sp-3",
+          "number": 3,
+          "name": "Progressive development and codification of international law",
+          "sections": [
+            "8"
+          ]
+        },
+        {
+          "id": "8-sp-4",
+          "number": 4,
+          "name": "Law of the sea and ocean affairs",
+          "sections": [
+            "8"
+          ]
+        },
+        {
+          "id": "8-sp-5",
+          "number": 5,
+          "name": "Progressive harmonization, modernization and unification of the law of international trade",
+          "sections": [
+            "8"
+          ]
+        },
+        {
+          "id": "8-sp-6",
+          "number": 6,
+          "name": "Custody, registration and publication of treaties",
+          "sections": [
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ombud",
+      "code": "OMBUD",
+      "name": "Office of the United Nations Ombudsman and Mediation Services",
+      "names": [
+        "Office of the United Nations Ombudsman and Mediation Services"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "ombud-res1904",
+      "code": "OMBUD-RES1904",
+      "name": "Office of the Ombudsperson established pursuant to Security Council resolution 1904 (2009)",
+      "names": [
+        "Office of the Ombudsperson established pursuant to Security Council resolution 1904 (2009)"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "oosa",
+      "code": "OOSA",
+      "name": "Office for Outer Space Affairs",
+      "names": [
+        "Programme 5 – Peaceful uses of outer space"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "6"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "osaa",
+      "code": "OSAA",
+      "name": "Office of the Special Adviser on Africa",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Development of Africa",
+      "sections": [
+        "11"
+      ],
+      "subprogrammes": [
+        {
+          "id": "11-sp-1",
+          "number": 1,
+          "name": "Data and knowledge management for evidence-based policies and advocacy in support of Agenda 2063",
+          "sections": [
+            "11"
+          ]
+        },
+        {
+          "id": "11-sp-2",
+          "number": 2,
+          "name": "Regional coordination of United Nations support for the integrated implementation of the 2030 Agenda for Sustainable Development and Agenda 2063",
+          "sections": [
+            "11"
+          ]
+        },
+        {
+          "id": "11-sp-3",
+          "number": 3,
+          "name": "Public information and awareness activities in support of Agenda 2063",
+          "sections": [
+            "11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sea",
+      "code": "OSC-SEA",
+      "name": "Office of the United Nations Special Coordinator on Improving the United Nations Response to Sexual Exploitation and Abuse",
+      "names": [
+        "Office of the United Nations Special Coordinator on Improving the United Nations Response to Sexual Exploitation and Abuse"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "osesg-gl",
+      "code": "OSESG-GL",
+      "name": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
+      "names": [
+        "Office of the Special Envoy of the Secretary-General for the Great Lakes Region"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "osesg-horn",
+      "code": "OSESG-Horn",
+      "name": "Office of the Special Envoy of the Secretary-General for the Horn of Africa",
+      "names": [
+        "Office of the Special Envoy of the Secretary-General for the Horn of Africa"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "osesg-myanmar",
+      "code": "OSESG-Myanmar",
+      "name": "Office of the Special Envoy of the Secretary-General on Myanmar",
+      "names": [
+        "Office of the Special Envoy of the Secretary-General on Myanmar"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "osesg-scres1559",
+      "code": "OSESG-SCRES1559",
+      "name": "Office of the Special Envoy of the Secretary-General for the implementation of Security Council resolution 1559 (2004)",
+      "names": [
+        "Support for the implementation of Security Council resolution 1559 (2004)"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "osesg-yemen",
+      "code": "OSESG-Yemen",
+      "name": "Office of the Special Envoy of the Secretary-General for Yemen",
+      "names": [
+        "Office of the Special Envoy of the Secretary-General for Yemen"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "osrsg-caac",
+      "code": "OSRSG-CAAC",
+      "name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
+      "names": [
+        "Office of the Special Representative of the Secretary-General for Children and Armed Conflict"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "osrsg-svc",
+      "code": "OSRSG-SVC",
+      "name": "Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict",
+      "names": [
+        "Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "osrsg-vac",
+      "code": "OSRSG-VAC",
+      "name": "Office of the Special Representative of the Secretary-General on Violence against Children",
+      "names": [
+        "Office of the Special Representative of the Secretary-General on Violence against Children"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "pesg-sudan",
+      "code": "PESG-SUDAN",
+      "name": "Office of the Personal Envoy of the Secretary-General for the Sudan",
+      "names": [
+        "Office of the Personal Envoy of the Secretary-General for the Sudan"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "pesg-ws",
+      "code": "PESG-WS",
+      "name": "Personal Envoy of the Secretary-General for Western Sahara",
+      "names": [
+        "Personal Envoy of the Secretary-General for Western Sahara"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "poe-car",
+      "code": "PoE-CAR",
+      "name": "Panel of Experts pursuant to resolution 2745 (2024)",
+      "names": [
+        "Panel of Experts pursuant to resolution 2745 (2024)"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "poe-dprk",
+      "code": "POE-DPRK",
+      "name": "Support to the Security Council Committee established pursuant to resolution 1718 (2006)",
+      "names": [
+        "Support to the Security Council Committee established pursuant to resolution 1718 (2006)"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "poe-haiti",
+      "code": "PoE-Haiti",
+      "name": "Panel of Experts on Haiti",
+      "names": [
+        "Panel of Experts on Haiti"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "poe-iran",
+      "code": "POE-IRAN",
+      "name": "Panel of Experts on the Islamic Republic of Iran",
+      "names": [
+        "Panel of Experts on the Islamic Republic of Iran"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "poe-libya",
+      "code": "PoE-Libya",
+      "name": "Panel of Experts on Libya",
+      "names": [
+        "Panel of Experts on Libya"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "poe-s-sudan",
+      "code": "PoE-S.Sudan",
+      "name": "Panel of Experts on South Sudan",
+      "names": [
+        "Panel of Experts on South Sudan"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "poe-somalia",
+      "code": "POE-SOMALIA",
+      "name": "Panel of Experts pursuant to resolution 2713 (2023)",
+      "names": [
+        "Panel of Experts pursuant to resolution 2713 (2023)"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "poe-sudan",
+      "code": "PoE-Sudan",
+      "name": "Panel of Experts on the Sudan",
+      "names": [
+        "Panel of Experts on the Sudan"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "poe-yemen",
+      "code": "PoE-Yemen",
+      "name": "Panel of Experts on Yemen",
+      "names": [
+        "Panel of Experts on Yemen"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "rcs",
+      "code": "RCS",
+      "name": "Resident coordinator system",
+      "names": [
+        "Resident coordinator system"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "regional-and-subregional-advisory-services",
+      "code": null,
+      "name": "Regional and subregional advisory services",
+      "names": [
+        "Economic and social development in Africa",
+        "Economic and social development in Asia and the Pacific",
+        "Economic development in Europe",
+        "Economic and social development in Latin America and the Caribbean",
+        "Economic and social development in Western Asia"
+      ],
+      "mainPriority": null,
+      "sections": [
+        "23"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "sasg-pgenocide",
+      "code": "SASG-PGENOCIDE",
+      "name": "Office of the Special Adviser to the Secretary-General on the Prevention of Genocide",
+      "names": [
+        "Office of the Special Adviser to the Secretary-General on the Prevention of Genocide"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "sc-res1540",
+      "code": "SC-RES1540",
+      "name": "Support to the Security Council Committee established pursuant to resolution 1540 (2004) on the non-proliferation of all weapons of mass destruction",
+      "names": [
+        "Support to the Security Council Committee established pursuant to resolution 1540 (2004) on the non-proliferation of all weapons of mass destruction"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "sectoral-advisory-services",
+      "code": null,
+      "name": "Sectoral advisory services",
+      "names": [
+        "Economic and social affairs",
+        "Trade and development",
+        "Human settlements",
+        "International drug control, crime and terrorism prevention and criminal justice",
+        "Human rights",
+        "Humanitarian assistance"
+      ],
+      "mainPriority": null,
+      "sections": [
+        "23"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "senior-representative-for-the-implementation-of-security-council-resolution-2792-2025",
+      "code": null,
+      "name": "Senior Representative for the implementation of Security Council resolution 2792 (2025)",
+      "names": [
+        "Senior Representative for the implementation of Security Council resolution 2792 (2025)"
+      ],
+      "mainPriority": null,
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "sweo",
+      "code": "SWEO",
+      "name": "United Nations Sustainable Development Group System-wide Evaluation Office",
+      "names": [
+        "United Nations Sustainable Development Group System-wide Evaluation Office"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "un-women",
+      "code": "UN Women",
+      "name": "United Nations Entity for Gender Equality and the Empowerment of Women",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "17"
+      ],
+      "subprogrammes": [
+        {
+          "id": "17-sp-1",
+          "number": 1,
+          "name": "Intergovernmental support, coordination and strategic partnerships",
+          "sections": [
+            "17"
+          ]
+        },
+        {
+          "id": "17-sp-2",
+          "number": 2,
+          "name": "Policy and programme activities",
+          "sections": [
+            "17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "un-habitat",
+      "code": "UN-Habitat",
+      "name": "United Nations Human Settlements Programme",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "15"
+      ],
+      "subprogrammes": [
+        {
+          "id": "15-sp-1",
+          "number": 1,
+          "name": "Housing, land, basic services and urban environment",
+          "sections": [
+            "15"
+          ]
+        },
+        {
+          "id": "15-sp-2",
+          "number": 2,
+          "name": "Planning, finance policy, localization and governance",
+          "sections": [
+            "15"
+          ]
+        },
+        {
+          "id": "15-sp-3",
+          "number": 3,
+          "name": "Knowledge, data, digitalization and capacity development",
+          "sections": [
+            "15"
+          ]
+        },
+        {
+          "id": "15-sp-3-strengthened-climate-action-and-improved-urban-environment",
+          "number": 3,
+          "name": "Strengthened climate action and improved urban environment",
+          "sections": [
+            "15"
+          ]
+        },
+        {
+          "id": "15-sp-4",
+          "number": 4,
+          "name": "Partnerships, coalitions, advocacy and communication",
+          "sections": [
+            "15"
+          ]
+        },
+        {
+          "id": "15-sp-4-effective-urban-crisis-prevention-and-response",
+          "number": 4,
+          "name": "Effective urban crisis prevention and response",
+          "sections": [
+            "15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "un-ohrlls",
+      "code": "UN-OHRLLS",
+      "name": "Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "10"
+      ],
+      "subprogrammes": [
+        {
+          "id": "10-sp-1",
+          "number": 1,
+          "name": "Least developed countries",
+          "sections": [
+            "10"
+          ]
+        },
+        {
+          "id": "10-sp-2",
+          "number": 2,
+          "name": "Landlocked developing countries",
+          "sections": [
+            "10"
+          ]
+        },
+        {
+          "id": "10-sp-3",
+          "number": 3,
+          "name": "Small island developing States",
+          "sections": [
+            "10"
+          ]
+        },
+        {
+          "id": "10-sp-4",
+          "number": 4,
+          "name": "Advocacy, outreach and analysis",
+          "sections": [
+            "10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unama",
+      "code": "UNAMA",
+      "name": "United Nations Assistance Mission in Afghanistan",
+      "names": [
+        "United Nations Assistance Mission in Afghanistan"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unaoc",
+      "code": "UNAOC",
+      "name": "United Nations Alliance of Civilizations",
+      "names": [
+        "United Nations Alliance of Civilizations"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unctad",
+      "code": "UNCTAD",
+      "name": "United Nations Conference on Trade and Development",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "12"
+      ],
+      "subprogrammes": [
+        {
+          "id": "12-sp-1",
+          "number": 1,
+          "name": "Globalization, interdependence and development",
+          "sections": [
+            "12"
+          ]
+        },
+        {
+          "id": "12-sp-2",
+          "number": 2,
+          "name": "Investment and enterprise",
+          "sections": [
+            "12"
+          ]
+        },
+        {
+          "id": "12-sp-3",
+          "number": 3,
+          "name": "International trade and commodities",
+          "sections": [
+            "12"
+          ]
+        },
+        {
+          "id": "12-sp-4",
+          "number": 4,
+          "name": "Technology and logistics",
+          "sections": [
+            "12"
+          ]
+        },
+        {
+          "id": "12-sp-5",
+          "number": 5,
+          "name": "Africa, least developed countries and special programmes",
+          "sections": [
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undrr",
+      "code": "UNDRR",
+      "name": "United Nations Office for Disaster Risk Reduction",
+      "names": [
+        "United Nations Office for Disaster Risk Reduction"
+      ],
+      "mainPriority": "Effective coordination of humanitarian assistance efforts",
+      "sections": [
+        "27"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unep",
+      "code": "UNEP",
+      "name": "United Nations Environment Programme",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "14"
+      ],
+      "subprogrammes": [
+        {
+          "id": "14-sp-1",
+          "number": 1,
+          "name": "Climate action",
+          "sections": [
+            "14"
+          ]
+        },
+        {
+          "id": "14-sp-2",
+          "number": 2,
+          "name": "Digital transformations in supporting environmental action",
+          "sections": [
+            "14"
+          ]
+        },
+        {
+          "id": "14-sp-3",
+          "number": 3,
+          "name": "Nature action",
+          "sections": [
+            "14"
+          ]
+        },
+        {
+          "id": "14-sp-4",
+          "number": 4,
+          "name": "Environmental law and governance",
+          "sections": [
+            "14"
+          ]
+        },
+        {
+          "id": "14-sp-5",
+          "number": 5,
+          "name": "Chemicals and pollution action",
+          "sections": [
+            "14"
+          ]
+        },
+        {
+          "id": "14-sp-6",
+          "number": 6,
+          "name": "Finance and economic transformations",
+          "sections": [
+            "14"
+          ]
+        },
+        {
+          "id": "14-sp-7",
+          "number": 7,
+          "name": "Science-policy",
+          "sections": [
+            "14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unhcr",
+      "code": "UNHCR",
+      "name": "Office of the United Nations High Commissioner for Refugees",
+      "names": [
+        "Programme 21 – International protection, durable solutions and assistance to refugees"
+      ],
+      "mainPriority": "Effective coordination of humanitarian assistance efforts",
+      "sections": [
+        "25"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unmogip",
+      "code": "UNMOGIP",
+      "name": "United Nations Military Observer Group in India and Pakistan",
+      "names": [
+        "United Nations Military Observer Group in India and Pakistan"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "5"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unoau",
+      "code": "UNOAU",
+      "name": "United Nations Office to the African Union",
+      "names": [
+        "United Nations Office to the African Union"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unoca",
+      "code": "UNOCA",
+      "name": "United Nations Regional Office for Central Africa",
+      "names": [
+        "United Nations Regional Office for Central Africa"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unodc",
+      "code": "UNODC",
+      "name": "United Nations Office on Drugs and Crime",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Drug control, crime prevention and combating terrorism",
+      "sections": [
+        "16"
+      ],
+      "subprogrammes": [
+        {
+          "id": "16-sp-1",
+          "number": 1,
+          "name": "Countering transnational organized crime",
+          "sections": [
+            "16"
+          ]
+        },
+        {
+          "id": "16-sp-2",
+          "number": 2,
+          "name": "A comprehensive and balanced approach to counter the world drug problem",
+          "sections": [
+            "16"
+          ]
+        },
+        {
+          "id": "16-sp-3",
+          "number": 3,
+          "name": "Countering corruption",
+          "sections": [
+            "16"
+          ]
+        },
+        {
+          "id": "16-sp-4",
+          "number": 4,
+          "name": "Terrorism prevention",
+          "sections": [
+            "16"
+          ]
+        },
+        {
+          "id": "16-sp-5",
+          "number": 5,
+          "name": "Justice",
+          "sections": [
+            "16"
+          ]
+        },
+        {
+          "id": "16-sp-6",
+          "number": 6,
+          "name": "Research, trend analysis and forensics",
+          "sections": [
+            "16"
+          ]
+        },
+        {
+          "id": "16-sp-7",
+          "number": 7,
+          "name": "Policy support",
+          "sections": [
+            "16"
+          ]
+        },
+        {
+          "id": "16-sp-8",
+          "number": 8,
+          "name": "Technical cooperation and field support",
+          "sections": [
+            "16"
+          ]
+        },
+        {
+          "id": "16-sp-9",
+          "number": 9,
+          "name": "Provision of secretariat services and substantive support to the United Nations intergovernmental bodies, the International Narcotics Control Board and the United Nations Congress on Crime Prevention and Criminal Justice",
+          "sections": [
+            "16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unog",
+      "code": "UNOG",
+      "name": "United Nations Office at Geneva",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "29E"
+      ],
+      "subprogrammes": [
+        {
+          "id": "29e-sp-1",
+          "number": 1,
+          "name": "Programme planning, finance and budget",
+          "sections": [
+            "29E"
+          ]
+        },
+        {
+          "id": "29e-sp-2",
+          "number": 2,
+          "name": "Human resources management",
+          "sections": [
+            "29E"
+          ]
+        },
+        {
+          "id": "29e-sp-3",
+          "number": 3,
+          "name": "Support services",
+          "sections": [
+            "29E"
+          ]
+        },
+        {
+          "id": "29e-sp-4",
+          "number": 4,
+          "name": "Information and communications technology operations",
+          "sections": [
+            "29E"
+          ]
+        },
+        {
+          "id": "29e-sp-5",
+          "number": 5,
+          "name": "Library services",
+          "sections": [
+            "29E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unon",
+      "code": "UNON",
+      "name": "United Nations Office at Nairobi",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "29D"
+      ],
+      "subprogrammes": [
+        {
+          "id": "29d-sp-1",
+          "number": 1,
+          "name": "Programme planning, finance and budget",
+          "sections": [
+            "29D"
+          ]
+        },
+        {
+          "id": "29d-sp-2",
+          "number": 2,
+          "name": "Human resources management",
+          "sections": [
+            "29D"
+          ]
+        },
+        {
+          "id": "29d-sp-3",
+          "number": 3,
+          "name": "Support services",
+          "sections": [
+            "29D"
+          ]
+        },
+        {
+          "id": "29d-sp-4",
+          "number": 4,
+          "name": "Information and communications technology operations",
+          "sections": [
+            "29D"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unov",
+      "code": "UNOV",
+      "name": "United Nations Office at Vienna",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective functioning of the organization",
+      "sections": [
+        "29F"
+      ],
+      "subprogrammes": [
+        {
+          "id": "29f-sp-1",
+          "number": 1,
+          "name": "Programme planning, finance and budget",
+          "sections": [
+            "29F"
+          ]
+        },
+        {
+          "id": "29f-sp-2",
+          "number": 2,
+          "name": "Human resources management",
+          "sections": [
+            "29F"
+          ]
+        },
+        {
+          "id": "29f-sp-3",
+          "number": 3,
+          "name": "Support services",
+          "sections": [
+            "29F"
+          ]
+        },
+        {
+          "id": "29f-sp-4",
+          "number": 4,
+          "name": "Information and communications technology operations",
+          "sections": [
+            "29F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unowas",
+      "code": "UNOWAS",
+      "name": "United Nations Office for West Africa and the Sahel",
+      "names": [
+        "United Nations Office for West Africa and the Sahel"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unrcca",
+      "code": "UNRCCA",
+      "name": "United Nations Regional Centre for Preventive Diplomacy for Central Asia",
+      "names": [
+        "United Nations Regional Centre for Preventive Diplomacy for Central Asia"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unrgid",
+      "code": "UNRGID",
+      "name": "Office of the United Nations Representative to the Geneva International Discussions",
+      "names": [
+        "Office of the United Nations Representative to the Geneva International Discussions"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unrod",
+      "code": "UNRoD",
+      "name": "United Nations Register of Damage Caused by the Construction of the Wall in the Occupied Palestinian Territory",
+      "names": [
+        "United Nations Register of Damage Caused by the Construction of the Wall in the Occupied Palestinian Territory"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unrwa",
+      "code": "UNRWA",
+      "name": "United Nations Relief and Works Agency for Palestine Refugees in the Near East",
+      "names": [
+        "Overall orientation"
+      ],
+      "mainPriority": "Effective coordination of humanitarian assistance efforts",
+      "sections": [
+        "26"
+      ],
+      "subprogrammes": [
+        {
+          "id": "26-sp-1",
+          "number": 1,
+          "name": "Palestine refugees are protected through the realization of their rights under international law",
+          "sections": [
+            "26"
+          ]
+        },
+        {
+          "id": "26-sp-2",
+          "number": 2,
+          "name": "Palestine refugees have universal access to quality primary healthcare and targeted access to secondary and tertiary care, leading to improved health outcomes",
+          "sections": [
+            "26"
+          ]
+        },
+        {
+          "id": "26-sp-3",
+          "number": 3,
+          "name": "Palestine refugees have access to inclusive and equitable quality education",
+          "sections": [
+            "26"
+          ]
+        },
+        {
+          "id": "26-sp-4",
+          "number": 4,
+          "name": "Palestine refugees have sustained and, where feasible, strengthened opportunities for decent work and income generation through skills, enterprise support and fair access to labour markets",
+          "sections": [
+            "26"
+          ]
+        },
+        {
+          "id": "26-sp-5",
+          "number": 5,
+          "name": "Palestine refugees have access to basic and public service infrastructure in safe and sustainable camp environments that protect their health and dignity",
+          "sections": [
+            "26"
+          ]
+        },
+        {
+          "id": "26-sp-6",
+          "number": 6,
+          "name": "The most vulnerable Palestine refugees receive more impactful, better-targeted social assistance",
+          "sections": [
+            "26"
+          ]
+        },
+        {
+          "id": "26-sp-7",
+          "number": 7,
+          "name": "Palestine refugees are accurately registered and their status is securely maintained",
+          "sections": [
+            "26"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsco",
+      "code": "UNSCO",
+      "name": "Office of the United Nations Special Coordinator for the Middle East Peace Process",
+      "names": [
+        "Office of the United Nations Special Coordinator for the Middle East Peace Process"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unscol",
+      "code": "UNSCOL",
+      "name": "Office of the United Nations Special Coordinator for Lebanon",
+      "names": [
+        "Office of the United Nations Special Coordinator for Lebanon"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unsmil",
+      "code": "UNSMIL",
+      "name": "United Nations Support Mission in Libya",
+      "names": [
+        "United Nations Support Mission in Libya"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "untso",
+      "code": "UNTSO",
+      "name": "United Nations Truce Supervision Organization",
+      "names": [
+        "United Nations Truce Supervision Organization"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "5"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unvmc",
+      "code": "UNVMC",
+      "name": "United Nations Verification Mission in Colombia",
+      "names": [
+        "United Nations Verification Mission in Colombia"
+      ],
+      "mainPriority": "Maintenance of international peace and security",
+      "sections": [
+        "3"
+      ],
+      "subprogrammes": []
+    },
+    {
+      "id": "unyo",
+      "code": "UNYO",
+      "name": "United Nations Youth Office",
+      "names": [
+        "United Nations Youth Office"
+      ],
+      "mainPriority": "Promotion of sustained economic growth and sustainable development",
+      "sections": [
+        "1"
+      ],
+      "subprogrammes": []
+    }
+  ]
+}

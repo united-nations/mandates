@@ -4,6 +4,13 @@ import { withRequestQueryCache } from '@/lib/db/request-query-cache'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { FILTER_PARAMS, parseSearchParams } from '@/lib/filter-constants'
 
+import { LookScope } from '@/components/look'
+import { ByAreaView } from '@/components/redesign/ByAreaView'
+import {
+  secretariatVersions,
+  selectVersion,
+} from '@/components/versions/registry'
+
 import { loadSecretariatPageData } from './page-data'
 import { SecretariatPageView } from './page-view'
 
@@ -18,7 +25,8 @@ export async function generateMetadata({
   const params = await searchParams
   const hasQuery = Object.entries(params).some(
     ([key, value]) =>
-      (key === 'mode' || FILTER_PARAMS.some((parameter) => parameter === key)) &&
+      (key === 'mode' ||
+        FILTER_PARAMS.some((parameter) => parameter === key)) &&
       value !== undefined &&
       value !== ''
   )
@@ -37,6 +45,11 @@ interface PageProps {
 /** Loads the page inside one SQL-deduplication scope. */
 export default async function Page({ searchParams }: PageProps) {
   const params = await searchParams
+  const view = selectVersion(secretariatVersions, params.view)
+  if (view !== 'current')
+    return withRequestQueryCache(async () => (
+      <LookScope>{view === 'by-area' && <ByAreaView />}</LookScope>
+    ))
   return withRequestQueryCache(async () => {
     const data = await loadSecretariatPageData(parseSearchParams(params))
     return <SecretariatPageView data={data} />

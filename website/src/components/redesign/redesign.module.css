@@ -1,0 +1,243 @@
+/* Shared styles of the redesign prototypes (Mandates). Tokens come from
+   look/tokens.css, scoped to [data-look]. Calm and editorial: thin rules,
+   white space, light figures; colour only from the priority area. */
+
+.page {
+  padding-bottom: 5rem;
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  font-weight: 300;
+  text-wrap: pretty;
+}
+
+.prose {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--foreground) 88%, transparent);
+  text-wrap: pretty;
+}
+.prose a,
+.link {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.prose a:hover,
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+.link:focus-visible,
+.prose a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.muted {
+  color: var(--muted-foreground);
+}
+
+.number {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Area heading: a small dot in the area colour, then the title. */
+.areaHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  scroll-margin-top: 5rem;
+}
+.dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--area, var(--data-ink));
+  transform: translateY(-0.1em);
+}
+
+/* Office list: rows separated by thin rules, no cards. */
+.rows {
+  border-top: 1px solid var(--border);
+}
+.rows > li {
+  border-bottom: 1px solid var(--border);
+}
+.row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0.75rem;
+  margin-inline: -0.75rem;
+  width: calc(100% + 1.5rem);
+  text-align: left;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.row:hover {
+  background: var(--surface-warm);
+}
+.row:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.rowTitle {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+.rowMeta {
+  grid-column: 1;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.rowFigure {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  text-align: right;
+  font-size: 1.75rem;
+  line-height: 1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+}
+.rowFigure small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+
+/* "Across the sites": three facets side by side. */
+.facets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.facets > div {
+  padding: 0.875rem 1rem 0.875rem 0;
+}
+.facets > div + div {
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+}
+.facets dt {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.facets dd {
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.facetNote {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+@media (max-width: 30rem) {
+  .facets {
+    grid-template-columns: 1fr;
+  }
+  .facets > div,
+  .facets > div + div {
+    padding: 0.75rem 0;
+    border-left: 0;
+  }
+  .facets > div + div {
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Compact facet links in one line (subprogramme rows). */
+.inlineLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+/* Who asks: one line per body with a thin share bar. */
+.bodies {
+  display: grid;
+  gap: 0.5rem;
+}
+.bodies > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  font-size: 0.9375rem;
+}
+.bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--data-track);
+  overflow: hidden;
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  background: var(--area, var(--data-ink));
+}
+
+.subList > li {
+  padding-block: 1.125rem;
+  border-top: 1px solid var(--border);
+}
+.subList > li:first-child {
+  border-top: 0;
+  padding-top: 0.25rem;
+}
+
+/* Example block in the intro: warm band, no accent border. */
+.example {
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+  padding: 1.5rem;
+}
+@media (min-width: 640px) {
+  .example {
+    padding: 1.75rem 2rem;
+  }
+}
+
+/* Time strip: adoption decades as small columns. */
+.strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 3rem;
+}
+.strip > span {
+  flex: 1;
+  min-width: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--data-ink);
+}
+.stripAxis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}

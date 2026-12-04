@@ -16,3 +16,6 @@ priority areas (names, short names, data colours, order, chapter photos).
 
 This folder mirrors Results. Change Results first, then copy here. Later the
 look should move into `@un-eosg/ui`, and this folder should go.
+
+`home.module.css` mirrors `results/src/components/home/home.module.css`
+(lead, figures, photo mosaic, bands, entry links).

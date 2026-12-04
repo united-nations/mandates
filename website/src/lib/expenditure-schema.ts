@@ -1,6 +1,8 @@
 import { z } from 'zod'
 
-export const OPEN_UN_BASE = 'https://open.un-two-zero.org'
+import { SISTER_SITES } from '#lib/sister-sites'
+
+export const OPEN_UN_BASE = SISTER_SITES.open
 export const FUNDING_SOURCES = [
   'regular_budget',
   'other_assessed',
