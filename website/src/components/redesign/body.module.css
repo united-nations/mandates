@@ -144,7 +144,10 @@
   font-weight: 600;
   color: var(--muted-foreground);
 }
-.itemHead > span:nth-child(n + 3) {
+/* Two selectors, not nth-child(n + 3): the dev CSS compiler reads "+ 3"
+   as a combinator and refuses the module. */
+.itemHead > span:nth-child(3),
+.itemHead > span:nth-child(4) {
   text-align: right;
 }
 .items > li {
