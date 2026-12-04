@@ -29,6 +29,8 @@ export function SiteFooter() {
       extraLinks={[{ label: 'For AI agents', href: '/llms.txt' }]}
       donateHref="https://www.un.org/en/about-us/how-to-donate-to-the-un-system"
       containerClassName="max-w-4xl px-8 sm:px-12 lg:max-w-6xl lg:px-16"
+      // Hook for the narrow-screen wrap in globals.css.
+      className="site-footer-wrap"
     />
   )
 }
