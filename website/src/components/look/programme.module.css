@@ -281,22 +281,22 @@
   flex-basis: 0;
   min-width: 3px;
 }
-[data-body="GA"] {
+.page [data-body="GA"] {
   background: var(--data-navy, #19486a);
 }
-[data-body="SC"] {
+.page [data-body="SC"] {
   background: var(--pp-ink);
 }
-[data-body="ECOSOC"] {
+.page [data-body="ECOSOC"] {
   background: var(--data-navy-45, color-mix(in oklab, #19486a 45%, white));
 }
-[data-body="HRC"] {
+.page [data-body="HRC"] {
   background: var(--data-ink-soft, #8a857d);
 }
-[data-body="other"] {
+.page [data-body="other"] {
   background: var(--data-navy-25, color-mix(in oklab, #19486a 25%, white));
 }
-[data-body="notInRegistry"] {
+.page [data-body="notInRegistry"] {
   background: var(--status-none, #d9d4cc);
 }
 .legend {
