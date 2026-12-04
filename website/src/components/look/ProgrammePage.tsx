@@ -961,8 +961,8 @@ function Resources({
         </div>
       )}
       <Src as="p" kind="agent" from={SELF} className={styles.note}>
-        Two datasets of the same budget line, side by side and not added: what
-        was spent in {expenditure.year} from all funding sources, and the
+        Two datasets of the same budget line, side by side and not added: the
+        expenditure in {expenditure.year} from all funding sources, and the
         proposal for {proposed.year} (regular budget only).
       </Src>
       <SiteLink href={href} own={own} siteId="open">
