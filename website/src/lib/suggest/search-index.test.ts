@@ -83,3 +83,42 @@ test('reads words with a number as words', () => {
   assert.equal(looksLikeSymbol('A RES 79 1'), true)
   assert.equal(looksLikeSymbol('78/123'), true)
 })
+
+const ranked = buildSuggestIndex({
+  documents: [
+    { symbol: 'A/RES/63/32', title: 'Protection of global climate for present and future generations of humankind', body: 'GA', year: 2008, cited: false },
+    { symbol: 'A/RES/78/153', title: 'Protection of global climate for present and future generations of humankind', body: 'GA', year: 2023, cited: true },
+    { symbol: 'A/RES/79/206', title: 'Protection of global climate for present and future generations of humankind', body: 'GA', year: 2024, cited: true },
+    { symbol: 'A/RES/80/1', title: 'Climate and water security', body: 'GA', year: 2025, cited: false },
+    { symbol: 'A/RES/50/1', title: 'Water desalination technology', body: 'GA', year: 1995, cited: false },
+    { symbol: 'A/RES/79/300', title: 'Report of DESA on statistics', body: 'GA', year: 2024, cited: false },
+  ],
+  entries: [
+    { kind: 'office', label: 'Department of Economic and Social Affairs', sub: 'DESA', href: '/programme?entity=DESA', codes: ['DESA'], keys: 'DESA', weight: 900 },
+  ],
+  bodyNames: { GA: 'General Assembly' },
+})
+
+test('an acronym matches whole words, not the start of a longer word', () => {
+  const docs = suggest(ranked, 'DESA').find((g) => g.id === 'documents')?.items.map((i) => i.sub.split(' · ')[0]) ?? []
+  assert.deepEqual(docs, ['A/RES/79/300'])
+  assert.equal(suggest(ranked, 'DESA')[0].items[0].href, '/programme?entity=DESA')
+  // Typed in lower case, a prefix still works (autocomplete while typing).
+  assert.ok((suggest(ranked, 'desal').find((g) => g.id === 'documents')?.items ?? []).some((i) => i.sub.startsWith('A/RES/50/1')))
+})
+
+test('one row per series with year chips, newest first', () => {
+  const docs = suggest(ranked, 'climate').find((g) => g.id === 'documents')!.items
+  const series = docs.find((i) => i.sub.startsWith('A/RES/79/206'))!
+  assert.deepEqual(series.chips?.map((c) => c.label), ['2023', '2008'])
+  assert.equal(docs.filter((i) => i.label.startsWith('Protection of global climate')).length, 1)
+})
+
+test('a typo falls back to the nearest spelling', async () => {
+  const { suggestFull } = await import('#lib/suggest/search-index')
+  const result = suggestFull(ranked, 'clmate')
+  assert.equal(result.didYouMean, 'climate')
+  assert.ok(result.groups.some((g) => g.id === 'documents'))
+  assert.equal(suggestFull(ranked, 'climate').didYouMean, null)
+  assert.equal(suggestFull(ranked, 'zzzzzz').groups.length, 0)
+})

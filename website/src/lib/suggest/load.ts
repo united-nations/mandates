@@ -8,7 +8,8 @@
 import 'server-only'
 import { queryMany } from '../db/query'
 import { mandateMembershipSql, versionPredicateSql } from '../mandate-membership'
-import { readableTitle } from '../readable-title'
+import { plainTitle } from '../plain-title'
+import { reportTitle } from '../report-title'
 import { validAgendaRow, type MirroredAgendaRow } from '../agenda-tree'
 import { AGENDA_MIRROR_SQL } from '../data/agenda-items'
 import { getLinkedReports } from '../data/linked-reports'
@@ -104,7 +105,8 @@ async function build(): Promise<SuggestIndex> {
       kind: 'office',
       label: office.name ?? office.entity,
       sub: `${office.entity} · cites ${plural(count, 'mandate')} in the budget`,
-      href: `/secretariat?${new URLSearchParams({ view: 'current', entity: office.entity })}`,
+      // The shared programme page; it keeps the prototype version.
+      href: `/programme?${new URLSearchParams({ entity: office.entity })}`,
       codes: [office.entity],
       keys: office.entity,
       weight: count,
@@ -183,7 +185,7 @@ async function build(): Promise<SuggestIndex> {
   for (const report of reports.reports)
     entries.push({
       kind: 'report',
-      label: report.title,
+      label: reportTitle(report.title).title,
       sub: [report.symbol, report.year].filter(Boolean).join(' · '),
       href: `/reports?${new URLSearchParams({ q: report.symbol })}`,
       codes: [report.symbol],
@@ -195,10 +197,8 @@ async function build(): Promise<SuggestIndex> {
     documents: documents.map(
       (row): SuggestDocument => ({
         symbol: row.symbol,
-        title: readableTitle(
-          { display_title: row.title, description: row.description },
-          row.symbol
-        ),
+        // The one title normaliser of the round-8 pages.
+        title: plainTitle(row.title || row.description, row.symbol),
         body: row.body,
         year: row.year,
         cited: row.cited,
@@ -215,7 +215,7 @@ async function build(): Promise<SuggestIndex> {
 
 const TTL_MS = 6 * 60 * 60 * 1000
 /** The cached index survives hot reload; a change to its shape bumps this. */
-const KEY = '__suggestIndexV3'
+const KEY = '__suggestIndexV4'
 const store = globalThis as unknown as Record<
   string,
   { promise: Promise<SuggestIndex>; at: number } | undefined

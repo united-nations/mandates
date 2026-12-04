@@ -187,3 +187,39 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* "Did you mean": shown when the query found nothing and a near spelling did. */
+.didYouMean {
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--border);
+}
+.didYouMean button {
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Earlier versions of a series, as year chips after the meta line. */
+.chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+  vertical-align: 1px;
+}
+.chip {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  padding: 0 0.4375rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--foreground);
+  background: white;
+}
+.chip:hover {
+  border-color: var(--link);
+  color: var(--link);
+}

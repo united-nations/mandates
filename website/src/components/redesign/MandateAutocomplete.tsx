@@ -14,7 +14,8 @@ import { Src } from '@/components/look/SourceOverlay'
 import type { SuggestGroup } from '@/lib/suggest/search-index'
 import styles from './autocomplete.module.css'
 
-type Option = { id: string; label: string; sub: string; href: string }
+type Option = { id: string; label: string; sub: string; href: string; exact?: boolean }
+type Answer = { groups: SuggestGroup[]; didYouMean: string | null }
 
 const DEBOUNCE_MS = 120
 
@@ -42,14 +43,15 @@ export function MandateAutocomplete({
   const [active, setActive] = useState(-1)
   // Answers by query; 'failed' when the request failed. Kept for the
   // session, so typing back is instant.
-  const [results, setResults] = useState<Record<string, SuggestGroup[] | 'failed'>>({})
+  const [results, setResults] = useState<Record<string, Answer | 'failed'>>({})
   const input = useRef<HTMLInputElement>(null)
 
   const trimmed = query.trim()
   const searchable = trimmed.replace(/\s/g, '').length >= 2
   const answer = searchable ? results[trimmed] : undefined
   const failed = answer === 'failed'
-  const groups = Array.isArray(answer) ? answer : []
+  const groups = answer && answer !== 'failed' ? answer.groups : []
+  const didYouMean = answer && answer !== 'failed' ? answer.didYouMean : null
   const loading = searchable && answer === undefined
   // The last option is always "search all documents" for the words.
   const options: Option[] = [
@@ -83,8 +85,8 @@ export function MandateAutocomplete({
         )
         if (!response.ok)
           throw new Error(`Suggestions failed: HTTP ${response.status}`)
-        const data = (await response.json()) as { groups: SuggestGroup[] }
-        setResults((all) => ({ ...all, [trimmed]: data.groups }))
+        const data = (await response.json()) as Answer
+        setResults((all) => ({ ...all, [trimmed]: { groups: data.groups, didYouMean: data.didYouMean ?? null } }))
       } catch (error) {
         if (controller.signal.aborted) return
         // Visible in the list and in the console; the field still works
@@ -122,6 +124,8 @@ export function MandateAutocomplete({
       case 'Enter':
         event.preventDefault()
         if (open && active >= 0 && options[active]) go(options[active].href)
+        // The query is a body or office code ("DESA"): open its page.
+        else if (options[0]?.exact) go(options[0].href)
         else if (trimmed) go(searchHref(trimmed))
         break
       case 'Escape':
@@ -214,6 +218,23 @@ export function MandateAutocomplete({
           className={styles.panel}
           hidden={!expanded}
         >
+          {didYouMean && (
+            <p className={styles.didYouMean} role="presentation">
+              No match for “{trimmed}”. Did you mean{' '}
+              <button
+                type="button"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => {
+                  setQuery(didYouMean)
+                  setActive(-1)
+                  input.current?.focus()
+                }}
+              >
+                {didYouMean}
+              </button>
+              ? Showing results for it.
+            </p>
+          )}
           {failed && (
             <p className={styles.error} role="presentation">
               Suggestions are not available. Press Enter to search.
@@ -247,7 +268,28 @@ export function MandateAutocomplete({
                     onClick={() => go(item.href)}
                   >
                     <span className={styles.optionLabel}>{item.label}</span>
-                    <span className={styles.optionSub}>{item.sub}</span>
+                    <span className={styles.optionSub}>
+                      {item.sub}
+                      {item.chips && (
+                        <span className={styles.chips} aria-label="Earlier versions">
+                          {item.chips.map((chip) => (
+                            <a
+                              key={chip.href}
+                              href={chip.href}
+                              className={styles.chip}
+                              tabIndex={-1}
+                              onClick={(event) => {
+                                event.preventDefault()
+                                event.stopPropagation()
+                                go(chip.href)
+                              }}
+                            >
+                              {chip.label}
+                            </a>
+                          ))}
+                        </span>
+                      )}
+                    </span>
                   </div>
                 )
               })}

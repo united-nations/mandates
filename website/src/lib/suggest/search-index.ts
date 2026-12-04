@@ -48,6 +48,10 @@ export type SuggestItem = {
   label: string
   sub: string
   href: string
+  /** Other versions of the same series (documents only): year → page. */
+  chips?: { label: string; href: string }[]
+  /** The query is this entry's code ("DESA", "GA"): Enter opens it. */
+  exact?: boolean
 }
 
 export type SuggestGroup = {
@@ -68,6 +72,9 @@ export type SuggestIndex = {
   postings: Int32Array[]
   docWordsLength: Uint16Array
   foldedTitles: string[]
+  /** Series key per document: body and folded title (same title, same
+   * body = one series, shown as one row with year chips). */
+  seriesKeys: string[]
   entries: (SuggestEntry & {
     words: string[]
     codesUpper: string[]
@@ -128,6 +135,7 @@ export function buildSuggestIndex(input: {
   const words = new Map<string, number[]>()
   const docWordsLength = new Uint16Array(docs.length)
   const foldedTitles: string[] = []
+  const seriesKeys: string[] = []
   docs.forEach((document, doc) => {
     const canonical = canonicalSymbol(document.symbol)
     const parts = canonical.split('/')
@@ -136,6 +144,7 @@ export function buildSuggestIndex(input: {
     compactKeys.push({ key: compactSymbol(document.symbol), doc })
     const titleWords = foldWords(document.title)
     foldedTitles.push(titleWords.join(' '))
+    seriesKeys.push(`${document.body ?? ''}|${titleWords.filter((w) => !/^\d+$/.test(w)).join(' ')}`)
     docWordsLength[doc] = Math.min(titleWords.length, 65535)
     for (const word of new Set(titleWords)) {
       const list = words.get(word)
@@ -166,20 +175,28 @@ export function buildSuggestIndex(input: {
     postings,
     docWordsLength,
     foldedTitles,
+    seriesKeys,
     entries,
     bodyNames: input.bodyNames,
     builtAt: Date.now(),
   }
 }
 
-/** Ranking of a document that matched: cited, big-four and recent first. */
-function documentPrior(document: SuggestDocument) {
+/** Ranking of a document that matched: cited in the budget, recent (a
+ * strong bonus for the last 25 years) and big-four first. */
+function documentPrior(document: SuggestDocument, thisYear = new Date().getUTCFullYear()) {
+  const age = document.year ? thisYear - document.year : 80
   return (
     (document.cited ? 30 : 0) +
     (document.body && BIG_FOUR.has(document.body) ? 6 : 0) +
+    Math.max(0, 25 - age) * 1.2 +
     (document.year ? Math.max(0, document.year - 1945) / 8 : 0)
   )
 }
+
+/** "DESA", "UNICEF": a query typed as an acronym. It must match whole words,
+ * never the start of a longer word ("desalination"). */
+const isAcronym = (query: string) => /^[A-Z][A-Z0-9]{1,7}$/.test(query.trim())
 
 /** Documents whose symbol matches the query at a token boundary. */
 function symbolMatches(index: SuggestIndex, query: string, limit: number) {
@@ -210,8 +227,9 @@ function symbolMatches(index: SuggestIndex, query: string, limit: number) {
     .map(([doc]) => doc)
 }
 
-/** Documents whose title has a word starting with every query word. */
-function titleMatches(index: SuggestIndex, words: string[], limit: number) {
+/** Documents whose title has a word starting with every query word. Whole
+ * words rank above prefixes; with `wholeOnly` a prefix is not enough. */
+function titleMatches(index: SuggestIndex, words: string[], limit: number, wholeOnly = false) {
   if (!words.length) return []
   const marks = new Uint8Array(index.docs.length)
   let candidates: number[] = []
@@ -240,13 +258,19 @@ function titleMatches(index: SuggestIndex, words: string[], limit: number) {
     if (!candidates.length) return []
   }
   const phrase = words.join(' ')
-  const scored = candidates.map((doc) => {
+  const thisYear = new Date().getUTCFullYear()
+  const scored = candidates.flatMap((doc) => {
     const title = index.foldedTitles[doc]
-    let score = documentPrior(index.docs[doc])
+    const padded = ` ${title} `
+    const whole = words.filter((word) => padded.includes(` ${word} `)).length
+    if (wholeOnly && whole < words.length) return []
+    let score = documentPrior(index.docs[doc], thisYear)
     if (title.startsWith(phrase)) score += 25
     else if (title.includes(phrase)) score += 12
+    // Whole words over prefixes inside a longer word.
+    score += whole * 15
     score -= index.docWordsLength[doc] / 4
-    return [doc, score] as const
+    return [[doc, score] as const]
   })
   scored.sort((a, b) => b[1] - a[1] || a[0] - b[0])
   return scored.slice(0, limit).map(([doc]) => doc)
@@ -258,23 +282,25 @@ function entryMatches(
   words: string[],
   upperQuery: string,
   symbolQuery: string | null,
-  limit: number
+  limit: number,
+  acronym = false
 ) {
   const phrase = words.join(' ')
   const found: [SuggestIndex['entries'][number], number][] = []
   for (const entry of index.entries) {
     if (entry.kind !== kind) continue
-    const exactCode = entry.codesUpper.includes(upperQuery)
+    const exactCode = entry.codesUpper.includes(upperQuery.trim())
     // A symbol query ("S/2025") finds a report by its symbol, at a token
     // boundary, not by the words of its title.
     const matched =
       exactCode ||
       (symbolQuery !== null && kind === 'report'
         ? entry.codeKeys.some((key) => key.startsWith(symbolQuery))
-        : words.every((word) => entry.words.some((w) => w.startsWith(word))))
+        : words.every((word) => entry.words.some((w) => (acronym ? w === word : w.startsWith(word)))))
     if (!matched) continue
     let score = Math.log10(entry.weight + 1) * 4
     if (exactCode) score += 100
+    score += words.filter((word) => entry.words.includes(word)).length * 10
     if (entry.words.join(' ').startsWith(phrase)) score += 20
     score -= entry.words.length / 3
     found.push([entry, score])
@@ -292,32 +318,127 @@ const GROUP_LABELS: Record<SuggestGroup['id'], string> = {
   report: 'Reports of the Secretary-General',
 }
 
+const docHref = (symbol: string) => `/mandate/${symbol.split('/').map(encodeURIComponent).join('/')}`
+
+/** Rows of the documents group: one row per series (same body and title),
+ * the newest document first, the other versions as year chips. */
+function documentRows(index: SuggestIndex, ranked: number[], limit: number): SuggestItem[] {
+  const groups = new Map<string, number[]>()
+  for (const doc of ranked) {
+    const key = index.seriesKeys[doc]
+    const list = groups.get(key)
+    if (list) list.push(doc)
+    else if (groups.size < limit) groups.set(key, [doc])
+  }
+  return [...groups.values()].map((members) => {
+    const sorted = [...members].sort((a, b) => (index.docs[b].year ?? 0) - (index.docs[a].year ?? 0) || b - a)
+    const lead = index.docs[sorted[0]]
+    const body = lead.body ? (index.bodyNames[lead.body] ?? lead.body) : null
+    return {
+      id: `doc:${lead.symbol}`,
+      label: lead.title,
+      sub: [lead.symbol, body, lead.year].filter(Boolean).join(' · '),
+      href: docHref(lead.symbol),
+      ...(sorted.length > 1
+        ? {
+            chips: sorted.slice(1, 6).map((doc) => ({
+              label: String(index.docs[doc].year ?? index.docs[doc].symbol),
+              href: docHref(index.docs[doc].symbol),
+            })),
+          }
+        : {}),
+    }
+  })
+}
+
+/** Edit distance with a cap (Levenshtein + adjacent swaps); > cap → cap + 1. */
+export function editDistance(a: string, b: string, cap: number) {
+  if (Math.abs(a.length - b.length) > cap) return cap + 1
+  let prev2: number[] = []
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]
+    let best = i
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1)
+      cur.push(v)
+      if (v < best) best = v
+    }
+    if (best > cap) return cap + 1
+    prev2 = prev
+    prev = cur
+  }
+  return prev[b.length]
+}
+
+/** "clmate chnage" → "climate change": each word that starts no title word
+ * becomes the most frequent title word within 1 edit (2 for long words).
+ * Null when nothing needs or allows a correction. */
+export function correctQuery(index: SuggestIndex, words: string[]): string | null {
+  let changed = false
+  const out: string[] = []
+  for (const word of words) {
+    const [start, end] = prefixRange(index.vocab, word, self)
+    if (start < end || word.length < 4 || /\d/.test(word)) {
+      out.push(word)
+      continue
+    }
+    const cap = word.length >= 8 ? 2 : 1
+    let best: string | null = null
+    let bestScore = -Infinity
+    for (let v = 0; v < index.vocab.length; v++) {
+      const candidate = index.vocab[v]
+      if (Math.abs(candidate.length - word.length) > cap || candidate[0] !== word[0] && cap === 1 && candidate[1] !== word[1]) continue
+      const d = editDistance(word, candidate, cap)
+      if (d > cap) continue
+      const score = Math.log(index.postings[v].length + 1) - d * 3
+      if (score > bestScore) {
+        bestScore = score
+        best = candidate
+      }
+    }
+    if (!best) return null
+    out.push(best)
+    changed = true
+  }
+  return changed ? out.join(' ') : null
+}
+
 /** Grouped suggestions for a query; empty for fewer than two characters. */
 export function suggest(index: SuggestIndex, rawQuery: string): SuggestGroup[] {
+  return suggestFull(index, rawQuery).groups
+}
+
+/** Suggestions, and when the query finds nothing, the suggestions of the
+ * nearest spelling ("Did you mean …"). */
+export function suggestFull(index: SuggestIndex, rawQuery: string): { groups: SuggestGroup[]; didYouMean: string | null } {
+  const groups = suggestExact(index, rawQuery)
+  if (groups.length || looksLikeSymbol(rawQuery)) return { groups, didYouMean: null }
+  const corrected = correctQuery(index, queryWords(rawQuery))
+  if (!corrected) return { groups, didYouMean: null }
+  return { groups: suggestExact(index, corrected), didYouMean: corrected }
+}
+
+function suggestExact(index: SuggestIndex, rawQuery: string): SuggestGroup[] {
   const query = rawQuery.trim().slice(0, 120)
   if (query.replace(/\s/g, '').length < 2) return []
   const words = queryWords(query)
   const upper = query.toUpperCase()
   const symbolish = looksLikeSymbol(query)
+  const acronym = isAcronym(query)
 
   const docIds: number[] = []
   if (symbolish) docIds.push(...symbolMatches(index, query, 6))
   if (docIds.length < 6)
-    for (const doc of titleMatches(index, words, 6))
-      if (!docIds.includes(doc) && docIds.length < 6) docIds.push(doc)
+    for (const doc of titleMatches(index, words, 60, acronym))
+      if (!docIds.includes(doc)) docIds.push(doc)
 
-  const documentItems: SuggestItem[] = docIds.map((doc) => {
-    const document = index.docs[doc]
-    const body = document.body
-      ? (index.bodyNames[document.body] ?? document.body)
-      : null
-    return {
-      id: `doc:${document.symbol}`,
-      label: document.title,
-      sub: [document.symbol, body, document.year].filter(Boolean).join(' · '),
-      href: `/mandate/${document.symbol.split('/').map(encodeURIComponent).join('/')}`,
-    }
-  })
+  // A symbol query lists documents one by one; a word query folds series.
+  const documentItems: SuggestItem[] = symbolish
+    ? docIds.slice(0, 6).map((doc) => documentRows(index, [doc], 1)[0])
+    : documentRows(index, docIds, 6)
 
   const toItems = (entries: SuggestEntry[]): SuggestItem[] =>
     entries.map((entry) => ({
@@ -325,6 +446,7 @@ export function suggest(index: SuggestIndex, rawQuery: string): SuggestGroup[] {
       label: entry.label,
       sub: entry.sub,
       href: entry.href,
+      ...((entry.codes ?? []).some((code) => code.toUpperCase() === upper.trim()) ? { exact: true } : {}),
     }))
   const kinds: [SuggestKind, number][] = symbolish
     ? [
@@ -351,7 +473,8 @@ export function suggest(index: SuggestIndex, rawQuery: string): SuggestGroup[] {
         words,
         upper,
         symbolish ? canonicalSymbol(query) : null,
-        limit
+        limit,
+        acronym
       )
     ),
   }))
