@@ -33,14 +33,20 @@ export function bodySummary(
       : shown[0]
 }
 
-/** "Bodies" of the source that are texts, not bodies: the budget cites the
- * Charter or the Convention itself (see MandatingBodiesDirectory). */
-const INSTRUMENTS: Record<string, string> = {
+/** Entries of ppb2026.organs that are not UN mandating bodies: texts the
+ * budget cites directly, an organization outside the UN, and the catch-all
+ * group. They are listed apart and not counted as bodies. */
+const NOT_BODIES: Record<string, string> = {
   Charter: 'founding text, cited directly',
   UNCLOS: 'treaty, cited directly',
+  WTO: 'an organization outside the UN',
+  Other: 'several smaller bodies, not one body',
 }
 
-/** For a text that is not a body: what it is, else null. */
+/** For an entry that is not a mandating body: what it is, else null. */
 export function instrumentNote(short: string | null) {
-  return (short && INSTRUMENTS[short]) || null
+  return (short && NOT_BODIES[short]) || null
 }
+
+/** True for real mandating bodies (not texts, not WTO, not "Other"). */
+export const isMandatingBody = (short: string | null) => !!short && !(short in NOT_BODIES)

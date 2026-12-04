@@ -4,12 +4,15 @@
 /** The four bodies with a body page (photo, agenda, mandates). */
 export const BIG_FOUR_BODIES: readonly string[] = ['GA', 'SC', 'ECOSOC', 'HRC']
 
-/** The page of a mandating body: its own page for the big four, else the
- * full list of its documents. */
+/** Entries of the organ list that are not bodies (texts, WTO, the
+ * catch-all): they have no body page. Same list as components/redesign/bodies.ts. */
+const NOT_BODIES = new Set(['Charter', 'UNCLOS', 'WTO', 'Other'])
+
+/** The page of a mandating body: the full page for the big four, a light
+ * page for the other bodies, else the list of its documents. */
 export function bodyHref(short: string) {
-  return BIG_FOUR_BODIES.includes(short)
-    ? `/bodies/${short}`
-    : `/secretariat?${new URLSearchParams({ view: 'current', organ: short })}`
+  if (NOT_BODIES.has(short)) return `/secretariat?${new URLSearchParams({ view: 'current', organ: short })}`
+  return `/bodies/${encodeURIComponent(short)}`
 }
 
 const SMALL = new Set(['a', 'an', 'and', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with'])

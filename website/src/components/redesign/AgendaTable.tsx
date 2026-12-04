@@ -9,21 +9,26 @@ export type ReportLink = { count: number; href: string } | null
 
 const n = (value: number) => value.toLocaleString('en')
 
+export type Counts = (node: AgendaNode) => { mandates: number; elections: number }
+
 function Row({
   node,
   reports,
   sc,
+  counts,
 }: {
   node: AgendaNode
   reports: ReportLink | undefined
   sc: boolean
+  counts: Counts
 }) {
-  const mandates = node.symbols.length
+  const { mandates, elections } = counts(node)
   const title = sc ? scHeadingDisplayTitle(node.titles[0] ?? '') : node.titles[0]
   return (
     <li
       id={`item-${node.token}`}
       className={styles.itemRow}
+      data-sc={sc ? '' : undefined}
       style={{ paddingInlineStart: `${node.depth * 1.25}rem` }}
     >
       <span className={styles.itemNumber} {...src('data', sc ? 'lib/data/sc-agenda-years.json heading' : 'agenda item number')}>
@@ -36,10 +41,19 @@ function Row({
         {mandates > 0 ? (
           <Link
             href={agendaScopeHref(node.scope)}
-            aria-label={`${n(mandates)} mandates under ${sc ? '' : `item ${node.item}: `}${title}`}
+            aria-label={`${n(mandates)} mandates${elections ? ` (and ${elections} elections, not counted)` : ''} under ${sc ? '' : `item ${node.item}: `}${title}`}
             {...src('data', 'agenda_items of unified_documents and digitallibrary.documents (agenda-items.ts)')}
           >
             {n(mandates)}
+          </Link>
+        ) : elections > 0 ? (
+          <Link
+            href={agendaScopeHref(node.scope)}
+            className={styles.zero}
+            title={`${elections} elections or appointments, not counted as mandates`}
+            {...src('data', 'lib/elections.ts (title rule)')}
+          >
+            0<small> · {n(elections)} el.</small>
           </Link>
         ) : (
           <span className={styles.zero} aria-label="No mandates">
@@ -47,6 +61,7 @@ function Row({
           </span>
         )}
       </span>
+      {!sc && (
       <span className={styles.itemCount}>
         {reports === null ? (
           <span className={styles.zero} aria-label="Not available">
@@ -66,6 +81,7 @@ function Row({
           </span>
         )}
       </span>
+      )}
     </li>
   )
 }
@@ -76,19 +92,23 @@ export function AgendaTable({
   nodes,
   reportsFor,
   sc,
+  count,
 }: {
   nodes: AgendaNode[]
   /** Linked reports per item; null when the source cannot tell. */
   reportsFor: (node: AgendaNode) => ReportLink
+  /** SC: no Reports column (the meetings record does not tag reports). */
   sc: boolean
+  /** Mandates and elections per item (elections are not mandates). */
+  count: Counts
 }) {
   const entries = groupAgendaNodes(nodes)
   const head = (
-    <div className={styles.itemHead} aria-hidden>
+    <div className={styles.itemHead} data-sc={sc ? '' : undefined} aria-hidden>
       <span>{sc ? 'Meetings' : 'Item'}</span>
       <span>{sc ? 'Matter considered' : 'Title'}</span>
       <span>Mandates</span>
-      <span>Reports</span>
+      {!sc && <span>Reports</span>}
     </div>
   )
   const groups: { label: string | null; nodes: AgendaNode[] }[] = []
@@ -103,7 +123,7 @@ export function AgendaTable({
   const list = (items: AgendaNode[]) => (
     <ol className={styles.items}>
       {items.map((node) => (
-        <Row key={node.id} node={node} reports={reportsFor(node)} sc={sc} />
+        <Row key={node.id} node={node} reports={reportsFor(node)} sc={sc} counts={count} />
       ))}
     </ol>
   )
@@ -119,7 +139,7 @@ export function AgendaTable({
       {head}
       {groups.map((group, index) => {
         if (!group.label) return <div key={index}>{list(group.nodes)}</div>
-        const withMandates = group.nodes.filter((node) => node.symbols.length > 0).length
+        const withMandates = group.nodes.filter((node) => count(node).mandates > 0).length
         return (
           <details key={group.label} className={styles.agendaGroup} open={index === 0}>
             <summary>
