@@ -1,0 +1,774 @@
+/* The "Questions" home and the new pages of Mandates (bodies, reports).
+   Identity: the document and the search. Same look family as Results
+   (tokens, type scale, warm surfaces) but no area photo mosaic: a sheet of
+   paper, a large search field, and the four chambers. */
+
+.container {
+  margin-inline: auto;
+  max-width: 72rem;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 3rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 4rem;
+  }
+}
+
+.section {
+  scroll-margin-top: 1.5rem;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 4rem;
+    align-items: start;
+    padding-top: 4rem;
+  }
+}
+
+.heroFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+}
+.heroFacts b {
+  font-weight: 600;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The question index under the hero: five anchor links. */
+.questionNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.questionNav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-radius: var(--radius-chip);
+  background: var(--surface-warm);
+  padding: 0.4375rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.questionNav a:hover {
+  background: var(--surface-warm-strong);
+}
+.questionNav a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.questionNav small {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- The example document: a sheet of paper ---------- */
+
+.sheet {
+  position: relative;
+  border-radius: 4px;
+  background: white;
+  padding: 1.5rem 1.5rem 1.25rem;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 18px 40px -18px rgb(0 0 0 / 0.28),
+    0 2px 6px rgb(0 0 0 / 0.05);
+}
+@media (min-width: 640px) {
+  .sheet {
+    padding: 2rem 2rem 1.5rem;
+  }
+}
+/* A second sheet behind, as in a stack of documents. */
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0.625rem -0.5rem -0.625rem 0.5rem;
+  z-index: -1;
+  border-radius: 4px;
+  background: var(--surface-warm-strong);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+
+.sheetHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--data-track);
+  padding-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.sheetHead b {
+  font-weight: 700;
+  color: var(--foreground);
+  letter-spacing: 0.02em;
+}
+
+.sheetTitle {
+  margin-top: 1rem;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.quote {
+  position: relative;
+  margin-top: 1rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: color-mix(in oklab, var(--foreground) 85%, transparent);
+}
+.quote mark {
+  background: color-mix(in oklab, #f2c94c 45%, white);
+  color: inherit;
+  padding: 0 0.125rem;
+  border-radius: 2px;
+}
+.quotePrefix {
+  font-weight: 700;
+  margin-right: 0.375rem;
+}
+
+.notes {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--data-track);
+}
+.notes li {
+  border-bottom: 1px solid var(--data-track);
+}
+.notes a,
+.notes .noteStatic {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.125rem 0.5rem;
+  padding: 0.625rem 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--foreground);
+  border-radius: 4px;
+}
+.notes a:hover {
+  background: var(--surface-warm);
+}
+.notes a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.noteNumber {
+  grid-row: span 2;
+  display: inline-grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: var(--data-ink);
+  color: white;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.noteQuestion {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Compare band ---------- */
+
+.compare {
+  border-radius: var(--radius-band);
+  background: #1b1a17;
+  color: white;
+  padding: 2rem 1.25rem;
+}
+@media (min-width: 768px) {
+  .compare {
+    padding: 3rem;
+  }
+}
+.compare h2 {
+  font-size: var(--type-section);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.compare h2 span {
+  font-weight: 300;
+}
+.compareLead {
+  margin-top: 0.875rem;
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-weight: 300;
+  color: rgb(255 255 255 / 0.82);
+}
+.pairs {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+@media (min-width: 900px) {
+  .pairs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.pair {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.06);
+  padding: 1.25rem;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.pair:hover {
+  background: rgb(255 255 255 / 0.11);
+}
+.pair:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.pairBody {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.6);
+}
+.pairTitle {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+/* Two "sheets" side by side: older and newer. */
+.pairDocs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.pairDoc {
+  border-radius: 6px;
+  background: white;
+  color: #1b1a17;
+  padding: 0.5rem 0.625rem;
+  line-height: 1.3;
+}
+.pairDoc b {
+  display: block;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.pairDoc span {
+  color: #5f5b55;
+}
+.pairArrow {
+  color: rgb(255 255 255 / 0.6);
+}
+.pairCta {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f2c94c;
+}
+
+.compareForm {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  padding-top: 1.5rem;
+}
+@media (min-width: 768px) {
+  .compareForm {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+.compareForm p {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  align-self: center;
+}
+.compareForm label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.7);
+}
+.compareForm input {
+  min-height: 2.75rem;
+  border-radius: 0.625rem;
+  background: rgb(255 255 255 / 0.1);
+  padding: 0 0.875rem;
+  font-size: 1rem;
+  color: white;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  outline: none;
+}
+.compareForm input::placeholder {
+  color: rgb(255 255 255 / 0.45);
+}
+.compareForm input:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+.compareForm button {
+  min-height: 2.75rem;
+  border-radius: 999px;
+  background: #f2c94c;
+  padding: 0 1.375rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #1b1a17;
+}
+.compareForm button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* ---------- Question sections ---------- */
+
+.question {
+  display: grid;
+  gap: 2rem;
+  border-top: 1px solid var(--border);
+  padding-top: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .question {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 4rem;
+    padding-top: 3.5rem;
+  }
+}
+.questionHead {
+  align-self: start;
+}
+@media (min-width: 1024px) {
+  .questionHead {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+.questionNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--data-ink);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.figures {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+.figures dt {
+  font-size: 0.8125rem;
+  line-height: 1.375;
+  color: var(--muted-foreground);
+}
+.figures dd {
+  font-size: min(var(--type-figure), 9vw);
+  line-height: 1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+}
+.figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.375rem;
+}
+
+.blockTitle {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.blockNote {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+/* Lists of documents: symbol and meta under a light title. */
+.docList {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.docList > li {
+  border-bottom: 1px solid var(--border);
+  padding: 0.875rem 0;
+}
+.docTitle {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+a.docTitle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.docTitle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.docMeta {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.symbol {
+  font-weight: 600;
+  color: var(--foreground);
+  letter-spacing: 0.01em;
+}
+
+/* Horizontal bars of the subject domains. */
+.bars {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.375rem;
+}
+.bars a {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.375rem;
+  margin-inline: -0.375rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+@media (max-width: 639px) {
+  .bars a {
+    grid-template-columns: minmax(0, 1fr) 4rem;
+  }
+  .bars a > .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+.bars a:hover {
+  background: var(--surface-warm);
+}
+.bars a:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.bar {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--data-track);
+  overflow: hidden;
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--data-ink);
+}
+.barValue {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+/* ---------- The four chambers ---------- */
+
+.chambers {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1100px) {
+  .chambers {
+    gap: 1.25rem;
+  }
+}
+@media (min-width: 900px) {
+  .chambers[data-count='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.chamber {
+  display: grid;
+  align-content: start;
+}
+.chamberLink {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  aspect-ratio: 4 / 3;
+  background: #1b1a17;
+  color: white;
+  isolation: isolate;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+.chamberLink:hover,
+.chamberLink:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+.chamberLink:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.chamberLink img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+.chamberLink:hover img {
+  transform: scale(1.04);
+}
+.chamberShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.1) 55%, transparent 75%);
+}
+.chamberText {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.75rem 0.875rem;
+}
+@media (min-width: 640px) {
+  .chamberText {
+    padding: 1rem 1.125rem;
+  }
+}
+.chamberName {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.15;
+  font-weight: 700;
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .chamberName {
+    font-size: 1.25rem;
+  }
+}
+.chamberCount {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  opacity: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.credit {
+  margin-top: 0.375rem;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+.credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Other bodies: a compact list in columns. */
+.otherBodies {
+  margin-top: 0.75rem;
+  columns: 1;
+  column-gap: 2.5rem;
+}
+@media (min-width: 640px) {
+  .otherBodies {
+    columns: 2;
+  }
+}
+.otherBodies li {
+  break-inside: avoid;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+}
+.otherBodies a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.otherBodies span {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Who implements: the nine areas as folding rows ---------- */
+
+.areas {
+  border-top: 1px solid var(--border);
+}
+.area {
+  border-bottom: 1px solid var(--border);
+}
+.area > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 0.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+.area > summary::-webkit-details-marker {
+  display: none;
+}
+.area > summary:hover {
+  background: var(--surface-warm);
+}
+.area > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.areaDot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--area, var(--data-ink));
+}
+.areaName {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.areaMeta {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.chevron {
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-foreground);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.area[open] .chevron {
+  transform: rotate(90deg);
+}
+.areaBody {
+  padding: 0 0 1.5rem 1.75rem;
+}
+@media (max-width: 639px) {
+  .areaBody {
+    padding-left: 0;
+  }
+  .area > summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .area > summary .areaMeta {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
+  }
+}
+
+/* ---------- Reporting pattern strip ---------- */
+
+.strip {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 0.5rem;
+  gap: 2px;
+  align-items: end;
+  height: 0.875rem;
+  vertical-align: middle;
+}
+.strip > i {
+  display: block;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--data-track);
+}
+.strip > i[data-on] {
+  background: var(--data-ink-soft);
+}
+.strip > i[data-this] {
+  background: var(--data-ink);
+}
+
+/* ---------- Generic ---------- */
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--link);
+}
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.more:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.note {
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.note strong {
+  font-weight: 600;
+}

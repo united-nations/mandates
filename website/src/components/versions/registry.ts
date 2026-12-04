@@ -19,6 +19,12 @@ export type VersionSet = {
 export const secretariatVersions = {
   options: [
     {
+      id: 'questions',
+      label: 'Questions',
+      description:
+        'One search first, then four questions: what the UN is asked to do, who asks, who implements and how (reports), and a tool to compare two versions of a text.',
+    },
+    {
       id: 'current',
       label: 'Current',
       description:
@@ -43,7 +49,7 @@ export const secretariatVersions = {
         'One search and one sentence filter, with readable result cards. The full table is one click away.',
     },
   ],
-  defaultId: 'by-area',
+  defaultId: 'questions',
 } as const satisfies VersionSet
 
 export const mandateVersions = {

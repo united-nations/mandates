@@ -1,23 +1,28 @@
-import Link from 'next/link'
 import { FlaskConical } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { PrototypeSourcesToggle, VersionLinks } from './PrototypeLinks'
 import type { VersionSet } from './registry'
 
 /** The small prototype switch (Results' PrototypeBar): a dark band with one
- * link per version. Tooling, not part of the page design. Plain links keep
- * it a Server Component; `?view=` is dropped for the default version. */
+ * link per version and the "Sources" overlay switch. Tooling, not part of
+ * the page design. `?view=` is dropped for the default version; the links
+ * keep `?sources=1`. Without a `set` (a new page with no versions yet) the
+ * band names the page as new. */
 export function PrototypeBar({
   set,
   active,
   pathname,
+  newPage,
   className,
 }: {
-  set: VersionSet
-  active: string
+  set?: VersionSet
+  active?: string
   pathname: string
+  /** For a page without versions: a short description of the new page. */
+  newPage?: string
   className?: string
 }) {
-  const current = set.options.find((option) => option.id === active)
+  const current = set?.options.find((option) => option.id === active)
   return (
     <nav
       aria-label="Prototype versions"
@@ -34,36 +39,35 @@ export function PrototypeBar({
           <FlaskConical aria-hidden className="size-3.5" />
           Prototype
         </p>
-        {set.options.map((option) => {
-          const selected = option.id === active
-          const href =
-            option.id === set.defaultId
-              ? pathname
-              : `${pathname}?view=${option.id}`
-          return (
-            <Link
-              key={option.id}
-              href={href}
-              scroll={false}
-              title={option.description}
-              aria-current={selected ? 'page' : undefined}
-              className={cn(
-                'inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue',
-                selected
-                  ? 'bg-white font-semibold text-[#1b1a17] shadow-sm'
-                  : 'text-white/80 ring-1 ring-white/15 ring-inset hover:bg-white/10 hover:text-white'
-              )}
-            >
-              {option.label}
-            </Link>
-          )
-        })}
+        {set ? (
+          <VersionLinks
+            links={set.options.map((option) => ({
+              id: option.id,
+              label: option.label,
+              title: option.description,
+              href:
+                option.id === set.defaultId
+                  ? pathname
+                  : `${pathname}?view=${option.id}`,
+              selected: option.id === active,
+            }))}
+          />
+        ) : (
+          <span
+            className="inline-flex h-7 shrink-0 items-center rounded-full bg-white px-3 text-xs font-semibold whitespace-nowrap text-[#1b1a17]"
+            title={newPage}
+          >
+            New page
+          </span>
+        )}
+        <PrototypeSourcesToggle />
       </div>
       {current && (
         <p className="sr-only">
           {current.label}. {current.description}
         </p>
       )}
+      {newPage && <p className="sr-only">New page. {newPage}</p>}
     </nav>
   )
 }

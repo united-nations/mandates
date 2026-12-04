@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE_URL, SITE_NAME } from '@/lib/seo'
 import { RootLayoutClient } from '@/components/RootLayoutClient'
+import { SourceOverlay } from '@/components/look/SourceOverlay'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { Roboto } from 'next/font/google'
 import Script from 'next/script'
@@ -43,6 +44,8 @@ export default function RootLayout({
           {children}
           {modal}
         </RootLayoutClient>
+        {/* Developer overlay: where each element comes from (?sources=1). */}
+        <SourceOverlay />
         <Script
           id="umami"
           src="https://cloud.umami.is/script.js"

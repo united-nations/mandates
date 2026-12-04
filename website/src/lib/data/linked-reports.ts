@@ -215,3 +215,55 @@ export function getLinkedReports(): Promise<LinkedReports> {
   })
   return promise
 }
+
+export type ReportCoverage = {
+  notes: { finishedAt: string; reportsRead: number; notesUnparsed: number }
+  pageOne: {
+    acceptedAt: string
+    population: number
+    linked: number
+  } | null
+}
+
+/** When and on what the two link sources ran (their run tables). */
+export async function getReportCoverage(): Promise<ReportCoverage> {
+  const [notes] = await queryMany<{
+    finished_at: string
+    reports_parsed: number
+    notes_unparsed: number
+  }>(
+    `/* trace:redesign.report-coverage.notes */
+    SELECT finished_at::text, reports_parsed, notes_unparsed
+    FROM mandates.sg_report_to_mandate_link_runs
+    ORDER BY finished_at DESC LIMIT 1`
+  )
+  if (!notes) throw new Error('SG report links: no catalogue-notes run')
+  const [pageOne] = await queryMany<{
+    accepted_at: string
+    population: string
+    linked: string
+  }>(
+    `/* trace:redesign.report-coverage.page-one */
+    SELECT a.accepted_at::text,
+           COUNT(o.report_recid)::text AS population,
+           COUNT(o.report_recid) FILTER (WHERE o.outcome = 'linked')::text AS linked
+    FROM (SELECT * FROM mandates.sg_report_page_one_run_acceptances
+          ORDER BY accepted_at DESC, acceptance_id DESC LIMIT 1) a
+    JOIN mandates.sg_report_page_one_outcomes o ON o.run_id = a.run_id
+    GROUP BY a.accepted_at`
+  )
+  return {
+    notes: {
+      finishedAt: notes.finished_at,
+      reportsRead: notes.reports_parsed,
+      notesUnparsed: notes.notes_unparsed,
+    },
+    pageOne: pageOne
+      ? {
+          acceptedAt: pageOne.accepted_at,
+          population: Number(pageOne.population),
+          linked: Number(pageOne.linked),
+        }
+      : null,
+  }
+}

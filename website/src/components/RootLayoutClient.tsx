@@ -40,7 +40,8 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
     '/system/contacts',
     '/system/resources',
     '/focal-points/directory',
-  ].includes(pathname)
+    '/reports',
+  ].includes(pathname) || pathname.startsWith('/bodies/')
   // Top-level nav destinations don't get a back button — it's reserved for
   // detail pages reached from within the app.
   const isMainPage = isModalOpen || isSectionPage

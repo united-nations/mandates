@@ -7,6 +7,7 @@ import { FILTER_PARAMS, parseSearchParams } from '@/lib/filter-constants'
 import { LookScope } from '@/components/look'
 import { ByAreaView } from '@/components/redesign/ByAreaView'
 import { ByBodyView } from '@/components/redesign/ByBodyView'
+import { QuestionsView } from '@/components/redesign/QuestionsView'
 import { SearchFirstView } from '@/components/redesign/SearchFirstView'
 import { selectSecretariatVersion } from '@/components/versions/registry'
 
@@ -48,6 +49,7 @@ export default async function Page({ searchParams }: PageProps) {
   if (view !== 'current')
     return withRequestQueryCache(async () => (
       <LookScope>
+        {view === 'questions' && <QuestionsView />}
         {view === 'by-area' && <ByAreaView />}
         {view === 'by-body' && <ByBodyView />}
         {view === 'search' && <SearchFirstView params={params} />}
