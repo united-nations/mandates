@@ -1,0 +1,2044 @@
+{
+  "year": 2025,
+  "sources": {
+    "results": {
+      "repository": "https://github.com/united-nations/results",
+      "commit": "b03df2d8c23206fc0bb9d75c1587c66e84bcb75c",
+      "file": "data/system-entities.json",
+      "sha256": "1d202f11c3941c0a4f916a54c65f0721bcc5c7c09aea9429585bd3aed3c6ee29"
+    },
+    "openExpenditure": {
+      "repository": "https://github.com/united-nations/transparency",
+      "commit": "823bd88f5af3176447055c99394bbd99f65806b1",
+      "file": "public/data/entity-spending-2025.json",
+      "sha256": "ee5d94ecff63586779f8f804951b132262c97df15e94ec62e5849462fd978bc8"
+    },
+    "openChart": {
+      "repository": "https://github.com/united-nations/transparency",
+      "commit": "823bd88f5af3176447055c99394bbd99f65806b1",
+      "file": "public/data/entities.json",
+      "sha256": "b5ef06e3708d89fa4147fc543ddfc9cdbbab6ab87112c910f35666951dc8f0de"
+    }
+  },
+  "organizations": {
+    "CTBTO": {
+      "systemGrouping": "Related Organizations",
+      "results": {
+        "category": "Related Organizations",
+        "primaryGoal": 16,
+        "goals": [
+          [
+            16,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 143356822
+      }
+    },
+    "ECA": {
+      "systemGrouping": "Regional Commissions",
+      "results": null,
+      "open": null
+    },
+    "ECE": {
+      "systemGrouping": "Regional Commissions",
+      "results": null,
+      "open": null
+    },
+    "ECLAC": {
+      "systemGrouping": "Regional Commissions",
+      "results": null,
+      "open": null
+    },
+    "ESCAP": {
+      "systemGrouping": "Regional Commissions",
+      "results": null,
+      "open": null
+    },
+    "ESCWA": {
+      "systemGrouping": "Regional Commissions",
+      "results": null,
+      "open": null
+    },
+    "FAO": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 2,
+        "goals": [
+          [
+            2,
+            0.315
+          ],
+          [
+            1,
+            0.222
+          ],
+          [
+            0,
+            0.134
+          ],
+          [
+            15,
+            0.067
+          ],
+          [
+            13,
+            0.055
+          ],
+          [
+            14,
+            0.048
+          ],
+          [
+            12,
+            0.033
+          ],
+          [
+            3,
+            0.031
+          ],
+          [
+            6,
+            0.019
+          ],
+          [
+            10,
+            0.016
+          ],
+          [
+            17,
+            0.013
+          ],
+          [
+            5,
+            0.013
+          ],
+          [
+            8,
+            0.012
+          ],
+          [
+            9,
+            0.011
+          ],
+          [
+            16,
+            0.006
+          ],
+          [
+            11,
+            0.003
+          ],
+          [
+            4,
+            0.002
+          ],
+          [
+            7,
+            0.001
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 2167084708.3
+      }
+    },
+    "IAEA": {
+      "systemGrouping": "Related Organizations",
+      "results": {
+        "category": "Related Organizations",
+        "primaryGoal": 0,
+        "goals": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 866758823.529412
+      }
+    },
+    "ICAO": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 4,
+        "goals": [
+          [
+            0,
+            0.677
+          ],
+          [
+            4,
+            0.03
+          ],
+          [
+            5,
+            0.03
+          ],
+          [
+            8,
+            0.03
+          ],
+          [
+            9,
+            0.03
+          ],
+          [
+            10,
+            0.03
+          ],
+          [
+            11,
+            0.03
+          ],
+          [
+            16,
+            0.03
+          ],
+          [
+            17,
+            0.03
+          ],
+          [
+            13,
+            0.023
+          ],
+          [
+            3,
+            0.023
+          ],
+          [
+            2,
+            0.021
+          ],
+          [
+            7,
+            0.011
+          ],
+          [
+            12,
+            0.004
+          ],
+          [
+            15,
+            0.002
+          ],
+          [
+            1,
+            0.001
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 250366832.40673
+      }
+    },
+    "ICC": {
+      "systemGrouping": "Related Organizations",
+      "results": {
+        "category": "Related Organizations",
+        "primaryGoal": 16,
+        "goals": [
+          [
+            16,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 229970497.094117
+      }
+    },
+    "IFAD": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 2,
+        "goals": [
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 263456000
+      }
+    },
+    "ILO": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 8,
+        "goals": [
+          [
+            8,
+            0.633
+          ],
+          [
+            1,
+            0.064
+          ],
+          [
+            10,
+            0.06
+          ],
+          [
+            4,
+            0.052
+          ],
+          [
+            17,
+            0.05
+          ],
+          [
+            5,
+            0.044
+          ],
+          [
+            16,
+            0.044
+          ],
+          [
+            3,
+            0.028
+          ],
+          [
+            13,
+            0.01
+          ],
+          [
+            9,
+            0.009
+          ],
+          [
+            2,
+            0.002
+          ],
+          [
+            14,
+            0.001
+          ],
+          [
+            12,
+            0.001
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            15,
+            0
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 863040805
+      }
+    },
+    "IMF": {
+      "systemGrouping": "Specialized Agencies",
+      "results": null,
+      "open": null
+    },
+    "IMO": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 9,
+        "goals": [
+          [
+            9,
+            0.38
+          ],
+          [
+            13,
+            0.22
+          ],
+          [
+            14,
+            0.19
+          ],
+          [
+            10,
+            0.18
+          ],
+          [
+            5,
+            0.03
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 99940527.665316
+      }
+    },
+    "IOM": {
+      "systemGrouping": "Related Organizations",
+      "results": {
+        "category": "Related Organizations",
+        "primaryGoal": 10,
+        "goals": [
+          [
+            10,
+            0.519
+          ],
+          [
+            1,
+            0.142
+          ],
+          [
+            3,
+            0.063
+          ],
+          [
+            16,
+            0.058
+          ],
+          [
+            0,
+            0.038
+          ],
+          [
+            11,
+            0.036
+          ],
+          [
+            5,
+            0.03
+          ],
+          [
+            8,
+            0.027
+          ],
+          [
+            6,
+            0.026
+          ],
+          [
+            4,
+            0.017
+          ],
+          [
+            13,
+            0.013
+          ],
+          [
+            17,
+            0.012
+          ],
+          [
+            9,
+            0.007
+          ],
+          [
+            7,
+            0.005
+          ],
+          [
+            2,
+            0.005
+          ],
+          [
+            15,
+            0.002
+          ],
+          [
+            12,
+            0.001
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 2951278308.75
+      }
+    },
+    "ISA": {
+      "systemGrouping": "Related Organizations",
+      "results": {
+        "category": "Related Organizations",
+        "primaryGoal": 14,
+        "goals": [
+          [
+            0,
+            0.927
+          ],
+          [
+            14,
+            0.037
+          ],
+          [
+            9,
+            0.017
+          ],
+          [
+            16,
+            0.012
+          ],
+          [
+            17,
+            0.008
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 14344400
+      }
+    },
+    "ITC": {
+      "systemGrouping": "Other Entities",
+      "results": null,
+      "open": null
+    },
+    "ITLOS": {
+      "systemGrouping": "Related Organizations",
+      "results": {
+        "category": "Related Organizations",
+        "primaryGoal": 16,
+        "goals": [
+          [
+            16,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 19217471.764703
+      }
+    },
+    "ITU": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 9,
+        "goals": [
+          [
+            9,
+            0.393
+          ],
+          [
+            17,
+            0.068
+          ],
+          [
+            1,
+            0.063
+          ],
+          [
+            3,
+            0.058
+          ],
+          [
+            11,
+            0.057
+          ],
+          [
+            5,
+            0.053
+          ],
+          [
+            10,
+            0.053
+          ],
+          [
+            16,
+            0.04
+          ],
+          [
+            4,
+            0.038
+          ],
+          [
+            8,
+            0.033
+          ],
+          [
+            13,
+            0.032
+          ],
+          [
+            7,
+            0.027
+          ],
+          [
+            14,
+            0.024
+          ],
+          [
+            2,
+            0.02
+          ],
+          [
+            12,
+            0.019
+          ],
+          [
+            6,
+            0.015
+          ],
+          [
+            15,
+            0.008
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 254833967.046894
+      }
+    },
+    "OPCW": {
+      "systemGrouping": "Related Organizations",
+      "results": {
+        "category": "Related Organizations",
+        "primaryGoal": 16,
+        "goals": [
+          [
+            16,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 106037558.317646
+      }
+    },
+    "UN Secretariat": {
+      "systemGrouping": "UN Secretariat",
+      "results": {
+        "category": "UN Secretariat",
+        "primaryGoal": 16,
+        "goals": [
+          [
+            0,
+            0.341
+          ],
+          [
+            16,
+            0.223
+          ],
+          [
+            17,
+            0.124
+          ],
+          [
+            5,
+            0.092
+          ],
+          [
+            10,
+            0.042
+          ],
+          [
+            13,
+            0.026
+          ],
+          [
+            1,
+            0.024
+          ],
+          [
+            8,
+            0.023
+          ],
+          [
+            3,
+            0.018
+          ],
+          [
+            11,
+            0.017
+          ],
+          [
+            9,
+            0.015
+          ],
+          [
+            2,
+            0.01
+          ],
+          [
+            14,
+            0.009
+          ],
+          [
+            6,
+            0.008
+          ],
+          [
+            7,
+            0.007
+          ],
+          [
+            12,
+            0.007
+          ],
+          [
+            4,
+            0.007
+          ],
+          [
+            15,
+            0.007
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 7440789754.009999
+      }
+    },
+    "UN Tourism": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 0,
+        "goals": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 41963092.164705
+      }
+    },
+    "UN Women": {
+      "systemGrouping": "Other Entities",
+      "results": {
+        "category": "Other Entities",
+        "primaryGoal": 5,
+        "goals": [
+          [
+            5,
+            0.755
+          ],
+          [
+            16,
+            0.098
+          ],
+          [
+            8,
+            0.032
+          ],
+          [
+            13,
+            0.028
+          ],
+          [
+            3,
+            0.027
+          ],
+          [
+            1,
+            0.024
+          ],
+          [
+            11,
+            0.022
+          ],
+          [
+            2,
+            0.006
+          ],
+          [
+            4,
+            0.003
+          ],
+          [
+            10,
+            0.002
+          ],
+          [
+            17,
+            0.002
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 638438479.997
+      }
+    },
+    "UN-Habitat": {
+      "systemGrouping": "Funds and Programmes",
+      "results": {
+        "category": "Funds and Programmes",
+        "primaryGoal": 11,
+        "goals": [
+          [
+            11,
+            0.654
+          ],
+          [
+            10,
+            0.176
+          ],
+          [
+            16,
+            0.098
+          ],
+          [
+            13,
+            0.05
+          ],
+          [
+            1,
+            0.014
+          ],
+          [
+            17,
+            0.007
+          ],
+          [
+            9,
+            0.001
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 234714891.83
+      }
+    },
+    "UNAIDS": {
+      "systemGrouping": "Other Entities",
+      "results": {
+        "category": "Other Entities",
+        "primaryGoal": 3,
+        "goals": [
+          [
+            3,
+            0.294
+          ],
+          [
+            17,
+            0.196
+          ],
+          [
+            10,
+            0.174
+          ],
+          [
+            11,
+            0.144
+          ],
+          [
+            5,
+            0.132
+          ],
+          [
+            16,
+            0.021
+          ],
+          [
+            0,
+            0.02
+          ],
+          [
+            4,
+            0.019
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 181043327
+      }
+    },
+    "UNCDF": {
+      "systemGrouping": "Funds and Programmes",
+      "results": {
+        "category": "Funds and Programmes",
+        "primaryGoal": 17,
+        "goals": [
+          [
+            17,
+            0.292
+          ],
+          [
+            13,
+            0.261
+          ],
+          [
+            8,
+            0.151
+          ],
+          [
+            1,
+            0.116
+          ],
+          [
+            11,
+            0.062
+          ],
+          [
+            2,
+            0.039
+          ],
+          [
+            7,
+            0.036
+          ],
+          [
+            16,
+            0.016
+          ],
+          [
+            4,
+            0.013
+          ],
+          [
+            15,
+            0.005
+          ],
+          [
+            10,
+            0.005
+          ],
+          [
+            9,
+            0.002
+          ],
+          [
+            14,
+            0.002
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 91108000
+      }
+    },
+    "UNCTAD": {
+      "systemGrouping": "Other Entities",
+      "results": null,
+      "open": null
+    },
+    "UNDP": {
+      "systemGrouping": "Funds and Programmes",
+      "results": {
+        "category": "Funds and Programmes",
+        "primaryGoal": 16,
+        "goals": [
+          [
+            16,
+            0.195
+          ],
+          [
+            0,
+            0.13
+          ],
+          [
+            3,
+            0.124
+          ],
+          [
+            1,
+            0.101
+          ],
+          [
+            13,
+            0.069
+          ],
+          [
+            5,
+            0.049
+          ],
+          [
+            17,
+            0.048
+          ],
+          [
+            7,
+            0.042
+          ],
+          [
+            9,
+            0.041
+          ],
+          [
+            11,
+            0.04
+          ],
+          [
+            15,
+            0.038
+          ],
+          [
+            8,
+            0.035
+          ],
+          [
+            2,
+            0.022
+          ],
+          [
+            10,
+            0.021
+          ],
+          [
+            6,
+            0.014
+          ],
+          [
+            12,
+            0.013
+          ],
+          [
+            4,
+            0.011
+          ],
+          [
+            14,
+            0.008
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 5547424621.309999
+      }
+    },
+    "UNEP": {
+      "systemGrouping": "Funds and Programmes",
+      "results": {
+        "category": "Funds and Programmes",
+        "primaryGoal": 13,
+        "goals": [
+          [
+            0,
+            0.351
+          ],
+          [
+            13,
+            0.2
+          ],
+          [
+            12,
+            0.17
+          ],
+          [
+            11,
+            0.081
+          ],
+          [
+            1,
+            0.074
+          ],
+          [
+            15,
+            0.04
+          ],
+          [
+            14,
+            0.029
+          ],
+          [
+            17,
+            0.02
+          ],
+          [
+            10,
+            0.017
+          ],
+          [
+            7,
+            0.006
+          ],
+          [
+            9,
+            0.004
+          ],
+          [
+            2,
+            0.004
+          ],
+          [
+            6,
+            0.002
+          ],
+          [
+            16,
+            0.001
+          ],
+          [
+            5,
+            0.001
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 802622623.5600001
+      }
+    },
+    "UNESCO": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 4,
+        "goals": [
+          [
+            0,
+            0.646
+          ],
+          [
+            4,
+            0.137
+          ],
+          [
+            11,
+            0.059
+          ],
+          [
+            16,
+            0.036
+          ],
+          [
+            5,
+            0.03
+          ],
+          [
+            13,
+            0.025
+          ],
+          [
+            8,
+            0.012
+          ],
+          [
+            6,
+            0.012
+          ],
+          [
+            14,
+            0.012
+          ],
+          [
+            15,
+            0.009
+          ],
+          [
+            17,
+            0.007
+          ],
+          [
+            3,
+            0.005
+          ],
+          [
+            9,
+            0.003
+          ],
+          [
+            10,
+            0.003
+          ],
+          [
+            1,
+            0.001
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 904505673
+      }
+    },
+    "UNFPA": {
+      "systemGrouping": "Funds and Programmes",
+      "results": {
+        "category": "Funds and Programmes",
+        "primaryGoal": 3,
+        "goals": [
+          [
+            3,
+            0.462
+          ],
+          [
+            5,
+            0.214
+          ],
+          [
+            0,
+            0.161
+          ],
+          [
+            10,
+            0.052
+          ],
+          [
+            17,
+            0.045
+          ],
+          [
+            16,
+            0.018
+          ],
+          [
+            1,
+            0.017
+          ],
+          [
+            4,
+            0.011
+          ],
+          [
+            13,
+            0.01
+          ],
+          [
+            8,
+            0.004
+          ],
+          [
+            11,
+            0.002
+          ],
+          [
+            2,
+            0.001
+          ],
+          [
+            9,
+            0.001
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            14,
+            0
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 1498163160
+      }
+    },
+    "UNHCR": {
+      "systemGrouping": "Other Entities",
+      "results": {
+        "category": "Other Entities",
+        "primaryGoal": 1,
+        "goals": [
+          [
+            0,
+            0.277
+          ],
+          [
+            1,
+            0.177
+          ],
+          [
+            16,
+            0.095
+          ],
+          [
+            17,
+            0.089
+          ],
+          [
+            5,
+            0.083
+          ],
+          [
+            11,
+            0.072
+          ],
+          [
+            10,
+            0.061
+          ],
+          [
+            3,
+            0.048
+          ],
+          [
+            8,
+            0.041
+          ],
+          [
+            4,
+            0.035
+          ],
+          [
+            6,
+            0.022
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 3977186528.633
+      }
+    },
+    "UNICEF": {
+      "systemGrouping": "Funds and Programmes",
+      "results": {
+        "category": "Funds and Programmes",
+        "primaryGoal": 3,
+        "goals": [
+          [
+            3,
+            0.229
+          ],
+          [
+            17,
+            0.167
+          ],
+          [
+            4,
+            0.138
+          ],
+          [
+            0,
+            0.124
+          ],
+          [
+            2,
+            0.086
+          ],
+          [
+            16,
+            0.085
+          ],
+          [
+            6,
+            0.084
+          ],
+          [
+            1,
+            0.047
+          ],
+          [
+            13,
+            0.025
+          ],
+          [
+            10,
+            0.01
+          ],
+          [
+            5,
+            0.004
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 8576242650
+      }
+    },
+    "UNICRI": {
+      "systemGrouping": "Research and Training",
+      "results": {
+        "category": "Research and Training",
+        "primaryGoal": 16,
+        "goals": [
+          [
+            16,
+            0.939
+          ],
+          [
+            5,
+            0.014
+          ],
+          [
+            3,
+            0.009
+          ],
+          [
+            9,
+            0.008
+          ],
+          [
+            8,
+            0.007
+          ],
+          [
+            17,
+            0.006
+          ],
+          [
+            1,
+            0.004
+          ],
+          [
+            10,
+            0.004
+          ],
+          [
+            11,
+            0.003
+          ],
+          [
+            2,
+            0.001
+          ],
+          [
+            13,
+            0.001
+          ],
+          [
+            14,
+            0.001
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            15,
+            0
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 14365561.28
+      }
+    },
+    "UNIDIR": {
+      "systemGrouping": "Research and Training",
+      "results": null,
+      "open": null
+    },
+    "UNIDO": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 9,
+        "goals": [
+          [
+            9,
+            0.425
+          ],
+          [
+            13,
+            0.16
+          ],
+          [
+            7,
+            0.093
+          ],
+          [
+            1,
+            0.087
+          ],
+          [
+            2,
+            0.059
+          ],
+          [
+            17,
+            0.047
+          ],
+          [
+            12,
+            0.045
+          ],
+          [
+            5,
+            0.037
+          ],
+          [
+            3,
+            0.019
+          ],
+          [
+            11,
+            0.013
+          ],
+          [
+            8,
+            0.008
+          ],
+          [
+            16,
+            0.002
+          ],
+          [
+            4,
+            0.002
+          ],
+          [
+            14,
+            0.001
+          ],
+          [
+            15,
+            0.001
+          ],
+          [
+            10,
+            0.001
+          ],
+          [
+            6,
+            0.001
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 414514812.729412
+      }
+    },
+    "UNITAR": {
+      "systemGrouping": "Research and Training",
+      "results": {
+        "category": "Research and Training",
+        "primaryGoal": 16,
+        "goals": [
+          [
+            16,
+            0.569
+          ],
+          [
+            4,
+            0.082
+          ],
+          [
+            12,
+            0.075
+          ],
+          [
+            11,
+            0.058
+          ],
+          [
+            3,
+            0.057
+          ],
+          [
+            13,
+            0.048
+          ],
+          [
+            8,
+            0.04
+          ],
+          [
+            2,
+            0.032
+          ],
+          [
+            17,
+            0.016
+          ],
+          [
+            9,
+            0.016
+          ],
+          [
+            5,
+            0.008
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 60992831.91
+      }
+    },
+    "UNOPS": {
+      "systemGrouping": "Other Entities",
+      "results": {
+        "category": "Other Entities",
+        "primaryGoal": 3,
+        "goals": [
+          [
+            3,
+            0.347
+          ],
+          [
+            16,
+            0.116
+          ],
+          [
+            1,
+            0.089
+          ],
+          [
+            17,
+            0.08
+          ],
+          [
+            11,
+            0.067
+          ],
+          [
+            0,
+            0.053
+          ],
+          [
+            4,
+            0.05
+          ],
+          [
+            13,
+            0.047
+          ],
+          [
+            2,
+            0.026
+          ],
+          [
+            9,
+            0.024
+          ],
+          [
+            10,
+            0.023
+          ],
+          [
+            7,
+            0.022
+          ],
+          [
+            6,
+            0.018
+          ],
+          [
+            15,
+            0.013
+          ],
+          [
+            8,
+            0.013
+          ],
+          [
+            14,
+            0.007
+          ],
+          [
+            12,
+            0.002
+          ],
+          [
+            5,
+            0.002
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 2914028398.99
+      }
+    },
+    "UNRISD": {
+      "systemGrouping": "Research and Training",
+      "results": null,
+      "open": null
+    },
+    "UNRWA": {
+      "systemGrouping": "Other Entities",
+      "results": {
+        "category": "Other Entities",
+        "primaryGoal": 4,
+        "goals": [
+          [
+            4,
+            0.363
+          ],
+          [
+            1,
+            0.276
+          ],
+          [
+            0,
+            0.154
+          ],
+          [
+            3,
+            0.145
+          ],
+          [
+            6,
+            0.051
+          ],
+          [
+            5,
+            0.011
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 1252004415.1
+      }
+    },
+    "UNSSC": {
+      "systemGrouping": "Research and Training",
+      "results": {
+        "category": "Research and Training",
+        "primaryGoal": 16,
+        "goals": [
+          [
+            0,
+            0.972
+          ],
+          [
+            16,
+            0.016
+          ],
+          [
+            17,
+            0.008
+          ],
+          [
+            5,
+            0.002
+          ],
+          [
+            8,
+            0.001
+          ],
+          [
+            13,
+            0.001
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 20438200
+      }
+    },
+    "UNU": {
+      "systemGrouping": "Research and Training",
+      "results": {
+        "category": "Research and Training",
+        "primaryGoal": 13,
+        "goals": [
+          [
+            0,
+            0.827
+          ],
+          [
+            13,
+            0.028
+          ],
+          [
+            10,
+            0.022
+          ],
+          [
+            5,
+            0.016
+          ],
+          [
+            17,
+            0.015
+          ],
+          [
+            11,
+            0.014
+          ],
+          [
+            1,
+            0.014
+          ],
+          [
+            8,
+            0.012
+          ],
+          [
+            16,
+            0.01
+          ],
+          [
+            7,
+            0.008
+          ],
+          [
+            9,
+            0.007
+          ],
+          [
+            2,
+            0.005
+          ],
+          [
+            12,
+            0.005
+          ],
+          [
+            3,
+            0.004
+          ],
+          [
+            6,
+            0.004
+          ],
+          [
+            4,
+            0.004
+          ],
+          [
+            15,
+            0.004
+          ],
+          [
+            14,
+            0.002
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 84117490
+      }
+    },
+    "UNV": {
+      "systemGrouping": "Funds and Programmes",
+      "results": {
+        "category": "Funds and Programmes",
+        "primaryGoal": 0,
+        "goals": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 29695108.56
+      }
+    },
+    "UPU": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 0,
+        "goals": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 103906894.803548
+      }
+    },
+    "WFP": {
+      "systemGrouping": "Funds and Programmes",
+      "results": {
+        "category": "Funds and Programmes",
+        "primaryGoal": 2,
+        "goals": [
+          [
+            2,
+            0.886
+          ],
+          [
+            17,
+            0.114
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 8576703495.1519985
+      }
+    },
+    "WHO": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 3,
+        "goals": [
+          [
+            3,
+            0.961
+          ],
+          [
+            17,
+            0.034
+          ],
+          [
+            2,
+            0.003
+          ],
+          [
+            5,
+            0.002
+          ],
+          [
+            9,
+            0.001
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 3429273527.0643005
+      }
+    },
+    "WIPO": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 9,
+        "goals": [
+          [
+            0,
+            0.791
+          ],
+          [
+            9,
+            0.126
+          ],
+          [
+            8,
+            0.029
+          ],
+          [
+            17,
+            0.011
+          ],
+          [
+            16,
+            0.01
+          ],
+          [
+            5,
+            0.006
+          ],
+          [
+            10,
+            0.006
+          ],
+          [
+            4,
+            0.006
+          ],
+          [
+            12,
+            0.005
+          ],
+          [
+            11,
+            0.002
+          ],
+          [
+            1,
+            0.002
+          ],
+          [
+            13,
+            0.001
+          ],
+          [
+            6,
+            0.001
+          ],
+          [
+            3,
+            0.001
+          ],
+          [
+            7,
+            0.001
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            15,
+            0
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 513289794.2458791
+      }
+    },
+    "WMO": {
+      "systemGrouping": "Specialized Agencies",
+      "results": {
+        "category": "Specialized Agencies",
+        "primaryGoal": 0,
+        "goals": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 131148288.973374
+      }
+    },
+    "World Bank": {
+      "systemGrouping": null,
+      "results": null,
+      "open": null
+    },
+    "WTO": {
+      "systemGrouping": "Related Organizations",
+      "results": {
+        "category": "Related Organizations",
+        "primaryGoal": 1,
+        "goals": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "open": {
+        "expenditure": 313148270.773129
+      }
+    }
+  }
+}

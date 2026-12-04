@@ -22,3 +22,15 @@ export function resultsEntityUrl(entityId: string) {
 export function openBudgetNodeUrl(nodeId: string) {
   return `${SISTER_SITES.open}/secretariat/programme-budget/#regular-budget=${encodeURIComponent(nodeId)}`
 }
+
+/** Results, the Organizations page with one organization open (CEB code,
+ * as in results/src/components/system-orgs: `?org=`). */
+export function resultsOrganizationUrl(code: string) {
+  return `${SISTER_SITES.results}/system/organizations/?org=${encodeURIComponent(code)}`
+}
+
+/** Open UN, the organizations page with one organization open (its
+ * `#entity=` deep link, CEB code; the year selects the data year). */
+export function openOrganizationUrl(code: string, year: number) {
+  return `${SISTER_SITES.open}/system/organizations/?year=${year}#entity=${encodeURIComponent(code)}`
+}
