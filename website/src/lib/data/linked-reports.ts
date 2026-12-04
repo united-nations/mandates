@@ -19,6 +19,9 @@ import { queryMany } from '../db/query'
 import { versionPredicateSql } from '../mandate-membership'
 import { normalizeAgendaItem } from '#lib/agenda-scope-client'
 import { reportBody, reportSeriesKey } from '#lib/report-series'
+import { resolutionsInTitle, symbolKey } from '#lib/report-title'
+
+export { symbolKey }
 
 /** Same lists as sg-report-links.ts and sg-report-page-one-links.ts. */
 const DISPLAY_ELIGIBLE_SENSES = [
@@ -41,8 +44,9 @@ export type LinkedMandate = {
   title: string
   /** Offices that cite this mandate in the default budget version. */
   offices: string[]
-  /** Which source links the report to it. */
-  sources: ('notes' | 'page_one')[]
+  /** Which source links the report to it. "title": derived here from a
+   * resolution number in the report title, not a source link. */
+  sources: ('notes' | 'page_one' | 'title')[]
 }
 
 export type LinkedReport = {
@@ -135,6 +139,31 @@ GROUP BY d.recid, d.document_symbol, d.title, d.date_publication, d.agenda_items
 const agendaDoc = (value: string) =>
   value.normalize('NFKC').replace(/\s/g, '').toUpperCase()
 
+/** One entry per symbolKey: the spelling with a body wins; offices and
+ * sources are joined. A title-derived link only adds what no source has. */
+function mergeMandates(list: (Omit<Row['mandates'][number], 'src'> & { src: LinkedMandate['sources'] })[]): LinkedMandate[] {
+  const byKey = new Map<string, LinkedMandate>()
+  for (const m of list) {
+    const key = symbolKey(m.s)
+    const found = byKey.get(key)
+    if (!found) {
+      byKey.set(key, { symbol: m.s, body: m.b, year: m.y, title: m.t ?? m.s, offices: m.e ?? [], sources: [...m.src] })
+      continue
+    }
+    if (!found.body && m.b) {
+      found.symbol = m.s
+      found.body = m.b
+      found.title = m.t ?? found.title
+    }
+    found.year ??= m.y
+    found.offices = [...new Set([...found.offices, ...(m.e ?? [])])].sort()
+    const linked = found.sources.filter((x) => x !== 'title')
+    const next = new Set([...linked, ...m.src.filter((x) => x !== 'title')])
+    found.sources = next.size ? [...next] : ['title']
+  }
+  return [...byKey.values()].sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.symbol.localeCompare(b.symbol))
+}
+
 async function load(): Promise<LinkedReports> {
   const rows = await queryMany<Row>(SQL, [
     DISPLAY_ELIGIBLE_SENSES,
@@ -142,6 +171,38 @@ async function load(): Promise<LinkedReports> {
     PAGE_ONE_DISPLAYED_CITATION_ROLES,
   ])
   if (!rows.length) throw new Error('Linked SG reports: the query returned no rows')
+
+  // Resolutions named in report titles that are in the registry (one row
+  // per symbolKey, the spelling with a body first).
+  const fromTitles = new Map<number, string[]>()
+  for (const row of rows) {
+    const keys = resolutionsInTitle(row.document_symbol, row.title ?? '')
+    if (keys.length) fromTitles.set(row.recid, keys)
+  }
+  const wanted = [...new Set([...fromTitles.values()].flat())]
+  const registry = new Map<string, Row['mandates'][number]>()
+  if (wanted.length) {
+    const found = await queryMany<{ key: string; s: string; b: string | null; y: number | null; t: string | null; e: string[] | null }>(
+      `/* trace:redesign.linked-reports.title-resolutions */
+      WITH cites AS (
+        SELECT c.ppb_full_document_symbol AS sym,
+               array_agg(DISTINCT c.entity ORDER BY c.entity) FILTER (WHERE c.entity <> '') AS entities
+        FROM ppb2026.source_document_citations c
+        WHERE ${versionPredicateSql('c', 'NULL::text')}
+        GROUP BY 1
+      )
+      SELECT DISTINCT ON (key) key, u.ppb_full_document_symbol AS s, u.ppb_body AS b, u.ppb_year AS y,
+             u.display_title AS t, c.entities AS e
+      FROM public.unified_documents u
+      CROSS JOIN LATERAL (SELECT UPPER(REGEXP_REPLACE(u.ppb_full_document_symbol, '[[:space:]]', '', 'g')) AS key) k
+      LEFT JOIN cites c ON c.sym = u.ppb_full_document_symbol
+      WHERE k.key = ANY($1::text[])
+      ORDER BY key, (u.ppb_body IS NULL), u.ppb_full_document_symbol DESC`,
+      [wanted]
+    )
+    for (const r of found) registry.set(r.key, { s: r.s, b: r.b, y: r.y, t: r.t, e: r.e, src: [] })
+  }
+
   const reports: LinkedReport[] = rows.map((row) => {
     const year = row.date ? Number(row.date.slice(0, 4)) : null
     const title = (row.title ?? row.document_symbol).trim()
@@ -158,14 +219,13 @@ async function load(): Promise<LinkedReports> {
           ? [{ doc: agendaDoc(reference.doc), item }]
           : []
       }),
-      mandates: row.mandates.map((mandate) => ({
-        symbol: mandate.s,
-        body: mandate.b,
-        year: mandate.y,
-        title: mandate.t ?? mandate.s,
-        offices: mandate.e ?? [],
-        sources: mandate.src,
-      })),
+      mandates: mergeMandates([
+        ...row.mandates,
+        ...(fromTitles.get(row.recid) ?? []).flatMap((key) => {
+          const hit = registry.get(key)
+          return hit ? [{ ...hit, src: ['title' as const] }] : []
+        }),
+      ]),
       seriesKey: reportSeriesKey(row.document_symbol, title),
     }
   })
@@ -185,7 +245,7 @@ async function load(): Promise<LinkedReports> {
   }
   for (const years of seriesYears.values()) years.sort((a, b) => a - b)
   const mandates = new Set(
-    reports.flatMap((report) => report.mandates.map((m) => m.symbol))
+    reports.flatMap((report) => report.mandates.map((m) => symbolKey(m.symbol)))
   )
   return {
     reports,

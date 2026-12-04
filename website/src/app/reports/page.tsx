@@ -17,6 +17,7 @@ import { queryMany } from '@/lib/db/query'
 import { foldWords } from '@/lib/suggest/normalize'
 import { canonicalSymbol } from '@/lib/suggest/normalize'
 import { mandatePath } from '@/lib/seo'
+import { reportTitle } from '@/lib/report-title'
 
 export const metadata: Metadata = {
   title: 'Reports of the Secretary-General linked to mandates',
@@ -83,10 +84,12 @@ export default async function ReportsPage({
     getAllOrgans(),
   ])
   const bodyNames = Object.fromEntries(organs.map((o) => [o.short, o.long]))
-  const allOffices = [
+  const officeCodes = [
     ...new Set(data.reports.flatMap((r) => r.mandates.flatMap((m) => m.offices))),
-  ].sort()
-  const names = await officeNames(allOffices)
+  ]
+  const names = await officeNames(officeCodes)
+  // Sorted by the name the list shows, not by the code.
+  const allOffices = officeCodes.sort((a, b) => (names.get(a) ?? a).localeCompare(names.get(b) ?? b))
   const years = [
     ...new Set(data.reports.flatMap((r) => (r.year ? [r.year] : []))),
   ].sort((a, b) => b - a)
@@ -180,22 +183,24 @@ export default async function ReportsPage({
 
         <div className={`${questions.note} mt-8 max-w-4xl`} {...src('data', 'mandates.sg_report_to_mandate_link_runs; mandates.sg_report_page_one_runs', 'Run dates and counts read from the run tables')}>
           <strong>What this list covers, and what not.</strong> A report is here
-          when its library catalogue note names a resolution of this registry
-          (last read on {formatDate(coverage.notes.finishedAt)}:{' '}
-          {n(coverage.notes.reportsRead)} reports, {n(coverage.notes.notesUnparsed)}{' '}
-          notes not understood)
+          when its entry in the UN Digital Library names a resolution of this
+          registry (entries read up to {formatDate(coverage.notes.finishedAt)}:{' '}
+          {n(coverage.notes.reportsRead)} reports; for {n(coverage.notes.notesUnparsed)}{' '}
+          of them the entry could not be read)
           {coverage.pageOne && (
             <>
-              , or when its first page states the mandate (a first run on{' '}
-              {n(coverage.pageOne.population)} reports, {n(coverage.pageOne.linked)}{' '}
-              linked, accepted {formatDate(coverage.pageOne.acceptedAt)})
+              , or when its first page names the resolution ({n(coverage.pageOne.population)}{' '}
+              first pages read, {n(coverage.pageOne.linked)} with a resolution, checked on{' '}
+              {formatDate(coverage.pageOne.acceptedAt)})
             </>
           )}
-          . Reports issued after these runs, reports that name no resolution,
-          and reports not by the Secretary-General are missing. The report
-          text is not in the database. “Office” is an office that cites the
+          . Where the title of a report names a resolution, we also link it;
+          these links are marked “from the title”. Reports issued after these
+          dates, reports that name no resolution, and reports not by the
+          Secretary-General are missing. “Office” is an office that cites the
           mandate in the budget, not always the office that wrote the report.
-          Series are calculated from the titles.
+          Series are calculated from the titles, and only count the reports
+          on this site.
         </div>
 
         <form action="/reports" method="get" className={`${body.filters} mt-10`} aria-label="Filter the reports">
@@ -276,8 +281,9 @@ export default async function ReportsPage({
                   </span>
                 </p>
                 <div>
-                  <p className={body.reportTitle} {...src('data', 'digitallibrary.documents.title')}>
-                    {report.title}
+                  <p className={body.reportTitle} {...src('data', 'digitallibrary.documents.title', `Data transformation: subject first, kind apart (src/lib/report-title.ts). Raw: ${report.title}`)}>
+                    {reportTitle(report.title).title}
+                    {reportTitle(report.title).kind === 'Note' && <span className="text-muted-foreground"> (note)</span>}
                   </p>
                   <p className={body.reportMandates} {...src('data', 'catalogue notes ∪ page-one links; public.unified_documents')}>
                     Asked for by{' '}
@@ -285,7 +291,11 @@ export default async function ReportsPage({
                       <span key={mandate.symbol}>
                         {i > 0 && ', '}
                         <Link href={mandatePath(mandate.symbol)}>{mandate.symbol}</Link>
-                        {mandate.body && ` (${mandate.body}${mandate.year ? ` ${mandate.year}` : ''})`}
+                        {mandate.sources.includes('title') && (
+                          <span className="text-muted-foreground" {...src('data', 'src/lib/report-title.ts resolutionsInTitle', 'Derived: the report title names this resolution; no catalogue or first-page link')}>
+                            {' '}(from the title)
+                          </span>
+                        )}
                       </span>
                     ))}
                     {report.mandates.length > 4 && ` and ${report.mandates.length - 4} more`}
@@ -295,8 +305,8 @@ export default async function ReportsPage({
                   <ReportStrip years={seriesYears} year={report.year} from={thisYear - 11} to={thisYear} />
                   <span {...src('data', 'calculated series (lib/report-series.ts)')}>
                     {size > 1
-                      ? `${n(size)} reports in this series, ${seriesYears[0]}–${seriesYears.at(-1)}`
-                      : 'No other report with this title'}
+                      ? `${n(size)} reports of this series on this site, ${seriesYears[0]}–${seriesYears.at(-1)}`
+                      : 'No other report with this title on this site'}
                   </span>
                 </div>
               </li>

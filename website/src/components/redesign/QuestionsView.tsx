@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronRight, ExternalLink } from 'lucide-react'
 import {
   areaShortName,
   areaStyle,
@@ -21,11 +21,12 @@ import {
   getSubjectDomainCounts,
 } from '@/lib/data/questions-home'
 import { SUBJECT_DOMAIN_LABELS } from '@/lib/filter-constants'
-import { plainTitle } from '@/lib/plain-title'
+import { plainTitle, titleSrc } from '@/lib/plain-title'
+import { reportTitle } from '@/lib/report-title'
 import { mandatePath } from '@/lib/seo'
 import { getSuggestIndex } from '@/lib/suggest/load'
 import { bodyHref, BIG_FOUR_BODIES } from '@/lib/suggest/links'
-import { bodyName, bodyNames, instrumentNote } from './bodies'
+import { bodyName, bodyNames, instrumentNote, isMandatingBody } from './bodies'
 import { ChamberCards } from './ChamberCards'
 import { CHAMBER_ORDER } from './chambers'
 import { MandateAutocomplete } from './MandateAutocomplete'
@@ -105,8 +106,11 @@ export async function QuestionsView() {
   const year = programmes.budgetVersion.ppb_year
   const counts = Object.fromEntries(bodies.map((b) => [b.short, b.documents]))
   const otherBodies = bodies.filter(
-    (b) => !BIG_FOUR_BODIES.includes(b.short) && b.documents > 0
+    (b) => !BIG_FOUR_BODIES.includes(b.short) && b.documents > 0 && isMandatingBody(b.short)
   )
+  // Texts, WTO and the catch-all "Other": cited, but not mandating bodies.
+  const notBodies = bodies.filter((b) => b.documents > 0 && !isMandatingBody(b.short))
+  const bodyCount = bodies.filter((b) => b.documents > 0 && isMandatingBody(b.short)).length
   const bigFourShare = Math.round(
     (BIG_FOUR_BODIES.reduce((sum, code) => sum + (counts[code] ?? 0), 0) /
       figures.documents) *
@@ -119,7 +123,12 @@ export async function QuestionsView() {
     : []
   const latestReports = reports.reports.slice(0, 5)
   const thisYear = new Date().getUTCFullYear()
-  const maxDomain = Math.max(...domains.map((d) => d.documents))
+  // Subject areas, largest first; "Geographical descriptors" is a facet of
+  // the thesaurus (places), not a subject, so it is left out.
+  const subjects = domains
+    .filter((d) => !/geograph/i.test(SUBJECT_DOMAIN_LABELS[d.code] ?? ''))
+    .sort((a, b) => b.documents - a.documents)
+  const maxDomain = Math.max(...subjects.map((d) => d.documents))
   const areas = programmes.areas.filter((area) => area.offices.length > 0)
   const offices = new Set(
     programmes.areas.flatMap((area) => area.offices.map((o) => o.code))
@@ -166,8 +175,8 @@ export async function QuestionsView() {
             <span>
               <b>{n(figures.documents)}</b> documents
             </span>
-            <span>
-              from <b>{bodies.filter((b) => b.documents > 0).length}</b> bodies
+            <span title="Mandating bodies only: not the Charter, UNCLOS, the WTO or the group “Other UN bodies”">
+              from <b>{bodyCount}</b> bodies
             </span>
             <span>
               <b>
@@ -214,7 +223,7 @@ export async function QuestionsView() {
               </div>
               <h2
                 className={styles.sheetTitle}
-                {...src('data', 'public.unified_documents.display_title')}
+                {...titleSrc(example.title, 'public.unified_documents.display_title', example.symbol)}
               >
                 <Link href={mandatePath(example.symbol)} className="hover:underline">
                   {plainTitle(example.title, example.symbol)}
@@ -226,7 +235,7 @@ export async function QuestionsView() {
                   {...src(
                     'quote',
                     `${example.symbol}, operative paragraph ${example.paragraph.prefix ?? ''} (digitallibrary.document_paragraphs)`,
-                    'First operative paragraph that requests a report of the Secretary-General; shortened after 240 characters'
+                    'First operative paragraph that asks the Secretary-General to act (not only to report); shortened after 240 characters'
                   )}
                 >
                   {example.paragraph.prefix && (
@@ -236,52 +245,69 @@ export async function QuestionsView() {
                   )}
                   <QuoteWithMark
                     text={example.paragraph.text}
-                    mark="Requests the Secretary-General"
+                    mark={example.paragraph.text.match(/^\S+ the Secretary-General/)?.[0] ?? 'the Secretary-General'}
                   />
                 </blockquote>
               )}
               <ol className={styles.notes}>
                 <li>
-                  <a href="#what">
-                    <span className={styles.noteNumber}>1</span>
-                    <span className={styles.noteQuestion}>What</span>
-                    <span {...src('agent', 'QuestionsView example notes')}>
-                      A report on how the resolution is carried out
+                  {example.paragraph ? (
+                    <Link href={`${mandatePath(example.symbol)}#op-${(example.paragraph.prefix ?? '').replace(/\D/g, '')}`}>
+                      <span className={styles.noteNumber}>1</span>
+                      <span className={styles.noteQuestion}>What</span>
+                      <span {...src('quote', `${example.symbol}, operative paragraph ${example.paragraph.prefix ?? ''}`, 'Opening words of the paragraph quoted above')}>
+                        Paragraph {(example.paragraph.prefix ?? '').replace(/\.$/, '')}: {whatLine(example.paragraph.text)}
+                      </span>
+                    </Link>
+                  ) : (
+                    <span className={styles.noteStatic}>
+                      <span className={styles.noteNumber}>1</span>
+                      <span className={styles.noteQuestion}>What</span>
+                      <span>No paragraph for the Secretariat found</span>
                     </span>
-                  </a>
+                  )}
                 </li>
                 <li>
-                  <a href="#who-asks">
+                  <Link href={bodyHref(example.body)}>
                     <span className={styles.noteNumber}>2</span>
                     <span className={styles.noteQuestion}>Who asks</span>
                     <span {...src('data', 'public.unified_documents.ppb_body')}>
                       The {bodyName(example.body, names)}
                     </span>
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#who-implements">
+                  <span className={styles.noteStatic}>
                     <span className={styles.noteNumber}>3</span>
                     <span className={styles.noteQuestion}>Who implements</span>
-                    <span
-                      {...src(
-                        'data',
-                        'ppb2026.source_document_citations (default budget version)'
+                    <span {...src('data', 'ppb2026.source_document_citations (default budget version)')}>
+                      {example.offices.length} offices cite it in the budget for {year}:{' '}
+                      {example.offices.slice(0, 4).map((office, i) => (
+                        <span key={office.code}>
+                          {i > 0 && ', '}
+                          <Link
+                            href={`/programme?${new URLSearchParams({ entity: office.code })}`}
+                            className="underline underline-offset-2"
+                            title={office.name ?? undefined}
+                          >
+                            {office.code}
+                          </Link>
+                        </span>
+                      ))}
+                      {example.offices.length > 4 && (
+                        <>
+                          {' '}
+                          <Link href={`${mandatePath(example.symbol)}#implements`} className="underline underline-offset-2">
+                            and {example.offices.length - 4} more
+                          </Link>
+                        </>
                       )}
-                    >
-                      {example.offices.length} offices cite it in the budget for{' '}
-                      {year}:{' '}
-                      {example.offices
-                        .slice(0, 4)
-                        .map((office) => office.code)
-                        .join(', ')}
-                      {example.offices.length > 4 ? ' and more' : ''}
                     </span>
-                  </a>
+                  </span>
                 </li>
                 <li>
                   {exampleReports[0] ? (
-                    <a href={officialDocument(exampleReports[0].symbol)}>
+                    <a href={officialDocument(exampleReports[0].symbol)} target="_blank" rel="noopener noreferrer">
                       <span className={styles.noteNumber}>4</span>
                       <span className={styles.noteQuestion}>How</span>
                       <span
@@ -291,7 +317,8 @@ export async function QuestionsView() {
                         )}
                       >
                         Report {exampleReports[0].symbol},{' '}
-                        {formatDate(exampleReports[0].date)}
+                        {formatDate(exampleReports[0].date)}{' '}
+                        <ExternalLink aria-label="(opens the UN document site)" className="inline size-3.5 align-[-2px]" />
                       </span>
                     </a>
                   ) : (
@@ -347,7 +374,7 @@ export async function QuestionsView() {
                 </span>
                 <span
                   className={styles.pairTitle}
-                  {...src('data', 'public.unified_documents.display_title')}
+                  {...titleSrc(pair.newer.title, 'public.unified_documents.display_title', pair.newer.symbol)}
                 >
                   {plainTitle(pair.newer.title, pair.newer.symbol)}
                 </span>
@@ -446,7 +473,7 @@ export async function QuestionsView() {
                   <Link
                     href={mandatePath(document.symbol)}
                     className={styles.docTitle}
-                    {...src('data', 'public.unified_documents.display_title')}
+                    {...titleSrc(document.title, 'public.unified_documents.display_title', document.symbol)}
                   >
                     {plainTitle(document.title, document.symbol)}
                   </Link>
@@ -472,11 +499,13 @@ export async function QuestionsView() {
               By subject
             </h3>
             <p className={styles.blockNote} {...src('agent', 'QuestionsView')}>
-              Subject areas of the UN library thesaurus. A document with
-              subjects in several areas counts in each.
+              Subject areas of the UN library thesaurus, largest first. A
+              document with subjects in several areas counts in each. Places
+              (the thesaurus facet “Geographical descriptors”) are not a
+              subject and are left out.
             </p>
             <ul className={styles.bars}>
-              {domains.map((domain) => (
+              {subjects.map((domain) => (
                 <li key={domain.code}>
                   <Link
                     href={`/secretariat?${new URLSearchParams({ view: 'current', subject_domain: domain.code })}`}
@@ -522,16 +551,13 @@ export async function QuestionsView() {
         <div>
           <ChamberCards codes={CHAMBER_ORDER} counts={counts} />
           <h3 className={`${styles.blockTitle} mt-12`} {...src('agent', 'QuestionsView')}>
-            Other bodies, commissions and texts
+            Other bodies and commissions
           </h3>
           <ul className={styles.otherBodies}>
             {otherBodies.map((body) => (
               <li key={body.short}>
                 <Link href={bodyHref(body.short)} {...src('data', 'ppb2026.organs.long')}>
                   {bodyName(body.short, names)}
-                  {instrumentNote(body.short) && (
-                    <span> ({instrumentNote(body.short)})</span>
-                  )}
                 </Link>
                 <span {...src('data', 'public.unified_documents, count by ppb_body')}>
                   {n(body.documents)}
@@ -539,6 +565,24 @@ export async function QuestionsView() {
               </li>
             ))}
           </ul>
+          {notBodies.length > 0 && (
+            <>
+              <h3 className={`${styles.blockTitle} mt-10`} {...src('agent', 'QuestionsView')}>
+                Also cited, but not bodies
+              </h3>
+              <ul className={styles.otherBodies}>
+                {notBodies.map((body) => (
+                  <li key={body.short}>
+                    <Link href={bodyHref(body.short)} {...src('data', 'ppb2026.organs.long', 'Listed apart: not a mandating body (components/redesign/bodies.ts)')}>
+                      {bodyName(body.short, names)}
+                      {instrumentNote(body.short) && <span> ({instrumentNote(body.short)})</span>}
+                    </Link>
+                    <span {...src('data', 'public.unified_documents, count by ppb_body')}>{n(body.documents)}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </section>
 
@@ -561,8 +605,11 @@ export async function QuestionsView() {
             open an office to see its subprogrammes.
           </p>
           <dl className={styles.figures}>
-            <div {...src('data', 'ppb2026.source_document_citations (default budget version)')}>
-              <dt>mandates cited by offices in the budget documents for {year}</dt>
+            <div {...src('data', 'ppb2026.source_document_citations (default budget version)', `Of the ${figures.cited} registry documents cited in the budget for ${year}, ${totals.byOffices} are cited by a named office; the others are cited without an office`)}>
+              <dt>
+                of the {n(figures.cited)} documents cited in the budget for {year} are
+                cited by a named office
+              </dt>
               <dd>{n(totals.byOffices)}</dd>
             </div>
             <div {...src('data', 'getSecretariatProgrammes (budget structure + citations)')}>
@@ -668,9 +715,9 @@ export async function QuestionsView() {
                   <a
                     href={officialDocument(report.symbol)}
                     className={styles.docTitle}
-                    {...src('data', 'digitallibrary.documents.title')}
+                    {...src('data', 'digitallibrary.documents.title', `Data transformation: subject first (src/lib/report-title.ts). Raw: ${report.title}`)}
                   >
-                    {report.title}
+                    {reportTitle(report.title).title}
                   </a>
                   <p className={styles.docMeta}>
                     <span className={styles.symbol} {...src('data', 'digitallibrary.documents.document_symbol')}>
@@ -691,8 +738,8 @@ export async function QuestionsView() {
                     <ReportStrip years={years} year={report.year} from={thisYear - 11} to={thisYear} />
                     <span {...src('data', 'calculated series (lib/report-series.ts)')}>
                       {years.length > 1
-                        ? `${years.length} years with a report in this series`
-                        : 'first report found in this series'}
+                        ? `${years.length} years with a report of this series on this site`
+                        : 'the only report of this series on this site'}
                     </span>
                   </p>
                 </li>
@@ -713,6 +760,15 @@ export async function QuestionsView() {
       </section>
     </div>
   )
+}
+
+/** "Urges the Secretary-General, by 2027, … to ensure the allocation of
+ * adequate resources …" → "the Secretary-General to ensure the allocation
+ * of adequate resources to …" (short, for the example card). */
+function whatLine(text: string) {
+  const to = text.match(/\bto ([a-z][^,;]{10,90})/)
+  const body = to ? `the Secretary-General to ${to[1]}` : text.slice(0, 80)
+  return body.length >= 80 ? `${body.replace(/\s+\S*$/, '')} …` : body
 }
 
 /** The paragraph text, shortened, with one phrase highlighted. */

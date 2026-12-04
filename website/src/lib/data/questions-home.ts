@@ -169,8 +169,9 @@ export type ExampleParagraph = {
   title: string
   body: string
   year: number
-  /** The first operative paragraph that asks the Secretary-General for a
-   * report, verbatim from digitallibrary.document_paragraphs. */
+  /** The first operative paragraph that asks the Secretary-General to act
+   * (one that asks for more than a report first), verbatim from
+   * digitallibrary.document_paragraphs. */
   paragraph: { prefix: string | null; text: string } | null
   offices: { code: string; name: string | null }[]
   newer: string | null
@@ -208,8 +209,9 @@ export const getExampleDocument = cache(
           FROM digitallibrary.document_paragraphs dp
           WHERE dp.symbol_normalized = UPPER(REGEXP_REPLACE(d.ppb_full_document_symbol, '[[:space:]]', '', 'g'))
             AND dp.lang = 'en' AND dp.paragraph_type = 'operative'
-            AND dp.lead_verb ILIKE 'request%' AND dp.text ILIKE '%Secretary-General%report%'
-          ORDER BY dp.position
+            AND dp.text ~* '^(requests|urges|calls upon|decides|invites) .{0,40}the Secretary-General'
+          -- Real work first: a paragraph that does not only ask for a report.
+          ORDER BY (dp.text !~* '\\mreport') DESC, dp.position
           LIMIT 1
         ) p ON TRUE
         WHERE d.ppb_full_document_symbol = $1`,
@@ -226,7 +228,7 @@ export const getExampleDocument = cache(
         newer: row.newer,
       }
     },
-    ['questions-example-v1'],
+    ['questions-example-v2'],
     { revalidate: 3600 }
   )
 )

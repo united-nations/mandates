@@ -57,6 +57,14 @@
   color: var(--foreground);
   font-variant-numeric: tabular-nums;
 }
+/* Phones: two even columns instead of a ragged 3 + 1 wrap. */
+@media (max-width: 639px) {
+  .heroFacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.375rem 1rem;
+  }
+}
 
 /* The question index under the hero: five anchor links. */
 .questionNav {
