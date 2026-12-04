@@ -1,14 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { LookScope, SectionTitle } from '@/components/look'
-import { priorityArea } from '@/components/look/area'
 import { ProgrammePage } from '@/components/look/ProgrammePage'
 import type {
   BackboneEntity,
   BackboneSubprogramme,
   MandatesFacet,
 } from '@/components/look/programme-backbone'
-import body from '@/components/redesign/body.module.css'
 import questions from '@/components/redesign/questions.module.css'
 import { src } from '@/components/redesign/src-attrs'
 import { PrototypeBar } from '@/components/versions/PrototypeBar'
@@ -67,19 +65,6 @@ export default async function ProgrammeRoute({
         newPage="The shared programme page: one entity or subprogramme with its mandates, resources and results, the same on all three sites."
       />
       <div className={`${questions.container} pt-8 pb-24 sm:pt-12`}>
-        <nav aria-label="Breadcrumb" className={`${body.crumbs} mb-6`}>
-          <Link href="/secretariat">Mandates</Link>
-          <span aria-hidden>›</span>
-          <Link href="/secretariat#who-implements">Who implements?</Link>
-          {found?.subprogramme && (
-            <>
-              <span aria-hidden>›</span>
-              <Link href={links.programme(found.entity.key)}>
-                {found.entity.code}
-              </Link>
-            </>
-          )}
-        </nav>
         {found ? (
           <Programme entity={found.entity} subprogramme={found.subprogramme} />
         ) : (
@@ -98,26 +83,21 @@ async function Programme({
   subprogramme: BackboneSubprogramme | null
 }) {
   const record = subprogramme ?? entity
-  const area = record.priority ? priorityArea(record.priority.name) : null
   const facet = record.facets.mandates
   const documents = facet?.query
     ? await getProgrammeDocuments(facet.query)
     : null
+  // The full list goes into the page's slot, under the Mandates facet.
   return (
-    <>
-      <ProgrammePage
-        record={record}
-        entity={entity}
-        subprogrammes={subprogramme ? undefined : entitySubprogrammes(entity)}
-        meta={backbone}
-        host="mandates"
-        links={links}
-        photo={
-          area?.photo
-            ? { src: area.photo.src, credit: area.photo.credit }
-            : undefined
-        }
-      />
+    <ProgrammePage
+      record={record}
+      entity={entity}
+      subprogrammes={subprogramme ? undefined : entitySubprogrammes(entity)}
+      meta={backbone}
+      host="mandates"
+      links={links}
+      home="/secretariat"
+    >
       {facet && documents && (
         <CitedDocuments
           facet={facet}
@@ -134,7 +114,7 @@ async function Programme({
           open={Boolean(subprogramme)}
         />
       )}
-    </>
+    </ProgrammePage>
   )
 }
 
@@ -162,7 +142,7 @@ function CitedDocuments({
   return (
     <section
       aria-labelledby="cited-documents"
-      className="mt-12 border-t border-[var(--border)] pt-10"
+      className="border-t border-[var(--border)] pt-8"
     >
       <SectionTitle
         id="cited-documents"

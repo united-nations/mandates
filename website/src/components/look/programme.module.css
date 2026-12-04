@@ -16,6 +16,47 @@
   color: var(--foreground, #1a1a1a);
 }
 
+/* Breadcrumbs: site › priority area › entity › subprogramme (this page). */
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--pp-muted);
+}
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.breadcrumbs li + li::before {
+  content: "›";
+  color: var(--pp-muted);
+}
+.breadcrumbs a {
+  color: var(--pp-link);
+  text-decoration: none;
+}
+.breadcrumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.breadcrumbs a:focus-visible {
+  outline: 2px solid var(--focus, #009edb);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.breadcrumbs [aria-current] {
+  font-weight: 600;
+  color: var(--foreground, #1a1a1a);
+}
+.page > .breadcrumbs {
+  margin-bottom: -1.25rem;
+}
+
 /* Header: area tint with a 4px area bar; optional photo to the right. */
 .header {
   display: grid;
@@ -28,10 +69,12 @@
   grid-template-columns: minmax(0, 1fr);
 }
 .headerText {
+  min-width: 0;
   padding: 1.75rem 1.25rem 2rem;
 }
 .photo {
   position: relative;
+  margin: 0;
   aspect-ratio: 16 / 9;
 }
 .photo img {
@@ -96,17 +139,27 @@
   border-radius: 999px;
   background: var(--area);
 }
+/* Narrow screens: a smaller size than the site token, and long words
+   ("Intergovernmental") may break, so no title runs past the edge. */
 .title {
   margin-top: 0.875rem;
   max-width: 48rem;
-  font-size: var(--type-display, clamp(2.25rem, 1.2rem + 3vw, 3.5rem));
-  line-height: 1.04;
+  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.5rem);
+  line-height: 1.08;
   font-weight: 300;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+@media (min-width: 48rem) {
+  .title {
+    font-size: var(--type-display, clamp(2.25rem, 1.2rem + 3vw, 3.5rem));
+    line-height: 1.04;
+  }
 }
 .title[data-long] {
-  font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.5rem);
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
   line-height: 1.1;
 }
 .lead {
@@ -135,6 +188,7 @@
 }
 .main,
 .side {
+  min-width: 0;
   display: grid;
   gap: 1.25rem;
   align-content: start;
@@ -224,6 +278,11 @@
   .pair {
     grid-template-columns: 1fr 1fr;
   }
+}
+/* In the narrow side column the two figures stand one above the other. */
+.side .pair {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
 }
 .summary {
   font-size: 0.9375rem;
@@ -341,7 +400,7 @@
   border-bottom: 1px solid var(--pp-rule);
 }
 @media (min-width: 40rem) {
-  .docs li {
+  .docs:not([data-compact]) li {
     grid-template-columns: 11rem minmax(0, 1fr) auto;
     align-items: baseline;
   }
@@ -356,6 +415,9 @@
 .resultTitle {
   font-size: 0.9375rem;
   line-height: 1.4;
+}
+.docs[data-compact] .docTitle {
+  font-size: 0.875rem;
 }
 .docMeta {
   font-size: 0.8125rem;

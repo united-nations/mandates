@@ -15,7 +15,7 @@ export type MandatesFacet = {
     other: number;
     notInRegistry: number;
   };
-  /** Up to five, newest first. */
+  /** Up to five, newest first; titles cleaned for display. */
   examples: {
     symbol: string;
     title: string | null;
@@ -43,6 +43,9 @@ export type ResourceLine = {
     values: Partial<
       Record<"regular_budget" | "other_assessed" | "extrabudgetary", number>
     >;
+    /** Open UN's own total of the node (all funding sources); null when
+     * the line joins two nodes (Open UN prints no single total). */
+    amount: number | null;
     chf?: number;
     completeness: string | null;
   } | null;
@@ -55,6 +58,7 @@ export type ResultsFacet = {
   achieved: number;
   planned: number;
   deliverables: number;
+  /** Up to four: achieved results first, then planned. */
   examples: { title: string; kind: "performance" | "planned"; year: number }[];
   entityId: string;
   programmeId?: string;
@@ -108,6 +112,9 @@ export type BackboneMeta = {
     expenditure: {
       year: number;
       label: string;
+      /** "2025 expenditure, all funding sources". */
+      totalLabel: string;
+      /** Open UN's zoom-panel names of the funding sources. */
       fundingSources: Record<string, string>;
     };
   };
@@ -126,6 +133,8 @@ export type ProgrammeBackbone = BackboneMeta & {
 export type ProgrammeLinks = {
   /** This site's programme page of an entity or subprogramme. */
   programme: (entity: string, sp?: string) => string;
+  /** This site's page of a priority area, if it has one. */
+  area?: (name: string) => string | null;
   mandates: (facet: MandatesFacet) => string | null;
   resources: (line: ResourceLine) => string | null;
   results: (facet: ResultsFacet) => string | null;
@@ -169,6 +178,51 @@ export function backboneLinks({
       ),
   };
 }
+
+/** Photos that fit an entity: each shows the entity's own work and is
+ * credited to it (chapter photos of the Secretary-General's Annual Report
+ * 2026, data/priority-area-photos.json in Results). All three sites keep
+ * the files under the same path. An entity without an entry shows no
+ * photo: a priority-area photo of another office does not fit. */
+export type ProgrammePhoto = {
+  /** Path under the site's public folder. */
+  file: string;
+  credit: string;
+  caption: string;
+};
+const photoDir = "/images/priority-areas";
+export const programmePhotos: Readonly<Record<string, ProgrammePhoto>> = {
+  "UN-HABITAT": {
+    file: `${photoDir}/promotion-of-sustained-economic-growth-and-sustainable-development.jpg`,
+    credit: "© UN-Habitat/Shirin Nikzad",
+    caption:
+      "Students attend class in a classroom newly rehabilitated by UN-Habitat in Herat Province, Afghanistan.",
+  },
+  OHCHR: {
+    file: `${photoDir}/promotion-and-protection-of-human-rights.jpg`,
+    credit: "© OHCHR/Olga Cherevko",
+    caption:
+      "A member of the United Nations protection cluster is greeted by a local resident who runs a shelter in Gaza.",
+  },
+  OCHA: {
+    file: `${photoDir}/effective-coordination-of-humanitarian-assistance-efforts.jpg`,
+    credit: "© OCHA/Giles Clarke",
+    caption:
+      "Sudanese women and children gather at a humanitarian distribution site near a displacement camp in Tawila, North Darfur.",
+  },
+  ODA: {
+    file: `${photoDir}/disarmament.jpg`,
+    credit: "© ODA/Manuel Martínez Miralles",
+    caption:
+      "A fellow of the Fellowship Training Programme on Small Arms and Light Weapons Control safely destroys a weapon during a training session in Ouidah, Benin.",
+  },
+  UNODC: {
+    file: `${photoDir}/drug-control-crime-prevention-and-combating-terrorism.jpg`,
+    credit: "© UNODC/Saw Moe Kyaw Thu",
+    caption:
+      "United Nations personnel collect data on opium poppy cultivation for the Myanmar Opium Survey.",
+  },
+};
 
 /** "$8.2 million", "$1.25 billion", "$640,100". */
 export function formatUsd(value: number) {
