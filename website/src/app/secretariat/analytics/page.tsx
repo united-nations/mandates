@@ -36,7 +36,7 @@ function Chart({
 }) {
   return (
     <div className="rounded-xl border border-border bg-white p-4 md:p-6">
-      <h3 className="text-base font-semibold text-foreground">{title}</h3>
+      <h2 className="text-lg font-semibold text-foreground">{title}</h2>
       <p className="mt-1 mb-4 max-w-3xl text-sm text-muted-foreground">
         {description}
       </p>

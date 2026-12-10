@@ -50,7 +50,7 @@ interface CitationCountsProps {
   budgetVersion?: string
 }
 // The shared table defaults to 14px. Pin headers independently of its scale.
-const HEADER_TEXT_STYLE = { fontSize: '12px', fontWeight: 500 } as const
+const HEADER_TEXT_STYLE = { fontSize: '0.875rem', fontWeight: 500 } as const
 const DEFAULT_SHOWN = 5
 
 /** Entity totals are independent; children are only this resolution's citation sites. */

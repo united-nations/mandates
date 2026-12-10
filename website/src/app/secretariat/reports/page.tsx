@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { X } from 'lucide-react'
+import { FilterForm } from '@/components/familiar/FilterForm'
 import { LookScope } from '@/components/look'
 import body from '@/components/redesign/body.module.css'
 import questions from '@/components/redesign/questions.module.css'
@@ -200,7 +201,7 @@ export default async function ReportsPage({
           this site.
         </details>
 
-        <form
+        <FilterForm
           action="/secretariat/reports"
           method="get"
           className={`${body.filters} mt-6`}
@@ -247,7 +248,7 @@ export default async function ReportsPage({
               ))}
             </select>
           </label>
-          <button type="submit">Show</button>
+          <button type="submit">Search</button>
           <label className={body.check}>
             <input
               type="checkbox"
@@ -263,7 +264,7 @@ export default async function ReportsPage({
           {filters.item && (
             <input type="hidden" name="item" value={filters.item} />
           )}
-        </form>
+        </FilterForm>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
           <p

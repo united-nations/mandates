@@ -74,18 +74,19 @@ export function SubpageHeader() {
         <ArrowLeft aria-hidden className="size-4" />
         {explainerTexts.mainHeader.title}
       </Link>
-      <QuestionNav
-        items={items}
-        current={current}
-        label={text.label}
-        className="mt-4 border-b pb-4"
-      />
+      {/* The same order as the home: title, intro, then the questions. */}
       {page && (
-        <header className="mt-8">
+        <header className="mt-6">
           <h1 className={styles.h1}>{page.title}</h1>
           <p className={styles.intro}>{page.intro}</p>
         </header>
       )}
+      <QuestionNav
+        items={items}
+        current={current}
+        label={text.label}
+        className="mt-6 border-b pb-3"
+      />
     </LookScope>
   )
 }

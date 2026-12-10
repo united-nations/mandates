@@ -214,7 +214,7 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
       </div>
       {(main?.status === 'unavailable' ||
         related?.status === 'unavailable') && (
-        <p role="status" className="text-xs text-muted-foreground">
+        <p role="status" className="text-sm text-muted-foreground">
           {text.countsUnavailable}{' '}
           <button
             type="button"
@@ -286,13 +286,13 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
               <TableRow>
                 <TableHead
                   className="h-8 px-2"
-                  style={{ fontSize: '12px', fontWeight: 500 }}
+                  style={{ fontSize: '0.875rem', fontWeight: 500 }}
                 >
                   {isSc ? text.matters : text.item}
                 </TableHead>
                 <TableHead
                   className="h-8 w-40 ps-2 pe-1"
-                  style={{ fontSize: '12px', fontWeight: 500 }}
+                  style={{ fontSize: '0.875rem', fontWeight: 500 }}
                 >
                   <DisclosurePopover
                     label={text.relatedItems}
@@ -306,14 +306,14 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                 {isSc && data.status === 'ready' && (
                   <TableHead
                     className="h-8 w-20 px-2 text-right sm:w-24"
-                    style={{ fontSize: '12px', fontWeight: 500 }}
+                    style={{ fontSize: '0.875rem', fontWeight: 500 }}
                   >
                     {text.meetings}
                   </TableHead>
                 )}
                 <TableHead
                   className="h-8 w-20 ps-1 pe-2 text-right sm:w-24"
-                  style={{ fontSize: '12px', fontWeight: 500 }}
+                  style={{ fontSize: '0.875rem', fontWeight: 500 }}
                 >
                   {text.resolutions}
                 </TableHead>
@@ -434,7 +434,7 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                         )}
                         {!isSc && (
                           <span
-                            className="inline-flex min-w-5 shrink-0 items-center text-xs"
+                            className="inline-flex min-w-5 shrink-0 items-center text-sm tabular-nums"
                             style={{
                               width: `calc(${numberCharacters}ch + 0.75rem)`,
                             }}
@@ -450,7 +450,7 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                               text.unclassifiedTitle}
                           </span>
                           {node.allocations.length > 0 && (
-                            <span className="max-w-1/2 shrink-0 truncate text-xs text-muted-foreground">
+                            <span className="max-w-1/2 shrink-0 truncate text-sm text-muted-foreground">
                               {[
                                 ...new Set(
                                   node.allocations.flatMap((allocation) =>
@@ -493,7 +493,7 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                       {!main ? (
                         <AgendaCountSkeleton label={text.countsLoading} />
                       ) : !countData ? (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-sm text-muted-foreground">
                           {text.unavailable}
                         </span>
                       ) : (
