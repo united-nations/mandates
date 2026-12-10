@@ -33,6 +33,7 @@ export function ExampleSheet({
   report,
   previous,
   officeHref,
+  titleAs: Title = 'h2',
 }: {
   example: ExampleParagraph
   names: BodyNames
@@ -41,6 +42,8 @@ export function ExampleSheet({
   previous: string | null
   /** Where an office code of "Who implements" links to. */
   officeHref: (code: string) => string
+  /** The heading level of the document title. */
+  titleAs?: 'h2' | 'h3' | 'h4'
 }) {
   return (
     <article className={styles.sheet}>
@@ -54,7 +57,7 @@ export function ExampleSheet({
           {bodyName(example.body, names)} · {example.year}
         </span>
       </div>
-      <h2
+      <Title
         className={styles.sheetTitle}
         {...titleSrc(
           example.title,
@@ -65,7 +68,7 @@ export function ExampleSheet({
         <Link href={mandatePath(example.symbol)} className="hover:underline">
           {plainTitle(example.title, example.symbol)}
         </Link>
-      </h2>
+      </Title>
       {example.paragraph && (
         <blockquote
           className={styles.quote}

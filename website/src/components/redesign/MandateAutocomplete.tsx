@@ -29,6 +29,7 @@ export function MandateAutocomplete({
   examples,
   plain = false,
   searchAnchor,
+  initialQuery = '',
 }: {
   /** Example queries under the field, each fills it in. */
   examples: { query: string; label: string }[]
@@ -39,11 +40,13 @@ export function MandateAutocomplete({
    * table's keyword and scrolls there, and links into the "Current"
    * explorer stay on this page. Without it, the "Search first" version. */
   searchAnchor?: string
+  /** The words of the search the page shows (the keyword filter). */
+  initialQuery?: string
 }) {
   const inputId = useId()
   const listId = useId()
   const hintId = useId()
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(initialQuery)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
   const input = useRef<HTMLInputElement>(null)

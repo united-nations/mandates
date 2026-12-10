@@ -16,8 +16,8 @@ type Slot = {
 }
 
 /**
- * "Show [all] documents from [any body] for [any entity] about [any subject]
- * adopted [in any year]": a second way into the table's own filters. Every
+ * "Show documents from [any body] for [any entity] about [any subject]
+ * adopted [in any year], [cited or not]": a second way into the table's own filters. Every
  * choice writes the same URL key as the table's column filters, so the
  * sentence, the filter chips and the table never disagree.
  */
@@ -26,11 +26,14 @@ export function SentenceFilter({
   entities,
   subjects,
   years,
+  citedLabel,
 }: {
   bodies: SentenceOption[]
   entities: SentenceGroup[]
   subjects: SentenceGroup[]
   years: number[]
+  /** "cited in the budget for 2027". */
+  citedLabel: string
 }) {
   const { filters, setFilter } = useFilters()
   const yearOptions = years.map((year) => ({
@@ -38,13 +41,6 @@ export function SentenceFilter({
     label: `since ${year}`,
   }))
   const slots: Slot[] = [
-    {
-      word: '',
-      key: 'cited',
-      label: 'Cited in the budget or not',
-      any: 'all',
-      groups: [{ label: '', options: [{ value: '1', label: 'cited' }] }],
-    },
     {
       word: 'from',
       key: 'organ',
@@ -73,11 +69,22 @@ export function SentenceFilter({
       any: 'in any year',
       groups: [{ label: '', options: yearOptions }],
     },
+    {
+      word: ',',
+      key: 'cited',
+      label: 'Cited in the budget or not',
+      any: 'cited or not',
+      groups: [{ label: '', options: [{ value: '1', label: citedLabel }] }],
+    },
   ]
 
   return (
-    <p className={styles.sentence}>
-      Show{' '}
+    <p
+      role="group"
+      aria-label="Filter the documents"
+      className={styles.sentence}
+    >
+      Show documents{' '}
       {slots.map((s) => {
         const value = (filters[s.key] as string | undefined) ?? ''
         const known = s.groups.some((g) =>
@@ -85,7 +92,7 @@ export function SentenceFilter({
         )
         return (
           <span key={s.key}>
-            {s.word && `${s.word} `}
+            {s.word === ',' ? ', ' : `${s.word} `}
             <select
               aria-label={s.label}
               value={value}
@@ -119,11 +126,11 @@ export function SentenceFilter({
                   ))
                 )
               )}
-            </select>{' '}
-            {s.key === 'cited' && 'documents '}
-            {s.key === 'start_year' &&
-              filters.end_year &&
-              `to ${filters.end_year} `}
+            </select>
+            {/* The comma of the last slot follows the year directly. */}
+            {s.key === 'start_year'
+              ? filters.end_year && ` to ${filters.end_year}`
+              : ' '}
           </span>
         )
       })}

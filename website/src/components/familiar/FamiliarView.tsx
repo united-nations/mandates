@@ -238,7 +238,7 @@ export async function FamiliarView({ params }: { params: Params }) {
         .filter(([, area]) => area === name)
         .map(([code]) => ({
           value: code,
-          label: `${entityNames.get(code) ?? code} (${code})`,
+          label: shortEntityLabel(code, entityNames.get(code)),
         }))
         .toSorted((a, b) => a.label.localeCompare(b.label)),
     }))
@@ -252,7 +252,11 @@ export async function FamiliarView({ params }: { params: Params }) {
       }))
       .toSorted((a, b) => a.label.localeCompare(b.label)),
   }))
-  const years = Array.from({ length: 16 }, (_, i) => 2025 - i * 5)
+  // The current year, then every five years back to 1950.
+  const years = [
+    figures.lastYear,
+    ...Array.from({ length: 16 }, (_, i) => 2025 - i * 5),
+  ].filter((value, i, all) => all.indexOf(value) === i)
 
   return (
     <LookScope className="pb-24">
@@ -281,6 +285,8 @@ export async function FamiliarView({ params }: { params: Params }) {
         </p>
         <div className="mt-8 max-w-3xl">
           <MandateAutocomplete
+            key={filters.keyword ?? ''}
+            initialQuery={filters.keyword ?? ''}
             searchAnchor="mandates"
             examples={[
               { query: 'A/RES/79/1', label: 'A/RES/79/1' },
@@ -294,25 +300,6 @@ export async function FamiliarView({ params }: { params: Params }) {
             ]}
           />
         </div>
-        <p className={q.heroFacts}>
-          <span>
-            <b>{n(figures.documents)}</b> documents
-          </span>
-          <span title="Mandating bodies only: not the Charter, UNCLOS, the WTO or the group “Other UN bodies”">
-            from <b>{mandatingBodies.length}</b> bodies
-          </span>
-          <span>
-            <b>
-              {figures.firstYear}–{figures.lastYear}
-            </b>
-          </span>
-          <span>
-            <b>{n(figures.cited)}</b> cited in the budget for {year}
-          </span>
-          <span>
-            <b>{n(reports.reports.length)}</b> linked reports
-          </span>
-        </p>
         <QuestionNav
           items={QUESTIONS}
           label="Questions on this page"
@@ -327,20 +314,17 @@ export async function FamiliarView({ params }: { params: Params }) {
         className={`${q.section} mt-14 border-t pt-10 sm:mt-20 lg:pt-14`}
       >
         <div className={q.container}>
-          <header className={styles.questionRow}>
-            <span className={styles.number} aria-hidden>
+          <header>
+            <span className={q.questionNumber} aria-hidden>
               1
             </span>
-            <div>
-              <SectionTitle id="what-title">
-                What is the UN asked to do?
-              </SectionTitle>
-              <p className="mt-3 max-w-3xl text-base leading-relaxed">
-                All {n(figures.documents)} documents of the registry, from{' '}
-                {figures.firstYear} to today. Choose in the sentence, or open a
-                document to see who asks, who implements and the reports on it.
-              </p>
-            </div>
+            <SectionTitle id="what-title">
+              What is the UN asked to do?
+            </SectionTitle>
+            <p className="mt-3 max-w-3xl text-base leading-relaxed">
+              The documents that ask the UN to act. Open one to see who asks,
+              who implements and the reports on it.
+            </p>
           </header>
         </div>
         <div id="mandates" className="scroll-mt-6">
@@ -352,6 +336,7 @@ export async function FamiliarView({ params }: { params: Params }) {
               entities={entityGroups}
               subjects={subjectGroups}
               years={years}
+              citedLabel={`cited in the budget for ${pageData.active.version?.ppb_year ?? year}`}
             />
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 pb-2">
               <SortToggle />
@@ -389,6 +374,17 @@ export async function FamiliarView({ params }: { params: Params }) {
                 }
               />
             </Suspense>
+            {expanded && (
+              <p className={`${q.container} mt-4`}>
+                <Link
+                  href={withTable(false)}
+                  scroll={false}
+                  className={styles.more}
+                >
+                  Show fewer: the first {SHORT_TABLE_ROWS} documents
+                </Link>
+              </p>
+            )}
           </div>
         </div>
 
@@ -429,6 +425,7 @@ export async function FamiliarView({ params }: { params: Params }) {
                   Example: one document and its answers
                 </figcaption>
                 <ExampleSheet
+                  titleAs="h4"
                   example={example}
                   names={names}
                   budgetYear={year}
@@ -671,7 +668,7 @@ export async function FamiliarView({ params }: { params: Params }) {
                 <dd>{n(reports.reports.length)}</dd>
               </div>
               <div>
-                <dt>mandates with at least one linked report</dt>
+                <dt>documents with at least one linked report</dt>
                 <dd>{n(reports.mandateCount)}</dd>
               </div>
             </dl>
@@ -730,7 +727,7 @@ export async function FamiliarView({ params }: { params: Params }) {
               issued after the last run, and reports that do not name a
               resolution, are not linked yet.
             </p>
-            <Link href="/reports" className={q.more}>
+            <Link href="/reports" className={`${styles.more} mt-6`}>
               All {n(reports.reports.length)} linked reports, by body, entity
               and year <ArrowRight aria-hidden className="size-4" />
             </Link>
@@ -769,9 +766,19 @@ async function ShortTableFooter({
         The first {SHORT_TABLE_ROWS} of {n(total)} documents.
       </span>
       <Link href={href} scroll={false} className={styles.more}>
-        Show all {n(total)} documents, with filters and export{' '}
+        Show all {n(total)} documents: filters, pages, columns, download{' '}
         <ArrowRight aria-hidden className="size-4" />
       </Link>
     </p>
   )
+}
+
+/** "DESA — Department of Economic and Social Affairs", cut to a length
+ * that fits a line of the sentence on a phone. */
+function shortEntityLabel(code: string, name: string | undefined) {
+  if (!name || name === code) return code
+  const label = `${code} — ${name}`
+  return label.length > 64
+    ? `${label.slice(0, 62).replace(/\s+\S*$/, '')} …`
+    : label
 }

@@ -93,3 +93,21 @@ v2 says nothing, v1 holds.
 3. ~~Top search and active filters~~ — **decided (2026-12-10): start a new
    search.** A search from the top of the page clears the active filters and
    shows the keyword results in the table.
+
+## Iteration 3 (2026-12-10): back to the Questions look
+
+Owner feedback: the plain design-system version was ugly; the Questions
+prototype looked better. Decisions taken:
+
+- The home uses the Questions look and sections (numbers at the left, sticky
+  question heads, chamber photos, priority areas with entity panels, reports,
+  compare band). The current title stays; the intro is two lines, and "What
+  is a mandate?" moves into question 1.
+- Order: title, intro, search with example pills, question links, then
+  question 1 with the sentence filter (the Search first style) and a 10-row
+  table. "Show all" opens the full table in place (`?table=all`), with
+  filters, pagination, columns and export; "Show fewer" goes back.
+- Navigation: no card tabs. The home has numbered question links; the
+  subpages have a back link and the four questions, each to its page
+  (2 → agenda items, 3 → entities and programmes, 4 → /reports).
+- The example document sits in question 1, next to the explainer.
