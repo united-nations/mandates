@@ -389,7 +389,12 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                     ? main.nodes[node.id]
                     : undefined
                 return (
-                  <TableRow key={node.id}>
+                  <TableRow
+                    key={node.id}
+                    // A link to one item (from a document) lands on its row.
+                    id={`item-${node.token}`}
+                    className="scroll-mt-40 target:bg-accent"
+                  >
                     <TableCell
                       className="overflow-hidden px-2 py-1.5 leading-5"
                       title={[

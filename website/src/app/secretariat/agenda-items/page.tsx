@@ -20,15 +20,25 @@ export default async function AgendaItemsPage({
         : params.agenda_body === 'ECOSOC'
           ? 'ECOSOC'
           : 'GA'
+  const requested =
+    typeof params.agenda_session === 'string'
+      ? params.agenda_session
+      : undefined
   const { data, mainCounts, relatedCounts } =
-    await getProgressiveAgendaPageData(
-      body,
-      typeof params.agenda_session === 'string'
-        ? params.agenda_session
-        : undefined
-    )
+    await getProgressiveAgendaPageData(body, requested)
   return (
     <section className="mx-auto max-w-6xl px-6 pb-10 md:px-12 lg:px-16">
+      {/* A link asked for a session the agenda data does not have: say so,
+          do not switch sessions without a word. */}
+      {requested && data.status === 'ready' && data.session !== requested && (
+        <p
+          role="status"
+          className="mb-4 rounded-md border bg-accent px-4 py-3 text-sm"
+        >
+          Session {requested} is not in the agenda data. This page shows session{' '}
+          {data.session}.
+        </p>
+      )}
       <AgendaItemsView
         key={`${data.body}/${data.status === 'ready' ? data.session : ''}`}
         data={data}
