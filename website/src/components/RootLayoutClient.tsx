@@ -1,7 +1,7 @@
 'use client'
 // Separate client boundary so RootLayout stays a Server Component while usePathname and context providers work here.
 
-import { BackButton } from '@/components/BackButton'
+import { Breadcrumbs, trailFor } from '@/components/familiar/Breadcrumbs'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { MandateChrome } from '@/components/versions/MandateChrome'
@@ -49,6 +49,7 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
   // detail pages reached from within the app.
   const isMainPage = isModalOpen || isSectionPage
   const isDiffPage = pathname === '/diff'
+  const trail = trailFor(pathname)
   // Section pages manage their own content widths and page headings.
   const isFullBleed = isModalOpen || isSectionPage
   const columnClass = 'max-w-4xl px-8 sm:px-12 lg:max-w-6xl lg:px-16'
@@ -61,10 +62,12 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
           <MandateChrome modalOpen={isModalOpen} />
         </Suspense>
 
-        {/* Back Button - shown on all pages except main page and diff page */}
-        {!isMainPage && !isDiffPage && (
-          <div className={`mx-auto mb-2 w-full pt-6 ${columnClass}`}>
-            <BackButton />
+        {/* Where the page sits in the site (in place of a "Go Back"
+            button), on all pages but the section pages, which have their
+            own header, and the diff page. */}
+        {!isMainPage && !isDiffPage && trail && (
+          <div className={`mx-auto w-full pt-6 ${columnClass}`}>
+            <Breadcrumbs items={trail} />
           </div>
         )}
 

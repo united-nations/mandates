@@ -16,7 +16,7 @@ import {
 import { HeaderSearch } from '@/components/search/HeaderSearch'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { cn } from '@/lib/utils'
-import { Menu } from 'lucide-react'
+import { ChevronDown, Menu } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
@@ -44,16 +44,19 @@ const focalPoints: MenuEntry = {
   label: 'Focal points',
 }
 
-/** The inline tabs, shown from the lg breakpoint up. */
-const navItems = [secretariatView, systemView, focalPoints]
+const about: MenuEntry = { href: '/about', label: menuText.about }
+
+/** The inline links, shown from the lg breakpoint up: the two views and
+ * About. The rest is under "More", a named menu, not a bare icon. */
+const navItems = [secretariatView, systemView, about]
 
 /**
- * The menu carries the views itself below lg, because the shared header's own
- * mobile menu is switched off: one menu at every width, not two side by side.
+ * Below lg the same button reads "Menu" and also carries the inline links,
+ * because the shared header's own mobile menu is switched off: one menu at
+ * every width, not two side by side.
  */
-const narrowOnlyMenuItems = [secretariatView, systemView]
+const narrowOnlyMenuItems = [secretariatView, systemView, about]
 const menuItems: MenuEntry[] = [
-  { href: '/about', label: menuText.about },
   { href: '/technical-briefing', label: menuText.technicalBriefing },
   focalPoints,
 ]
@@ -90,10 +93,15 @@ function SiteMenu({ activeHref }: { activeHref: string }) {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={menuText.label}
-          className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
+          className="group inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
         >
-          <Menu aria-hidden className="size-6" />
+          <Menu aria-hidden className="size-5 lg:hidden" />
+          <span className="lg:hidden">{menuText.label}</span>
+          <span className="max-lg:hidden">{menuText.more}</span>
+          <ChevronDown
+            aria-hidden
+            className="size-4 transition-transform group-data-[state=open]:rotate-180 max-lg:hidden"
+          />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-48">

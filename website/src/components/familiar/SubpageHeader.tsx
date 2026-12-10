@@ -1,11 +1,10 @@
 'use client'
 
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowLeft } from 'lucide-react'
 import { LookScope } from '@/components/look'
 import { useFilters } from '@/contexts/FilterContext'
 import { explainerTexts } from '@/lib/en_text_contents'
+import { Breadcrumbs } from './Breadcrumbs'
 import { QUESTION_PAGES, QuestionNav } from './QuestionNav'
 import styles from './familiar.module.css'
 
@@ -63,17 +62,17 @@ export function SubpageHeader() {
   )?.href
   return (
     <LookScope className="mx-auto max-w-6xl px-6 pt-6 pb-8 md:px-12 lg:px-16">
-      <Link
-        href={
-          filters.ppb_version
-            ? `/secretariat?${new URLSearchParams({ ppb_version: filters.ppb_version })}`
-            : '/secretariat'
-        }
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground hover:underline"
-      >
-        <ArrowLeft aria-hidden className="size-4" />
-        {explainerTexts.mainHeader.title}
-      </Link>
+      <Breadcrumbs
+        items={[
+          {
+            label: explainerTexts.mainHeader.title,
+            href: filters.ppb_version
+              ? `/secretariat?${new URLSearchParams({ ppb_version: filters.ppb_version })}`
+              : '/secretariat',
+          },
+          { label: page?.title ?? '' },
+        ]}
+      />
       {/* The same order as the home: title, intro, then the questions. */}
       {page && (
         <header className="mt-6">

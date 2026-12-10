@@ -13,6 +13,7 @@ export const explainerTexts = {
   },
   siteMenu: {
     label: 'Menu',
+    more: 'More',
     about: 'About',
     technicalBriefing: 'Technical briefing',
   },
