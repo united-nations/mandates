@@ -8,7 +8,10 @@ import type { SuggestGroup } from '@/lib/suggest/search-index'
  * header dialog (HeaderSearch) share: the /api/suggest requests, the links
  * into the site's own pages, and the navigation. */
 
-export type SuggestAnswer = { groups: SuggestGroup[]; didYouMean: string | null }
+export type SuggestAnswer = {
+  groups: SuggestGroup[]
+  didYouMean: string | null
+}
 
 const DEBOUNCE_MS = 120
 
@@ -16,7 +19,8 @@ const DEBOUNCE_MS = 120
 export const TABLE_ANCHOR = 'mandates'
 
 /** At least two characters that are not spaces. */
-export const isSearchable = (query: string) => query.replace(/\s/g, '').length >= 2
+export const isSearchable = (query: string) =>
+  query.replace(/\s/g, '').length >= 2
 
 /**
  * Grouped suggestions for the query, from /api/suggest. The answers stay
@@ -26,21 +30,30 @@ export const isSearchable = (query: string) => query.replace(/\s/g, '').length >
 export function useSuggestions(query: string) {
   const trimmed = query.trim()
   const searchable = isSearchable(trimmed)
-  const [results, setResults] = useState<Record<string, SuggestAnswer | 'failed'>>({})
+  const [results, setResults] = useState<
+    Record<string, SuggestAnswer | 'failed'>
+  >({})
 
   useEffect(() => {
     if (!searchable || results[trimmed] !== undefined) return
     const controller = new AbortController()
     const timer = window.setTimeout(async () => {
       try {
-        const response = await fetch(`/api/suggest?${new URLSearchParams({ q: trimmed })}`, {
-          signal: controller.signal,
-        })
-        if (!response.ok) throw new Error(`Suggestions failed: HTTP ${response.status}`)
+        const response = await fetch(
+          `/api/suggest?${new URLSearchParams({ q: trimmed })}`,
+          {
+            signal: controller.signal,
+          }
+        )
+        if (!response.ok)
+          throw new Error(`Suggestions failed: HTTP ${response.status}`)
         const data = (await response.json()) as SuggestAnswer
         setResults((all) => ({
           ...all,
-          [trimmed]: { groups: data.groups, didYouMean: data.didYouMean ?? null },
+          [trimmed]: {
+            groups: data.groups,
+            didYouMean: data.didYouMean ?? null,
+          },
         }))
       } catch (error) {
         if (controller.signal.aborted) return
@@ -77,7 +90,10 @@ export function fullSearchHref(words: string, anchor?: string) {
  * instead of opening their prototype pages, and the groups use the site's
  * own words. */
 const ON_PAGE: Partial<
-  Record<SuggestGroup['id'], { label: string; key: string; code: (url: URL) => string | null }>
+  Record<
+    SuggestGroup['id'],
+    { label: string; key: string; code: (url: URL) => string | null }
+  >
 > = {
   body: {
     label: 'Mandating bodies',
@@ -90,7 +106,8 @@ const ON_PAGE: Partial<
   office: {
     label: 'Entities',
     key: 'entity',
-    code: (url) => (url.pathname === '/programme' ? url.searchParams.get('entity') : null),
+    code: (url) =>
+      url.pathname === '/programme' ? url.searchParams.get('entity') : null,
   },
 }
 
@@ -110,7 +127,13 @@ function agendaOnPage(href: string) {
 /** A suggestion group with links into the site's own pages. */
 export function onSitePages(group: SuggestGroup, anchor: string): SuggestGroup {
   if (group.id === 'agenda')
-    return { ...group, items: group.items.map((item) => ({ ...item, href: agendaOnPage(item.href) })) }
+    return {
+      ...group,
+      items: group.items.map((item) => ({
+        ...item,
+        href: agendaOnPage(item.href),
+      })),
+    }
   const rule = ON_PAGE[group.id]
   if (!rule) return group
   return {
@@ -119,7 +142,10 @@ export function onSitePages(group: SuggestGroup, anchor: string): SuggestGroup {
     items: group.items.map((item) => {
       const code = rule.code(new URL(item.href, 'https://local.invalid'))
       return code
-        ? { ...item, href: `/secretariat?${new URLSearchParams({ [rule.key]: code })}#${anchor}` }
+        ? {
+            ...item,
+            href: `/secretariat?${new URLSearchParams({ [rule.key]: code })}#${anchor}`,
+          }
         : item
     }),
   }

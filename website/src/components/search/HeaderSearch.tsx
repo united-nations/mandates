@@ -23,6 +23,7 @@ import {
   useOpenSuggestion,
   useSuggestions,
 } from './suggestions'
+import { OPEN_SEARCH_EVENT } from './events'
 
 /** The same examples as the search field of the home. */
 const EXAMPLES = [
@@ -53,8 +54,8 @@ export function HeaderSearch() {
   const openSuggestion = useOpenSuggestion(TABLE_ANCHOR)
   const shown = groups.map((group) => onSitePages(group, TABLE_ANCHOR))
 
-  const show = useCallback(() => {
-    setQuery('')
+  const show = useCallback((initial = '') => {
+    setQuery(initial)
     setOpen(true)
   }, [])
 
@@ -101,8 +102,15 @@ export function HeaderSearch() {
       event.preventDefault()
       show()
     }
+    // The search field of the home opens the dialog with its words.
+    const onOpen = (event: Event) =>
+      show((event as CustomEvent<{ query: string }>).detail?.query ?? '')
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpen)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener(OPEN_SEARCH_EVENT, onOpen)
+    }
   }, [show])
 
   const go = (href: string) => {
@@ -135,7 +143,7 @@ export function HeaderSearch() {
     <>
       <button
         type="button"
-        onClick={show}
+        onClick={() => show()}
         aria-keyshortcuts={SHORTCUTS}
         aria-haspopup="dialog"
         className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md px-1.5 text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none lg:border lg:px-3"

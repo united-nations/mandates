@@ -11,12 +11,15 @@ export function ChamberCards({
   counts,
   headingLevel = 'h3',
   sizes = '(min-width: 1100px) 22rem, 50vw',
+  href = (code) => `/bodies/${code}`,
 }: {
   codes: ChamberCode[]
   /** Documents in the registry per body. */
   counts: Record<string, number>
   headingLevel?: 'h3' | 'h4'
   sizes?: string
+  /** The page a card opens (default: the body page). */
+  href?: (code: ChamberCode) => string
 }) {
   const Heading = headingLevel
   return (
@@ -26,7 +29,7 @@ export function ChamberCards({
         const count = counts[code]
         return (
           <li key={code} className={styles.chamber}>
-            <Link href={`/bodies/${code}`} className={styles.chamberLink}>
+            <Link href={href(code)} className={styles.chamberLink}>
               <Image
                 src={chamber.photo.src}
                 alt=""
@@ -63,7 +66,11 @@ export function ChamberCards({
             </Link>
             <p
               className={styles.credit}
-              {...src('quote', chamber.photo.sourceUrl, 'Credit line as the source asks for it')}
+              {...src(
+                'quote',
+                chamber.photo.sourceUrl,
+                'Credit line as the source asks for it'
+              )}
             >
               <a href={chamber.photo.sourceUrl}>{chamber.photo.credit}</a>
             </p>

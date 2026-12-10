@@ -33,6 +33,7 @@ export function ExampleSheet({
   report,
   previous,
   officeHref,
+  askerHref = bodyHref,
   titleAs: Title = 'h2',
 }: {
   example: ExampleParagraph
@@ -42,6 +43,8 @@ export function ExampleSheet({
   previous: string | null
   /** Where an office code of "Who implements" links to. */
   officeHref: (code: string) => string
+  /** Where the body of "Who asks" links to (default: its body page). */
+  askerHref?: (code: string) => string
   /** The heading level of the document title. */
   titleAs?: 'h2' | 'h3' | 'h4'
 }) {
@@ -120,7 +123,7 @@ export function ExampleSheet({
           )}
         </li>
         <li>
-          <Link href={bodyHref(example.body)}>
+          <Link href={askerHref(example.body)}>
             <span className={styles.noteNumber}>2</span>
             <span className={styles.noteQuestion}>Who asks</span>
             <span {...src('data', 'public.unified_documents.ppb_body')}>

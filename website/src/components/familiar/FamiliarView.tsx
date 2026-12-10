@@ -10,7 +10,6 @@ import { LoadingSkeleton } from '@/components/LoadingSkeleton'
 import { OpenSharedMandate } from '@/components/OpenSharedMandate'
 import {
   LookScope,
-  SectionTitle,
   areaShortName,
   areaStyle,
   priorityAreas,
@@ -25,7 +24,7 @@ import { ChamberCards } from '@/components/redesign/ChamberCards'
 import { CHAMBER_ORDER } from '@/components/redesign/chambers'
 import { CompareBand } from '@/components/redesign/CompareBand'
 import { ExampleSheet } from '@/components/redesign/ExampleSheet'
-import { MandateAutocomplete } from '@/components/redesign/MandateAutocomplete'
+import { HomeSearchField } from '@/components/search/HomeSearchField'
 import { OfficeRows } from '@/components/redesign/OfficePanel'
 import { ReportStrip } from '@/components/redesign/ReportStrip'
 import q from '@/components/redesign/questions.module.css'
@@ -263,95 +262,64 @@ export async function FamiliarView({ params }: { params: Params }) {
       <OpenSharedMandate />
       <ScrollToTable targetId="mandates" enabled={atTable} />
 
-      {/* ---------------- Title, intro, search ---------------- */}
-      <section
-        aria-labelledby="page-title"
-        className={`${q.container} pt-10 lg:pt-14`}
-      >
-        <h1
-          id="page-title"
-          className="text-4xl font-bold tracking-tight text-foreground"
-        >
+      {/* ---------------- Title, intro, search (as on OpenUN) ---------------- */}
+      <section aria-labelledby="page-title" className={`${q.container} pt-8`}>
+        <h1 id="page-title" className={styles.h1}>
           {explainerTexts.mainHeader.headline}
         </h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed md:text-lg">
+        <p className={styles.intro}>
           {explainerTexts.mainHeader.shortDescriptionPlain}{' '}
-          <a
-            href="#what-is-a-mandate"
-            className="text-un-blue-text underline-offset-4 hover:underline"
-          >
+          <a href="#what-is-a-mandate" className={styles.inlineLink}>
             What is a mandate?
           </a>
         </p>
-        <div className="mt-8 max-w-3xl">
-          <MandateAutocomplete
-            key={filters.keyword ?? ''}
-            initialQuery={filters.keyword ?? ''}
-            searchAnchor="mandates"
-            examples={[
-              { query: 'A/RES/79/1', label: 'A/RES/79/1' },
-              { query: 'climate', label: 'climate' },
-              { query: 'Haiti', label: 'Haiti' },
-              { query: 'DESA', label: 'DESA' },
-              {
-                query: 'pattern of conferences',
-                label: 'pattern of conferences',
-              },
-            ]}
-          />
-        </div>
-        <QuestionNav
-          items={QUESTIONS}
-          label="Questions on this page"
-          className="mt-8"
-        />
+        <HomeSearchField query={filters.keyword} className="mt-6" />
       </section>
+
+      {/* The questions of the page, under the site header while scrolling. */}
+      <div className={styles.stickyNav}>
+        <div className={q.container}>
+          <QuestionNav items={QUESTIONS} label="Questions on this page" />
+        </div>
+      </div>
 
       {/* ---------------- 1. What: the table ---------------- */}
       <section
         id="what"
         aria-labelledby="what-title"
-        className={`${q.section} mt-14 border-t pt-10 sm:mt-20 lg:pt-14`}
+        className={`${styles.section} pt-6`}
       >
-        <div className={q.container}>
-          <header>
-            <span className={q.questionNumber} aria-hidden>
-              1
-            </span>
-            <SectionTitle id="what-title">
+        <div id="mandates" className={styles.section}>
+          <div className={q.container}>
+            <h2 id="what-title" className={styles.h2}>
+              <span className={styles.number} aria-hidden>
+                1
+              </span>
               What is the UN asked to do?
-            </SectionTitle>
-            <p className="mt-3 max-w-3xl text-base leading-relaxed">
-              The documents that ask the UN to act. Open one to see who asks,
-              who implements and the reports on it.
-            </p>
-          </header>
-        </div>
-        <div id="mandates" className="scroll-mt-6">
-          <div
-            className={`${q.container} mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-2`}
-          >
-            <SentenceFilter
-              bodies={sentenceBodies}
-              entities={entityGroups}
-              subjects={subjectGroups}
-              years={years}
-              citedLabel={`cited in the budget for ${pageData.active.version?.ppb_year ?? year}`}
-            />
-            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 pb-2">
-              <SortToggle />
-              {expanded && (
-                <Link
-                  href={withTable(false)}
-                  scroll={false}
-                  className={styles.more}
-                >
-                  Show fewer
-                </Link>
-              )}
+            </h2>
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1">
+              <SentenceFilter
+                bodies={sentenceBodies}
+                entities={entityGroups}
+                subjects={subjectGroups}
+                years={years}
+                citedLabel={`cited in the budget for ${pageData.active.version?.ppb_year ?? year}`}
+              />
+              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+                <SortToggle />
+                {expanded && (
+                  <Link
+                    href={withTable(false)}
+                    scroll={false}
+                    className={styles.more}
+                  >
+                    Show fewer
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
-          <div className="pt-4">
+          <div className="pt-3">
             <Suspense
               fallback={
                 <div className={q.container}>
@@ -388,89 +356,113 @@ export async function FamiliarView({ params }: { params: Params }) {
           </div>
         </div>
 
-        {/* What a mandate is, one example, and the subjects. */}
-        <div className={`${q.container} mt-16`}>
-          <div className={q.question}>
-            <header className={q.questionHead}>
-              <h3
-                id="what-is-a-mandate"
-                className="scroll-mt-6 text-xl font-semibold"
+        {/* The documents by subject: each bar filters the table. */}
+        <div className={`${q.container} mt-14`}>
+          <div className={styles.split}>
+            <div>
+              <h3 className={styles.h3}>By subject</h3>
+              <p className={styles.note}>
+                Subject areas of the UN library thesaurus, largest first. A
+                document with subjects in several areas counts in each. Places
+                are not a subject and are left out.
+              </p>
+              <Link
+                href="/secretariat/analytics"
+                className={`${styles.more} mt-4`}
               >
-                What is a mandate?
-              </h3>
-              <p className="mt-3 text-base leading-relaxed">
+                All documents in charts{' '}
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
+            <ul className={`${q.bars} mt-0`}>
+              {subjects.map((domain) => (
+                <li key={domain.code}>
+                  <Link href={tableHref('subject_domain', domain.code)}>
+                    <span>
+                      {SUBJECT_DOMAIN_LABELS[domain.code] ?? domain.code}
+                    </span>
+                    <span className={q.bar} aria-hidden>
+                      <span
+                        style={{
+                          width: `${(domain.documents / maxDomain) * 100}%`,
+                        }}
+                      />
+                    </span>
+                    <span className={q.barValue}>{n(domain.documents)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- What is a mandate: the registry in numbers ---------------- */}
+      <section
+        id="what-is-a-mandate"
+        aria-labelledby="what-is-a-mandate-title"
+        className={`${q.container} ${styles.section} mt-16`}
+      >
+        <div className={styles.band}>
+          <h2 id="what-is-a-mandate-title" className={styles.h2}>
+            What is a mandate?
+          </h2>
+          <dl className={styles.figuresRow}>
+            <div>
+              <dt>mandate documents</dt>
+              <dd>{n(figures.documents)}</dd>
+            </div>
+            <div>
+              <dt>mandating bodies</dt>
+              <dd>{mandatingBodies.length}</dd>
+            </div>
+            <div>
+              <dt>years of decisions</dt>
+              <dd>
+                {figures.firstYear}–{figures.lastYear}
+              </dd>
+            </div>
+            <div>
+              <dt>cited in the budget for {year}</dt>
+              <dd>{n(figures.cited)}</dd>
+            </div>
+            <div>
+              <dt>linked reports</dt>
+              <dd>{n(reports.reports.length)}</dd>
+            </div>
+          </dl>
+          <div className={`${styles.split} mt-8`}>
+            <div>
+              <p className={styles.body}>
                 {explainerTexts.mainHeader.whatIsAMandate}
               </p>
-              <dl className={q.figures}>
-                <div>
-                  <dt>adopted in {figures.lastCompleteYear}</dt>
-                  <dd>{n(figures.lastCompleteYearDocuments)}</dd>
-                </div>
-                <div>
-                  <dt>cited in the budget documents for {year}</dt>
-                  <dd>{n(figures.cited)}</dd>
-                </div>
-              </dl>
-              <Link href="/about" className={`${styles.more} mt-6`}>
+              <p className={`${styles.body} mt-4`}>
+                Every document in the registry can hold mandates. The budget
+                shows which ones the Secretariat cites for its work in {year}.
+              </p>
+              <Link href="/about" className={`${styles.more} mt-4`}>
                 How the registry is made{' '}
                 <ArrowRight aria-hidden className="size-4" />
               </Link>
-            </header>
-            <div className="grid gap-14">
-              <figure aria-labelledby="example-caption">
-                <figcaption
-                  id="example-caption"
-                  className="mb-3 text-sm font-semibold text-muted-foreground"
-                >
-                  Example: one document and its answers
-                </figcaption>
-                <ExampleSheet
-                  titleAs="h4"
-                  example={example}
-                  names={names}
-                  budgetYear={year}
-                  report={exampleReport}
-                  previous={examplePairs[0]?.older.symbol ?? null}
-                  officeHref={(code) => tableHref('entity', code)}
-                />
-              </figure>
-              <div>
-                <h3 className={q.blockTitle}>By subject</h3>
-                <p className={q.blockNote}>
-                  Subject areas of the UN library thesaurus, largest first. A
-                  document with subjects in several areas counts in each. Places
-                  are not a subject and are left out.
-                </p>
-                <ul className={q.bars}>
-                  {subjects.map((domain) => (
-                    <li key={domain.code}>
-                      <Link href={tableHref('subject_domain', domain.code)}>
-                        <span>
-                          {SUBJECT_DOMAIN_LABELS[domain.code] ?? domain.code}
-                        </span>
-                        <span className={q.bar} aria-hidden>
-                          <span
-                            style={{
-                              width: `${(domain.documents / maxDomain) * 100}%`,
-                            }}
-                          />
-                        </span>
-                        <span className={q.barValue}>
-                          {n(domain.documents)}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/secretariat/analytics"
-                  className={`${styles.more} mt-6`}
-                >
-                  All documents in charts: over time, by topic and by entity{' '}
-                  <ArrowRight aria-hidden className="size-4" />
-                </Link>
-              </div>
             </div>
+            <figure aria-labelledby="example-caption">
+              <figcaption
+                id="example-caption"
+                className={`${styles.note} mb-3 font-semibold`}
+              >
+                Example: one document and its answers
+              </figcaption>
+              <ExampleSheet
+                titleAs="h3"
+                example={example}
+                names={names}
+                budgetYear={year}
+                report={exampleReport}
+                previous={examplePairs[0]?.older.symbol ?? null}
+                officeHref={(code) => tableHref('entity', code)}
+                askerHref={(code) => tableHref('organ', code)}
+              />
+            </figure>
           </div>
         </div>
       </section>
@@ -480,14 +472,16 @@ export async function FamiliarView({ params }: { params: Params }) {
         <section
           id="who-asks"
           aria-labelledby="who-asks-title"
-          className={`${q.section} ${q.question} mt-20 sm:mt-28`}
+          className={`${styles.section} ${q.question} mt-16 sm:mt-20`}
         >
           <header className={q.questionHead}>
-            <span className={q.questionNumber} aria-hidden>
-              2
-            </span>
-            <SectionTitle id="who-asks-title">Who asks?</SectionTitle>
-            <p className="mt-4 text-base leading-relaxed">
+            <h2 id="who-asks-title" className={styles.h2}>
+              <span className={styles.number} aria-hidden>
+                2
+              </span>
+              Who asks?
+            </h2>
+            <p className={`${styles.body} mt-3`}>
               Four bodies adopt {bigFourShare} per cent of the documents: the
               General Assembly, the Security Council, the Economic and Social
               Council and the Human Rights Council. Open one to see its agenda
@@ -502,8 +496,14 @@ export async function FamiliarView({ params }: { params: Params }) {
             </Link>
           </header>
           <div>
-            <ChamberCards codes={CHAMBER_ORDER} counts={counts} />
-            <h3 className={`${q.blockTitle} mt-12`}>
+            <ChamberCards
+              codes={CHAMBER_ORDER}
+              counts={counts}
+              href={(code) =>
+                `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: code })}`
+              }
+            />
+            <h3 className={`${styles.h3} mt-10`}>
               Other bodies and commissions
             </h3>
             <ul className={q.otherBodies}>
@@ -518,7 +518,7 @@ export async function FamiliarView({ params }: { params: Params }) {
             </ul>
             {notBodies.length > 0 && (
               <>
-                <h3 className={`${q.blockTitle} mt-10`}>
+                <h3 className={`${styles.h3} mt-8`}>
                   Also cited, but not bodies
                 </h3>
                 <ul className={q.otherBodies}>
@@ -543,16 +543,16 @@ export async function FamiliarView({ params }: { params: Params }) {
         <section
           id="who-implements"
           aria-labelledby="who-implements-title"
-          className={`${q.section} ${q.question} mt-20 sm:mt-28`}
+          className={`${styles.section} ${q.question} mt-16 sm:mt-20`}
         >
           <header className={q.questionHead}>
-            <span className={q.questionNumber} aria-hidden>
-              3
-            </span>
-            <SectionTitle id="who-implements-title">
+            <h2 id="who-implements-title" className={styles.h2}>
+              <span className={styles.number} aria-hidden>
+                3
+              </span>
               Who implements?
-            </SectionTitle>
-            <p className="mt-4 text-base leading-relaxed">
+            </h2>
+            <p className={`${styles.body} mt-3`}>
               The entities of the Secretariat name the mandates behind their
               work in the proposed programme budget. Here they are by priority
               area; open an entity to see who asks it and its subprogrammes.
@@ -650,14 +650,16 @@ export async function FamiliarView({ params }: { params: Params }) {
         <section
           id="how"
           aria-labelledby="how-title"
-          className={`${q.section} ${q.question} mt-20 sm:mt-28`}
+          className={`${styles.section} ${q.question} mt-16 sm:mt-20`}
         >
           <header className={q.questionHead}>
-            <span className={q.questionNumber} aria-hidden>
-              4
-            </span>
-            <SectionTitle id="how-title">How is it implemented?</SectionTitle>
-            <p className="mt-4 text-base leading-relaxed">
+            <h2 id="how-title" className={styles.h2}>
+              <span className={styles.number} aria-hidden>
+                4
+              </span>
+              How is it implemented?
+            </h2>
+            <p className={`${styles.body} mt-3`}>
               Many mandates ask the Secretary-General to report back. The
               reports say what was done. Each report below is linked to the
               resolution that asked for it.
@@ -674,7 +676,7 @@ export async function FamiliarView({ params }: { params: Params }) {
             </dl>
           </header>
           <div>
-            <h3 className={q.blockTitle}>Latest linked reports</h3>
+            <h3 className={styles.h3}>Latest linked reports</h3>
             <ul className={q.docList}>
               {latestReports.map((report) => {
                 const seriesYears =
@@ -734,7 +736,7 @@ export async function FamiliarView({ params }: { params: Params }) {
           </div>
         </section>
 
-        <CompareBand pairs={pairs} names={names} className="mt-20 sm:mt-28" />
+        <CompareBand pairs={pairs} names={names} className="mt-16 sm:mt-20" />
       </div>
 
       <div className="mt-20">
