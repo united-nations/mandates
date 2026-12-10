@@ -4,6 +4,7 @@ import { withRequestQueryCache } from '@/lib/db/request-query-cache'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { FILTER_PARAMS, parseSearchParams } from '@/lib/filter-constants'
 
+import { FamiliarView } from '@/components/familiar/FamiliarView'
 import { LookScope } from '@/components/look'
 import { ByAreaView } from '@/components/redesign/ByAreaView'
 import { ByBodyView } from '@/components/redesign/ByBodyView'
@@ -49,6 +50,8 @@ interface PageProps {
 export default async function Page({ searchParams }: PageProps) {
   const params = await searchParams
   const view = selectSecretariatVersion(params)
+  if (view === 'familiar')
+    return withRequestQueryCache(async () => <FamiliarView params={params} />)
   if (view !== 'current')
     return withRequestQueryCache(async () => (
       <LookScope>

@@ -30,9 +30,18 @@ const searchHref = (query: string) =>
  */
 export function MandateAutocomplete({
   examples,
+  plain = false,
+  searchAnchor,
 }: {
   /** Example queries under the field, each fills it in. */
   examples: { query: string; label: string }[]
+  /** The site's own field style (the "Familiar" home), with no visible
+   * label: the page heading says what the field is for. */
+  plain?: boolean
+  /** The id of the table on the same page: "search all" then fills the
+   * table's keyword and scrolls there, and links into the "Current"
+   * explorer stay on this page. Without it, the "Search first" version. */
+  searchAnchor?: string
 }) {
   const router = useRouter()
   const inputId = useId()
@@ -46,6 +55,13 @@ export function MandateAutocomplete({
   const [results, setResults] = useState<Record<string, Answer | 'failed'>>({})
   const input = useRef<HTMLInputElement>(null)
 
+  const fullSearch = useCallback(
+    (words: string) =>
+      searchAnchor
+        ? `/secretariat?${new URLSearchParams({ keyword: words })}#${searchAnchor}`
+        : searchHref(words),
+    [searchAnchor]
+  )
   const trimmed = query.trim()
   const searchable = trimmed.replace(/\s/g, '').length >= 2
   const answer = searchable ? results[trimmed] : undefined
@@ -62,7 +78,7 @@ export function MandateAutocomplete({
             id: 'search-all',
             label: `Search all documents for “${trimmed}”`,
             sub: 'Full search with filters',
-            href: searchHref(trimmed),
+            href: fullSearch(trimmed),
           },
         ]
       : []),
@@ -104,9 +120,19 @@ export function MandateAutocomplete({
   const go = useCallback(
     (href: string) => {
       setOpen(false)
+      // On a page with the table, a link into the "Current" explorer
+      // (subjects) filters that table instead of switching versions.
+      if (searchAnchor && href.startsWith('/secretariat?')) {
+        const url = new URL(href, window.location.origin)
+        if (url.searchParams.get('view') === 'current') {
+          url.searchParams.delete('view')
+          router.push(`/secretariat?${url.searchParams}#${searchAnchor}`)
+          return
+        }
+      }
       router.push(href)
     },
-    [router]
+    [router, searchAnchor]
   )
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -126,7 +152,7 @@ export function MandateAutocomplete({
         if (open && active >= 0 && options[active]) go(options[active].href)
         // The query is a body or office code ("DESA"): open its page.
         else if (options[0]?.exact) go(options[0].href)
-        else if (trimmed) go(searchHref(trimmed))
+        else if (trimmed) go(fullSearch(trimmed))
         break
       case 'Escape':
         if (open && options.length) {
@@ -160,7 +186,7 @@ export function MandateAutocomplete({
   const count = groups.reduce((sum, group) => sum + group.items.length, 0)
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-plain={plain || undefined}>
       <form
         role="search"
         aria-label="Mandates"
@@ -168,10 +194,13 @@ export function MandateAutocomplete({
         method="get"
         onSubmit={(event) => {
           event.preventDefault()
-          if (trimmed) go(searchHref(trimmed))
+          if (trimmed) go(fullSearch(trimmed))
         }}
       >
-        <label htmlFor={inputId} className={styles.label}>
+        <label
+          htmlFor={inputId}
+          className={plain ? 'sr-only' : styles.label}
+        >
           <Src kind="agent" from="QuestionsView hero (draft copy)">
             Search by symbol, title, body, office, subject or agenda item
           </Src>
@@ -205,7 +234,7 @@ export function MandateAutocomplete({
             onKeyDown={onKeyDown}
           />
           {loading && <span className={styles.spinner} aria-hidden />}
-          <input type="hidden" name="view" value="search" />
+          {!searchAnchor && <input type="hidden" name="view" value="search" />}
         </div>
         <p id={hintId} className="sr-only">
           Type at least two characters. Use the up and down arrow keys to move
@@ -303,7 +332,7 @@ export function MandateAutocomplete({
               className={`${styles.option} ${styles.all}`}
               onMouseDown={(event) => event.preventDefault()}
               onMouseEnter={() => setActive(options.length - 1)}
-              onClick={() => go(searchHref(trimmed))}
+              onClick={() => go(fullSearch(trimmed))}
             >
               <span className={styles.optionLabel}>
                 Search all documents for “{trimmed}”

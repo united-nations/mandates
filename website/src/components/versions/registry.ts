@@ -1,5 +1,3 @@
-import { FILTER_PARAMS } from '@/lib/filter-constants'
-
 /* Prototype versions of the redesign, chosen with `?view=<id>` (the Results
  * pattern: results/src/components/variants/registry.tsx). The current page
  * stays reachable as "Current"; the default is the recommended new version. */
@@ -18,6 +16,12 @@ export type VersionSet = {
 
 export const secretariatVersions = {
   options: [
+    {
+      id: 'familiar',
+      label: 'Familiar',
+      description:
+        'The current title, counts and table, with the search, an example document and the four questions of the new versions around them.',
+    },
     {
       id: 'questions',
       label: 'Questions',
@@ -49,7 +53,7 @@ export const secretariatVersions = {
         'One search and one sentence filter, with readable result cards. The full table is one click away.',
     },
   ],
-  defaultId: 'questions',
+  defaultId: 'familiar',
 } as const satisfies VersionSet
 
 export const mandateVersions = {
@@ -110,26 +114,14 @@ export function selectVersion<S extends VersionSet>(
   ).id
 }
 
-/** Query keys of the "Current" explorer (its filters, `mode`). Links from
- * other pages and sites (subject tags, UN Results, saved searches) use them
- * without `view`; such a URL must keep opening the explorer it was made for. */
-const CURRENT_EXPLORER_KEYS: readonly string[] = [...FILTER_PARAMS, 'mode']
-
 type ParamSource = Record<string, string | string[] | undefined> | URLSearchParams
 
-/** The /secretariat version for a URL: `?view=` when given; otherwise
- * "Current" when the URL carries an explorer filter, else the default. */
+/** The /secretariat version for a URL: `?view=` when given, else the
+ * default. The default ("Familiar") holds the full table, so a URL with
+ * explorer filters and no `view` (a saved search, a link from another site)
+ * opens it with the table filtered. */
 export function selectSecretariatVersion(params: ParamSource) {
-  const read = (key: string) =>
-    params instanceof URLSearchParams ? params.get(key) : params[key]
-  const view = read('view')
-  const value = Array.isArray(view) ? view[0] : view
-  if (!value) {
-    const legacy = CURRENT_EXPLORER_KEYS.some((key) => {
-      const entry = read(key)
-      return (Array.isArray(entry) ? entry[0] : entry)?.length
-    })
-    if (legacy) return 'current' as const
-  }
-  return selectVersion(secretariatVersions, value)
+  const view =
+    params instanceof URLSearchParams ? params.get('view') : params.view
+  return selectVersion(secretariatVersions, view)
 }

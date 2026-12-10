@@ -1,0 +1,92 @@
+'use client'
+
+import { useFilters } from '@/contexts/FilterContext'
+import type { FilterParamKey } from '@/lib/filter-constants'
+
+export type SentenceOption = { value: string; label: string }
+export type SentenceGroup = { label: string; options: SentenceOption[] }
+
+type Slot = {
+  word: string
+  key: FilterParamKey
+  label: string
+  any: string
+  groups: SentenceGroup[]
+}
+
+/**
+ * "Show documents from [any body] for [any entity] about [any subject]
+ * adopted [in any year]": a second way into the table's own filters. Every
+ * choice writes the same URL key as the table's column filters, so the
+ * sentence, the filter chips and the table never disagree.
+ */
+export function SentenceFilter({
+  bodies,
+  entities,
+  subjects,
+  years,
+}: {
+  bodies: SentenceOption[]
+  entities: SentenceGroup[]
+  subjects: SentenceGroup[]
+  years: number[]
+}) {
+  const { filters, setFilter } = useFilters()
+  const yearOptions = years.map((year) => ({
+    value: String(year),
+    label: `since ${year}`,
+  }))
+  const slots: Slot[] = [
+    { word: 'from', key: 'organ', label: 'Mandating body', any: 'any body', groups: [{ label: '', options: bodies }] },
+    { word: 'for', key: 'entity', label: 'Entity', any: 'any entity', groups: entities },
+    { word: 'about', key: 'subject_domain', label: 'Subject', any: 'any subject', groups: subjects },
+    { word: 'adopted', key: 'start_year', label: 'Adopted since', any: 'in any year', groups: [{ label: '', options: yearOptions }] },
+  ]
+
+  return (
+    <p className="text-lg leading-loose">
+      Show documents{' '}
+      {slots.map((s) => {
+        const value = (filters[s.key] as string | undefined) ?? ''
+        const known = s.groups.some((g) =>
+          g.options.some((o) => o.value === value)
+        )
+        return (
+          <span key={s.key}>
+            {s.word}{' '}
+            <select
+              aria-label={s.label}
+              value={value}
+              onChange={(event) =>
+                setFilter(s.key, event.target.value || undefined)
+              }
+              className={`rounded-md border px-2 py-0.5 text-base font-medium text-un-blue-text hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${value ? 'border-un-blue-text/40 bg-accent' : 'border-border bg-background'}`}
+            >
+              <option value="">{s.any}</option>
+              {/* A value set elsewhere (a column filter, a link) that is not
+                  in the list still shows as chosen. */}
+              {value && !known && <option value={value}>{value}</option>}
+              {s.groups.map((group) =>
+                group.label ? (
+                  <optgroup key={group.label} label={group.label}>
+                    {group.options.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                ) : (
+                  group.options.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))
+                )
+              )}
+            </select>{' '}
+          </span>
+        )
+      })}
+    </p>
+  )
+}
