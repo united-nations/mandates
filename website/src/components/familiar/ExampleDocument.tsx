@@ -73,10 +73,18 @@ export async function ExampleDocument({
         <>
           {example.offices.length}{' '}
           {example.offices.length === 1 ? 'entity' : 'entities'}:{' '}
-          {example.offices
-            .slice(0, 5)
-            .map((office) => office.code)
-            .join(', ')}
+          {example.offices.slice(0, 5).map((office, i) => (
+            <span key={office.code}>
+              {i > 0 && ', '}
+              <Link
+                href={`/secretariat?${new URLSearchParams({ entity: office.code })}#mandates`}
+                title={office.name ?? undefined}
+                className="text-un-blue-text hover:underline"
+              >
+                {office.code}
+              </Link>
+            </span>
+          ))}
           {example.offices.length > 5 && ` and ${example.offices.length - 5} more`}
           .
         </>
@@ -107,19 +115,21 @@ export async function ExampleDocument({
   return (
     <figure aria-labelledby="example-caption" className="min-w-0">
       <figcaption id="example-caption" className="mb-3 text-sm text-muted-foreground">
-        <span className="font-semibold text-foreground">Example:</span> what
-        you see when you open a document
+        <span className="font-semibold text-foreground">
+          Example: {example.symbol}
+        </span>{' '}
+        — what you see when you open a document
       </figcaption>
       <article className="rounded-lg border bg-card p-5 shadow-sm">
         <p className="text-sm text-muted-foreground">
           <span className="font-medium text-foreground">{example.symbol}</span>{' '}
           · {bodyName(example.body, names)} · {example.year}
         </p>
-        <h2 className="mt-1 text-lg leading-snug font-semibold">
+        <h3 className="mt-1 text-lg leading-snug font-semibold">
           <Link href={href} className="hover:underline">
             {plainTitle(example.title, example.symbol)}
           </Link>
-        </h2>
+        </h3>
         <dl className="mt-4 divide-y border-t">
           {rows.map((row) => (
             <div key={row.question} className="py-2.5">
@@ -144,9 +154,9 @@ export async function ExampleDocument({
         </p>
         <Link
           href={href}
-          className="mt-3 inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          className="mt-2 inline-block text-sm font-medium text-un-blue-text hover:underline"
         >
-          Open this document
+          Open this document →
         </Link>
       </article>
       <p className="mt-3 text-sm">

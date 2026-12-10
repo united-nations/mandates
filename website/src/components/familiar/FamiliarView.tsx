@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronRight } from 'lucide-react'
@@ -7,13 +7,13 @@ import { MandateExplorerServer } from '@/app/_mandateExplorerServer'
 import { loadSecretariatPageData } from '@/app/secretariat/page-data'
 import { FurtherResources } from '@/app/secretariat/FurtherResources'
 import { LoadingSkeleton } from '@/components/LoadingSkeleton'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { OpenSharedMandate } from '@/components/OpenSharedMandate'
-import { LookScope, areaShortName, areaStyle, priorityAreas } from '@/components/look'
-import { bodyName, bodyNames, isMandatingBody } from '@/components/redesign/bodies'
-import { OfficeRows } from '@/components/redesign/OfficePanel'
+import { LookScope, areaColor, areaShortName, priorityAreas } from '@/components/look'
+import { bodyName, bodyNames, instrumentNote, isMandatingBody } from '@/components/redesign/bodies'
 import { MandateAutocomplete } from '@/components/redesign/MandateAutocomplete'
 import { ReportStrip } from '@/components/redesign/ReportStrip'
-import questions from '@/components/redesign/questions.module.css'
 import { getBudgetVersions, getDefaultVersionSlug } from '@/lib/data/budget-documents'
 import { getExploreCardFigures } from '@/lib/data/explore-card-figure-loader'
 import { getLinkedReports } from '@/lib/data/linked-reports'
@@ -43,6 +43,9 @@ import { SortToggle } from './SortToggle'
 type Params = Record<string, string | string[] | undefined>
 
 const container = 'mx-auto max-w-6xl px-6 md:px-12 lg:px-16'
+const sectionGap = 'mt-20'
+/** Entities shown per priority area before "Show all". */
+const TOP_ENTITIES = 10
 const h2 = 'text-2xl font-bold tracking-tight text-foreground'
 const h3 = 'text-base font-semibold text-foreground'
 const note = 'text-sm text-muted-foreground'
@@ -71,6 +74,7 @@ const SECTIONS = [
   { id: 'entities', label: 'Entities', question: 'Who implements?' },
   { id: 'reports', label: 'Reports', question: 'How is it implemented?' },
 ] as const
+const cards = explainerTexts.secretariatNavigation.cards
 
 const first = (value: string | string[] | undefined) =>
   Array.isArray(value) ? value[0] : value
@@ -89,8 +93,8 @@ export async function FamiliarView({ params }: { params: Params }) {
     const v = first(value)
     if (v) query.set(key, v)
   }
-  const atTable = [...FILTER_PARAMS, ...CONTROL_PARAMS, 'mode'].some(
-    (key) => key !== 'ppb_version' && first(params[key])
+  const atTable = [...FILTER_PARAMS, ...CONTROL_PARAMS, 'mode'].some((key) =>
+    first(params[key])
   )
   const exampleIndex =
     Math.abs(Number.parseInt(first(params.example) ?? '0', 10) || 0) %
@@ -153,13 +157,21 @@ export async function FamiliarView({ params }: { params: Params }) {
         {n(counts?.citedDocumentCount)}
         <span className="text-xl font-normal text-muted-foreground">
           {' '}
-          / {n(counts?.documentsCount)}
+          of {n(counts?.documentsCount)}
         </span>
       </>
     ),
     bodies: n(counts?.organCount),
     entities: n(counts?.entityCount),
     reports: n(reportsCount),
+  }
+
+  const year = pageData.active.version?.ppb_year
+  const describe: Record<(typeof SECTIONS)[number]['id'], string> = {
+    mandates: cards.cited,
+    bodies: cards.bodiesDescription,
+    entities: cards.entitiesDescription,
+    reports: cards.reportsDescription,
   }
 
   return (
@@ -194,6 +206,9 @@ export async function FamiliarView({ params }: { params: Params }) {
                   {section.label}
                 </span>
                 <span className="block text-sm text-muted-foreground">
+                  {describe[section.id]}
+                </span>
+                <span className="mt-1 block text-sm text-un-blue-text">
                   {section.question}
                 </span>
               </a>
@@ -206,7 +221,8 @@ export async function FamiliarView({ params }: { params: Params }) {
       <section aria-label="Search" className={`${container} mt-10 grid gap-10 lg:grid-cols-12`}>
         <div className="lg:col-span-7">
           <h2 className={h2}>Find a mandate</h2>
-          <p className={`${note} mt-2 mb-4`}>
+          {/* The field has the same words as its (hidden) label. */}
+          <p aria-hidden className={`${note} mt-2 mb-4`}>
             Search by symbol, title, mandating body, entity, subject or agenda
             item.
           </p>
@@ -225,21 +241,23 @@ export async function FamiliarView({ params }: { params: Params }) {
           </LookScope>
         </div>
         <div className="lg:col-span-5">
-          <Suspense fallback={<LoadingSkeleton variant="list" count={3} />}>
-            <ExampleDocument index={exampleIndex} query={query} />
-          </Suspense>
+          {/* Not streamed: content above the table must not move it after
+              a bookmark has scrolled there. */}
+          <ExampleDocument index={exampleIndex} query={query} />
         </div>
       </section>
 
       {/* 1. Documents: the full table. */}
-      <section id="mandates" aria-labelledby="mandates-title" className="mt-16 scroll-mt-20">
+      <section id="mandates" aria-labelledby="mandates-title" className={`${sectionGap} scroll-mt-20`}>
         <div className={container}>
           <SectionHead id="mandates-title" label="Documents" question="What is the UN asked to do?">
-            {explainerTexts.secretariatNavigation.explainers.sources.overview}{' '}
-            Click on a document to see who cites it, its other versions and the
-            reports on it.
+            All {n(counts?.documentsCount)} documents of the registry, from 1946
+            to today; {n(counts?.citedDocumentCount)} of them are cited as
+            mandates in the budget for {year}. Narrow them down with the
+            sentence or the table’s own filters, and click on a document to see
+            who adopted it, who cites it and the reports on it.
           </SectionHead>
-          <div className="mt-6 space-y-3">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
             <SentenceFilter
               bodies={bodies}
               entities={entityGroups}
@@ -272,19 +290,17 @@ export async function FamiliarView({ params }: { params: Params }) {
         </p>
       </section>
 
-      <Suspense fallback={<div className={`${container} mt-16`}><LoadingSkeleton variant="list" count={4} /></div>}>
+      <Suspense fallback={<div className={`${container} ${sectionGap}`}><LoadingSkeleton variant="list" count={4} /></div>}>
         <BodiesSection names={names} />
       </Suspense>
-      <LookScope>
-        <EntitiesSection programmes={programmes} names={names} />
-      </LookScope>
-      <Suspense fallback={<div className={`${container} mt-16`}><LoadingSkeleton variant="list" count={4} /></div>}>
+      <EntitiesSection programmes={programmes} />
+      <Suspense fallback={<div className={`${container} ${sectionGap}`}><LoadingSkeleton variant="list" count={4} /></div>}>
         <ReportsSection />
       </Suspense>
       <Suspense fallback={null}>
         <CompareSection names={names} />
       </Suspense>
-      <div className="mt-20">
+      <div className={sectionGap}>
         <FurtherResources />
       </div>
     </div>
@@ -323,14 +339,17 @@ async function BodiesSection({ names }: { names: ReturnType<typeof bodyNames> })
   const others = figures.filter(
     (b) => !BIG_FOUR_BODIES.includes(b.short) && b.documents > 0 && isMandatingBody(b.short)
   )
+  // Texts, the WTO and the catch-all "Other": cited, but not bodies. They
+  // are in the count row's number of mandating bodies.
+  const notBodies = figures.filter((b) => b.documents > 0 && !isMandatingBody(b.short))
   const filterHref = (organ: string) =>
     `/secretariat?${new URLSearchParams({ organ })}#mandates`
   return (
-    <section id="bodies" aria-labelledby="bodies-title" className={`${container} mt-20 scroll-mt-20`}>
+    <section id="bodies" aria-labelledby="bodies-title" className={`${container} ${sectionGap} scroll-mt-20`}>
       <SectionHead id="bodies-title" label="Mandating bodies" question="Who asks?">
-        Four bodies adopt {share} per cent of the documents: the General
-        Assembly, the Security Council, the Economic and Social Council and the
-        Human Rights Council. {explainerTexts.secretariatNavigation.explainers.agendas.overview}
+        Four bodies adopt {share} per cent of the documents. Their agendas
+        show what they consider in each session, and which items of
+        different bodies are related.
       </SectionHead>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {BIG_FOUR_BODIES.map((code) => (
@@ -340,13 +359,13 @@ async function BodiesSection({ names }: { names: ReturnType<typeof bodyNames> })
             <span className={note}>documents</span>
             <span className="mt-4 flex flex-col gap-1 text-sm">
               <Link href={filterHref(code)} className="text-un-blue-text hover:underline">
-                Its documents
+                Documents
               </Link>
               <Link
                 href={`/secretariat/agenda-items?${new URLSearchParams({ agenda_body: code })}`}
                 className="text-un-blue-text hover:underline"
               >
-                Its agenda items
+                Agenda items
               </Link>
             </span>
           </li>
@@ -363,6 +382,22 @@ async function BodiesSection({ names }: { names: ReturnType<typeof bodyNames> })
           </li>
         ))}
       </ul>
+      {notBodies.length > 0 && (
+        <p className={`${note} mt-4`}>
+          Also cited as sources, but not bodies:{' '}
+          {notBodies.map((body, i) => (
+            <span key={body.short}>
+              {i > 0 && ', '}
+              <Link href={filterHref(body.short)} className="text-un-blue-text hover:underline">
+                {bodyName(body.short, names)}
+                {instrumentNote(body.short) && ` (${instrumentNote(body.short)})`}
+              </Link>{' '}
+              ({n(body.documents)})
+            </span>
+          ))}
+          .
+        </p>
+      )}
       <Link href="/secretariat/agenda-items" className={moreLink}>
         All agenda items of the four main bodies, with related items across
         bodies <ArrowRight aria-hidden className="size-4" />
@@ -372,63 +407,61 @@ async function BodiesSection({ names }: { names: ReturnType<typeof bodyNames> })
 }
 
 /** 3. Entities: by priority area, with expenditure; the budget tree for
- * readers who know the budget structure. */
+ * readers who know the budget structure. Each entity filters the table. */
 function EntitiesSection({
   programmes,
-  names,
 }: {
   programmes: Awaited<ReturnType<typeof getSecretariatProgrammes>>
-  names: ReturnType<typeof bodyNames>
 }) {
   const year = programmes.budgetVersion.ppb_year
   const areas = programmes.areas.filter((area) => area.offices.length > 0)
   return (
-    <section id="entities" aria-labelledby="entities-title" className={`${container} mt-20 scroll-mt-20`}>
+    <section id="entities" aria-labelledby="entities-title" className={`${container} ${sectionGap} scroll-mt-20`}>
       <SectionHead id="entities-title" label="Entities" question="Who implements?">
         The entities of the Secretariat name the mandates behind their work in
         the proposed programme budget for {year}. Here they are by priority
-        area; open an entity to see its subprogrammes and who asks for its
-        work.
+        area. Choose an entity to see its documents in the table above.
       </SectionHead>
-      <div className="mt-8 max-w-4xl">
+      <div className="mt-8 max-w-4xl border-t">
         {areas.map((area) => {
-          const codes = new Set(area.offices.map((o) => o.code))
+          // One row per entity: where it sits in several budget sections,
+          // the section where it cites the most documents.
+          const best = new Map<string, Entity>()
+          for (const office of area.offices)
+            if ((best.get(office.code)?.count ?? -1) < office.count)
+              best.set(office.code, office)
+          const entities = [...best.values()].toSorted((x, y) => y.count - x.count)
           const spent = area.offices.reduce(
             (sum, o) => sum + (o.links.resources?.amount ?? 0),
             0
           )
+          const top = entities.slice(0, TOP_ENTITIES)
+          const rest = entities.slice(TOP_ENTITIES)
           return (
-            <details
-              key={area.name ?? 'other'}
-              className={questions.area}
-              style={areaStyle(area.name) as CSSProperties}
-            >
-              <summary>
-                <span className={questions.areaDot} aria-hidden />
-                <span className={questions.areaName}>{areaShortName(area.name)}</span>
-                <span className={questions.areaMeta}>
-                  {codes.size} {codes.size === 1 ? 'entity' : 'entities'}
+            <details key={area.name ?? 'other'} className="group border-b">
+              <summary className="flex cursor-pointer list-none items-baseline gap-3 py-3 hover:bg-accent/50 [&::-webkit-details-marker]:hidden">
+                <ChevronRight aria-hidden className="size-4 shrink-0 self-center text-muted-foreground transition-transform group-open:rotate-90" />
+                <span
+                  aria-hidden
+                  className="size-2.5 shrink-0 self-center rounded-full"
+                  style={{ background: areaColor(area.name) }}
+                />
+                <span className="font-semibold">{areaShortName(area.name)}</span>
+                <span className={`${note} ml-auto text-right`}>
+                  {entities.length} {entities.length === 1 ? 'entity' : 'entities'}
                   {spent > 0 && ` · ${formatBudgetUsd(spent)} expenditure in 2025`}
                 </span>
-                <ChevronRight aria-hidden className={questions.chevron} />
               </summary>
-              <div className={questions.areaBody}>
-                <OfficeRows
-                  offices={area.offices.filter((o) => o.stream === 'ppb')}
-                  names={names}
-                  budgetYear={year}
-                />
-                {area.offices.some((o) => o.stream === 'pko') && (
-                  <>
-                    <h4 className="mt-6 text-sm font-semibold">
-                      Peacekeeping missions and support offices
-                    </h4>
-                    <OfficeRows
-                      offices={area.offices.filter((o) => o.stream === 'pko')}
-                      names={names}
-                      budgetYear={year}
-                    />
-                  </>
+              <div className="pb-4 pl-7">
+                <EntityList entities={top} />
+                {rest.length > 0 && (
+                  <details className="group/more">
+                    <summary className="mt-2 cursor-pointer list-none text-sm font-medium text-un-blue-text hover:underline [&::-webkit-details-marker]:hidden">
+                      <span className="group-open/more:hidden">Show all {entities.length} entities</span>
+                      <span className="hidden group-open/more:inline">Show fewer</span>
+                    </summary>
+                    <EntityList entities={rest} />
+                  </details>
                 )}
               </div>
             </details>
@@ -436,8 +469,8 @@ function EntitiesSection({
         })}
       </div>
       <p className={`${note} mt-3`}>
-        Expenditure: programme budget entities, 2025, all sources, from the UN
-        Transparency Portal. Peacekeeping is not included.
+        Expenditure: entities of the programme budget, 2025, all sources, from
+        the UN Transparency Portal. Peacekeeping is not included.
       </p>
       <Link href="/secretariat/entities-and-programs" className={moreLink}>
         Browse by budget structure: parts, sections, programmes and
@@ -448,13 +481,37 @@ function EntitiesSection({
   )
 }
 
+type Entity = Awaited<ReturnType<typeof getSecretariatProgrammes>>['areas'][number]['offices'][number]
+
+function EntityList({ entities }: { entities: Entity[] }) {
+  return (
+    <ul className="divide-y">
+      {entities.map((entity) => (
+        <li key={entity.code} className="flex flex-wrap items-baseline justify-between gap-x-6 py-2 text-sm">
+          <Link
+            href={`/secretariat?${new URLSearchParams({ entity: entity.code })}#mandates`}
+            className="font-medium hover:underline"
+          >
+            {entity.name}
+          </Link>
+          <span className="text-muted-foreground tabular-nums">
+            {entity.code} · {entity.stream === 'pko' ? 'Peacekeeping budget' : `Section ${entity.section}`}{' '}
+            · {n(entity.count)} {entity.count === 1 ? 'document' : 'documents'}
+            {entity.links.resources && ` · ${formatBudgetUsd(entity.links.resources.amount)}`}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** 4. Reports: the latest reports linked to a mandate. */
 async function ReportsSection() {
   const reports = await getLinkedReports()
   const latest = reports.reports.slice(0, 5)
   const thisYear = new Date().getUTCFullYear()
   return (
-    <section id="reports" aria-labelledby="reports-title" className={`${container} mt-20 scroll-mt-20`}>
+    <section id="reports" aria-labelledby="reports-title" className={`${container} ${sectionGap} scroll-mt-20`}>
       <SectionHead id="reports-title" label="Reports" question="How is it implemented?">
         Many mandates ask the Secretary-General to report back. The reports say
         what was done. {n(reports.reports.length)} reports are linked to the
@@ -492,8 +549,8 @@ async function ReportsSection() {
                 <p className={`${note} mt-1 flex items-center gap-2`}>
                   <ReportStrip years={years} year={report.year} from={thisYear - 11} to={thisYear} />
                   {years.length > 1
-                    ? `a report in ${years.length} years`
-                    : 'the only report of this series here'}
+                    ? `${years.length} years with a report in this series`
+                    : 'the only report in this series so far'}
                 </p>
               </li>
             )
@@ -513,7 +570,7 @@ async function CompareSection({ names }: { names: ReturnType<typeof bodyNames> }
   const pairs = await getComparePairs(COMPARE_EXAMPLES)
   const href = (a: string, b: string) => `/compare?${new URLSearchParams({ a, b })}`
   return (
-    <section id="compare" aria-labelledby="compare-title" className={`${container} mt-20 scroll-mt-20`}>
+    <section id="compare" aria-labelledby="compare-title" className={`${container} ${sectionGap} scroll-mt-20`}>
       <header className="max-w-3xl">
         <h2 id="compare-title" className={h2}>
           Compare two versions of a resolution
@@ -541,15 +598,13 @@ async function CompareSection({ names }: { names: ReturnType<typeof bodyNames> }
       <form action="/compare" method="get" className="mt-6 flex flex-wrap items-end gap-3 text-sm">
         <label className="flex flex-col gap-1">
           Older document
-          <input name="a" placeholder="A/RES/78/153" required autoComplete="off" className="rounded-md border px-3 py-1.5" />
+          <Input name="a" placeholder="A/RES/78/153" required autoComplete="off" className="w-48" />
         </label>
         <label className="flex flex-col gap-1">
           Newer document
-          <input name="b" placeholder="A/RES/79/206" required autoComplete="off" className="rounded-md border px-3 py-1.5" />
+          <Input name="b" placeholder="A/RES/79/206" required autoComplete="off" className="w-48" />
         </label>
-        <button type="submit" className="rounded-md bg-primary px-4 py-1.5 font-medium text-primary-foreground hover:bg-primary/90">
-          Compare
-        </button>
+        <Button type="submit">Compare</Button>
       </form>
     </section>
   )

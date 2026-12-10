@@ -23,6 +23,53 @@ const DEBOUNCE_MS = 120
 const searchHref = (query: string) =>
   `/secretariat?${new URLSearchParams({ view: 'search', keyword: query })}`
 
+/** On a page that holds the table (the "Familiar" home), bodies and
+ * entities filter that table instead of opening their prototype pages, and
+ * the groups use the site's own words. */
+const ON_PAGE: Partial<
+  Record<SuggestGroup['id'], { label: string; key: string; code: (url: URL) => string | null }>
+> = {
+  body: {
+    label: 'Mandating bodies',
+    key: 'organ',
+    code: (url) =>
+      url.pathname.startsWith('/bodies/')
+        ? decodeURIComponent(url.pathname.slice('/bodies/'.length))
+        : url.searchParams.get('organ'),
+  },
+  office: {
+    label: 'Entities',
+    key: 'entity',
+    code: (url) => (url.pathname === '/programme' ? url.searchParams.get('entity') : null),
+  },
+}
+
+/** Agenda items open the site's agenda page (with "Related items"), not
+ * the prototype body page. */
+function agendaOnPage(href: string) {
+  const url = new URL(href, 'https://local.invalid')
+  if (!url.pathname.startsWith('/bodies/')) return href
+  const body = decodeURIComponent(url.pathname.slice('/bodies/'.length))
+  const session = url.searchParams.get('session')
+  return `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: body, ...(session ? { agenda_session: session } : {}) })}`
+}
+function onPage(group: SuggestGroup, anchor: string): SuggestGroup {
+  if (group.id === 'agenda')
+    return { ...group, items: group.items.map((item) => ({ ...item, href: agendaOnPage(item.href) })) }
+  const rule = ON_PAGE[group.id]
+  if (!rule) return group
+  return {
+    ...group,
+    label: rule.label,
+    items: group.items.map((item) => {
+      const code = rule.code(new URL(item.href, 'https://local.invalid'))
+      return code
+        ? { ...item, href: `/secretariat?${new URLSearchParams({ [rule.key]: code })}#${anchor}` }
+        : item
+    }),
+  }
+}
+
 /**
  * The search of the home: an ARIA 1.2 combobox with a grouped listbox.
  * Up/Down move through the suggestions, Enter opens the active one (or the
@@ -67,11 +114,12 @@ export function MandateAutocomplete({
   const answer = searchable ? results[trimmed] : undefined
   const failed = answer === 'failed'
   const groups = answer && answer !== 'failed' ? answer.groups : []
+  const shown = searchAnchor ? groups.map((g) => onPage(g, searchAnchor)) : groups
   const didYouMean = answer && answer !== 'failed' ? answer.didYouMean : null
   const loading = searchable && answer === undefined
   // The last option is always "search all documents" for the words.
   const options: Option[] = [
-    ...groups.flatMap((group) => group.items),
+    ...shown.flatMap((group) => group.items),
     ...(trimmed
       ? [
           {
@@ -202,7 +250,7 @@ export function MandateAutocomplete({
           className={plain ? 'sr-only' : styles.label}
         >
           <Src kind="agent" from="QuestionsView hero (draft copy)">
-            Search by symbol, title, body, office, subject or agenda item
+            Search by symbol, title, mandating body, entity, subject or agenda item
           </Src>
         </label>
         <div className={styles.field} data-open={expanded || undefined}>
@@ -222,7 +270,7 @@ export function MandateAutocomplete({
             }
             autoComplete="off"
             spellCheck={false}
-            placeholder="A/RES/79/1, climate, Haiti, Security Council …"
+            placeholder={plain ? 'For example: A/RES/79/1, climate, Haiti, DESA' : 'A/RES/79/1, climate, Haiti, Security Council …'}
             value={query}
             onChange={(event) => {
               setQuery(event.target.value)
@@ -269,7 +317,7 @@ export function MandateAutocomplete({
               Suggestions are not available. Press Enter to search.
             </p>
           )}
-          {groups.map((group, groupIndex) => (
+          {shown.map((group, groupIndex) => (
             <div
               key={group.id}
               role="group"

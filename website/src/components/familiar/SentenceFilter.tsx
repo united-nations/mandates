@@ -15,7 +15,7 @@ type Slot = {
 }
 
 /**
- * "Show documents from [any body] for [any entity] about [any subject]
+ * "Show [all] documents from [any body] for [any entity] about [any subject]
  * adopted [in any year]": a second way into the table's own filters. Every
  * choice writes the same URL key as the table's column filters, so the
  * sentence, the filter chips and the table never disagree.
@@ -37,6 +37,7 @@ export function SentenceFilter({
     label: `since ${year}`,
   }))
   const slots: Slot[] = [
+    { word: '', key: 'cited', label: 'Cited in the budget or not', any: 'all', groups: [{ label: '', options: [{ value: '1', label: 'cited' }] }] },
     { word: 'from', key: 'organ', label: 'Mandating body', any: 'any body', groups: [{ label: '', options: bodies }] },
     { word: 'for', key: 'entity', label: 'Entity', any: 'any entity', groups: entities },
     { word: 'about', key: 'subject_domain', label: 'Subject', any: 'any subject', groups: subjects },
@@ -44,8 +45,8 @@ export function SentenceFilter({
   ]
 
   return (
-    <p className="text-lg leading-loose">
-      Show documents{' '}
+    <p className="text-base leading-loose">
+      Show{' '}
       {slots.map((s) => {
         const value = (filters[s.key] as string | undefined) ?? ''
         const known = s.groups.some((g) =>
@@ -53,7 +54,7 @@ export function SentenceFilter({
         )
         return (
           <span key={s.key}>
-            {s.word}{' '}
+            {s.word && `${s.word} `}
             <select
               aria-label={s.label}
               value={value}
@@ -84,6 +85,7 @@ export function SentenceFilter({
                 )
               )}
             </select>{' '}
+            {s.key === 'cited' && 'documents '}
           </span>
         )
       })}

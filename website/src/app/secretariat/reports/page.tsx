@@ -2,8 +2,6 @@ import Link from 'next/link'
 
 import { explainerTexts } from '@/lib/en_text_contents'
 
-const text = explainerTexts.secretariatReports
-
 export const metadata = {
   title: explainerTexts.secretariatNavigation.reports,
 }
@@ -11,14 +9,14 @@ export const metadata = {
 export default function ReportsPage() {
   return (
     <section className="mx-auto max-w-6xl px-6 pt-3 pb-10 md:px-12 lg:px-16">
-      <p className="mb-4 text-muted-foreground">{text.workInProgress}</p>
       <p>
-        {text.interim}{' '}
+        Reports of the Secretary-General, linked to the mandates that asked
+        for them, by body, entity and year:{' '}
         <Link
-          href="/secretariat"
+          href="/reports"
           className="text-primary underline underline-offset-4"
         >
-          {text.link}
+          all linked reports
         </Link>
         .
       </p>

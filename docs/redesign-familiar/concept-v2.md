@@ -89,7 +89,8 @@ v2 says nothing, v1 holds.
 
 1. Default sort: "Most recent" (owner's lean; better first impression) or
    "Most cited" (today's; both reviewers prefer it — weekly users and saved
-   exports keep the same order)? v2 implements **Most recent** for a home visit
-   without params, and keeps **Most cited** for URLs that already carry
-   filters (old bookmarks keep their order). One constant to flip.
+   exports keep the same order; the public API also documents
+   `citing_entities_desc` as its default)? As built: **Most cited** stays the
+   default, "Most recent" is one click (`sort_by=year_desc`). Flipping the
+   page default is a small change in `SortToggle` and the table's default.
 2. Restore the main branch's filter dialogs next to the sentence?
