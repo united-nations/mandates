@@ -157,8 +157,8 @@ function OfficeDetail({
         {office.stream === 'pko'
           ? 'peacekeeping budget'
           : `proposed programme budget for ${budgetYear}`}
-        , this office cites <strong>{plural(office.count, 'mandate')}</strong>:
-        the decisions of UN bodies that ask it to do its work.
+        , this entity cites <strong>{plural(office.count, 'document')}</strong>:
+        documents that ask it to do its work.
       </p>
       {tablePath && (
         <p className="-mt-6 text-sm">
@@ -215,7 +215,7 @@ function OfficeDetail({
             {plural(office.subprogrammes.length, 'subprogramme')}
           </h3>
           <p className={`${styles.muted} mt-1 text-sm`}>
-            The parts of the office's programme. Mandates cited for the office
+            The parts of the entity's programme. Documents cited for the entity
             as a whole are not repeated here.
           </p>
           <ol className={`${styles.subList} mt-4`}>

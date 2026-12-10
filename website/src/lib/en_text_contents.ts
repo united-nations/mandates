@@ -127,7 +127,7 @@ export const explainerTexts = {
     learnMore: 'Learn more',
     /** Intro of the "Familiar" home: what a mandate is, in plain words. */
     whatIsAMandate:
-      'A mandate is a decision of a UN body, such as the General Assembly or the Security Council, that asks the UN to do something: hold a meeting, write a report, run a mission, help countries. This registry collects all such decisions since 1946. Each year, the entities of the Secretariat cite some of them in the proposed programme budget as the mandates behind their work. The registry shows who adopted each decision, which entities cite it, and the reports on what was done.',
+      'Mandates are set in resolutions, decisions and other documents of UN bodies: they ask the UN to hold a meeting, write a report, run a mission or help countries. The registry holds all documents of the four main bodies since 1946, and the documents of other bodies that the budget cites. It shows who adopted each document, which entities cite it in the budget, and the related reports.',
     un80Link: 'https://www.un.org/un80-initiative/en',
     mandateImplementationLink:
       'https://www.un.org/un80-initiative/en/report-mandate-implementation-review',
@@ -184,7 +184,7 @@ export const explainerTexts = {
       'The mandate registry has been developed to support the work of the UN80 Initiative, workstream 2: mandate implementation review, and in response to paragraphs 4, 29 and 30 of General Assembly resolution 80/251 of 31 March 2026. It gives detailed insights into the mandates of the UN Secretariat and an overview of governing bodies across the UN System, as well as focal points for Member States to contact about mandate design.',
     methodologyHeading: 'Methodology and scope',
     scope:
-      'The mandate registry includes more than 40,000 resolutions and other mandate source documents from 1946 to today. These cover all resolutions, decisions, and presidential statements of the four largest mandating bodies: General Assembly, Security Council, Economic and Social Council, and Human Rights Council. Nineteen other mandating bodies and other sources are also included, to the extent that their documents are cited by entities as mandates.',
+      'The mandate registry includes more than 40,000 resolutions and other mandate source documents from 1946 to today. These cover all resolutions, decisions, and presidential statements of the four largest mandating bodies: General Assembly, Security Council, Economic and Social Council, and Human Rights Council. Other bodies and sources are also included, to the extent that their documents are cited by entities as mandates.',
     sourcesIntroduction: 'The specific data sources are:',
     sources: [
       'The metadata for these documents is retrieved from the Dag Hammarskjöld Library, along with full texts from the Official Document System.',

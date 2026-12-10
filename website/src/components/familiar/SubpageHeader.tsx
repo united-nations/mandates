@@ -25,13 +25,13 @@ const PAGES: Record<
     question: '/secretariat/entities-and-programs',
     title: 'Entities and their programmes',
     intro:
-      'The budget structure where the entities of the Secretariat cite the mandates behind their work: parts, sections, programmes and subprogrammes, in the programme budget and the peacekeeping budget.',
+      'The budget structure where entities cite the documents behind their work: parts, sections, programmes and subprogrammes, in the programme budget and the peacekeeping budget.',
   },
   '/secretariat/reports': {
     question: '/secretariat/reports',
     title: 'Reports of the Secretary-General',
     intro:
-      'Reports on what was done, each linked to the resolutions or decisions that asked for it, by body, entity and year.',
+      'Reports of the Secretary-General, each linked to the documents it responds to, by body, entity and year.',
   },
   '/secretariat/analytics': {
     question: '/secretariat',

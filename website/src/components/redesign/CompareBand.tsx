@@ -32,8 +32,8 @@ export function CompareBand({
         className={styles.compareLead}
         {...src('agent', 'QuestionsView compare band')}
       >
-        Most mandates come back every year or two with new words. See at a
-        glance what changed, what stayed and what moved, paragraph by paragraph.
+        Many resolutions come back with new words. See at a glance what changed,
+        what stayed and what moved, paragraph by paragraph.
       </p>
       <ul className={styles.pairs}>
         {pairs.map((pair) => (

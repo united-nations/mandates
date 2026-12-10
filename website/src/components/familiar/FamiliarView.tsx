@@ -184,11 +184,6 @@ export async function FamiliarView({ params }: { params: Params }) {
   const notBodies = bodies.filter(
     (b) => b.documents > 0 && !isMandatingBody(b.short)
   )
-  const bigFourShare = Math.round(
-    (BIG_FOUR_BODIES.reduce((sum, code) => sum + (counts[code] ?? 0), 0) /
-      figures.documents) *
-      100
-  )
   const latestReports = reports.reports.slice(0, 5)
   const thisYear = new Date().getUTCFullYear()
   const areas = programmes.areas.filter((area) => area.offices.length > 0)
@@ -292,7 +287,7 @@ export async function FamiliarView({ params }: { params: Params }) {
                 entities={entityGroups}
                 subjects={subjectGroups}
                 years={years}
-                citedLabel={`cited in the budget for ${pageData.active.version?.ppb_year ?? year}`}
+                citedLabel={`cited in the ${pageData.active.version?.ppb_year ?? year} budget documents`}
               />
               <SortToggle />
             </div>
@@ -354,7 +349,7 @@ export async function FamiliarView({ params }: { params: Params }) {
                 <dd>{mandatingBodies.length}</dd>
               </div>
               <div>
-                <dt>years of decisions</dt>
+                <dt>years covered</dt>
                 <dd>
                   {figures.firstYear}–{figures.lastYear}
                 </dd>
@@ -390,10 +385,10 @@ export async function FamiliarView({ params }: { params: Params }) {
               Who asks?
             </h2>
             <p className={`${styles.body} mt-3`}>
-              Four bodies adopt {bigFourShare} per cent of the documents: the
-              General Assembly, the Security Council, the Economic and Social
-              Council and the Human Rights Council. Open one to see its agenda
-              and the mandates under each item.
+              Most documents in this registry come from four bodies: the General
+              Assembly, the Security Council, the Economic and Social Council
+              and the Human Rights Council. Open one to see its agenda and the
+              documents under each item.
             </p>
             <Link
               href="/secretariat/agenda-items"
@@ -461,20 +456,20 @@ export async function FamiliarView({ params }: { params: Params }) {
               Who implements?
             </h2>
             <p className={`${styles.body} mt-3`}>
-              The entities of the Secretariat name the mandates behind their
-              work in the proposed programme budget. Here they are by priority
-              area; open an entity to see who asks it and its subprogrammes.
+              The entities in the programme and peacekeeping budgets cite the
+              documents behind their work. Here they are by priority area; open
+              an entity to see who asks it and its subprogrammes.
             </p>
             <dl className={q.figures}>
               <div>
                 <dt>
-                  of the {n(figures.cited)} documents cited in the budget for{' '}
-                  {year} name the entity that cites them
+                  of {n(figures.cited)} cited documents are cited by a named
+                  entity
                 </dt>
                 <dd>{n(totals.byOffices)}</dd>
               </div>
               <div>
-                <dt>entities: departments, offices and missions</dt>
+                <dt>entities that cite documents</dt>
                 <dd>{n(entityCodes.size)}</dd>
               </div>
             </dl>
@@ -559,9 +554,9 @@ export async function FamiliarView({ params }: { params: Params }) {
               })}
             </div>
             <p className={`${q.note} mt-4`}>
-              The grey bars of the areas: expenditure of the entities of the
-              programme budget in 2025, from all sources, from the UN
-              Transparency Portal. Peacekeeping is not included.
+              Grey bars: 2025 expenditure (regular budget, other assessed and
+              extrabudgetary) reported in A/81/6, for the entities we could
+              match. Peacekeeping is not included.
             </p>
           </div>
         </section>
@@ -580,9 +575,9 @@ export async function FamiliarView({ params }: { params: Params }) {
               How is it implemented?
             </h2>
             <p className={`${styles.body} mt-3`}>
-              Many mandates ask the Secretary-General to report back. The
-              reports say what was done. Each report below is linked to the
-              resolution that asked for it.
+              Many documents ask the Secretary-General to report. The reports
+              describe the follow-up. Each report below is linked to the
+              documents it responds to.
             </p>
             <dl className={q.figures}>
               <div>
@@ -611,7 +606,7 @@ export async function FamiliarView({ params }: { params: Params }) {
                     </a>
                     <p className={q.docMeta}>
                       <span className={q.symbol}>{report.symbol}</span> ·{' '}
-                      {formatDate(report.date)} · asked for by{' '}
+                      {formatDate(report.date)} · linked to{' '}
                       {report.mandates.slice(0, 2).map((mandate, i) => (
                         <span key={mandate.symbol}>
                           {i > 0 && ', '}

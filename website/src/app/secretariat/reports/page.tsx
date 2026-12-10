@@ -22,7 +22,7 @@ import { reportTitle } from '@/lib/report-title'
 export const metadata: Metadata = {
   title: 'Reports of the Secretary-General linked to mandates',
   description:
-    'Reports of the Secretary-General, each with the resolution that asked for it, by body, entity and year.',
+    'Reports of the Secretary-General, each linked to the documents it responds to, by body, entity and year.',
 }
 
 type Params = Record<string, string | string[] | undefined>
@@ -180,10 +180,11 @@ export default async function ReportsPage({
             What this list covers, and what not
           </summary>
           A report is here when its entry in the UN Digital Library names a
-          resolution of this registry (entries read up to{' '}
+          document of this registry (entries read up to{' '}
           {formatDate(coverage.notes.finishedAt)}:{' '}
-          {n(coverage.notes.reportsRead)} reports; for{' '}
-          {n(coverage.notes.notesUnparsed)} of them the entry could not be read)
+          {n(coverage.notes.reportsRead)} reports;{' '}
+          {n(coverage.notes.notesUnparsed)} catalogue notes held a citation we
+          could not match)
           {coverage.pageOne && (
             <>
               , or when its first page names the resolution (
@@ -334,7 +335,7 @@ export default async function ReportsPage({
                       'catalogue notes ∪ page-one links; public.unified_documents'
                     )}
                   >
-                    Asked for by{' '}
+                    Linked to{' '}
                     {report.mandates.slice(0, 4).map((mandate, i) => (
                       <span key={mandate.symbol}>
                         {i > 0 && ', '}
