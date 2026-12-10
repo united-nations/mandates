@@ -361,7 +361,7 @@ function PillFilter({
         <div className="max-h-72 space-y-3 overflow-y-auto">
           {grouped.map((group) => (
             <div key={group.label} className="space-y-1.5">
-              <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <p className="text-sm font-semibold text-muted-foreground">
                 {group.label}
               </p>
               <div className="flex flex-wrap gap-1.5">

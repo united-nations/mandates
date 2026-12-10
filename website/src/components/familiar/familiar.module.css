@@ -74,6 +74,14 @@
   scroll-margin-top: calc(var(--site-header-height, 4rem) + 3.5rem);
 }
 
+/* Sticky question heads stop under the site header and the question
+   links (the questions.module.css rule knows only the site header). */
+@media (min-width: 1024px) {
+  [data-look] .headBelowNav {
+    top: calc(var(--site-header-height, 4rem) + 4.5rem);
+  }
+}
+
 /* The question links, under the site header while the page scrolls. */
 .stickyNav {
   position: sticky;
@@ -97,26 +105,16 @@
   }
 }
 
-/* "What is a mandate?": a warm band with the registry in numbers. */
-.band {
-  border-radius: var(--radius-band);
-  background: var(--surface-warm);
-  padding: 1.5rem;
-}
-@media (min-width: 768px) {
-  .band {
-    padding: 2.5rem;
-  }
-}
+/* The registry in numbers ("What is a mandate?"). */
 .figuresRow {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 2rem;
-  margin-top: 1.5rem;
+  margin-top: 0;
 }
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .figuresRow {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .figuresRow > div {
@@ -188,7 +186,7 @@
    "Search first" version). */
 .sentence {
   font-size: 1.125rem;
-  line-height: 2.2;
+  line-height: 2;
   font-weight: 300;
 }
 .sentence select {

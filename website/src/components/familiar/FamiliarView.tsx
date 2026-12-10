@@ -291,20 +291,13 @@ export async function FamiliarView({ params }: { params: Params }) {
       >
         <div id="mandates" className={styles.section}>
           <div className={q.container}>
-            <h2 id="what-title" className={styles.h2}>
-              <span className={styles.number} aria-hidden>
-                1
-              </span>
-              What is the UN asked to do?
-            </h2>
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1">
-              <SentenceFilter
-                bodies={sentenceBodies}
-                entities={entityGroups}
-                subjects={subjectGroups}
-                years={years}
-                citedLabel={`cited in the budget for ${pageData.active.version?.ppb_year ?? year}`}
-              />
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+              <h2 id="what-title" className={styles.h2}>
+                <span className={styles.number} aria-hidden>
+                  1
+                </span>
+                What is the UN asked to do?
+              </h2>
               <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
                 <SortToggle />
                 {expanded && (
@@ -317,6 +310,15 @@ export async function FamiliarView({ params }: { params: Params }) {
                   </Link>
                 )}
               </div>
+            </div>
+            <div className="mt-1">
+              <SentenceFilter
+                bodies={sentenceBodies}
+                entities={entityGroups}
+                subjects={subjectGroups}
+                years={years}
+                citedLabel={`cited in the budget for ${pageData.active.version?.ppb_year ?? year}`}
+              />
             </div>
           </div>
           <div className="pt-3">
@@ -357,7 +359,7 @@ export async function FamiliarView({ params }: { params: Params }) {
         </div>
 
         {/* The documents by subject: each bar filters the table. */}
-        <div className={`${q.container} mt-14`}>
+        <div className={`${q.container} mt-12`}>
           <div className={styles.split}>
             <div>
               <h3 className={styles.h3}>By subject</h3>
@@ -397,59 +399,56 @@ export async function FamiliarView({ params }: { params: Params }) {
         </div>
       </section>
 
-      {/* ---------------- What is a mandate: the registry in numbers ---------------- */}
-      <section
-        id="what-is-a-mandate"
-        aria-labelledby="what-is-a-mandate-title"
-        className={`${q.container} ${styles.section} mt-16`}
-      >
-        <div className={styles.band}>
-          <h2 id="what-is-a-mandate-title" className={styles.h2}>
-            What is a mandate?
-          </h2>
-          <dl className={styles.figuresRow}>
-            <div>
-              <dt>mandate documents</dt>
-              <dd>{n(figures.documents)}</dd>
-            </div>
-            <div>
-              <dt>mandating bodies</dt>
-              <dd>{mandatingBodies.length}</dd>
-            </div>
-            <div>
-              <dt>years of decisions</dt>
-              <dd>
-                {figures.firstYear}–{figures.lastYear}
-              </dd>
-            </div>
-            <div>
-              <dt>cited in the budget for {year}</dt>
-              <dd>{n(figures.cited)}</dd>
-            </div>
-            <div>
-              <dt>linked reports</dt>
-              <dd>{n(reports.reports.length)}</dd>
-            </div>
-          </dl>
-          <div className={`${styles.split} mt-8`}>
-            <div>
-              <p className={styles.body}>
-                {explainerTexts.mainHeader.whatIsAMandate}
-              </p>
-              <p className={`${styles.body} mt-4`}>
-                Every document in the registry can hold mandates. The budget
-                shows which ones the Secretariat cites for its work in {year}.
-              </p>
-              <Link href="/about" className={`${styles.more} mt-4`}>
-                How the registry is made{' '}
-                <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </div>
-            <figure aria-labelledby="example-caption">
-              <figcaption
-                id="example-caption"
-                className={`${styles.note} mb-3 font-semibold`}
-              >
+      <div className={q.container}>
+        {/* ---------------- What is a mandate: the registry in numbers ---------------- */}
+        <section
+          id="what-is-a-mandate"
+          aria-labelledby="what-is-a-mandate-title"
+          className={`${styles.section} ${q.question} mt-14`}
+        >
+          <header className={`${q.questionHead} ${styles.headBelowNav}`}>
+            <h2 id="what-is-a-mandate-title" className={styles.h2}>
+              What is a mandate?
+            </h2>
+            <p className={`${styles.body} mt-3`}>
+              {explainerTexts.mainHeader.whatIsAMandate}
+            </p>
+            <p className={`${styles.body} mt-3`}>
+              Every document in the registry can hold mandates. The budget shows
+              which ones the Secretariat cites for its work in {year}.
+            </p>
+            <Link href="/about" className={`${styles.more} mt-4`}>
+              How the registry is made{' '}
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </header>
+          <div>
+            <dl className={styles.figuresRow}>
+              <div>
+                <dt>mandate documents</dt>
+                <dd>{n(figures.documents)}</dd>
+              </div>
+              <div>
+                <dt>mandating bodies</dt>
+                <dd>{mandatingBodies.length}</dd>
+              </div>
+              <div>
+                <dt>years of decisions</dt>
+                <dd>
+                  {figures.firstYear}–{figures.lastYear}
+                </dd>
+              </div>
+              <div>
+                <dt>cited in the budget for {year}</dt>
+                <dd>{n(figures.cited)}</dd>
+              </div>
+              <div>
+                <dt>linked reports</dt>
+                <dd>{n(reports.reports.length)}</dd>
+              </div>
+            </dl>
+            <figure aria-labelledby="example-caption" className="mt-10">
+              <figcaption id="example-caption" className={`${styles.h3} mb-3`}>
                 Example: one document and its answers
               </figcaption>
               <ExampleSheet
@@ -464,17 +463,17 @@ export async function FamiliarView({ params }: { params: Params }) {
               />
             </figure>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <div className={q.container}>
         {/* ---------------- 2. Who asks ---------------- */}
         <section
           id="who-asks"
           aria-labelledby="who-asks-title"
-          className={`${styles.section} ${q.question} mt-16 sm:mt-20`}
+          className={`${styles.section} ${q.question} mt-14`}
         >
-          <header className={q.questionHead}>
+          <header className={`${q.questionHead} ${styles.headBelowNav}`}>
             <h2 id="who-asks-title" className={styles.h2}>
               <span className={styles.number} aria-hidden>
                 2
@@ -543,9 +542,9 @@ export async function FamiliarView({ params }: { params: Params }) {
         <section
           id="who-implements"
           aria-labelledby="who-implements-title"
-          className={`${styles.section} ${q.question} mt-16 sm:mt-20`}
+          className={`${styles.section} ${q.question} mt-14`}
         >
-          <header className={q.questionHead}>
+          <header className={`${q.questionHead} ${styles.headBelowNav}`}>
             <h2 id="who-implements-title" className={styles.h2}>
               <span className={styles.number} aria-hidden>
                 3
@@ -650,9 +649,9 @@ export async function FamiliarView({ params }: { params: Params }) {
         <section
           id="how"
           aria-labelledby="how-title"
-          className={`${styles.section} ${q.question} mt-16 sm:mt-20`}
+          className={`${styles.section} ${q.question} mt-14`}
         >
-          <header className={q.questionHead}>
+          <header className={`${q.questionHead} ${styles.headBelowNav}`}>
             <h2 id="how-title" className={styles.h2}>
               <span className={styles.number} aria-hidden>
                 4
@@ -736,10 +735,10 @@ export async function FamiliarView({ params }: { params: Params }) {
           </div>
         </section>
 
-        <CompareBand pairs={pairs} names={names} className="mt-16 sm:mt-20" />
+        <CompareBand pairs={pairs} names={names} className="mt-14" />
       </div>
 
-      <div className="mt-20">
+      <div className="mt-14">
         <FurtherResources />
       </div>
     </LookScope>
