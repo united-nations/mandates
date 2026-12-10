@@ -14,48 +14,6 @@ export type VersionSet = {
   defaultId: string
 }
 
-export const secretariatVersions = {
-  options: [
-    {
-      id: 'familiar',
-      label: 'Familiar',
-      description:
-        'The current title, counts and table, with the search, an example document and the four questions of the new versions around them.',
-    },
-    {
-      id: 'questions',
-      label: 'Questions',
-      description:
-        'One search first, then four questions: what the UN is asked to do, who asks, who implements and how (reports), and a tool to compare two versions of a text.',
-    },
-    {
-      id: 'current',
-      label: 'Current',
-      description:
-        'The page as it is today: counts, filters and the table of all documents.',
-    },
-    {
-      id: 'by-area',
-      label: 'By priority area',
-      description:
-        'Start from the nine priority areas, then offices and their subprogrammes, each with its mandates, bodies, resources and results.',
-    },
-    {
-      id: 'by-body',
-      label: 'By mandating body',
-      description:
-        'Start from who asks: the General Assembly, the Security Council, ECOSOC, the Human Rights Council and others.',
-    },
-    {
-      id: 'search',
-      label: 'Search first',
-      description:
-        'One search and one sentence filter, with readable result cards. The full table is one click away.',
-    },
-  ],
-  defaultId: 'familiar',
-} as const satisfies VersionSet
-
 export const mandateVersions = {
   options: [
     {
@@ -97,8 +55,6 @@ export const systemVersions = {
   defaultId: 'directory',
 } as const satisfies VersionSet
 
-export type SecretariatVersionId =
-  (typeof secretariatVersions.options)[number]['id']
 export type MandateVersionId = (typeof mandateVersions.options)[number]['id']
 
 /** The version a `?view=` value selects; the default for unknown values. */
@@ -112,16 +68,4 @@ export function selectVersion<S extends VersionSet>(
       id: set.defaultId,
     }
   ).id
-}
-
-type ParamSource = Record<string, string | string[] | undefined> | URLSearchParams
-
-/** The /secretariat version for a URL: `?view=` when given, else the
- * default. The default ("Familiar") holds the full table, so a URL with
- * explorer filters and no `view` (a saved search, a link from another site)
- * opens it with the table filtered. */
-export function selectSecretariatVersion(params: ParamSource) {
-  const view =
-    params instanceof URLSearchParams ? params.get('view') : params.view
-  return selectVersion(secretariatVersions, view)
 }

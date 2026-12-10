@@ -1,7 +1,7 @@
 import { MandateExplorerClient } from '@/components/MandateExplorerClient'
 import type { BudgetVersion } from '@/lib/data/budget-documents'
 import type { ApiResponse, FilterOptions } from '@/types'
-import { Suspense, type ReactNode } from 'react'
+import { Suspense } from 'react'
 import { hasDocumentScope } from '@/lib/document-filter-scope'
 import {
   FilteredResultsSummary,

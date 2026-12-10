@@ -59,10 +59,10 @@ test('sister-site organization links use the CEB code', () => {
   )
 })
 
-test('registry links open the Current explorer filtered by office', () => {
+test('registry links open the table of the home filtered by entity', () => {
   assert.equal(
     registryHref('/secretariat?entity=ECA'),
-    '/secretariat?view=current&entity=ECA'
+    '/secretariat?entity=ECA#mandates'
   )
   assert.equal(registryHref('/secretariat'), '/secretariat')
   assert.equal(registryHref('https://example.org/'), null)

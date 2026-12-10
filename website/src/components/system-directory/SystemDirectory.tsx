@@ -121,12 +121,12 @@ function PrincipalOrgans({ organs }: { organs: PrincipalOrgan[] }) {
         The principal organs
       </SectionTitle>
       <p className={`${redesign.prose} mt-3 max-w-2xl`}>
-        The General Assembly, the Security Council and ECOSOC give most mandates
-        of the UN Secretariat. The{' '}
-        <Link href="/secretariat?view=by-body" className={redesign.link}>
+        The{' '}
+        <Link href="/secretariat#who-asks" className={redesign.link}>
           Secretariat side of this site
         </Link>{' '}
-        lists their decisions one by one.
+        lists the documents of these and other bodies that give mandates to the
+        UN Secretariat.
       </p>
       <div className={styles.organs}>
         {organs.map((organ) => (

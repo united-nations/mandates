@@ -805,3 +805,21 @@ a.docTitle:focus-visible {
     display: none;
   }
 }
+
+/* The three example cards are one height, and their documents and links
+   line up at the bottom, whatever the length of the titles. */
+.pairs > li {
+  display: flex;
+}
+.pairs .pair {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pairs .pairDocs {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.pairs .pairDocs > .pairDoc {
+  height: 100%;
+}

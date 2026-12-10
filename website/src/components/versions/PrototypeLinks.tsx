@@ -2,7 +2,11 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { sourcesOn, SourcesToggle, withSources } from '@/components/look/SourceOverlay'
+import {
+  sourcesOn,
+  SourcesToggle,
+  withSources,
+} from '@/components/look/SourceOverlay'
 import { cn } from '@/lib/utils'
 
 /** True while the URL has ?sources=1 (the developer overlay is on). */
@@ -28,7 +32,13 @@ const pill =
 export function VersionLinks({
   links,
 }: {
-  links: { id: string; label: string; title: string; href: string; selected: boolean }[]
+  links: {
+    id: string
+    label: string
+    title: string
+    href: string
+    selected: boolean
+  }[]
 }) {
   const sources = useSources()
   return links.map((link) => (

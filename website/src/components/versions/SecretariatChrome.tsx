@@ -2,24 +2,19 @@
 
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useState, type ReactNode } from 'react'
-import { PrototypeBar } from './PrototypeBar'
-import { secretariatVersions, selectSecretariatVersion } from './registry'
 
 type ChromeState = { onHome: boolean; query: string }
 
-/** On /secretariat: the prototype switch, and the shared heading and count
- * cards only for the "Current" version (the new versions bring their own
- * heading). The other Secretariat pages get the subpage header.
+/** The header of the Secretariat pages other than the home (the home brings
+ * its own).
  *
  * While a mandate opens as a modal over the list (intercepting route),
  * usePathname and useSearchParams report the modal's /mandate/... URL. The
  * page underneath is still the last Secretariat URL, so the chrome keeps the
  * state it had for that URL. */
 export function SecretariatChrome({
-  children,
   subpage,
 }: {
-  children: ReactNode
   /** The header of the other Secretariat pages (back link and the four
    * questions). */
   subpage: ReactNode
@@ -40,16 +35,5 @@ export function SecretariatChrome({
   )
     setKept(current)
   const state = overlay ? kept : current
-  if (!state.onHome) return subpage
-  const active = selectSecretariatVersion(new URLSearchParams(state.query))
-  return (
-    <>
-      <PrototypeBar
-        set={secretariatVersions}
-        active={active}
-        pathname="/secretariat"
-      />
-      {active === 'current' && children}
-    </>
-  )
+  return state.onHome ? null : subpage
 }

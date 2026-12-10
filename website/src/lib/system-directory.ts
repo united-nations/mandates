@@ -158,10 +158,10 @@ export function monogram(code: string) {
 }
 
 /** A link of this site in the source data ("/secretariat?entity=ECA"),
- * opened in the "Current" Secretariat explorer, which filters by office. */
+ * opened at the documents table of the home, filtered by entity. */
 export function registryHref(url: string) {
   if (!url.startsWith('/')) return null
-  return url.includes('?') ? url.replace('?', '?view=current&') : url
+  return url.includes('?') ? `${url}#mandates` : url
 }
 
 export type OrganLink = { label: string | null; href: string; text: string }
