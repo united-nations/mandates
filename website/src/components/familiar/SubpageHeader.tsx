@@ -7,28 +7,38 @@ import { LookScope } from '@/components/look'
 import { useFilters } from '@/contexts/FilterContext'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { QUESTION_PAGES, QuestionNav } from './QuestionNav'
+import styles from './familiar.module.css'
 
 const text = explainerTexts.secretariatNavigation
 
-/** Title and intro of each subpage; a page that brings its own title
- * (analytics) has none here. */
+/** Title, one-line intro and question of each subpage. */
 const PAGES: Record<
   string,
-  { question: string; title: string; intro?: string }
+  { question: string; title: string; intro: string }
 > = {
   '/secretariat/agenda-items': {
-    question: '2 · Who asks?',
-    title: text.agendaItems,
-    intro: text.explainers.agendas.overview,
+    question: '/secretariat/agenda-items',
+    title: 'Agenda items of the four main bodies',
+    intro:
+      'What the General Assembly, the Security Council, ECOSOC and the Human Rights Council consider in each session, the mandates adopted under each item, and related items in other bodies.',
   },
   '/secretariat/entities-and-programs': {
-    question: '3 · Who implements?',
-    title: text.entitiesAndPrograms,
-    intro: text.explainers.entities.overview,
+    question: '/secretariat/entities-and-programs',
+    title: 'Entities and their programmes',
+    intro:
+      'The budget structure where the entities of the Secretariat cite the mandates behind their work: parts, sections, programmes and subprogrammes, in the programme budget and the peacekeeping budget.',
   },
   '/secretariat/reports': {
-    question: '4 · How is it implemented?',
-    title: text.reports,
+    question: '/secretariat/reports',
+    title: 'Reports of the Secretary-General',
+    intro:
+      'Reports on what was done, each linked to the resolutions or decisions that asked for it, by body, entity and year.',
+  },
+  '/secretariat/analytics': {
+    question: '/secretariat',
+    title: 'The documents in charts',
+    intro:
+      'How the documents and their citations change over time, and how bodies, entities and subjects relate. Click an item to see its documents in the table.',
   },
 }
 
@@ -47,11 +57,12 @@ export function SubpageHeader() {
         href: `${item.href}?${new URLSearchParams({ ppb_version: filters.ppb_version! })}`,
       }))
     : QUESTION_PAGES
+  // The question of the page (analytics belongs to question 1).
   const current = items.find(
-    (item) => item.href.split('?')[0] === pathname
+    (item) => item.href.split('?')[0] === (page?.question ?? pathname)
   )?.href
   return (
-    <LookScope className="mx-auto max-w-6xl px-6 pt-6 pb-2 md:px-12 lg:px-16">
+    <LookScope className="mx-auto max-w-6xl px-6 pt-6 pb-8 md:px-12 lg:px-16">
       <Link
         href={
           filters.ppb_version
@@ -71,17 +82,8 @@ export function SubpageHeader() {
       />
       {page && (
         <header className="mt-8">
-          <p className="mb-1 text-sm font-semibold text-muted-foreground">
-            {page.question}
-          </p>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            {page.title}
-          </h1>
-          {page.intro && (
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-              {page.intro}
-            </p>
-          )}
+          <h1 className={styles.h1}>{page.title}</h1>
+          <p className={styles.intro}>{page.intro}</p>
         </header>
       )}
     </LookScope>

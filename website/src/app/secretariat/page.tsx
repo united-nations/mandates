@@ -35,7 +35,12 @@ export async function generateMetadata({
   const questions = selectSecretariatVersion(params) === 'questions'
   return {
     ...baseMetadata,
-    ...(questions ? { title: 'UN Mandate Registry — what the UN is asked to do, and who asks' } : {}),
+    ...(questions
+      ? {
+          title:
+            'UN Mandate Registry — what the UN is asked to do, and who asks',
+        }
+      : {}),
     ...(hasQuery
       ? { robots: { index: false, follow: true } }
       : { alternates: { canonical: '/secretariat' } }),

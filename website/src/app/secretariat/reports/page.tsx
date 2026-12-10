@@ -21,7 +21,7 @@ import { reportTitle } from '@/lib/report-title'
 export const metadata: Metadata = {
   title: 'Reports of the Secretary-General linked to mandates',
   description:
-    'Reports of the Secretary-General, each with the resolution that asked for it, by body, office and year.',
+    'Reports of the Secretary-General, each with the resolution that asked for it, by body, entity and year.',
 }
 
 type Params = Record<string, string | string[] | undefined>
@@ -162,32 +162,25 @@ export default async function ReportsPage({
   return (
     <LookScope>
       <div className={`${questions.container} pt-2 pb-24`}>
-        <p
-          className="max-w-3xl text-base leading-relaxed text-muted-foreground"
-          {...src(
-            'agent',
-            'reports page',
-            `Numbers from data: ${data.reports.length} reports, ${data.mandateCount} mandates`
-          )}
-        >
-          Many mandates ask the Secretary-General to report on what was done.
-          Here are{' '}
+        <p className="text-base">
           <strong className="font-semibold">{n(data.reports.length)}</strong>{' '}
-          reports, each linked to the resolutions or decisions that asked for it
-          ({n(data.mandateCount)} mandates in all).
+          reports, linked to {n(data.mandateCount)} documents.
         </p>
 
-        <div
-          className={`${questions.note} mt-8 max-w-4xl`}
+        <details
+          className={`${questions.note} mt-3 max-w-4xl`}
           {...src(
             'data',
             'mandates.sg_report_to_mandate_link_runs; mandates.sg_report_page_one_runs',
             'Run dates and counts read from the run tables'
           )}
         >
-          <strong>What this list covers, and what not.</strong> A report is here
-          when its entry in the UN Digital Library names a resolution of this
-          registry (entries read up to {formatDate(coverage.notes.finishedAt)}:{' '}
+          <summary className="cursor-pointer font-semibold text-foreground">
+            What this list covers, and what not
+          </summary>
+          A report is here when its entry in the UN Digital Library names a
+          resolution of this registry (entries read up to{' '}
+          {formatDate(coverage.notes.finishedAt)}:{' '}
           {n(coverage.notes.reportsRead)} reports; for{' '}
           {n(coverage.notes.notesUnparsed)} of them the entry could not be read)
           {coverage.pageOne && (
@@ -201,16 +194,16 @@ export default async function ReportsPage({
           . Where the title of a report names a resolution, we also link it;
           these links are marked “from the title”. Reports issued after these
           dates, reports that name no resolution, and reports not by the
-          Secretary-General are missing. “Office” is an office that cites the
-          mandate in the budget, not always the office that wrote the report.
+          Secretary-General are missing. “Entity” is an entity that cites the
+          mandate in the budget, not always the entity that wrote the report.
           Series are calculated from the titles, and only count the reports on
           this site.
-        </div>
+        </details>
 
         <form
           action="/secretariat/reports"
           method="get"
-          className={`${body.filters} mt-10`}
+          className={`${body.filters} mt-6`}
           aria-label="Filter the reports"
         >
           <label>
@@ -233,9 +226,9 @@ export default async function ReportsPage({
             </select>
           </label>
           <label>
-            Office citing the mandate
+            Entity citing the mandate
             <select name="office" defaultValue={filters.office}>
-              <option value="">All offices</option>
+              <option value="">All entities</option>
               {allOffices.map((code) => (
                 <option key={code} value={code}>
                   {names.get(code) ?? code} ({code})

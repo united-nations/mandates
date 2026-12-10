@@ -31,19 +31,20 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
   // narrowing the list behind it. Detect the active modal slot and treat the
   // interception as if we were still on the underlying (full-bleed) list.
   const isModalOpen = useSelectedLayoutSegment('modal') !== null
-  const isSectionPage = [
-    '/secretariat',
-    '/secretariat/entities-and-programs',
-    '/secretariat/agenda-items',
-    '/secretariat/reports',
-    '/system',
-    '/system/contacts',
-    '/system/resources',
-    '/focal-points/directory',
-    '/reports',
-    // The shared programme page has its own shell (prototype bar, width).
-    '/programme',
-  ].includes(pathname) || pathname.startsWith('/bodies/')
+  const isSectionPage =
+    [
+      '/secretariat',
+      '/secretariat/entities-and-programs',
+      '/secretariat/agenda-items',
+      '/secretariat/reports',
+      '/secretariat/analytics',
+      '/system',
+      '/system/contacts',
+      '/system/resources',
+      '/focal-points/directory',
+      // The shared programme page has its own shell (prototype bar, width).
+      '/programme',
+    ].includes(pathname) || pathname.startsWith('/bodies/')
   // Top-level nav destinations don't get a back button — it's reserved for
   // detail pages reached from within the app.
   const isMainPage = isModalOpen || isSectionPage

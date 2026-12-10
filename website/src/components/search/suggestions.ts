@@ -86,9 +86,9 @@ export function fullSearchHref(words: string, anchor?: string) {
     : `/secretariat?${new URLSearchParams({ view: 'search', keyword: words })}`
 }
 
-/** On the site's own pages, bodies and entities filter the documents table
- * instead of opening their prototype pages, and the groups use the site's
- * own words. */
+/** On the site's own pages, entities and the smaller bodies filter the
+ * documents table (the four main bodies open their agenda page, see
+ * bodyHref), and the groups use the site's own words. */
 const ON_PAGE: Partial<
   Record<
     SuggestGroup['id'],
@@ -99,9 +99,7 @@ const ON_PAGE: Partial<
     label: 'Mandating bodies',
     key: 'organ',
     code: (url) =>
-      url.pathname.startsWith('/bodies/')
-        ? decodeURIComponent(url.pathname.slice('/bodies/'.length))
-        : url.searchParams.get('organ'),
+      url.pathname === '/secretariat' ? url.searchParams.get('organ') : null,
   },
   office: {
     label: 'Entities',

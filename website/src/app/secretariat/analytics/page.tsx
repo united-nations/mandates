@@ -37,7 +37,9 @@ function Chart({
   return (
     <div className="rounded-xl border border-border bg-white p-4 md:p-6">
       <h3 className="text-base font-semibold text-foreground">{title}</h3>
-      <p className="mt-1 mb-4 max-w-3xl text-sm text-muted-foreground">{description}</p>
+      <p className="mt-1 mb-4 max-w-3xl text-sm text-muted-foreground">
+        {description}
+      </p>
       {children}
     </div>
   )
@@ -101,18 +103,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps) {
   )
 
   return (
-    <div className="pb-16">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          Mandate analytics
-        </h1>
-        <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">
-          Charts drawn from the mandate registry: how citations and resolutions
-          move over time, and how mandating bodies, entities, and topics relate
-          to one another. Click any item to open the main table filtered to it.
-        </p>
-      </header>
-
+    <div className="mx-auto max-w-6xl px-6 pb-16 md:px-12 lg:px-16">
       <AnalyticsTabs overTime={overTime} relationships={relationships} />
     </div>
   )

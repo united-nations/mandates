@@ -381,7 +381,7 @@ export async function FamiliarView({ params }: { params: Params }) {
               </p>
               <Link
                 href="/secretariat/analytics"
-                className={`${styles.more} mt-4`}
+                className={`${styles.more} mt-6`}
               >
                 All documents in charts{' '}
                 <ArrowRight aria-hidden className="size-4" />
@@ -424,7 +424,7 @@ export async function FamiliarView({ params }: { params: Params }) {
             <p className={`${styles.body} mt-3`}>
               {explainerTexts.mainHeader.whatIsAMandate}
             </p>
-            <Link href="/about" className={`${styles.more} mt-4`}>
+            <Link href="/about" className={`${styles.more} mt-6`}>
               How the registry is made{' '}
               <ArrowRight aria-hidden className="size-4" />
             </Link>
@@ -445,14 +445,6 @@ export async function FamiliarView({ params }: { params: Params }) {
                   {figures.firstYear}–{figures.lastYear}
                 </dd>
               </div>
-              <div>
-                <dt>cited in the budget for {year}</dt>
-                <dd>{n(figures.cited)}</dd>
-              </div>
-              <div>
-                <dt>linked reports</dt>
-                <dd>{n(reports.reports.length)}</dd>
-              </div>
             </dl>
             <figure aria-labelledby="example-caption" className="mt-10">
               <figcaption id="example-caption" className={`${styles.h3} mb-3`}>
@@ -467,7 +459,6 @@ export async function FamiliarView({ params }: { params: Params }) {
                 report={exampleReport}
                 previous={examplePairs[0]?.older.symbol ?? null}
                 officeHref={(code) => tableHref('entity', code)}
-                askerHref={(code) => tableHref('organ', code)}
               />
             </figure>
           </div>
@@ -525,7 +516,7 @@ export async function FamiliarView({ params }: { params: Params }) {
             </ul>
             {notBodies.length > 0 && (
               <>
-                <h3 className={`${styles.h3} mt-8`}>
+                <h3 className={`${styles.h3} mt-10`}>
                   Also cited, but not bodies
                 </h3>
                 <ul className={q.otherBodies}>
@@ -620,7 +611,7 @@ export async function FamiliarView({ params }: { params: Params }) {
                       />
                       {area.offices.some((o) => o.stream === 'pko') && (
                         <>
-                          <h4 className="mt-6 text-sm font-semibold">
+                          <h4 className="mt-6 text-base font-semibold">
                             Peacekeeping missions and support offices
                           </h4>
                           <OfficeRows
