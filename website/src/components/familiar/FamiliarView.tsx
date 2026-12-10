@@ -23,7 +23,6 @@ import {
 import { ChamberCards } from '@/components/redesign/ChamberCards'
 import { CHAMBER_ORDER } from '@/components/redesign/chambers'
 import { CompareBand } from '@/components/redesign/CompareBand'
-import { ExampleSheet } from '@/components/redesign/ExampleSheet'
 import { HomeSearchField } from '@/components/search/HomeSearchField'
 import { OfficeRows } from '@/components/redesign/OfficePanel'
 import { ReportStrip } from '@/components/redesign/ReportStrip'
@@ -33,9 +32,7 @@ import { getCitationTotals } from '@/lib/data/programme-bodies'
 import {
   getBodyFigures,
   getComparePairs,
-  getExampleDocument,
   getRegistryFigures,
-  getSubjectDomainCounts,
 } from '@/lib/data/questions-home'
 import { getLinkedReports } from '@/lib/data/linked-reports'
 import { getSecretariatProgrammes } from '@/lib/data/secretariat-programmes'
@@ -51,10 +48,10 @@ import { reportTitle } from '@/lib/report-title'
 import { mandatePath } from '@/lib/seo'
 import { BIG_FOUR_BODIES } from '@/lib/suggest/links'
 import { getSuggestIndex } from '@/lib/suggest/load'
-import type { ApiResponse } from '@/types'
 
 import styles from './familiar.module.css'
-import { QuestionNav } from './QuestionNav'
+import { ScrollSpyNav } from './ScrollSpyNav'
+import { SidebarExamples } from './SidebarExamples'
 import { ScrollToTable } from './ScrollToTable'
 import { SentenceFilter, type SentenceGroup } from './SentenceFilter'
 import { SortToggle } from './SortToggle'
@@ -63,12 +60,21 @@ type Params = Record<string, string | string[] | undefined>
 
 /** Rows of the short table on the home; "Show all" opens the full table
  * (`?table=all`) in the same place. */
-const SHORT_TABLE_ROWS = 10
+/** Rows on a page of the table (the reader can choose more). */
+const TABLE_ROWS = 10
 
 /** The example document: one real resolution that answers all the
  * questions (a request to the Secretary-General, offices that cite it, a
  * linked report, a previous version). */
 const EXAMPLE_SYMBOL = 'A/RES/80/137'
+/** Documents to page through in the sidebar example, one per main body
+ * where we can. */
+const SIDEBAR_EXAMPLES = [
+  EXAMPLE_SYMBOL,
+  'S/RES/2743 (2024)',
+  'A/HRC/RES/59/15',
+  'A/RES/80/138',
+] as const
 const COMPARE_EXAMPLES = [
   'A/RES/80/138',
   'S/RES/2743 (2024)',
@@ -121,13 +127,8 @@ export async function FamiliarView({ params }: { params: Params }) {
   // Build the search index while the page renders (see QuestionsView).
   void getSuggestIndex()
   const filters = parseSearchParams(params)
-  // The full table: asked for, or a link to a page of it (old bookmarks).
-  const expanded =
-    first(params.table) === 'all' ||
-    !!first(params.page) ||
-    !!first(params.limit)
-  const atTable = [...FILTER_PARAMS, ...CONTROL_PARAMS, 'mode', 'table'].some(
-    (key) => first(params[key])
+  const atTable = [...FILTER_PARAMS, ...CONTROL_PARAMS, 'mode'].some((key) =>
+    first(params[key])
   )
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(params)) {
@@ -135,56 +136,38 @@ export async function FamiliarView({ params }: { params: Params }) {
     if (v) query.set(key, v)
   }
   /** A link that shows only one body, entity or subject in the table. It
-   * keeps how the table is shown (full or short, order, budget year). */
+   * keeps how the table is shown (order, rows, budget year). */
   const tableHref = (key: string, value: string) => {
     const next = new URLSearchParams({ [key]: value })
-    for (const kept of ['table', 'sort_by', 'ppb_version']) {
+    for (const kept of ['sort_by', 'limit', 'ppb_version']) {
       const v = query.get(kept)
       if (v) next.set(kept, v)
     }
     return `/secretariat?${next}#mandates`
-  }
-  const withTable = (all: boolean) => {
-    const next = new URLSearchParams(query)
-    next.delete('page')
-    next.delete('limit')
-    if (all) next.set('table', 'all')
-    else next.delete('table')
-    const text = next.toString()
-    return `/secretariat${text ? `?${text}` : ''}#mandates`
   }
 
   const [
     pageData,
     figures,
     bodies,
-    domains,
     programmes,
     organs,
     totals,
     reports,
-    example,
     pairs,
-    examplePairs,
   ] = await Promise.all([
-    loadSecretariatPageData(
-      expanded
-        ? filters
-        : { ...filters, page: '1', limit: String(SHORT_TABLE_ROWS) }
-    ),
+    loadSecretariatPageData({
+      ...filters,
+      limit: first(params.limit) ?? String(TABLE_ROWS),
+    }),
     getRegistryFigures(),
     getBodyFigures(),
-    getSubjectDomainCounts(),
     getSecretariatProgrammes(),
     getAllOrgans(),
     getCitationTotals(),
     getLinkedReports(),
-    getExampleDocument(EXAMPLE_SYMBOL),
     getComparePairs(COMPARE_EXAMPLES),
-    getComparePairs([EXAMPLE_SYMBOL]),
   ])
-  if (!example)
-    throw new Error(`Familiar home: example ${EXAMPLE_SYMBOL} not found`)
   if (!pairs.length)
     throw new Error('Familiar home: no example pair has a previous version')
   const names = bodyNames(organs)
@@ -205,18 +188,8 @@ export async function FamiliarView({ params }: { params: Params }) {
       figures.documents) *
       100
   )
-  const exampleReport =
-    reports.reports.find((report) =>
-      report.mandates.some((m) => m.symbol === example.symbol)
-    ) ?? null
   const latestReports = reports.reports.slice(0, 5)
   const thisYear = new Date().getUTCFullYear()
-  // Subject areas, largest first; "Geographical descriptors" is a facet of
-  // the thesaurus (places), not a subject.
-  const subjects = domains
-    .filter((d) => !/geograph/i.test(SUBJECT_DOMAIN_LABELS[d.code] ?? ''))
-    .sort((a, b) => b.documents - a.documents)
-  const maxDomain = Math.max(...subjects.map((d) => d.documents))
   const areas = programmes.areas.filter((area) => area.offices.length > 0)
   const entityCodes = new Set(
     programmes.areas.flatMap((a) => a.offices.map((o) => o.code))
@@ -278,11 +251,13 @@ export async function FamiliarView({ params }: { params: Params }) {
         <h1 id="page-title" className={styles.h1}>
           {explainerTexts.mainHeader.headline}
         </h1>
+        {/* Two lines, one per sentence (one flowing paragraph on phones). */}
         <p className={styles.intro}>
-          {explainerTexts.mainHeader.shortDescriptionPlain}{' '}
-          <a href="#what-is-a-mandate" className={styles.inlineLink}>
-            What is a mandate?
-          </a>
+          {explainerTexts.mainHeader.introLines.map((line, i) => (
+            <span key={i} className="sm:block">
+              {line}{' '}
+            </span>
+          ))}
         </p>
         <HomeSearchField query={filters.keyword} className="mt-6" />
       </section>
@@ -290,39 +265,24 @@ export async function FamiliarView({ params }: { params: Params }) {
       {/* The questions of the page, under the site header while scrolling. */}
       <div className={styles.stickyNav}>
         <div className={q.container}>
-          <QuestionNav items={QUESTIONS} label="Questions on this page" />
+          <ScrollSpyNav items={QUESTIONS} label="Questions on this page" />
         </div>
       </div>
 
       {/* ---------------- 1. What: the table ---------------- */}
+      {/* The sticky bar above names this question, so its heading is for
+          screen readers only; the filter sentence and the order lead. */}
       <section
         id="what"
         aria-labelledby="what-title"
-        className={`${styles.section} pt-6`}
+        className={`${styles.section} pt-5`}
       >
         <div id="mandates" className={styles.section}>
           <div className={q.container}>
-            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-              <h2 id="what-title" className={styles.h2}>
-                <span className={styles.number} aria-hidden>
-                  1
-                </span>
-                What is the UN asked to do?
-              </h2>
-              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-                <SortToggle />
-                {expanded && (
-                  <Link
-                    href={withTable(false)}
-                    scroll={false}
-                    className={styles.more}
-                  >
-                    Show fewer
-                  </Link>
-                )}
-              </div>
-            </div>
-            <div className="mt-1">
+            <h2 id="what-title" className="sr-only">
+              1. What is the UN asked to do?
+            </h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
               <SentenceFilter
                 bodies={sentenceBodies}
                 entities={entityGroups}
@@ -330,13 +290,14 @@ export async function FamiliarView({ params }: { params: Params }) {
                 years={years}
                 citedLabel={`cited in the budget for ${pageData.active.version?.ppb_year ?? year}`}
               />
+              <SortToggle />
             </div>
           </div>
           <div className="pt-3">
             <Suspense
               fallback={
                 <div className={q.container}>
-                  <LoadingSkeleton variant="list" count={SHORT_TABLE_ROWS} />
+                  <LoadingSkeleton variant="list" count={TABLE_ROWS} />
                 </div>
               }
             >
@@ -345,67 +306,16 @@ export async function FamiliarView({ params }: { params: Params }) {
                 dataPromise={pageData.dataPromise}
                 versions={pageData.versions}
                 activeVersionSlug={pageData.active.slug}
-                compactFooter={
-                  expanded ? undefined : (
-                    <ShortTableFooter
-                      dataPromise={pageData.dataPromise}
-                      href={withTable(true)}
-                    />
-                  )
-                }
+                foldedToolbar
+                defaultPageSize={TABLE_ROWS}
               />
             </Suspense>
-            {expanded && (
-              <p className={`${q.container} mt-4`}>
-                <Link
-                  href={withTable(false)}
-
-                  className={styles.more}
-                >
-                  Show fewer: the first {SHORT_TABLE_ROWS} documents
-                </Link>
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* The documents by subject: each bar filters the table. */}
-        <div className={`${q.container} mt-12`}>
-          <div className={styles.split}>
-            <div>
-              <h3 className={styles.h3}>By subject</h3>
-              <p className={styles.note}>
-                Subject areas of the UN library thesaurus, largest first. A
-                document with subjects in several areas counts in each. Places
-                are not a subject and are left out.
-              </p>
-              <Link
-                href="/secretariat/analytics"
-                className={`${styles.more} mt-6`}
-              >
-                All documents in charts{' '}
+            <p className={`${q.container} mt-6`}>
+              <Link href="/secretariat/analytics" className={styles.more}>
+                The documents in charts: by year, body, entity and subject{' '}
                 <ArrowRight aria-hidden className="size-4" />
               </Link>
-            </div>
-            <ul className={`${q.bars} mt-0`}>
-              {subjects.map((domain) => (
-                <li key={domain.code}>
-                  <Link href={tableHref('subject_domain', domain.code)}>
-                    <span>
-                      {SUBJECT_DOMAIN_LABELS[domain.code] ?? domain.code}
-                    </span>
-                    <span className={q.bar} aria-hidden>
-                      <span
-                        style={{
-                          width: `${(domain.documents / maxDomain) * 100}%`,
-                        }}
-                      />
-                    </span>
-                    <span className={q.barValue}>{n(domain.documents)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            </p>
           </div>
         </div>
       </section>
@@ -448,18 +358,14 @@ export async function FamiliarView({ params }: { params: Params }) {
             </dl>
             <figure aria-labelledby="example-caption" className="mt-10">
               <figcaption id="example-caption" className={`${styles.h3} mb-3`}>
-                Example: one document and its answers
+                What a document shows when you open it
               </figcaption>
-              <ExampleSheet
-                titleAs="h3"
-                numbered={false}
-                example={example}
-                names={names}
-                budgetYear={year}
-                report={exampleReport}
-                previous={examplePairs[0]?.older.symbol ?? null}
-                officeHref={(code) => tableHref('entity', code)}
-              />
+              <Suspense fallback={<LoadingSkeleton variant="list" count={6} />}>
+                <SidebarExamples
+                  symbols={SIDEBAR_EXAMPLES}
+                  budgetVersion={pageData.active.slug}
+                />
+              </Suspense>
             </figure>
           </div>
         </section>
@@ -734,35 +640,6 @@ export async function FamiliarView({ params }: { params: Params }) {
         <FurtherResources />
       </div>
     </LookScope>
-  )
-}
-
-/** Under the short table: how many documents match, and the full table. */
-async function ShortTableFooter({
-  dataPromise,
-  href,
-}: {
-  dataPromise: Promise<ApiResponse>
-  href: string
-}) {
-  const { pagination } = await dataPromise
-  const total = pagination.totalItems
-  if (total <= SHORT_TABLE_ROWS)
-    return (
-      <p className={styles.tableFooter}>
-        {total === 1 ? 'One document.' : `${n(total)} documents.`}
-      </p>
-    )
-  return (
-    <p className={styles.tableFooter}>
-      <span>
-        The first {SHORT_TABLE_ROWS} of {n(total)} documents.
-      </span>
-      <Link href={href} scroll={false} className={styles.more}>
-        Show all {n(total)} documents: filters, pages, columns, download{' '}
-        <ArrowRight aria-hidden className="size-4" />
-      </Link>
-    </p>
   )
 }
 

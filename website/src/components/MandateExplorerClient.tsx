@@ -1,7 +1,8 @@
 'use client'
 
 import { ExportMenu } from '@/components/ExportMenu'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { SlidersHorizontal } from 'lucide-react'
 import { ActiveFilters } from '@/components/ActiveFilters'
 import { hasDocumentScope } from '@/lib/document-filter-scope'
 
@@ -33,9 +34,12 @@ interface MandateExplorerClientProps {
   data: ApiResponse
   versions: BudgetVersion[]
   activeVersionSlug: string
-  /** A short preview of the table (the home): no toolbar and no pagination,
-   * this footer in their place (for example "Show all documents"). */
-  compactFooter?: ReactNode
+  /** The home: the search is above the page and the main filters are a
+   * sentence, so the toolbar (scope, versions, budget, columns) folds under
+   * one button, and the search field is not repeated. */
+  foldedToolbar?: boolean
+  /** Rows per page when the address does not say (15). */
+  defaultPageSize?: number
 }
 
 export function MandateExplorerClient({
@@ -43,7 +47,8 @@ export function MandateExplorerClient({
   data,
   versions,
   activeVersionSlug,
-  compactFooter,
+  foldedToolbar = false,
+  defaultPageSize = 15,
 }: MandateExplorerClientProps) {
   const { filters, setFilter } = useFilters()
   const searchParams = useSearchParams()
@@ -51,7 +56,14 @@ export function MandateExplorerClient({
   const { visibleColumns, handleToggleColumn, handleResetColumns } =
     useColumnVisibility()
 
-  const pageSize = parseInt(searchParams.get('limit') || '15', 10)
+  const pageSize = parseInt(
+    searchParams.get('limit') || String(defaultPageSize),
+    10
+  )
+  // The folded toolbar opens by itself when one of its options is in use.
+  const [toolbarOpen, setToolbarOpen] = useState(
+    filters.group === '1' || !!filters.cited
+  )
   const { mandates, pagination, filterOptions, reference, sidebar } = data
   const allOrgans = reference?.organs || []
   const allEntities = reference?.entities || []
@@ -85,6 +97,31 @@ export function MandateExplorerClient({
     </Tooltip>
   )
 
+  const toolbar = (
+    <div className="flex flex-wrap items-center gap-3">
+      <CitedMandatesToggle />
+      {groupToggle}
+      <CitationBudgetSelect
+        versions={versions}
+        activeVersionSlug={activeVersionSlug}
+      />
+      {/* Only meaningful for the desktop table; the mobile compact
+              list has no columns to toggle. */}
+      <div className="hidden lg:block">
+        <ColumnPicker
+          visibleColumns={visibleColumns}
+          onToggle={handleToggleColumn}
+          onReset={handleResetColumns}
+          facets={{
+            organCounts: organs,
+            entityCounts: entities,
+            filterOptions,
+          }}
+        />
+      </div>
+    </div>
+  )
+
   return (
     <div>
       {/* Registry totals and view navigation live in the shared card tabs;
@@ -109,36 +146,33 @@ export function MandateExplorerClient({
             column set outgrows it the table scrolls sideways rather than the
             band widening. */}
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
-          <div className={compactFooter ? 'hidden' : 'mb-4'}>
-            <FilterControls
-              entitiesData={allEntities}
-              allOrgans={allOrgans}
-              toolbarSlot={
-                <div className="flex flex-wrap items-center gap-3">
-                  <CitedMandatesToggle />
-                  {groupToggle}
-                  <CitationBudgetSelect
-                    versions={versions}
-                    activeVersionSlug={activeVersionSlug}
-                  />
-                  {/* Only meaningful for the desktop table; the mobile compact
-                      list has no columns to toggle. */}
-                  <div className="hidden lg:block">
-                    <ColumnPicker
-                      visibleColumns={visibleColumns}
-                      onToggle={handleToggleColumn}
-                      onReset={handleResetColumns}
-                      facets={{
-                        organCounts: organs,
-                        entityCounts: entities,
-                        filterOptions,
-                      }}
-                    />
-                  </div>
-                </div>
-              }
-            />
-          </div>
+          {foldedToolbar ? (
+            <div className="mb-4">
+              <button
+                type="button"
+                aria-expanded={toolbarOpen}
+                aria-controls="table-options"
+                onClick={() => setToolbarOpen((open) => !open)}
+                className="inline-flex items-center gap-1.5 text-sm text-un-blue hover:underline"
+              >
+                <SlidersHorizontal aria-hidden className="size-4" />
+                {toolbarOpen
+                  ? 'Hide table options'
+                  : 'Table options: versions, budget, columns'}
+              </button>
+              <div id="table-options" hidden={!toolbarOpen} className="mt-3">
+                {toolbar}
+              </div>
+            </div>
+          ) : (
+            <div className="mb-4">
+              <FilterControls
+                entitiesData={allEntities}
+                allOrgans={allOrgans}
+                toolbarSlot={toolbar}
+              />
+            </div>
+          )}
 
           {hasDocumentScope(filters) && (
             <div className="mb-4">
@@ -176,8 +210,7 @@ export function MandateExplorerClient({
             />
           </div>
 
-          {compactFooter && <div className="mt-4">{compactFooter}</div>}
-          <div className={compactFooter ? 'hidden' : 'mt-4'}>
+          <div className="mt-4">
             <PaginationControls
               currentPage={pagination.page}
               totalPages={pagination.totalPages}

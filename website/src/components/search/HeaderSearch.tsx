@@ -150,12 +150,6 @@ export function HeaderSearch() {
       >
         <Search aria-hidden className="size-5 lg:size-4" />
         <span className="max-lg:sr-only">Search</span>
-        <kbd
-          aria-hidden
-          className="hidden font-sans text-xs text-muted-foreground lg:inline"
-        >
-          /
-        </kbd>
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="top-0 left-0 flex h-dvh max-h-none w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 max-sm:data-[state=closed]:slide-out-to-left-0 max-sm:data-[state=closed]:slide-out-to-top-0 max-sm:data-[state=closed]:zoom-out-100 max-sm:data-[state=open]:slide-in-from-left-0 max-sm:data-[state=open]:slide-in-from-top-0 max-sm:data-[state=open]:zoom-in-100 sm:top-[12vh] sm:left-1/2 sm:h-auto sm:max-h-[76vh] sm:max-w-2xl sm:-translate-x-1/2 sm:rounded-lg [&>button:last-child]:hidden">

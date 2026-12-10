@@ -43,12 +43,6 @@ export function HomeSearchField({
         {query ||
           'Search by symbol, title, body, entity, subject or agenda item…'}
       </span>
-      <kbd
-        aria-hidden
-        className="hidden font-sans text-xs text-muted-foreground sm:inline"
-      >
-        /
-      </kbd>
     </button>
   )
 }

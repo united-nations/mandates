@@ -118,6 +118,11 @@ export const explainerTexts = {
       'Member States establish mandates for UN entities by adopting resolutions and other documents.\nExplore these mandates, see who implements them, and find reports on their implementation.',
     shortDescriptionPlain:
       'Member States establish mandates for UN entities by adopting resolutions and other documents. Explore these mandates, see who implements them, and find reports on their implementation.',
+    /** The same intro as two lines, one per sentence (home). */
+    introLines: [
+      'Member States establish mandates for UN entities by adopting resolutions and other documents.',
+      'Explore these mandates, see who implements them, and find reports on their implementation.',
+    ],
     learnMore: 'Learn more',
     /** Intro of the "Familiar" home: what a mandate is, in plain words. */
     whatIsAMandate:

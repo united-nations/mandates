@@ -14,7 +14,8 @@ interface Props {
   activeVersionSlug: string
   filters: FilterOptions
   /** See MandateExplorerClient. */
-  compactFooter?: ReactNode
+  foldedToolbar?: boolean
+  defaultPageSize?: number
 }
 
 export async function MandateExplorerServer({
@@ -22,7 +23,8 @@ export async function MandateExplorerServer({
   versions,
   activeVersionSlug,
   filters,
-  compactFooter,
+  foldedToolbar,
+  defaultPageSize,
 }: Props) {
   const data = await dataPromise
   const selections = {
@@ -52,7 +54,8 @@ export async function MandateExplorerServer({
       data={data}
       versions={versions}
       activeVersionSlug={activeVersionSlug}
-      compactFooter={compactFooter}
+      foldedToolbar={foldedToolbar}
+      defaultPageSize={defaultPageSize}
       filteredSummary={
         hasDocumentScope(filters) ? (
           <Suspense

@@ -13,12 +13,15 @@ export type QuestionLink = {
 export function QuestionNav({
   items,
   current,
+  currentAs = 'page',
   label = 'Questions',
   className,
 }: {
   items: QuestionLink[]
   /** The href of the page the reader is on. */
   current?: string
+  /** "page" for a link to the page itself, "location" for a section. */
+  currentAs?: 'page' | 'location'
   label?: string
   className?: string
 }) {
@@ -29,7 +32,7 @@ export function QuestionNav({
           <li key={item.href}>
             <Link
               href={item.href}
-              aria-current={item.href === current ? 'page' : undefined}
+              aria-current={item.href === current ? currentAs : undefined}
             >
               <span
                 aria-hidden

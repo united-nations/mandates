@@ -164,7 +164,7 @@
   outline-offset: 3px;
   border-radius: 2px;
 }
-.nav a[aria-current='page'] .navLabel {
+.nav a[aria-current] .navLabel {
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 2px;
