@@ -53,7 +53,8 @@ export async function ExampleDocument({
     getAllOrgans(),
     getLinkedReports(),
   ])
-  if (!example) throw new Error(`Example document ${symbol} is not in the registry`)
+  if (!example)
+    throw new Error(`Example document ${symbol} is not in the registry`)
   const names = bodyNames(organs)
   const report = reports.reports.find((r) =>
     r.mandates.some((m) => m.symbol === example.symbol)
@@ -85,7 +86,8 @@ export async function ExampleDocument({
               </Link>
             </span>
           ))}
-          {example.offices.length > 5 && ` and ${example.offices.length - 5} more`}
+          {example.offices.length > 5 &&
+            ` and ${example.offices.length - 5} more`}
           .
         </>
       ) : (
@@ -114,7 +116,10 @@ export async function ExampleDocument({
 
   return (
     <figure aria-labelledby="example-caption" className="min-w-0">
-      <figcaption id="example-caption" className="mb-3 text-sm text-muted-foreground">
+      <figcaption
+        id="example-caption"
+        className="mb-3 text-sm text-muted-foreground"
+      >
         <span className="font-semibold text-foreground">
           Example: {example.symbol}
         </span>{' '}
@@ -134,12 +139,16 @@ export async function ExampleDocument({
           {rows.map((row) => (
             <div key={row.question} className="py-2.5">
               <dt className="text-sm font-semibold">{row.question}</dt>
-              <dd className="mt-0.5 text-sm text-muted-foreground">{row.answer}</dd>
+              <dd className="mt-0.5 text-sm text-muted-foreground">
+                {row.answer}
+              </dd>
             </div>
           ))}
           {example.paragraph && (
             <div className="py-2.5">
-              <dt className="text-sm font-semibold">What’s in this document?</dt>
+              <dt className="text-sm font-semibold">
+                What’s in this document?
+              </dt>
               <dd className="mt-1 text-sm leading-relaxed">
                 <span className="font-medium">
                   {example.paragraph.prefix ?? ''}

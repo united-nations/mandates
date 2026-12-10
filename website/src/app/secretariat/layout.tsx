@@ -5,6 +5,7 @@ import { SecretariatNavigation } from '@/components/SecretariatNavigation'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { SecretariatNavigationServer } from './navigation'
 import { SecretariatChrome } from '@/components/versions/SecretariatChrome'
+import { SubpageHeader } from '@/components/familiar/SubpageHeader'
 
 export default function SecretariatLayout({
   children,
@@ -29,7 +30,9 @@ export default function SecretariatLayout({
       {/* The fallback keeps the shared heading wherever the URL is not yet
           known (prerendering); SecretariatChrome reads it. */}
       <Suspense fallback={chrome}>
-        <SecretariatChrome>{chrome}</SecretariatChrome>
+        <SecretariatChrome subpage={<SubpageHeader />}>
+          {chrome}
+        </SecretariatChrome>
       </Suspense>
       {children}
     </>

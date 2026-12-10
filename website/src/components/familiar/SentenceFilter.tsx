@@ -2,6 +2,7 @@
 
 import { useFilters } from '@/contexts/FilterContext'
 import type { FilterParamKey } from '@/lib/filter-constants'
+import styles from './familiar.module.css'
 
 export type SentenceOption = { value: string; label: string }
 export type SentenceGroup = { label: string; options: SentenceOption[] }
@@ -37,15 +38,45 @@ export function SentenceFilter({
     label: `since ${year}`,
   }))
   const slots: Slot[] = [
-    { word: '', key: 'cited', label: 'Cited in the budget or not', any: 'all', groups: [{ label: '', options: [{ value: '1', label: 'cited' }] }] },
-    { word: 'from', key: 'organ', label: 'Mandating body', any: 'any body', groups: [{ label: '', options: bodies }] },
-    { word: 'for', key: 'entity', label: 'Entity', any: 'any entity', groups: entities },
-    { word: 'about', key: 'subject_domain', label: 'Subject', any: 'any subject', groups: subjects },
-    { word: 'adopted', key: 'start_year', label: 'Adopted since', any: 'in any year', groups: [{ label: '', options: yearOptions }] },
+    {
+      word: '',
+      key: 'cited',
+      label: 'Cited in the budget or not',
+      any: 'all',
+      groups: [{ label: '', options: [{ value: '1', label: 'cited' }] }],
+    },
+    {
+      word: 'from',
+      key: 'organ',
+      label: 'Mandating body',
+      any: 'any body',
+      groups: [{ label: '', options: bodies }],
+    },
+    {
+      word: 'for',
+      key: 'entity',
+      label: 'Entity',
+      any: 'any entity',
+      groups: entities,
+    },
+    {
+      word: 'about',
+      key: 'subject_domain',
+      label: 'Subject',
+      any: 'any subject',
+      groups: subjects,
+    },
+    {
+      word: 'adopted',
+      key: 'start_year',
+      label: 'Adopted since',
+      any: 'in any year',
+      groups: [{ label: '', options: yearOptions }],
+    },
   ]
 
   return (
-    <p className="text-base leading-loose">
+    <p className={styles.sentence}>
       Show{' '}
       {slots.map((s) => {
         const value = (filters[s.key] as string | undefined) ?? ''
@@ -61,7 +92,7 @@ export function SentenceFilter({
               onChange={(event) =>
                 setFilter(s.key, event.target.value || undefined)
               }
-              className={`rounded-md border px-2 py-0.5 text-base font-medium text-un-blue-text hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${value ? 'border-un-blue-text/40 bg-accent' : 'border-border bg-background'}`}
+              data-chosen={value ? '' : undefined}
             >
               <option value="">{s.any}</option>
               {/* A value set elsewhere (a column filter, a link) that is not
@@ -90,7 +121,9 @@ export function SentenceFilter({
               )}
             </select>{' '}
             {s.key === 'cited' && 'documents '}
-            {s.key === 'start_year' && filters.end_year && `to ${filters.end_year} `}
+            {s.key === 'start_year' &&
+              filters.end_year &&
+              `to ${filters.end_year} `}
           </span>
         )
       })}

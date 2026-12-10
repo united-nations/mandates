@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ChevronRight, ExternalLink } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import {
   areaShortName,
   areaStyle,
@@ -28,6 +28,8 @@ import { getSuggestIndex } from '@/lib/suggest/load'
 import { bodyHref, BIG_FOUR_BODIES } from '@/lib/suggest/links'
 import { bodyName, bodyNames, instrumentNote, isMandatingBody } from './bodies'
 import { ChamberCards } from './ChamberCards'
+import { CompareBand } from './CompareBand'
+import { ExampleSheet } from './ExampleSheet'
 import { CHAMBER_ORDER } from './chambers'
 import { MandateAutocomplete } from './MandateAutocomplete'
 import { OfficeRows } from './OfficePanel'
@@ -44,8 +46,6 @@ const EXAMPLE_SYMBOL = 'A/RES/80/137'
  * older one is its previous version in digitallibrary.resolution_series. */
 const COMPARE_EXAMPLES = ['A/RES/80/138', 'S/RES/2743 (2024)', 'A/HRC/RES/59/15']
 
-const compareHref = (a: string, b: string) =>
-  `/compare?${new URLSearchParams({ a, b })}`
 const n = (value: number) => value.toLocaleString('en')
 const officialDocument = (symbol: string) =>
   `https://docs.un.org/en/${symbol.replace(/\s+/g, '')}`
@@ -212,212 +212,19 @@ export async function QuestionsView() {
             >
               One mandate, five answers
             </p>
-            <article className={styles.sheet}>
-              <div className={styles.sheetHead}>
-                <b {...src('data', 'public.unified_documents.ppb_full_document_symbol')}>
-                  {example.symbol}
-                </b>
-                <span {...src('data', 'public.unified_documents.ppb_body, ppb_year')}>
-                  {bodyName(example.body, names)} · {example.year}
-                </span>
-              </div>
-              <h2
-                className={styles.sheetTitle}
-                {...titleSrc(example.title, 'public.unified_documents.display_title', example.symbol)}
-              >
-                <Link href={mandatePath(example.symbol)} className="hover:underline">
-                  {plainTitle(example.title, example.symbol)}
-                </Link>
-              </h2>
-              {example.paragraph && (
-                <blockquote
-                  className={styles.quote}
-                  {...src(
-                    'quote',
-                    `${example.symbol}, operative paragraph ${example.paragraph.prefix ?? ''} (digitallibrary.document_paragraphs)`,
-                    'First operative paragraph that asks the Secretary-General to act (not only to report); shortened after 240 characters'
-                  )}
-                >
-                  {example.paragraph.prefix && (
-                    <span className={styles.quotePrefix}>
-                      {example.paragraph.prefix}
-                    </span>
-                  )}
-                  <QuoteWithMark
-                    text={example.paragraph.text}
-                    mark={example.paragraph.text.match(/^\S+ the Secretary-General/)?.[0] ?? 'the Secretary-General'}
-                  />
-                </blockquote>
-              )}
-              <ol className={styles.notes}>
-                <li>
-                  {example.paragraph ? (
-                    <Link href={`${mandatePath(example.symbol)}#op-${(example.paragraph.prefix ?? '').replace(/\D/g, '')}`}>
-                      <span className={styles.noteNumber}>1</span>
-                      <span className={styles.noteQuestion}>What</span>
-                      <span {...src('quote', `${example.symbol}, operative paragraph ${example.paragraph.prefix ?? ''}`, 'Opening words of the paragraph quoted above')}>
-                        Paragraph {(example.paragraph.prefix ?? '').replace(/\.$/, '')}: {whatLine(example.paragraph.text)}
-                      </span>
-                    </Link>
-                  ) : (
-                    <span className={styles.noteStatic}>
-                      <span className={styles.noteNumber}>1</span>
-                      <span className={styles.noteQuestion}>What</span>
-                      <span>No paragraph for the Secretariat found</span>
-                    </span>
-                  )}
-                </li>
-                <li>
-                  <Link href={bodyHref(example.body)}>
-                    <span className={styles.noteNumber}>2</span>
-                    <span className={styles.noteQuestion}>Who asks</span>
-                    <span {...src('data', 'public.unified_documents.ppb_body')}>
-                      The {bodyName(example.body, names)}
-                    </span>
-                  </Link>
-                </li>
-                <li>
-                  <span className={styles.noteStatic}>
-                    <span className={styles.noteNumber}>3</span>
-                    <span className={styles.noteQuestion}>Who implements</span>
-                    <span {...src('data', 'ppb2026.source_document_citations (default budget version)')}>
-                      {example.offices.length} offices cite it in the budget for {year}:{' '}
-                      {example.offices.slice(0, 4).map((office, i) => (
-                        <span key={office.code}>
-                          {i > 0 && ', '}
-                          <Link
-                            href={`/programme?${new URLSearchParams({ entity: office.code })}`}
-                            className="underline underline-offset-2"
-                            title={office.name ?? undefined}
-                          >
-                            {office.code}
-                          </Link>
-                        </span>
-                      ))}
-                      {example.offices.length > 4 && (
-                        <>
-                          {' '}
-                          <Link href={`${mandatePath(example.symbol)}#implements`} className="underline underline-offset-2">
-                            and {example.offices.length - 4} more
-                          </Link>
-                        </>
-                      )}
-                    </span>
-                  </span>
-                </li>
-                <li>
-                  {exampleReports[0] ? (
-                    <a href={officialDocument(exampleReports[0].symbol)} target="_blank" rel="noopener noreferrer">
-                      <span className={styles.noteNumber}>4</span>
-                      <span className={styles.noteQuestion}>How</span>
-                      <span
-                        {...src(
-                          'data',
-                          'mandates.sg_report_to_mandate_links + sg_report_page_one_links'
-                        )}
-                      >
-                        Report {exampleReports[0].symbol},{' '}
-                        {formatDate(exampleReports[0].date)}{' '}
-                        <ExternalLink aria-label="(opens the UN document site)" className="inline size-3.5 align-[-2px]" />
-                      </span>
-                    </a>
-                  ) : (
-                    <span className={styles.noteStatic}>
-                      <span className={styles.noteNumber}>4</span>
-                      <span className={styles.noteQuestion}>How</span>
-                      <span>No linked report yet</span>
-                    </span>
-                  )}
-                </li>
-                {examplePrevious && (
-                  <li>
-                    <Link href={compareHref(examplePrevious, example.symbol)}>
-                      <span className={styles.noteNumber}>⇄</span>
-                      <span className={styles.noteQuestion}>What changed</span>
-                      <span
-                        {...src('data', 'digitallibrary.resolution_series (previous in series)')}
-                      >
-                        Compare with the previous {examplePrevious}
-                      </span>
-                    </Link>
-                  </li>
-                )}
-              </ol>
-            </article>
+            <ExampleSheet
+              example={example}
+              names={names}
+              budgetYear={year}
+              report={exampleReports[0] ?? null}
+              previous={examplePrevious}
+              officeHref={(code) => `/programme?${new URLSearchParams({ entity: code })}`}
+            />
           </figure>
         )}
       </section>
 
-      {/* ---------------- Compare two versions ---------------- */}
-      <section
-        id="compare"
-        aria-labelledby="compare-title"
-        className={`${styles.section} ${styles.compare} mt-16 sm:mt-24`}
-      >
-        <h2 id="compare-title" {...src('agent', 'QuestionsView compare band')}>
-          Compare two versions <span>of a resolution</span>
-        </h2>
-        <p className={styles.compareLead} {...src('agent', 'QuestionsView compare band')}>
-          Most mandates come back every year or two with new words. See at a
-          glance what changed, what stayed and what moved, paragraph by
-          paragraph.
-        </p>
-        <ul className={styles.pairs}>
-          {pairs.map((pair) => (
-            <li key={pair.newer.symbol}>
-              <Link
-                href={compareHref(pair.older.symbol, pair.newer.symbol)}
-                className={styles.pair}
-              >
-                <span className={styles.pairBody} {...src('data', 'public.unified_documents.ppb_body')}>
-                  {bodyName(pair.newer.body, names)}
-                </span>
-                <span
-                  className={styles.pairTitle}
-                  {...titleSrc(pair.newer.title, 'public.unified_documents.display_title', pair.newer.symbol)}
-                >
-                  {plainTitle(pair.newer.title, pair.newer.symbol)}
-                </span>
-                <span
-                  className={styles.pairDocs}
-                  {...src(
-                    'data',
-                    'digitallibrary.resolution_series (previous in series); digitallibrary.document_paragraphs (count)',
-                    'Pairs chosen by the agent; the older document is read from the data'
-                  )}
-                >
-                  <span className={styles.pairDoc}>
-                    <b>{pair.older.symbol}</b>
-                    <span>
-                      {pair.older.year} · {pair.older.paragraphs} paragraphs
-                    </span>
-                  </span>
-                  <ArrowRight aria-hidden className={`${styles.pairArrow} size-4`} />
-                  <span className={styles.pairDoc}>
-                    <b>{pair.newer.symbol}</b>
-                    <span>
-                      {pair.newer.year} · {pair.newer.paragraphs} paragraphs
-                    </span>
-                  </span>
-                </span>
-                <span className={styles.pairCta}>See what changed →</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <form action="/compare" method="get" className={styles.compareForm}>
-          <p {...src('agent', 'QuestionsView compare band')}>Or compare any two:</p>
-          <label>
-            Older document
-            <input name="a" placeholder="A/RES/78/153" required autoComplete="off" />
-          </label>
-          <label>
-            Newer document
-            <input name="b" placeholder="A/RES/79/206" required autoComplete="off" />
-          </label>
-          <button type="submit">Compare</button>
-        </form>
-      </section>
+      <CompareBand pairs={pairs} names={names} className="mt-16 sm:mt-24" />
 
       {/* ---------------- 1. What ---------------- */}
       <section
@@ -759,28 +566,5 @@ export async function QuestionsView() {
         </div>
       </section>
     </div>
-  )
-}
-
-/** "Urges the Secretary-General, by 2027, … to ensure the allocation of
- * adequate resources …" → "the Secretary-General to ensure the allocation
- * of adequate resources to …" (short, for the example card). */
-function whatLine(text: string) {
-  const to = text.match(/\bto ([a-z][^,;]{10,90})/)
-  const body = to ? `the Secretary-General to ${to[1]}` : text.slice(0, 80)
-  return body.length >= 80 ? `${body.replace(/\s+\S*$/, '')} …` : body
-}
-
-/** The paragraph text, shortened, with one phrase highlighted. */
-function QuoteWithMark({ text, mark }: { text: string; mark: string }) {
-  const short = text.length > 240 ? `${text.slice(0, 240).replace(/\s+\S*$/, '')} …` : text
-  const at = short.indexOf(mark)
-  if (at < 0) return <>{short}</>
-  return (
-    <>
-      {short.slice(0, at)}
-      <mark>{mark}</mark>
-      {short.slice(at + mark.length)}
-    </>
   )
 }

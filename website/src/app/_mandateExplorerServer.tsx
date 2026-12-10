@@ -1,7 +1,7 @@
 import { MandateExplorerClient } from '@/components/MandateExplorerClient'
 import type { BudgetVersion } from '@/lib/data/budget-documents'
 import type { ApiResponse, FilterOptions } from '@/types'
-import { Suspense } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import { hasDocumentScope } from '@/lib/document-filter-scope'
 import {
   FilteredResultsSummary,
@@ -13,6 +13,8 @@ interface Props {
   versions: BudgetVersion[]
   activeVersionSlug: string
   filters: FilterOptions
+  /** See MandateExplorerClient. */
+  compactFooter?: ReactNode
 }
 
 export async function MandateExplorerServer({
@@ -20,6 +22,7 @@ export async function MandateExplorerServer({
   versions,
   activeVersionSlug,
   filters,
+  compactFooter,
 }: Props) {
   const data = await dataPromise
   const selections = {
@@ -49,6 +52,7 @@ export async function MandateExplorerServer({
       data={data}
       versions={versions}
       activeVersionSlug={activeVersionSlug}
+      compactFooter={compactFooter}
       filteredSummary={
         hasDocumentScope(filters) ? (
           <Suspense

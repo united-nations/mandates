@@ -23,10 +23,14 @@ export function OfficeRows({
   offices,
   names,
   budgetYear,
+  tablePath,
 }: {
   offices: OfficeEntry[]
   names: BodyNames
   budgetYear: number
+  /** The page with the documents table (the home): the panel links to the
+   * office's documents there. */
+  tablePath?: string
 }) {
   // The open office is in the URL (`?office=DESA`), so a panel can be
   // shared. Native history updates keep useSearchParams in step without a
@@ -105,7 +109,12 @@ export function OfficeRows({
         style={open ? areaStyle(open.area) : undefined}
       >
         {open && (
-          <OfficeDetail office={open} names={names} budgetYear={budgetYear} />
+          <OfficeDetail
+            office={open}
+            names={names}
+            budgetYear={budgetYear}
+            tablePath={tablePath}
+          />
         )}
       </SidePanel>
     </>
@@ -116,10 +125,12 @@ function OfficeDetail({
   office,
   names,
   budgetYear,
+  tablePath,
 }: {
   office: OfficeEntry
   names: BodyNames
   budgetYear: number
+  tablePath?: string
 }) {
   const bodies = office.bodies.filter((entry) => entry.body)
   const unrecorded = office.bodies.find((entry) => !entry.body)?.count ?? 0
@@ -134,6 +145,17 @@ function OfficeDetail({
         , this office cites <strong>{plural(office.count, 'mandate')}</strong>:
         the decisions of UN bodies that ask it to do its work.
       </p>
+      {tablePath && (
+        <p className="-mt-6 text-sm">
+          <Link
+            href={`${tablePath}?${new URLSearchParams({ entity: office.code })}#mandates`}
+            className={`${styles.link} font-semibold`}
+          >
+            Show these {plural(office.count, 'document')} in the table
+            <ArrowRight aria-hidden className="ms-1 inline size-3.5" />
+          </Link>
+        </p>
+      )}
       <AcrossSites count={office.count} links={office.links} />
       {office.links.programme && (
         <ProgrammeLink href={office.links.programme} />
@@ -180,7 +202,7 @@ function OfficeDetail({
             {office.subprogrammes.map((programme) => (
               <li key={programme.id}>
                 {programme.number !== null && (
-                  <p className="text-xs font-semibold tracking-[0.12em] text-[var(--area-ink)] uppercase">
+                  <p className="text-sm font-semibold text-[var(--area-ink)]">
                     Subprogramme {programme.number}
                   </p>
                 )}

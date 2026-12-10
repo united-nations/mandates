@@ -33,6 +33,9 @@ interface MandateExplorerClientProps {
   data: ApiResponse
   versions: BudgetVersion[]
   activeVersionSlug: string
+  /** A short preview of the table (the home): no toolbar and no pagination,
+   * this footer in their place (for example "Show all documents"). */
+  compactFooter?: ReactNode
 }
 
 export function MandateExplorerClient({
@@ -40,6 +43,7 @@ export function MandateExplorerClient({
   data,
   versions,
   activeVersionSlug,
+  compactFooter,
 }: MandateExplorerClientProps) {
   const { filters, setFilter } = useFilters()
   const searchParams = useSearchParams()
@@ -105,7 +109,7 @@ export function MandateExplorerClient({
             column set outgrows it the table scrolls sideways rather than the
             band widening. */}
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
-          <div className="mb-4">
+          <div className={compactFooter ? 'hidden' : 'mb-4'}>
             <FilterControls
               entitiesData={allEntities}
               allOrgans={allOrgans}
@@ -172,7 +176,8 @@ export function MandateExplorerClient({
             />
           </div>
 
-          <div className="mt-4">
+          {compactFooter && <div className="mt-4">{compactFooter}</div>}
+          <div className={compactFooter ? 'hidden' : 'mt-4'}>
             <PaginationControls
               currentPage={pagination.page}
               totalPages={pagination.totalPages}
