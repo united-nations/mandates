@@ -1,57 +1,144 @@
-import { CitationCounts } from '@/components/CitationCounts'
 import { DocumentSymbol } from '@/components/DocumentSymbol'
-import { MandateMetadata } from '@/components/MandateMetadata'
+import { bodyName, bodyNames } from '@/components/redesign/bodies'
+import { getMandatedSgReports } from '@/lib/data/mandated-sg-reports'
+import { getMandateBySymbol, getResolutionSeries } from '@/lib/data/mandates'
 import { getAllEntities } from '@/lib/data/entities'
-import { getMandateBySymbol } from '@/lib/data/mandates'
 import { getAllOrgans } from '@/lib/data/organs'
+import { getParagraphsBySymbol } from '@/lib/data/paragraphs'
+import { explainerTexts } from '@/lib/en_text_contents'
+import { buildResolutionCitationTree } from '@/lib/resolution-citation-tree'
 import { mandatePath } from '@/lib/seo'
 import { getMandateDisplayTitle } from '@/lib/utils'
 import { ExampleCarousel } from './ExampleCarousel'
 
+type Section = { heading: string; summary: string }
+
+const list = (items: string[], max: number) =>
+  items.length > max
+    ? `${items.slice(0, max).join(', ')} and ${items.length - max} more`
+    : items.join(', ')
+
 /**
- * A few documents as the reader sees them in the sidebar of the table: the
- * same header, details and citations, cut short. A click opens the real
- * sidebar.
+ * A few documents as an outline of their sidebar: every section heading of
+ * the sidebar (the same questions, in the same order) with one line of what
+ * the section holds for that document. The preview has no links of its own;
+ * the whole panel opens the real sidebar.
  */
 export async function SidebarExamples({
   symbols,
   budgetVersion,
 }: {
   symbols: readonly string[]
-  budgetVersion?: string
+  /** The budget version of the table, so the citations match it. */
+  budgetVersion: string
 }) {
-  const [mandates, entities, organs] = await Promise.all([
-    Promise.all(symbols.map((symbol) => getMandateBySymbol(symbol))),
-    getAllEntities(),
+  const [organs, allEntities] = await Promise.all([
     getAllOrgans(),
+    getAllEntities(),
   ])
-  const slides = mandates.map((mandate, i) => {
-    if (!mandate)
-      throw new Error(`Sidebar examples: ${symbols[i]} is not in the registry`)
-    const title = getMandateDisplayTitle(mandate)
-    return {
-      symbol: mandate.full_document_symbol,
-      title,
-      href: mandatePath(mandate.full_document_symbol),
-      body: (
-        <>
-          <header className="border-b px-5 pt-5 pb-4">
-            <h3 className="text-lg leading-snug font-semibold">{title}</h3>
-            <DocumentSymbol className="mt-1 inline-flex">
-              {mandate.full_document_symbol}
-            </DocumentSymbol>
-          </header>
-          <div className="space-y-6 px-5 py-5">
-            <MandateMetadata mandate={mandate} organs={organs} />
-            <CitationCounts
-              mandate={mandate}
-              entities={entities}
-              budgetVersion={budgetVersion}
-            />
-          </div>
-        </>
-      ),
-    }
-  })
+  const names = bodyNames(organs)
+  const slides = await Promise.all(
+    symbols.map(async (symbol) => {
+      const [mandate, series, reports, paragraphs] = await Promise.all([
+        getMandateBySymbol(symbol, budgetVersion),
+        getResolutionSeries(symbol),
+        getMandatedSgReports(symbol),
+        getParagraphsBySymbol(symbol),
+      ])
+      if (!mandate)
+        throw new Error(`Sidebar examples: ${symbol} is not in the registry`)
+      const text = explainerTexts.mandateDetail
+      // The same entities as the sidebar's "Who cites…" (CitationCounts).
+      const entities = buildResolutionCitationTree(
+        mandate,
+        allEntities
+      ).tree.map((e) => e.entity)
+      const reportCount =
+        reports?.source === 'union'
+          ? reports.data.reports.length
+          : reports?.source === 'catalogue_notes'
+            ? reports.reports.length
+            : 0
+      const firstOperative = paragraphs.find(
+        (p) => p.paragraph_type === 'operative'
+      )
+      const subjects = mandate.subject_headings ?? []
+      const sections: Section[] = [
+        {
+          heading: 'Who adopted this document and its mandates?',
+          summary: [
+            bodyName(mandate.body, names),
+            mandate.year,
+            mandate.agenda_item_numbers?.length
+              ? `agenda item ${mandate.agenda_item_numbers[0]}`
+              : null,
+          ]
+            .filter(Boolean)
+            .join(', '),
+        },
+        {
+          heading: series?.is_collection
+            ? 'What else is in this group?'
+            : 'What other versions does this mandate have?',
+          summary:
+            series && series.series_count > 1
+              ? `${series.series_count} documents${
+                  series.first_year && series.last_year
+                    ? `, ${series.first_year}–${series.last_year}`
+                    : ''
+                }`
+              : 'None in the registry',
+        },
+        {
+          heading: text.citationCounts.title,
+          summary: entities.length
+            ? `${entities.length} ${entities.length === 1 ? 'entity' : 'entities'}: ${list(entities, 5)}`
+            : 'Not cited in the budget',
+        },
+        {
+          heading: text.sgReportsUnion.title,
+          summary: reportCount
+            ? `${reportCount} ${reportCount === 1 ? 'report' : 'reports'}`
+            : 'None linked yet',
+        },
+        {
+          heading: 'What subjects does this mandate have?',
+          summary: subjects.length ? list(subjects, 3) : 'None',
+        },
+        {
+          heading: 'What’s in this document?',
+          summary: firstOperative
+            ? `${firstOperative.prefix ?? ''} ${firstOperative.text}`.trim()
+            : `${paragraphs.length} paragraphs`,
+        },
+      ]
+      const title = getMandateDisplayTitle(mandate)
+      return {
+        symbol: mandate.full_document_symbol,
+        title,
+        href: mandatePath(mandate.full_document_symbol),
+        body: (
+          <>
+            <header className="border-b px-5 pt-5 pb-4">
+              <p className="text-lg leading-snug font-semibold">{title}</p>
+              <DocumentSymbol className="mt-1 inline-flex">
+                {mandate.full_document_symbol}
+              </DocumentSymbol>
+            </header>
+            <dl className="divide-y px-5">
+              {sections.map((section) => (
+                <div key={section.heading} className="py-3">
+                  <dt className="font-semibold">{section.heading}</dt>
+                  <dd className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
+                    {section.summary}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        ),
+      }
+    })
+  )
   return <ExampleCarousel slides={slides} />
 }

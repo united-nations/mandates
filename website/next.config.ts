@@ -108,6 +108,12 @@ const nextConfig: NextConfig = {
         destination: '/system/resources',
         permanent: false,
       },
+      // The charts page is gone; its table filters live on the home.
+      {
+        source: '/secretariat/analytics',
+        destination: '/secretariat',
+        permanent: false,
+      },
       // The contacts are in the organization panels of the one system page.
       {
         source: '/system/contacts',

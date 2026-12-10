@@ -263,6 +263,25 @@
 
 /* An entity as one line: code and name, a bar (length: mandates cited,
    colours: the bodies that ask), the number. */
+/* Entities of an area: one line each, in aligned columns (code, name,
+   documents cited with a small bar, expenditure). Long names are cut with
+   "…" on wide screens (the panel shows the full name); on a phone the name
+   has the full width and wraps, and the numbers go under it. */
+.officeHead,
+.officeRow {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 7.5rem 6rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+.officeHead {
+  padding: 0 0 0.375rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.officeHead > span:nth-child(n + 3) {
+  text-align: right;
+}
 .officeRows {
   border-top: 1px solid var(--border);
 }
@@ -270,14 +289,12 @@
   border-bottom: 1px solid var(--border);
 }
 .officeRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(6rem, 14rem) 3.5rem;
-  align-items: center;
-  gap: 1rem;
   width: calc(100% + 1rem);
   margin-inline: -0.5rem;
-  padding: 0.625rem 0.5rem;
+  padding: 0.5rem;
   text-align: left;
+  font-size: 1rem;
+  line-height: 1.5rem;
   cursor: pointer;
 }
 .officeRow:hover {
@@ -291,45 +308,62 @@
   outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
-.officeName {
-  font-size: 1rem;
-  line-height: 1.35;
-  text-wrap: pretty;
-}
 .officeCode {
-  display: inline-block;
-  min-width: 3.75rem;
-  margin-right: 0.5rem;
-  font-size: 0.875rem;
   font-weight: 600;
+}
+.officeName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.officeCount,
+.officeSpend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.officeSpend {
   color: var(--muted-foreground);
 }
 .officeBar {
   display: block;
-  height: 0.625rem;
+  width: 3rem;
+  height: 0.375rem;
 }
 .officeBar > span {
-  display: flex;
+  display: block;
   height: 100%;
   min-width: 2px;
-  gap: 1px;
-  overflow: hidden;
+  margin-left: auto;
   border-radius: 2px;
-}
-.officeBar > span > span {
-  height: 100%;
-}
-.officeCount {
-  text-align: right;
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
+  background: color-mix(in oklab, var(--foreground) 35%, transparent);
 }
 @media (max-width: 639px) {
-  .officeRow {
-    grid-template-columns: minmax(0, 1fr) 3rem;
+  .officeHead {
+    display: none;
   }
-  .officeBar {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .officeRow {
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    row-gap: 0.125rem;
+  }
+  .officeName {
+    grid-column: 2 / -1;
+    white-space: normal;
+  }
+  .officeCount {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+/* "documents" after the number, on a phone only (no column header there). */
+.officeUnit {
+  display: none;
+}
+@media (max-width: 639px) {
+  .officeUnit {
+    display: inline;
+    margin-left: -0.25rem;
   }
 }

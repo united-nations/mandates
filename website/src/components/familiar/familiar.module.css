@@ -82,15 +82,38 @@
   }
 }
 
-/* The question links, under the site header while the page scrolls. */
-.stickyNav {
-  position: sticky;
+/* "On this page", under the site header once the first question has
+   scrolled away (ScrollSpyNav). Fixed: it does not move the page. */
+.contentsBar {
+  position: fixed;
+  inset-inline: 0;
   top: var(--site-header-height, 0px);
   z-index: 30;
-  margin-top: 1.25rem;
   border-bottom: 1px solid var(--border);
   background: var(--background);
   padding-block: 0.625rem;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  visibility: hidden;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out,
+    visibility 0s linear 150ms;
+}
+.contentsBar[data-shown] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contentsBar,
+  .contentsBar[data-shown] {
+    transition: none;
+    transform: none;
+  }
 }
 
 /* A heading column and a content column (as the question heads). */
@@ -141,12 +164,23 @@
   flex-wrap: wrap;
   gap: 0.75rem 1.75rem;
 }
-/* In the sticky bar: one line, which scrolls sideways on a phone. */
-.stickyNav .nav {
+/* In the bar: one line, which scrolls sideways on a phone, with a fade
+   at the right edge that shows that more follow. */
+.contentsBar .nav {
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
   white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .contentsBar .nav {
+    mask-image: linear-gradient(
+      to right,
+      black calc(100% - 2.5rem),
+      transparent
+    );
+    padding-inline-end: 2.5rem;
+  }
 }
 .nav a {
   display: inline-flex;
@@ -183,18 +217,14 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.navNumber[data-symbol] {
-  background: transparent;
-  color: var(--data-ink);
-  box-shadow: inset 0 0 0 1.5px var(--data-ink);
-}
 
-/* "Show all documents from any body …": a sentence of choices (as the
-   "Search first" version). */
+/* "Show documents from any body …, most cited first": a sentence of
+   choices in the body size, right above the table. A choice is a word in
+   medium weight with a thin underline and a small chevron; a chosen one is
+   in the link colour with a thicker underline. */
 .sentence {
-  font-size: 1.125rem;
-  line-height: 2;
-  font-weight: 300;
+  font-size: 1rem;
+  line-height: 2.25rem;
 }
 .sentence select {
   /* Size each choice to its chosen option, so the sentence reads as one. */
@@ -205,11 +235,20 @@
   border: 0;
   border-bottom: 1px solid var(--muted-foreground);
   border-radius: 0;
-  background: transparent;
-  padding: 0 0.25rem 0.0625rem;
-  font-weight: 600;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 0.125rem center / 0.875rem;
+  padding: 0 1.125rem 0 0.125rem;
+  font-weight: 500;
   color: var(--foreground);
   cursor: pointer;
+}
+/* Where a select cannot size to its content (Firefox, older Safari), a
+   long option must not break the sentence apart. */
+@supports not (field-sizing: content) {
+  .sentence select {
+    max-width: 14rem;
+  }
 }
 .sentence select:hover {
   border-bottom-color: var(--foreground);
@@ -221,32 +260,6 @@
 .sentence select:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-}
-
-/* Most cited · Most recent */
-.sort {
-  display: flex;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
-  font-size: 0.875rem;
-  color: var(--muted-foreground);
-}
-.sort button {
-  cursor: pointer;
-  color: var(--foreground);
-  text-underline-offset: 6px;
-}
-.sort button:hover {
-  text-decoration: underline;
-}
-.sort button[aria-pressed='true'] {
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-.sort button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
 }
 
 /* Under the short table: how many, and the way to all of them. */

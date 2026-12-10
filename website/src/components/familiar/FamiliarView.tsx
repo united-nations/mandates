@@ -17,7 +17,6 @@ import {
 import {
   bodyName,
   bodyNames,
-  instrumentNote,
   isMandatingBody,
 } from '@/components/redesign/bodies'
 import { ChamberCards } from '@/components/redesign/ChamberCards'
@@ -43,19 +42,16 @@ import {
   SUBJECT_DOMAIN_LABELS,
   parseSearchParams,
 } from '@/lib/filter-constants'
-import { formatBudgetUsd } from '@/lib/format-budget'
 import { reportTitle } from '@/lib/report-title'
 import { mandatePath } from '@/lib/seo'
 import { BIG_FOUR_BODIES } from '@/lib/suggest/links'
 import { getSuggestIndex } from '@/lib/suggest/load'
 
 import styles from './familiar.module.css'
-import { BodyLegend } from '@/components/redesign/BodyLegend'
 import { ScrollSpyNav } from './ScrollSpyNav'
 import { SidebarExamples } from './SidebarExamples'
 import { ScrollToTable } from './ScrollToTable'
 import { SentenceFilter, type SentenceGroup } from './SentenceFilter'
-import { SortToggle } from './SortToggle'
 
 type Params = Record<string, string | string[] | undefined>
 
@@ -72,7 +68,7 @@ const EXAMPLE_SYMBOL = 'A/RES/80/137'
  * where we can. */
 const SIDEBAR_EXAMPLES = [
   EXAMPLE_SYMBOL,
-  'S/RES/2743 (2024)',
+  'S/RES/1325(2000)',
   'A/HRC/RES/59/15',
   'A/RES/80/138',
 ] as const
@@ -94,12 +90,14 @@ const SUBJECT_GROUPS = [
   { label: 'People and society', codes: ['08', '10', '11', '13', '14', '15'] },
 ] as const
 
+/** The sections of the page, for the "On this page" bar. */
 const QUESTIONS = [
   { number: '1', label: 'What is the UN asked to do?', href: '#what' },
+  { number: '', label: 'What is a mandate?', href: '#what-is-a-mandate' },
   { number: '2', label: 'Who asks?', href: '#who-asks' },
   { number: '3', label: 'Who implements?', href: '#who-implements' },
   { number: '4', label: 'How is it implemented?', href: '#how' },
-  { number: '⇄', label: 'Compare two versions', href: '#compare' },
+  { number: '', label: 'Compare versions', href: '#compare' },
 ]
 
 const n = (value: number) => value.toLocaleString('en')
@@ -187,9 +185,6 @@ export async function FamiliarView({ params }: { params: Params }) {
   const latestReports = reports.reports.slice(0, 5)
   const thisYear = new Date().getUTCFullYear()
   const areas = programmes.areas.filter((area) => area.offices.length > 0)
-  const areaSpent = (area: (typeof areas)[number]) =>
-    area.offices.reduce((sum, o) => sum + (o.links.resources?.amount ?? 0), 0)
-  const maxSpent = Math.max(1, ...areas.map(areaSpent))
   const entityCodes = new Set(
     programmes.areas.flatMap((a) => a.offices.map((o) => o.code))
   )
@@ -240,6 +235,16 @@ export async function FamiliarView({ params }: { params: Params }) {
     ...Array.from({ length: 16 }, (_, i) => 2025 - i * 5),
   ].filter((value, i, all) => all.indexOf(value) === i)
 
+  const sentence = (
+    <SentenceFilter
+      bodies={sentenceBodies}
+      entities={entityGroups}
+      subjects={subjectGroups}
+      years={years}
+      citedLabel={`cited in the ${pageData.active.version?.ppb_year ?? year} budget documents`}
+    />
+  )
+
   return (
     <LookScope className="pb-24">
       <OpenSharedMandate />
@@ -261,61 +266,51 @@ export async function FamiliarView({ params }: { params: Params }) {
         <HomeSearchField query={filters.keyword} className="mt-6" />
       </section>
 
-      {/* The questions of the page, under the site header while scrolling. */}
-      <div className={styles.stickyNav}>
-        <div className={q.container}>
-          <ScrollSpyNav items={QUESTIONS} label="Questions on this page" />
-        </div>
-      </div>
+      {/* "On this page": appears once question 1 has scrolled away. */}
+      <ScrollSpyNav
+        items={QUESTIONS}
+        label="On this page"
+        showAfter="what-title"
+      />
 
       {/* ---------------- 1. What: the table ---------------- */}
-      {/* The sticky bar above names this question, so its heading is for
-          screen readers only; the filter sentence and the order lead. */}
       <section
         id="what"
         aria-labelledby="what-title"
-        className={`${styles.section} pt-5`}
+        className={`${styles.section} mt-12`}
       >
-        <div id="mandates" className={styles.section}>
-          <div className={q.container}>
-            <h2 id="what-title" className="sr-only">
-              1. What is the UN asked to do?
-            </h2>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-              <SentenceFilter
-                bodies={sentenceBodies}
-                entities={entityGroups}
-                subjects={subjectGroups}
-                years={years}
-                citedLabel={`cited in the ${pageData.active.version?.ppb_year ?? year} budget documents`}
-              />
-              <SortToggle />
-            </div>
-          </div>
-          <div className="pt-3">
-            <Suspense
-              fallback={
-                <div className={q.container}>
-                  <LoadingSkeleton variant="list" count={TABLE_ROWS} />
-                </div>
-              }
-            >
-              <MandateExplorerServer
-                filters={pageData.filters}
-                dataPromise={pageData.dataPromise}
-                versions={pageData.versions}
-                activeVersionSlug={pageData.active.slug}
-                foldedToolbar
-                defaultPageSize={TABLE_ROWS}
-              />
-            </Suspense>
-            <p className={`${q.container} mt-6`}>
-              <Link href="/secretariat/analytics" className={styles.more}>
-                The documents in charts: by year, body, entity and subject{' '}
-                <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </p>
-          </div>
+        <header className={q.container}>
+          <h2 id="what-title" className={styles.h2}>
+            <span className={styles.number} aria-hidden>
+              1
+            </span>
+            What is the UN asked to do?
+          </h2>
+          <p className={`${styles.body} mt-3 max-w-3xl`}>
+            All documents in the registry. Choose a body, entity, subject or
+            year, or search; open a document to see who adopted it, who cites it
+            and what it says.
+          </p>
+        </header>
+        <div id="mandates" className={`${styles.section} mt-6`}>
+          <Suspense
+            fallback={
+              <div className={q.container}>
+                <div className="mb-4">{sentence}</div>
+                <LoadingSkeleton variant="list" count={TABLE_ROWS} />
+              </div>
+            }
+          >
+            <MandateExplorerServer
+              filters={pageData.filters}
+              dataPromise={pageData.dataPromise}
+              versions={pageData.versions}
+              activeVersionSlug={pageData.active.slug}
+              foldedToolbar
+              defaultPageSize={TABLE_ROWS}
+              lead={sentence}
+            />
+          </Suspense>
         </div>
       </section>
 
@@ -421,17 +416,12 @@ export async function FamiliarView({ params }: { params: Params }) {
             </ul>
             {notBodies.length > 0 && (
               <>
-                <h3 className={`${styles.h3} mt-10`}>
-                  Also cited, but not bodies
-                </h3>
+                <h3 className={`${styles.h3} mt-10`}>Also cited</h3>
                 <ul className={q.otherBodies}>
                   {notBodies.map((body) => (
                     <li key={body.short}>
                       <Link href={tableHref('organ', body.short)}>
                         {bodyName(body.short, names)}
-                        {instrumentNote(body.short) && (
-                          <span> ({instrumentNote(body.short)})</span>
-                        )}
                       </Link>
                       <span>{n(body.documents)}</span>
                     </li>
@@ -482,19 +472,9 @@ export async function FamiliarView({ params }: { params: Params }) {
             </Link>
           </header>
           <div>
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-              <p className="text-sm text-muted-foreground">
-                Bars: mandates cited, coloured by the body that asks.
-              </p>
-              <BodyLegend names={names} />
-            </div>
             <div className={q.areas}>
               {areas.map((area) => {
                 const codes = new Set(area.offices.map((o) => o.code))
-                const spent = area.offices.reduce(
-                  (sum, o) => sum + (o.links.resources?.amount ?? 0),
-                  0
-                )
                 return (
                   <details
                     key={area.name ?? 'other'}
@@ -509,21 +489,6 @@ export async function FamiliarView({ params }: { params: Params }) {
                       <span className={q.areaMeta}>
                         {codes.size} {codes.size === 1 ? 'entity' : 'entities'}
                       </span>
-                      {/* Spent in 2025, as a bar against the largest area. */}
-                      <span className={q.areaSpend}>
-                        {spent > 0 && (
-                          <>
-                            <span className={q.areaSpendBar} aria-hidden>
-                              <span
-                                style={{
-                                  width: `${(spent / maxSpent) * 100}%`,
-                                }}
-                              />
-                            </span>
-                            <span>{formatBudgetUsd(spent)}</span>
-                          </>
-                        )}
-                      </span>
                       <ChevronRight aria-hidden className={q.chevron} />
                     </summary>
                     <div className={q.areaBody}>
@@ -535,7 +500,7 @@ export async function FamiliarView({ params }: { params: Params }) {
                       />
                       {area.offices.some((o) => o.stream === 'pko') && (
                         <>
-                          <h4 className="mt-6 text-base font-semibold">
+                          <h4 className="mt-6 mb-2 text-base font-semibold">
                             Peacekeeping missions and support offices
                           </h4>
                           <OfficeRows
@@ -554,9 +519,10 @@ export async function FamiliarView({ params }: { params: Params }) {
               })}
             </div>
             <p className={`${q.note} mt-4`}>
-              Grey bars: 2025 expenditure (regular budget, other assessed and
-              extrabudgetary) reported in A/81/6, for the entities we could
-              match. Peacekeeping is not included.
+              Entities by documents cited, most first. Expenditure: 2025
+              (regular budget, other assessed and extrabudgetary), as reported
+              in A/81/6; “—” where we could not match the entity, and for
+              peacekeeping.
             </p>
           </div>
         </section>

@@ -311,22 +311,26 @@
 }
 
 .compareForm {
-  display: grid;
-  gap: 0.75rem;
   margin-top: 2rem;
   border-top: 1px solid rgb(255 255 255 / 0.14);
   padding-top: 1.5rem;
 }
+/* The legend on its own line, then the two fields and the button on one
+   line, their bottoms aligned. */
+.compareForm fieldset {
+  display: grid;
+  gap: 0.75rem;
+}
 @media (min-width: 768px) {
-  .compareForm {
-    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+  .compareForm fieldset {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
     align-items: end;
   }
 }
-.compareForm p {
-  font-size: 0.875rem;
+.compareForm legend {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
   font-weight: 600;
-  align-self: center;
 }
 .compareForm label {
   display: grid;
@@ -578,12 +582,31 @@ a.docTitle:focus-visible {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    to top,
-    rgb(0 0 0 / 0.78),
-    rgb(0 0 0 / 0.1) 55%,
-    transparent 75%
-  );
+  /* As the area tiles of UN Results: the colour of the body over a dark
+     base where the text is, and a light shade at the top for the credit. */
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in oklab, var(--body, #1b1a17) 55%, black) 0%,
+      color-mix(in oklab, var(--body, #1b1a17) 45%, transparent) 42%,
+      transparent 78%
+    ),
+    linear-gradient(to top, rgb(0 0 0 / 0.5), transparent 60%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 28%);
+}
+.chamberCredit {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.625rem;
+  left: 0.625rem;
+  text-align: right;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: rgb(255 255 255 / 0.92);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .chamberText {
   position: absolute;
@@ -615,7 +638,7 @@ a.docTitle:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 .credit {
-  margin-top: 0.375rem;
+  margin-top: 0.625rem;
   font-size: 0.75rem;
   line-height: 1.35;
   color: var(--muted-foreground);
@@ -664,7 +687,7 @@ a.docTitle:focus-visible {
 }
 .area > summary {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto minmax(7rem, 12rem) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 0.75rem;
   padding: 0.875rem 0.25rem;
@@ -776,34 +799,6 @@ a.docTitle:focus-visible {
 }
 .note strong {
   font-weight: 600;
-}
-
-/* The spending of an area: a quiet bar and the amount. */
-.areaSpend {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--muted-foreground);
-  font-variant-numeric: tabular-nums;
-}
-.areaSpendBar {
-  flex: 1;
-  height: 0.375rem;
-}
-.areaSpendBar > span {
-  display: block;
-  height: 100%;
-  border-radius: 2px;
-  background: color-mix(in oklab, var(--muted-foreground) 35%, white);
-}
-@media (max-width: 639px) {
-  .area > summary {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-  .areaSpend {
-    display: none;
-  }
 }
 
 /* The three example cards are one height, and their documents and links

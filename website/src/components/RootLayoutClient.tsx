@@ -35,7 +35,6 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
       '/secretariat/entities-and-programs',
       '/secretariat/agenda-items',
       '/secretariat/reports',
-      '/secretariat/analytics',
       '/system',
       '/system/resources',
       '/focal-points/directory',

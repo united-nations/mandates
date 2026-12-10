@@ -8,7 +8,8 @@ import { areaColor, areaShortName, areaStyle } from '@/components/look/area'
 import type { OfficeEntry } from '@/lib/data/secretariat-programmes'
 import { officeBudgetPlace } from '@/lib/office-budget-place'
 import { AcrossSites, AcrossSitesInline } from './AcrossSites'
-import { bodyName, bodySummary, instrumentNote, type BodyNames } from './bodies'
+import { formatBudgetUsd } from '@/lib/format-budget'
+import { bodyName, bodySummary, type BodyNames } from './bodies'
 import { bodyColor } from './body-colors'
 import styles from './redesign.module.css'
 
@@ -48,13 +49,19 @@ export function OfficeRows({
       `${pathname}${query ? `?${query}` : ''}`
     )
   }
+  // Most documents cited first: the order the number column shows.
+  const sorted = offices.toSorted((x, y) => y.count - x.count)
   const max = Math.max(1, ...offices.map((office) => office.count))
   return (
     <>
+      <div className={styles.officeHead} aria-hidden>
+        <span>Entity</span>
+        <span>Documents cited</span>
+        <span>Expenditure {budgetYear - 2}</span>
+      </div>
       <ul className={styles.officeRows}>
-        {offices.map((office) => {
-          const named = office.bodies.filter((entry) => entry.body)
-          const total = office.bodies.reduce((sum, e) => sum + e.count, 0)
+        {sorted.map((office) => {
+          const amount = office.links.resources?.amount
           return (
             <li key={office.id}>
               <button
@@ -63,39 +70,28 @@ export function OfficeRows({
                 onClick={() => setOpen(office)}
                 aria-haspopup="dialog"
               >
+                <span className={styles.officeCode}>{office.code}</span>
                 <span className={styles.officeName}>
-                  {office.code !== office.name && (
-                    <span className={styles.officeCode}>{office.code}</span>
-                  )}
-                  {office.name}
-                </span>
-                {/* Length: mandates cited; colours: the bodies that ask. */}
-                <span className={styles.officeBar} aria-hidden>
-                  <span style={{ width: `${(office.count / max) * 100}%` }}>
-                    {office.bodies.map((entry) => (
-                      <span
-                        key={entry.body ?? 'none'}
-                        title={`${bodyName(entry.body, names)}: ${entry.count}`}
-                        style={{
-                          flexGrow: entry.count,
-                          background: bodyColor(entry.body),
-                        }}
-                      />
-                    ))}
-                    {total === 0 && (
-                      <span
-                        style={{ flexGrow: 1, background: bodyColor(null) }}
-                      />
-                    )}
-                  </span>
+                  {office.code !== office.name ? office.name : ''}
                 </span>
                 <span className={styles.officeCount}>
+                  <span className={styles.officeBar} aria-hidden>
+                    <span style={{ width: `${(office.count / max) * 100}%` }} />
+                  </span>
                   {office.count.toLocaleString('en')}
+                  <span className={styles.officeUnit} aria-hidden>
+                    {' '}
+                    documents
+                  </span>
+                  <span className="sr-only"> documents cited</span>
                 </span>
-                <span className="sr-only">
-                  {plural(office.count, 'mandate')}
-                  {named.length > 0 &&
-                    `, asked by ${bodySummary(office.bodies, names)}`}
+                <span className={styles.officeSpend}>
+                  {amount ? formatBudgetUsd(amount) : '—'}
+                  <span className="sr-only">
+                    {amount
+                      ? ` expenditure in ${budgetYear - 2}`
+                      : ' no expenditure figure'}
+                  </span>
                 </span>
               </button>
             </li>
@@ -181,15 +177,7 @@ function OfficeDetail({
           <ul className={`${styles.bodies} mt-4`}>
             {bodies.map((entry) => (
               <li key={entry.body ?? 'none'}>
-                <span>
-                  {bodyName(entry.body, names)}
-                  {instrumentNote(entry.body) && (
-                    <span className={styles.muted}>
-                      {' '}
-                      ({instrumentNote(entry.body)})
-                    </span>
-                  )}
-                </span>
+                <span>{bodyName(entry.body, names)}</span>
                 <span className={styles.number}>{entry.count}</span>
                 <span className={styles.bar} aria-hidden>
                   <span

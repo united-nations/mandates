@@ -89,28 +89,30 @@ export function CompareBand({
         ))}
       </ul>
       <form action="/compare" method="get" className={styles.compareForm}>
-        <p {...src('agent', 'QuestionsView compare band')}>
-          Or compare any two:
-        </p>
-        <label>
-          Older document
-          <input
-            name="a"
-            placeholder="A/RES/78/153"
-            required
-            autoComplete="off"
-          />
-        </label>
-        <label>
-          Newer document
-          <input
-            name="b"
-            placeholder="A/RES/79/206"
-            required
-            autoComplete="off"
-          />
-        </label>
-        <button type="submit">Compare</button>
+        <fieldset>
+          <legend {...src('agent', 'QuestionsView compare band')}>
+            Or compare any two
+          </legend>
+          <label>
+            Older document
+            <input
+              name="a"
+              placeholder="A/RES/78/153"
+              required
+              autoComplete="off"
+            />
+          </label>
+          <label>
+            Newer document
+            <input
+              name="b"
+              placeholder="A/RES/79/206"
+              required
+              autoComplete="off"
+            />
+          </label>
+          <button type="submit">Compare</button>
+        </fieldset>
       </form>
     </section>
   )

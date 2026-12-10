@@ -1,7 +1,7 @@
 'use client'
 
 import { ExportMenu } from '@/components/ExportMenu'
-import { useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { SlidersHorizontal } from 'lucide-react'
 import { ActiveFilters } from '@/components/ActiveFilters'
 import { hasDocumentScope } from '@/lib/document-filter-scope'
@@ -13,6 +13,11 @@ import {
 } from '@/components/MandateScopeControls'
 import { PaginationControls } from '@/components/PaginationControls'
 import { Switch } from '@/components/ui/switch'
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover'
 import {
   Tooltip,
   TooltipContent,
@@ -40,6 +45,9 @@ interface MandateExplorerClientProps {
   foldedToolbar?: boolean
   /** Rows per page when the address does not say (15). */
   defaultPageSize?: number
+  /** With `foldedToolbar`: the filter sentence, on one row with the
+   * "Options" button, right above the table. */
+  lead?: ReactNode
 }
 
 export function MandateExplorerClient({
@@ -49,6 +57,7 @@ export function MandateExplorerClient({
   activeVersionSlug,
   foldedToolbar = false,
   defaultPageSize = 15,
+  lead,
 }: MandateExplorerClientProps) {
   const { filters, setFilter } = useFilters()
   const searchParams = useSearchParams()
@@ -60,10 +69,8 @@ export function MandateExplorerClient({
     searchParams.get('limit') || String(defaultPageSize),
     10
   )
-  // The folded toolbar opens by itself when one of its options is in use.
-  const [toolbarOpen, setToolbarOpen] = useState(
-    filters.group === '1' || !!filters.cited
-  )
+  // The "Options" button shows a dot while one of its options is changed.
+  const optionsChanged = filters.group === '1' || !!filters.ppb_version
   const { mandates, pagination, filterOptions, reference, sidebar } = data
   const allOrgans = reference?.organs || []
   const allEntities = reference?.entities || []
@@ -124,8 +131,7 @@ export function MandateExplorerClient({
 
   return (
     <div>
-      {/* Registry totals and view navigation live in the shared card tabs;
-          charts are available at /secretariat/analytics.
+      {/* Registry totals and view navigation live in the shared card tabs.
 
           Years card still hidden — keep code for potential re-enable:
           {filterOptions.yearRange && (
@@ -147,22 +153,68 @@ export function MandateExplorerClient({
             band widening. */}
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
           {foldedToolbar ? (
-            <div className="mb-4">
-              <button
-                type="button"
-                aria-expanded={toolbarOpen}
-                aria-controls="table-options"
-                onClick={() => setToolbarOpen((open) => !open)}
-                className="inline-flex items-center gap-1.5 text-sm text-un-blue hover:underline"
-              >
-                <SlidersHorizontal aria-hidden className="size-4" />
-                {toolbarOpen
-                  ? 'Hide table options'
-                  : 'Table options: versions, budget, columns'}
-              </button>
-              <div id="table-options" hidden={!toolbarOpen} className="mt-3">
-                {toolbar}
-              </div>
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <div className="min-w-0 flex-1">{lead}</div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    className="relative inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-un-blue data-[state=open]:bg-accent data-[state=open]:text-foreground"
+                  >
+                    <SlidersHorizontal aria-hidden className="size-4" />
+                    Options
+                    {optionsChanged && (
+                      <>
+                        <span
+                          aria-hidden
+                          className="size-1.5 rounded-full bg-un-blue"
+                        />
+                        <span className="sr-only">(changed)</span>
+                      </>
+                    )}
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent align="end" className="w-80 space-y-4 text-sm">
+                  <div>
+                    <label className="flex cursor-pointer items-center justify-between gap-3 font-medium">
+                      Group versions
+                      <Switch
+                        checked={filters.group === '1'}
+                        onCheckedChange={(checked) =>
+                          setFilter('group', checked ? '1' : undefined)
+                        }
+                      />
+                    </label>
+                    <p className="mt-1 text-muted-foreground">
+                      {explainerTexts.versionMatching.groupTooltip}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-medium">Citations from</p>
+                    <div className="-ms-1.5 mt-1">
+                      <CitationBudgetSelect
+                        versions={versions}
+                        activeVersionSlug={activeVersionSlug}
+                      />
+                    </div>
+                  </div>
+                  <div className="hidden lg:block">
+                    <p className="font-medium">Columns</p>
+                    <div className="-ms-1.5 mt-1">
+                      <ColumnPicker
+                        visibleColumns={visibleColumns}
+                        onToggle={handleToggleColumn}
+                        onReset={handleResetColumns}
+                        facets={{
+                          organCounts: organs,
+                          entityCounts: entities,
+                          filterOptions,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </PopoverContent>
+              </Popover>
             </div>
           ) : (
             <div className="mb-4">

@@ -2,18 +2,16 @@
 
 import { ChevronLeft, ChevronRight, PanelRightOpen } from 'lucide-react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useState, type ReactNode } from 'react'
 
 type Slide = { symbol: string; title: string; href: string; body: ReactNode }
 
 /**
- * One example sidebar at a time, with arrows to the others. A click on the
- * panel (not on one of its own links) opens the document in the sidebar.
+ * One example sidebar at a time, with arrows to the others. The panel is
+ * one link that opens the document in the real sidebar.
  */
 export function ExampleCarousel({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0)
-  const router = useRouter()
   const slide = slides[index]
   const go = (step: number) =>
     setIndex((i) => (i + step + slides.length) % slides.length)
@@ -43,25 +41,19 @@ export function ExampleCarousel({ slides }: { slides: Slide[] }) {
           </button>
         </div>
       </div>
-      {/* The panel looks like the sidebar: white, a shadow on its left. */}
-      <div
-        className="relative mt-3 max-h-[34rem] cursor-pointer overflow-hidden rounded-lg border bg-white shadow-[-8px_0_24px_-12px_rgb(0_0_0/0.25)]"
-        onClick={(event) => {
-          if ((event.target as HTMLElement).closest('a, button, summary'))
-            return
-          router.push(slide.href, { scroll: false })
-        }}
-      >
-        {slide.body}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white" />
-      </div>
+      {/* The panel looks like the sidebar (white, a shadow on its left)
+          and is one link: it opens the document in the real sidebar. */}
       <Link
         href={slide.href}
         scroll={false}
-        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-un-blue hover:underline"
+        aria-label={`Open ${slide.symbol} in the sidebar`}
+        className="group relative mt-3 block rounded-lg border bg-white shadow-[-8px_0_24px_-12px_rgb(0_0_0/0.25)] transition-shadow hover:shadow-[-8px_0_28px_-10px_rgb(0_0_0/0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue"
       >
-        <PanelRightOpen aria-hidden className="size-4" />
-        Open {slide.symbol} in the sidebar
+        {slide.body}
+        <span className="flex items-center gap-1.5 border-t px-5 py-3 text-sm font-medium text-un-blue-text group-hover:underline">
+          <PanelRightOpen aria-hidden className="size-4" />
+          Open {slide.symbol} in the sidebar
+        </span>
       </Link>
     </div>
   )

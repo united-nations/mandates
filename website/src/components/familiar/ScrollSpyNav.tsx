@@ -1,28 +1,45 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { QuestionNav, type QuestionLink } from './QuestionNav'
+import styles from './familiar.module.css'
 
 /**
- * The questions of the home in the sticky bar. The question whose section
- * is under the bar is marked, so the bar also says where the reader is, and
- * the first section needs no heading of its own.
+ * "On this page": the sections of the home in a bar under the site header.
+ * It appears only once the heading of the first section has scrolled under
+ * the site header, so it never sits on top of that heading (the pattern of
+ * long guides and docs). It is fixed, so it does not move the page, and it
+ * marks the section in view (`aria-current="location"`). While it is
+ * hidden it is inert, so the keyboard cannot reach it.
  */
 export function ScrollSpyNav({
   items,
   label,
+  showAfter,
 }: {
   items: QuestionLink[]
   label: string
+  /** Id of the element whose top, once under the site header, shows the bar. */
+  showAfter: string
 }) {
   const [current, setCurrent] = useState<string | undefined>(items[0]?.href)
+  const [shown, setShown] = useState(false)
+  const bar = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const sections = items
       .map((item) => document.getElementById(item.href.replace(/^#/, '')))
       .filter((el): el is HTMLElement => el !== null)
+    const start = document.getElementById(showAfter)
     const update = () => {
-      // The bar sits under the site header; a section counts as read once
-      // its top passes a line a little below the bar.
+      const header =
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            '--site-header-height'
+          )
+        ) || 64
+      setShown(!!start && start.getBoundingClientRect().top < header)
+      // A section counts as read once its top passes a line a little below
+      // the bar.
       const line = window.innerHeight * 0.3
       let active = sections[0]
       for (const section of sections)
@@ -36,13 +53,28 @@ export function ScrollSpyNav({
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [items])
+  }, [items, showAfter])
+  // On a phone the bar scrolls sideways: keep the marked item in view.
+  useEffect(() => {
+    bar.current
+      ?.querySelector('[aria-current]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [current])
   return (
-    <QuestionNav
-      items={items}
-      current={current}
-      currentAs="location"
-      label={label}
-    />
+    <div
+      ref={bar}
+      className={styles.contentsBar}
+      data-shown={shown || undefined}
+      inert={!shown}
+    >
+      <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
+        <QuestionNav
+          items={items}
+          current={current}
+          currentAs="location"
+          label={label}
+        />
+      </div>
+    </div>
   )
 }
