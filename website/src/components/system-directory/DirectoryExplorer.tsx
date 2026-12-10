@@ -4,10 +4,7 @@ import { useState, type CSSProperties } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowUpRight, ChevronRight, Search, X } from 'lucide-react'
-import {
-  searchText,
-  toneStyle,
-} from '@/lib/system-directory'
+import { searchText, toneStyle } from '@/lib/system-directory'
 import type { DirectoryGroup, DirectoryOrg } from './model'
 import { OrgPanel } from './OrgPanel'
 import styles from './directory.module.css'
