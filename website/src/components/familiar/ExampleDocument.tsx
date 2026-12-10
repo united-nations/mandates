@@ -77,7 +77,7 @@ export async function ExampleDocument({
             <span key={office.code}>
               {i > 0 && ', '}
               <Link
-                href={`/secretariat?${new URLSearchParams({ entity: office.code })}#mandates`}
+                href={`/secretariat?${new URLSearchParams({ entity: office.code, example: String(index) })}#mandates`}
                 title={office.name ?? undefined}
                 className="text-un-blue-text hover:underline"
               >

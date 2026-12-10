@@ -20,10 +20,9 @@ export function SortToggle() {
       <span className="text-muted-foreground">Sort by</span>
       <div role="group" aria-label="Sort the documents" className="inline-flex rounded-md border">
         {SORTS.map((sort) => {
-          const active = ranked
-            ? false
-            : sort.value === undefined
-              ? !current || current === 'citing_entities_desc'
+          const active =
+            sort.value === undefined
+              ? current === 'citing_entities_desc' || (!current && !ranked)
               : current === sort.value
           return (
             <button
@@ -31,7 +30,14 @@ export function SortToggle() {
               type="button"
               title={sort.title}
               aria-pressed={active}
-              onClick={() => setFilter('sort_by', sort.value)}
+              // Under a keyword no sort_by means "best match", so "Most
+              // cited" has to be written out there.
+              onClick={() =>
+                setFilter(
+                  'sort_by',
+                  sort.value ?? (ranked ? 'citing_entities_desc' : undefined)
+                )
+              }
               className={cn(
                 'px-3 py-1 first:rounded-l-md last:rounded-r-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
                 active

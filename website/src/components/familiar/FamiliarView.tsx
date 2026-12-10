@@ -177,7 +177,7 @@ export async function FamiliarView({ params }: { params: Params }) {
   return (
     <div className="pb-16">
       <OpenSharedMandate />
-      {atTable && <ScrollToTable targetId="mandates" />}
+      <ScrollToTable targetId="mandates" enabled={atTable} />
 
       {/* Title and intro: as on every page of the site. */}
       <section className={`${container} pt-8 pb-6`}>

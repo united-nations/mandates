@@ -66,7 +66,11 @@ export function SentenceFilter({
               <option value="">{s.any}</option>
               {/* A value set elsewhere (a column filter, a link) that is not
                   in the list still shows as chosen. */}
-              {value && !known && <option value={value}>{value}</option>}
+              {value && !known && (
+                <option value={value}>
+                  {s.key === 'start_year' ? `since ${value}` : value}
+                </option>
+              )}
               {s.groups.map((group) =>
                 group.label ? (
                   <optgroup key={group.label} label={group.label}>
@@ -86,6 +90,7 @@ export function SentenceFilter({
               )}
             </select>{' '}
             {s.key === 'cited' && 'documents '}
+            {s.key === 'start_year' && filters.end_year && `to ${filters.end_year} `}
           </span>
         )
       })}
