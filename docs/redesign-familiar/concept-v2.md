@@ -90,3 +90,6 @@ v2 says nothing, v1 holds.
 1. ~~Default sort~~ — **decided (2026-12-10): keep "Most cited"** as the
    default. "Most recent" stays one click away (`sort_by=year_desc`).
 2. Restore the main branch's filter dialogs next to the sentence?
+3. ~~Top search and active filters~~ — **decided (2026-12-10): start a new
+   search.** A search from the top of the page clears the active filters and
+   shows the keyword results in the table.
