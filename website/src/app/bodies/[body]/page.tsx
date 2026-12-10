@@ -194,7 +194,6 @@ export default async function BodyPage({ params, searchParams }: Props) {
     return (
       <LookScope>
         <PrototypeBar
-          pathname={`/bodies/${code}`}
           newPage="A page for each of the four main bodies: the chamber, what the body is, and its agenda with the mandates and reports under each item."
         />
         <figure>
@@ -358,7 +357,6 @@ async function LightBodyPage({ short, long }: { short: string; long: string }) {
   return (
     <LookScope>
       <PrototypeBar
-        pathname={`/bodies/${encodeURIComponent(short)}`}
         newPage="A light page for each smaller mandating body: what the registry holds, without a photo or an agenda."
       />
       <div className={`${questions.container} pt-8 pb-24`}>

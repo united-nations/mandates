@@ -100,12 +100,18 @@ const nextConfig: NextConfig = {
       // Old routes folded into the new navigation structure.
       {
         source: '/contact',
-        destination: '/system/contacts',
+        destination: '/system/resources',
         permanent: false,
       },
       {
         source: '/contacts',
-        destination: '/system/contacts',
+        destination: '/system/resources',
+        permanent: false,
+      },
+      // The contacts are in the organization panels of the one system page.
+      {
+        source: '/system/contacts',
+        destination: '/system/resources',
         permanent: false,
       },
       // Legacy directory routes point to the matching Secretariat sections.

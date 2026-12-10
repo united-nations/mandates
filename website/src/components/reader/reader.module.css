@@ -396,15 +396,13 @@ a.badge:hover {
   padding-left: 1.5rem;
   list-style: decimal;
 }
-.more {
+.details {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--border);
-  font-size: 0.9375rem;
-  color: var(--muted-foreground);
 }
-.more a {
-  color: var(--link);
+.details > h2 {
+  margin-bottom: 1rem;
 }
 
 @media (max-width: 63.99rem) {

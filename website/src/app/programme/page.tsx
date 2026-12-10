@@ -62,7 +62,6 @@ export default async function ProgrammeRoute({
   return (
     <LookScope>
       <PrototypeBar
-        pathname="/programme"
         newPage="The shared programme page: one entity or subprogramme with its mandates, resources and results, the same on all three sites."
       />
       <div className={`${questions.container} pt-8 pb-24 sm:pt-12`}>

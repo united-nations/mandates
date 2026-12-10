@@ -4,12 +4,10 @@
 import { Breadcrumbs, trailFor } from '@/components/familiar/Breadcrumbs'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
-import { MandateChrome } from '@/components/versions/MandateChrome'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { FilterProvider } from '@/contexts/FilterContext'
 import dynamic from 'next/dynamic'
-import { Suspense } from 'react'
 import { usePathname, useSelectedLayoutSegment } from 'next/navigation'
 
 // Dynamic import to prevent SSR and eliminate hydration errors
@@ -39,7 +37,6 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
       '/secretariat/reports',
       '/secretariat/analytics',
       '/system',
-      '/system/contacts',
       '/system/resources',
       '/focal-points/directory',
       // The shared programme page has its own shell (prototype bar, width).
@@ -58,9 +55,6 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
     <TooltipProvider>
       <FilterProvider>
         <SiteHeader />
-        <Suspense fallback={null}>
-          <MandateChrome modalOpen={isModalOpen} />
-        </Suspense>
 
         {/* Where the page sits in the site (in place of a "Go Back"
             button), on all pages but the section pages, which have their

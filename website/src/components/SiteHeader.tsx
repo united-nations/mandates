@@ -33,7 +33,7 @@ const secretariatView: MenuEntry = {
   label: 'UN Secretariat View',
 }
 const systemView: MenuEntry = {
-  href: '/system/contacts',
+  href: '/system/resources',
   label: 'UN System View',
 }
 // The full path, not '/focal-points'. The shared header decides the active
@@ -131,7 +131,7 @@ export function SiteHeader() {
   const activeHref = pathname.startsWith('/secretariat/')
     ? '/secretariat'
     : pathname.startsWith('/system/')
-      ? '/system/contacts'
+      ? '/system/resources'
       : pathname
   const headerContainer = useRef<HTMLDivElement>(null)
   useEffect(() => {
