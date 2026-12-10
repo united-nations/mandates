@@ -559,7 +559,7 @@ export async function QuestionsView() {
             the last run, and reports that do not name a resolution, are not
             linked yet. The Reports page gives the details.
           </p>
-          <Link href="/reports" className={styles.more}>
+          <Link href="/secretariat/reports" className={styles.more}>
             All {n(reports.reports.length)} linked reports, by body, office and
             year <ArrowRight aria-hidden className="size-4" />
           </Link>

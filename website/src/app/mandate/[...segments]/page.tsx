@@ -102,7 +102,7 @@ export default async function MandatePage({
         ? {
             symbol: latest.symbol,
             date: latest.date,
-            href: `/reports?${new URLSearchParams({ q: latest.symbol })}`,
+            href: `/secretariat/reports?${new URLSearchParams({ q: latest.symbol })}`,
             fromTitle: latest.mandates.find((m) => symbolKey(m.symbol) === key)?.sources.every((s) => s === 'title') ?? false,
           }
         : null,

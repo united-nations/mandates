@@ -90,7 +90,8 @@ export type LinkCoverage = {
 const stripLabel = (label: string) =>
   label.replace(/^Sub-?programme\s+[\dA-Z]+\s*[.:–—-]?\s*/i, '').trim()
 
-const currentView = (href: string) => href.replace('?', '?view=current&')
+/** A link to the documents table of the home. */
+const currentView = (href: string) => `${href}#mandates`
 
 const PEACE_AND_SECURITY = 'Maintenance of international peace and security'
 

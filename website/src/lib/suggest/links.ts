@@ -4,19 +4,40 @@
 /** The four bodies with a body page (photo, agenda, mandates). */
 export const BIG_FOUR_BODIES: readonly string[] = ['GA', 'SC', 'ECOSOC', 'HRC']
 
-/** Entries of the organ list that are not bodies (texts, WTO, the
- * catch-all): they have no body page. Same list as components/redesign/bodies.ts. */
-const NOT_BODIES = new Set(['Charter', 'UNCLOS', 'WTO', 'Other'])
-
-/** The page of a mandating body: the full page for the big four, a light
- * page for the other bodies, else the list of its documents. */
+/** Where a mandating body opens: the agenda page for the four main bodies,
+ * else its documents in the table of the home. */
 export function bodyHref(short: string) {
-  if (NOT_BODIES.has(short)) return `/secretariat?${new URLSearchParams({ view: 'current', organ: short })}`
-  return `/bodies/${encodeURIComponent(short)}`
+  if (BIG_FOUR_BODIES.includes(short))
+    return `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: short })}`
+  return `/secretariat?${new URLSearchParams({ organ: short })}#mandates`
 }
 
-const SMALL = new Set(['a', 'an', 'and', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with'])
-const ACRONYMS = new Set(['un', 'unesco', 'unicef', 'undp', 'unep', 'unhcr', 'unrwa', 'hiv', 'aids', 'ict'])
+const SMALL = new Set([
+  'a',
+  'an',
+  'and',
+  'by',
+  'for',
+  'in',
+  'of',
+  'on',
+  'or',
+  'the',
+  'to',
+  'with',
+])
+const ACRONYMS = new Set([
+  'un',
+  'unesco',
+  'unicef',
+  'undp',
+  'unep',
+  'unhcr',
+  'unrwa',
+  'hiv',
+  'aids',
+  'ict',
+])
 
 /** "COORDINATION WITHIN UN SYSTEM" -> "Coordination Within UN System", the
  * casing the explorer shows. Display only; filters keep the stored heading. */

@@ -91,6 +91,12 @@ const nextConfig: NextConfig = {
         destination: '/secretariat',
         permanent: false,
       },
+      // The reports moved under the Secretariat pages (question 4).
+      {
+        source: '/reports',
+        destination: '/secretariat/reports',
+        permanent: false,
+      },
       // Old routes folded into the new navigation structure.
       {
         source: '/contact',

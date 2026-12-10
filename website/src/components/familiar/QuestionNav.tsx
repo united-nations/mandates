@@ -56,6 +56,9 @@ export const QUESTION_PAGES: QuestionLink[] = [
     label: 'Who implements?',
     href: '/secretariat/entities-and-programs',
   },
-  // The reports of the Secretary-General have their own page.
-  { number: '4', label: 'How is it implemented?', href: '/reports' },
+  {
+    number: '4',
+    label: 'How is it implemented?',
+    href: '/secretariat/reports',
+  },
 ]

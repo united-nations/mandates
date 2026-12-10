@@ -643,13 +643,6 @@ export async function FamiliarView({ params }: { params: Params }) {
               2025, from all sources, from the UN Transparency Portal.
               Peacekeeping is not included.
             </p>
-            <Link
-              href="/secretariat?view=by-area"
-              className={`${styles.more} mt-6`}
-            >
-              All entities by priority area, with photos and figures{' '}
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
           </div>
         </section>
 
@@ -736,7 +729,7 @@ export async function FamiliarView({ params }: { params: Params }) {
               issued after the last run, and reports that do not name a
               resolution, are not linked yet.
             </p>
-            <Link href="/reports" className={`${styles.more} mt-6`}>
+            <Link href="/secretariat/reports" className={`${styles.more} mt-6`}>
               All linked reports, by body, entity and year{' '}
               <ArrowRight aria-hidden className="size-4" />
             </Link>

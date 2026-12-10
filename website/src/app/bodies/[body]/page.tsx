@@ -186,7 +186,7 @@ export default async function BodyPage({ params, searchParams }: Props) {
           for (const recid of byItem.get(token) ?? []) recids.add(recid)
         return {
           count: recids.size,
-          href: `/reports?${new URLSearchParams({ agenda: documentsOfSession[0], item: node.token })}`,
+          href: `/secretariat/reports?${new URLSearchParams({ agenda: documentsOfSession[0], item: node.token })}`,
         }
       }
     }
@@ -257,7 +257,7 @@ export default async function BodyPage({ params, searchParams }: Props) {
               <div {...src('data', 'linked SG reports (catalogue notes ∪ page-one links)')}>
                 <dt>reports of the Secretary-General linked to its mandates</dt>
                 <dd>
-                  <Link href={`/reports?${new URLSearchParams({ body: code })}`}>{n(bodyReports)}</Link>
+                  <Link href={`/secretariat/reports?${new URLSearchParams({ body: code })}`}>{n(bodyReports)}</Link>
                 </dd>
               </div>
               <div {...src('data', code === 'SC' ? 'lib/data/sc-agenda-years.json' : code === 'HRC' ? 'lib/data/hrc-agenda-snapshot.json' : 'un_daily_mirror.igov_agenda_items')}>
@@ -315,7 +315,7 @@ export default async function BodyPage({ params, searchParams }: Props) {
                   Source: the meetings record of the Council (research.un.org),{' '}
                   {scSnapshot?.coverage === 'complete' ? 'complete for this year' : 'partial for this year'}
                   {scSnapshot?.dataCutoff ? `, up to ${scSnapshot.dataCutoff}` : ''}. There is no Reports column: the catalogue does not tag reports of the Secretary-General with these matters. See the reports on Council mandates under{' '}
-                  <Link href={`/reports?${new URLSearchParams({ body: 'SC' })}`} className="text-[var(--link)] hover:underline">Reports</Link>.
+                  <Link href={`/secretariat/reports?${new URLSearchParams({ body: 'SC' })}`} className="text-[var(--link)] hover:underline">Reports</Link>.
                 </>
               )}
             </p>
