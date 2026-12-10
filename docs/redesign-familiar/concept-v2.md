@@ -87,10 +87,6 @@ v2 says nothing, v1 holds.
 
 ## Open questions for the owner
 
-1. Default sort: "Most recent" (owner's lean; better first impression) or
-   "Most cited" (today's; both reviewers prefer it — weekly users and saved
-   exports keep the same order; the public API also documents
-   `citing_entities_desc` as its default)? As built: **Most cited** stays the
-   default, "Most recent" is one click (`sort_by=year_desc`). Flipping the
-   page default is a small change in `SortToggle` and the table's default.
+1. ~~Default sort~~ — **decided (2026-12-10): keep "Most cited"** as the
+   default. "Most recent" stays one click away (`sort_by=year_desc`).
 2. Restore the main branch's filter dialogs next to the sentence?
