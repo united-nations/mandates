@@ -260,3 +260,76 @@
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
 }
+
+/* An entity as one line: code and name, a bar (length: mandates cited,
+   colours: the bodies that ask), the number. */
+.officeRows {
+  border-top: 1px solid var(--border);
+}
+.officeRows > li {
+  border-bottom: 1px solid var(--border);
+}
+.officeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6rem, 14rem) 3.5rem;
+  align-items: center;
+  gap: 1rem;
+  width: calc(100% + 1rem);
+  margin-inline: -0.5rem;
+  padding: 0.625rem 0.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+.officeRow:hover {
+  background: var(--surface-warm);
+}
+.officeRow:hover .officeName {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.officeRow:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.officeName {
+  font-size: 1rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.officeCode {
+  display: inline-block;
+  min-width: 3.75rem;
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.officeBar {
+  display: block;
+  height: 0.625rem;
+}
+.officeBar > span {
+  display: flex;
+  height: 100%;
+  min-width: 2px;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.officeBar > span > span {
+  height: 100%;
+}
+.officeCount {
+  text-align: right;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 639px) {
+  .officeRow {
+    grid-template-columns: minmax(0, 1fr) 3rem;
+  }
+  .officeBar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

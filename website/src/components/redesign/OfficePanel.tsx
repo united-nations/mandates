@@ -6,12 +6,10 @@ import { ArrowRight } from 'lucide-react'
 import { SidePanel } from '@/components/look/SidePanel'
 import { areaColor, areaShortName, areaStyle } from '@/components/look/area'
 import type { OfficeEntry } from '@/lib/data/secretariat-programmes'
-import {
-  officeBudgetPlace,
-  officeBudgetPlaceShort,
-} from '@/lib/office-budget-place'
+import { officeBudgetPlace } from '@/lib/office-budget-place'
 import { AcrossSites, AcrossSitesInline } from './AcrossSites'
 import { bodyName, bodySummary, instrumentNote, type BodyNames } from './bodies'
+import { bodyColor } from './body-colors'
 import styles from './redesign.module.css'
 
 const plural = (count: number, one: string, many = `${one}s`) =>
@@ -50,42 +48,59 @@ export function OfficeRows({
       `${pathname}${query ? `?${query}` : ''}`
     )
   }
+  const max = Math.max(1, ...offices.map((office) => office.count))
   return (
     <>
-      <ul className={styles.rows}>
-        {offices.map((office) => (
-          <li key={office.id}>
-            <button
-              type="button"
-              className={styles.row}
-              onClick={() => setOpen(office)}
-              aria-haspopup="dialog"
-            >
-              <span className={styles.rowTitle}>{office.name}</span>
-              <span className={styles.rowFigure}>
-                {office.count.toLocaleString('en')}
-                <small>{office.count === 1 ? 'mandate' : 'mandates'}</small>
-              </span>
-              <span className={styles.rowMeta}>
-                {[
-                  office.code !== office.name ? office.code : null,
-                  officeBudgetPlaceShort(office),
-                  office.subprogrammes.length
-                    ? plural(office.subprogrammes.length, 'subprogramme')
-                    : null,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-                {office.bodies.length > 0 && (
-                  <>
-                    <br />
-                    Asked by {bodySummary(office.bodies, names)}
-                  </>
-                )}
-              </span>
-            </button>
-          </li>
-        ))}
+      <ul className={styles.officeRows}>
+        {offices.map((office) => {
+          const named = office.bodies.filter((entry) => entry.body)
+          const total = office.bodies.reduce((sum, e) => sum + e.count, 0)
+          return (
+            <li key={office.id}>
+              <button
+                type="button"
+                className={styles.officeRow}
+                onClick={() => setOpen(office)}
+                aria-haspopup="dialog"
+              >
+                <span className={styles.officeName}>
+                  {office.code !== office.name && (
+                    <span className={styles.officeCode}>{office.code}</span>
+                  )}
+                  {office.name}
+                </span>
+                {/* Length: mandates cited; colours: the bodies that ask. */}
+                <span className={styles.officeBar} aria-hidden>
+                  <span style={{ width: `${(office.count / max) * 100}%` }}>
+                    {office.bodies.map((entry) => (
+                      <span
+                        key={entry.body ?? 'none'}
+                        title={`${bodyName(entry.body, names)}: ${entry.count}`}
+                        style={{
+                          flexGrow: entry.count,
+                          background: bodyColor(entry.body),
+                        }}
+                      />
+                    ))}
+                    {total === 0 && (
+                      <span
+                        style={{ flexGrow: 1, background: bodyColor(null) }}
+                      />
+                    )}
+                  </span>
+                </span>
+                <span className={styles.officeCount}>
+                  {office.count.toLocaleString('en')}
+                </span>
+                <span className="sr-only">
+                  {plural(office.count, 'mandate')}
+                  {named.length > 0 &&
+                    `, asked by ${bodySummary(office.bodies, names)}`}
+                </span>
+              </button>
+            </li>
+          )
+        })}
       </ul>
       <SidePanel
         open={open !== null}
@@ -177,7 +192,12 @@ function OfficeDetail({
                 </span>
                 <span className={styles.number}>{entry.count}</span>
                 <span className={styles.bar} aria-hidden>
-                  <span style={{ width: `${(entry.count / max) * 100}%` }} />
+                  <span
+                    style={{
+                      width: `${(entry.count / max) * 100}%`,
+                      background: bodyColor(entry.body),
+                    }}
+                  />
                 </span>
               </li>
             ))}

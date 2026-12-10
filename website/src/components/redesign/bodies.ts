@@ -49,4 +49,5 @@ export function instrumentNote(short: string | null) {
 }
 
 /** True for real mandating bodies (not texts, not WTO, not "Other"). */
-export const isMandatingBody = (short: string | null) => !!short && !(short in NOT_BODIES)
+export const isMandatingBody = (short: string | null) =>
+  !!short && !(short in NOT_BODIES)

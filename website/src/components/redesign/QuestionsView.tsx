@@ -44,7 +44,11 @@ const EXAMPLE_SYMBOL = 'A/RES/80/137'
 
 /** Example pairs of the compare tool: the newer document of each pair; the
  * older one is its previous version in digitallibrary.resolution_series. */
-const COMPARE_EXAMPLES = ['A/RES/80/138', 'S/RES/2743 (2024)', 'A/HRC/RES/59/15']
+const COMPARE_EXAMPLES = [
+  'A/RES/80/138',
+  'S/RES/2743 (2024)',
+  'A/HRC/RES/59/15',
+]
 
 const n = (value: number) => value.toLocaleString('en')
 const officialDocument = (symbol: string) =>
@@ -106,11 +110,18 @@ export async function QuestionsView() {
   const year = programmes.budgetVersion.ppb_year
   const counts = Object.fromEntries(bodies.map((b) => [b.short, b.documents]))
   const otherBodies = bodies.filter(
-    (b) => !BIG_FOUR_BODIES.includes(b.short) && b.documents > 0 && isMandatingBody(b.short)
+    (b) =>
+      !BIG_FOUR_BODIES.includes(b.short) &&
+      b.documents > 0 &&
+      isMandatingBody(b.short)
   )
   // Texts, WTO and the catch-all "Other": cited, but not mandating bodies.
-  const notBodies = bodies.filter((b) => b.documents > 0 && !isMandatingBody(b.short))
-  const bodyCount = bodies.filter((b) => b.documents > 0 && isMandatingBody(b.short)).length
+  const notBodies = bodies.filter(
+    (b) => b.documents > 0 && !isMandatingBody(b.short)
+  )
+  const bodyCount = bodies.filter(
+    (b) => b.documents > 0 && isMandatingBody(b.short)
+  ).length
   const bigFourShare = Math.round(
     (BIG_FOUR_BODIES.reduce((sum, code) => sum + (counts[code] ?? 0), 0) /
       figures.documents) *
@@ -160,7 +171,10 @@ export async function QuestionsView() {
                 { query: 'climate', label: 'climate' },
                 { query: 'Haiti', label: 'Haiti' },
                 { query: 'DESA', label: 'DESA' },
-                { query: 'pattern of conferences', label: 'pattern of conferences' },
+                {
+                  query: 'pattern of conferences',
+                  label: 'pattern of conferences',
+                },
               ]}
             />
           </div>
@@ -187,18 +201,28 @@ export async function QuestionsView() {
               <b>{n(reports.reports.length)}</b> linked reports
             </span>
           </p>
-          <nav aria-label="Questions on this page" className={styles.questionNav}>
+          <nav
+            aria-label="Questions on this page"
+            className={styles.questionNav}
+          >
             {QUESTIONS.map((question) => (
               <a key={question.id} href={`#${question.id}`}>
                 <small>{question.number}</small>
-                <span {...src('agent', 'QuestionsView question labels (owner wording)')}>
+                <span
+                  {...src(
+                    'agent',
+                    'QuestionsView question labels (owner wording)'
+                  )}
+                >
                   {question.label}
                 </span>
               </a>
             ))}
             <a href="#compare">
               <small>⇄</small>
-              <span {...src('agent', 'QuestionsView')}>Compare two versions</span>
+              <span {...src('agent', 'QuestionsView')}>
+                Compare two versions
+              </span>
             </a>
           </nav>
         </div>
@@ -218,7 +242,9 @@ export async function QuestionsView() {
               budgetYear={year}
               report={exampleReports[0] ?? null}
               previous={examplePrevious}
-              officeHref={(code) => `/programme?${new URLSearchParams({ entity: code })}`}
+              officeHref={(code) =>
+                `/programme?${new URLSearchParams({ entity: code })}`
+              }
             />
           </figure>
         )}
@@ -239,14 +265,19 @@ export async function QuestionsView() {
           <SectionTitle id="what-title" {...src('agent', 'owner wording')}>
             What is the UN asked to do?
           </SectionTitle>
-          <p className="mt-4 text-base leading-relaxed" {...src('agent', 'QuestionsView')}>
+          <p
+            className="mt-4 text-base leading-relaxed"
+            {...src('agent', 'QuestionsView')}
+          >
             A <strong>mandate</strong> is a decision of a UN body that asks the
             UN to act: hold a meeting, write a report, run a mission, help
             countries. This registry collects them, with their text where the
             library has it.
           </p>
           <dl className={styles.figures}>
-            <div {...src('data', 'public.unified_documents (registry membership)')}>
+            <div
+              {...src('data', 'public.unified_documents (registry membership)')}
+            >
               <dt>documents in the registry</dt>
               <dd>{n(figures.documents)}</dd>
             </div>
@@ -267,7 +298,10 @@ export async function QuestionsView() {
         </header>
         <div className="grid gap-12">
           <div>
-            <h3 className={styles.blockTitle} {...src('agent', 'QuestionsView')}>
+            <h3
+              className={styles.blockTitle}
+              {...src('agent', 'QuestionsView')}
+            >
               Newest
             </h3>
             <p className={styles.blockNote} {...src('agent', 'QuestionsView')}>
@@ -280,7 +314,11 @@ export async function QuestionsView() {
                   <Link
                     href={mandatePath(document.symbol)}
                     className={styles.docTitle}
-                    {...titleSrc(document.title, 'public.unified_documents.display_title', document.symbol)}
+                    {...titleSrc(
+                      document.title,
+                      'public.unified_documents.display_title',
+                      document.symbol
+                    )}
                   >
                     {plainTitle(document.title, document.symbol)}
                   </Link>
@@ -292,24 +330,29 @@ export async function QuestionsView() {
                     )}
                   >
                     <span className={styles.symbol}>{document.symbol}</span> ·{' '}
-                    {bodyName(document.body, names)} · {formatDate(document.date)}
+                    {bodyName(document.body, names)} ·{' '}
+                    {formatDate(document.date)}
                   </p>
                 </li>
               ))}
             </ul>
             <Link href="/secretariat?view=current" className={styles.more}>
-              All {n(figures.documents)} documents <ArrowRight aria-hidden className="size-4" />
+              All {n(figures.documents)} documents{' '}
+              <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>
           <div>
-            <h3 className={styles.blockTitle} {...src('agent', 'QuestionsView')}>
+            <h3
+              className={styles.blockTitle}
+              {...src('agent', 'QuestionsView')}
+            >
               By subject
             </h3>
             <p className={styles.blockNote} {...src('agent', 'QuestionsView')}>
               Subject areas of the UN library thesaurus, largest first. A
               document with subjects in several areas counts in each. Places
-              (the thesaurus facet “Geographical descriptors”) are not a
-              subject and are left out.
+              (the thesaurus facet “Geographical descriptors”) are not a subject
+              and are left out.
             </p>
             <ul className={styles.bars}>
               {subjects.map((domain) => (
@@ -322,11 +365,19 @@ export async function QuestionsView() {
                       'Label from SUBJECT_DOMAIN_LABELS (repo)'
                     )}
                   >
-                    <span>{SUBJECT_DOMAIN_LABELS[domain.code] ?? domain.code}</span>
-                    <span className={styles.bar} aria-hidden>
-                      <span style={{ width: `${(domain.documents / maxDomain) * 100}%` }} />
+                    <span>
+                      {SUBJECT_DOMAIN_LABELS[domain.code] ?? domain.code}
                     </span>
-                    <span className={styles.barValue}>{n(domain.documents)}</span>
+                    <span className={styles.bar} aria-hidden>
+                      <span
+                        style={{
+                          width: `${(domain.documents / maxDomain) * 100}%`,
+                        }}
+                      />
+                    </span>
+                    <span className={styles.barValue}>
+                      {n(domain.documents)}
+                    </span>
                   </Link>
                 </li>
               ))}
@@ -348,25 +399,43 @@ export async function QuestionsView() {
           <SectionTitle id="who-asks-title" {...src('agent', 'owner wording')}>
             Who asks?
           </SectionTitle>
-          <p className="mt-4 text-base leading-relaxed" {...src('agent', 'QuestionsView', `Share computed from counts: ${bigFourShare}%`)}>
+          <p
+            className="mt-4 text-base leading-relaxed"
+            {...src(
+              'agent',
+              'QuestionsView',
+              `Share computed from counts: ${bigFourShare}%`
+            )}
+          >
             Four bodies adopt {bigFourShare} per cent of the documents: the
             General Assembly, the Security Council, the Economic and Social
-            Council and the Human Rights Council. Open one to see its agenda
-            and the mandates under each item.
+            Council and the Human Rights Council. Open one to see its agenda and
+            the mandates under each item.
           </p>
         </header>
         <div>
           <ChamberCards codes={CHAMBER_ORDER} counts={counts} />
-          <h3 className={`${styles.blockTitle} mt-12`} {...src('agent', 'QuestionsView')}>
+          <h3
+            className={`${styles.blockTitle} mt-12`}
+            {...src('agent', 'QuestionsView')}
+          >
             Other bodies and commissions
           </h3>
           <ul className={styles.otherBodies}>
             {otherBodies.map((body) => (
               <li key={body.short}>
-                <Link href={bodyHref(body.short)} {...src('data', 'ppb2026.organs.long')}>
+                <Link
+                  href={bodyHref(body.short)}
+                  {...src('data', 'ppb2026.organs.long')}
+                >
                   {bodyName(body.short, names)}
                 </Link>
-                <span {...src('data', 'public.unified_documents, count by ppb_body')}>
+                <span
+                  {...src(
+                    'data',
+                    'public.unified_documents, count by ppb_body'
+                  )}
+                >
                   {n(body.documents)}
                 </span>
               </li>
@@ -374,17 +443,36 @@ export async function QuestionsView() {
           </ul>
           {notBodies.length > 0 && (
             <>
-              <h3 className={`${styles.blockTitle} mt-10`} {...src('agent', 'QuestionsView')}>
+              <h3
+                className={`${styles.blockTitle} mt-10`}
+                {...src('agent', 'QuestionsView')}
+              >
                 Also cited, but not bodies
               </h3>
               <ul className={styles.otherBodies}>
                 {notBodies.map((body) => (
                   <li key={body.short}>
-                    <Link href={bodyHref(body.short)} {...src('data', 'ppb2026.organs.long', 'Listed apart: not a mandating body (components/redesign/bodies.ts)')}>
+                    <Link
+                      href={bodyHref(body.short)}
+                      {...src(
+                        'data',
+                        'ppb2026.organs.long',
+                        'Listed apart: not a mandating body (components/redesign/bodies.ts)'
+                      )}
+                    >
                       {bodyName(body.short, names)}
-                      {instrumentNote(body.short) && <span> ({instrumentNote(body.short)})</span>}
+                      {instrumentNote(body.short) && (
+                        <span> ({instrumentNote(body.short)})</span>
+                      )}
                     </Link>
-                    <span {...src('data', 'public.unified_documents, count by ppb_body')}>{n(body.documents)}</span>
+                    <span
+                      {...src(
+                        'data',
+                        'public.unified_documents, count by ppb_body'
+                      )}
+                    >
+                      {n(body.documents)}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -403,23 +491,40 @@ export async function QuestionsView() {
           <span className={styles.questionNumber} aria-hidden>
             3
           </span>
-          <SectionTitle id="who-implements-title" {...src('agent', 'owner wording')}>
+          <SectionTitle
+            id="who-implements-title"
+            {...src('agent', 'owner wording')}
+          >
             Who implements?
           </SectionTitle>
-          <p className="mt-4 text-base leading-relaxed" {...src('agent', 'QuestionsView')}>
+          <p
+            className="mt-4 text-base leading-relaxed"
+            {...src('agent', 'QuestionsView')}
+          >
             The offices of the Secretariat name the mandates behind their work
             in the proposed programme budget. Here they are by priority area;
             open an office to see its subprogrammes.
           </p>
           <dl className={styles.figures}>
-            <div {...src('data', 'ppb2026.source_document_citations (default budget version)', `Of the ${figures.cited} registry documents cited in the budget for ${year}, ${totals.byOffices} are cited by a named office; the others are cited without an office`)}>
+            <div
+              {...src(
+                'data',
+                'ppb2026.source_document_citations (default budget version)',
+                `Of the ${figures.cited} registry documents cited in the budget for ${year}, ${totals.byOffices} are cited by a named office; the others are cited without an office`
+              )}
+            >
               <dt>
-                of the {n(figures.cited)} documents cited in the budget for {year} are
-                cited by a named office
+                of the {n(figures.cited)} documents cited in the budget for{' '}
+                {year} are cited by a named office
               </dt>
               <dd>{n(totals.byOffices)}</dd>
             </div>
-            <div {...src('data', 'getSecretariatProgrammes (budget structure + citations)')}>
+            <div
+              {...src(
+                'data',
+                'getSecretariatProgrammes (budget structure + citations)'
+              )}
+            >
               <dt>offices, departments and missions</dt>
               <dd>{n(offices.size)}</dd>
             </div>
@@ -447,7 +552,8 @@ export async function QuestionsView() {
                       className={styles.areaMeta}
                       {...src('data', 'getSecretariatProgrammes')}
                     >
-                      {areaOffices.size} {areaOffices.size === 1 ? 'office' : 'offices'}
+                      {areaOffices.size}{' '}
+                      {areaOffices.size === 1 ? 'office' : 'offices'}
                     </span>
                     <ChevronRight aria-hidden className={styles.chevron} />
                   </summary>
@@ -459,11 +565,16 @@ export async function QuestionsView() {
                     />
                     {area.offices.some((o) => o.stream === 'pko') && (
                       <>
-                        <h4 className="mt-6 text-sm font-semibold" {...src('repo', 'ByAreaView')}>
+                        <h4
+                          className="mt-6 text-sm font-semibold"
+                          {...src('repo', 'ByAreaView')}
+                        >
                           Peacekeeping missions and support offices
                         </h4>
                         <OfficeRows
-                          offices={area.offices.filter((o) => o.stream === 'pko')}
+                          offices={area.offices.filter(
+                            (o) => o.stream === 'pko'
+                          )}
                           names={names}
                           budgetYear={year}
                         />
@@ -494,13 +605,21 @@ export async function QuestionsView() {
           <SectionTitle id="how-title" {...src('agent', 'owner wording')}>
             How is it implemented?
           </SectionTitle>
-          <p className="mt-4 text-base leading-relaxed" {...src('agent', 'QuestionsView')}>
+          <p
+            className="mt-4 text-base leading-relaxed"
+            {...src('agent', 'QuestionsView')}
+          >
             Many mandates ask the Secretary-General to report back. The reports
             say what was done. Each report below is linked to the resolution
             that asked for it.
           </p>
           <dl className={styles.figures}>
-            <div {...src('data', 'mandates.sg_report_to_mandate_links ∪ sg_report_page_one_links (accepted run)')}>
+            <div
+              {...src(
+                'data',
+                'mandates.sg_report_to_mandate_links ∪ sg_report_page_one_links (accepted run)'
+              )}
+            >
               <dt>reports of the Secretary-General linked to a mandate</dt>
               <dd>{n(reports.reports.length)}</dd>
             </div>
@@ -522,28 +641,52 @@ export async function QuestionsView() {
                   <a
                     href={officialDocument(report.symbol)}
                     className={styles.docTitle}
-                    {...src('data', 'digitallibrary.documents.title', `Data transformation: subject first (src/lib/report-title.ts). Raw: ${report.title}`)}
+                    {...src(
+                      'data',
+                      'digitallibrary.documents.title',
+                      `Data transformation: subject first (src/lib/report-title.ts). Raw: ${report.title}`
+                    )}
                   >
                     {reportTitle(report.title).title}
                   </a>
                   <p className={styles.docMeta}>
-                    <span className={styles.symbol} {...src('data', 'digitallibrary.documents.document_symbol')}>
+                    <span
+                      className={styles.symbol}
+                      {...src(
+                        'data',
+                        'digitallibrary.documents.document_symbol'
+                      )}
+                    >
                       {report.symbol}
                     </span>{' '}
                     · {formatDate(report.date)} · asked for by{' '}
                     {report.mandates.slice(0, 2).map((mandate, i) => (
                       <span key={mandate.symbol}>
                         {i > 0 && ', '}
-                        <Link href={mandatePath(mandate.symbol)} className="underline underline-offset-2">
+                        <Link
+                          href={mandatePath(mandate.symbol)}
+                          className="underline underline-offset-2"
+                        >
                           {mandate.symbol}
                         </Link>
                       </span>
                     ))}
-                    {report.mandates.length > 2 && ` and ${report.mandates.length - 2} more`}
+                    {report.mandates.length > 2 &&
+                      ` and ${report.mandates.length - 2} more`}
                   </p>
                   <p className={`${styles.docMeta} flex items-center gap-2`}>
-                    <ReportStrip years={years} year={report.year} from={thisYear - 11} to={thisYear} />
-                    <span {...src('data', 'calculated series (lib/report-series.ts)')}>
+                    <ReportStrip
+                      years={years}
+                      year={report.year}
+                      from={thisYear - 11}
+                      to={thisYear}
+                    />
+                    <span
+                      {...src(
+                        'data',
+                        'calculated series (lib/report-series.ts)'
+                      )}
+                    >
                       {years.length > 1
                         ? `${years.length} years with a report of this series on this site`
                         : 'the only report of this series on this site'}
@@ -553,7 +696,10 @@ export async function QuestionsView() {
               )
             })}
           </ul>
-          <p className={`${styles.note} mt-6`} {...src('agent', 'QuestionsView coverage note')}>
+          <p
+            className={`${styles.note} mt-6`}
+            {...src('agent', 'QuestionsView coverage note')}
+          >
             <strong>Not complete.</strong> Links come from the library catalogue
             notes and from the first page of the reports. Reports issued after
             the last run, and reports that do not name a resolution, are not

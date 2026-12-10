@@ -42,7 +42,8 @@ export const CHAMBERS: Record<ChamberCode, Chamber> = {
       width: 1800,
       height: 608,
       alt: 'The empty General Assembly Hall in New York: the gold wall with the UN emblem above the podium, under the dome lights.',
-      credit: 'Photo: Lusi Lindwurm / Wikimedia Commons, CC BY-SA 4.0 (cropped)',
+      credit:
+        'Photo: Lusi Lindwurm / Wikimedia Commons, CC BY-SA 4.0 (cropped)',
       licence: 'CC BY-SA 4.0',
       licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:NYC24-158_UN.jpg',

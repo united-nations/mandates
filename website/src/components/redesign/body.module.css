@@ -348,7 +348,11 @@
 .reportMandates a {
   color: var(--foreground);
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+  text-decoration-color: color-mix(
+    in oklab,
+    var(--foreground) 35%,
+    transparent
+  );
   text-underline-offset: 2px;
 }
 .reportMandates a:hover {

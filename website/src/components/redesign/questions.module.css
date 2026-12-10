@@ -578,7 +578,12 @@ a.docTitle:focus-visible {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.1) 55%, transparent 75%);
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.78),
+    rgb(0 0 0 / 0.1) 55%,
+    transparent 75%
+  );
 }
 .chamberText {
   position: absolute;
@@ -659,7 +664,7 @@ a.docTitle:focus-visible {
 }
 .area > summary {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(7rem, 12rem) auto;
   align-items: center;
   gap: 0.75rem;
   padding: 0.875rem 0.25rem;
@@ -771,4 +776,32 @@ a.docTitle:focus-visible {
 }
 .note strong {
   font-weight: 600;
+}
+
+/* The spending of an area: a quiet bar and the amount. */
+.areaSpend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.areaSpendBar {
+  flex: 1;
+  height: 0.375rem;
+}
+.areaSpendBar > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--muted-foreground) 35%, white);
+}
+@media (max-width: 639px) {
+  .area > summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .areaSpend {
+    display: none;
+  }
 }

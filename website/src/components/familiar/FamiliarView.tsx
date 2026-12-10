@@ -50,6 +50,7 @@ import { BIG_FOUR_BODIES } from '@/lib/suggest/links'
 import { getSuggestIndex } from '@/lib/suggest/load'
 
 import styles from './familiar.module.css'
+import { BodyLegend } from '@/components/redesign/BodyLegend'
 import { ScrollSpyNav } from './ScrollSpyNav'
 import { SidebarExamples } from './SidebarExamples'
 import { ScrollToTable } from './ScrollToTable'
@@ -191,6 +192,9 @@ export async function FamiliarView({ params }: { params: Params }) {
   const latestReports = reports.reports.slice(0, 5)
   const thisYear = new Date().getUTCFullYear()
   const areas = programmes.areas.filter((area) => area.offices.length > 0)
+  const areaSpent = (area: (typeof areas)[number]) =>
+    area.offices.reduce((sum, o) => sum + (o.links.resources?.amount ?? 0), 0)
+  const maxSpent = Math.max(1, ...areas.map(areaSpent))
   const entityCodes = new Set(
     programmes.areas.flatMap((a) => a.offices.map((o) => o.code))
   )
@@ -483,6 +487,12 @@ export async function FamiliarView({ params }: { params: Params }) {
             </Link>
           </header>
           <div>
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+              <p className="text-sm text-muted-foreground">
+                Bars: mandates cited, coloured by the body that asks.
+              </p>
+              <BodyLegend names={names} />
+            </div>
             <div className={q.areas}>
               {areas.map((area) => {
                 const codes = new Set(area.offices.map((o) => o.code))
@@ -503,8 +513,21 @@ export async function FamiliarView({ params }: { params: Params }) {
                       </span>
                       <span className={q.areaMeta}>
                         {codes.size} {codes.size === 1 ? 'entity' : 'entities'}
-                        {spent > 0 &&
-                          ` · ${formatBudgetUsd(spent)} spent in 2025`}
+                      </span>
+                      {/* Spent in 2025, as a bar against the largest area. */}
+                      <span className={q.areaSpend}>
+                        {spent > 0 && (
+                          <>
+                            <span className={q.areaSpendBar} aria-hidden>
+                              <span
+                                style={{
+                                  width: `${(spent / maxSpent) * 100}%`,
+                                }}
+                              />
+                            </span>
+                            <span>{formatBudgetUsd(spent)}</span>
+                          </>
+                        )}
                       </span>
                       <ChevronRight aria-hidden className={q.chevron} />
                     </summary>
@@ -536,9 +559,9 @@ export async function FamiliarView({ params }: { params: Params }) {
               })}
             </div>
             <p className={`${q.note} mt-4`}>
-              Spent: expenditure of the entities of the programme budget in
-              2025, from all sources, from the UN Transparency Portal.
-              Peacekeeping is not included.
+              The grey bars of the areas: expenditure of the entities of the
+              programme budget in 2025, from all sources, from the UN
+              Transparency Portal. Peacekeeping is not included.
             </p>
           </div>
         </section>

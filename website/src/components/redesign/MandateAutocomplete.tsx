@@ -18,7 +18,13 @@ import {
 } from '@/components/search/suggestions'
 import styles from './autocomplete.module.css'
 
-type Option = { id: string; label: string; sub: string; href: string; exact?: boolean }
+type Option = {
+  id: string
+  label: string
+  sub: string
+  href: string
+  exact?: boolean
+}
 
 /**
  * The search of the home: an ARIA 1.2 combobox with a grouped listbox.
@@ -57,7 +63,9 @@ export function MandateAutocomplete({
     (words: string) => fullSearchHref(words, searchAnchor),
     [searchAnchor]
   )
-  const shown = searchAnchor ? groups.map((g) => onSitePages(g, searchAnchor)) : groups
+  const shown = searchAnchor
+    ? groups.map((g) => onSitePages(g, searchAnchor))
+    : groups
   // The last option is always "search all documents" for the words.
   const options: Option[] = [
     ...shown.flatMap((group) => group.items),
@@ -75,7 +83,10 @@ export function MandateAutocomplete({
   const optionId = (index: number) => `${listId}-o${index}`
   // Index of the first option of each group.
   const starts = groups.reduce<number[]>(
-    (list, group, i) => [...list, i === 0 ? 0 : list[i - 1] + groups[i - 1].items.length],
+    (list, group, i) => [
+      ...list,
+      i === 0 ? 0 : list[i - 1] + groups[i - 1].items.length,
+    ],
     []
   )
 
@@ -149,12 +160,10 @@ export function MandateAutocomplete({
           if (trimmed) go(fullSearch(trimmed))
         }}
       >
-        <label
-          htmlFor={inputId}
-          className={plain ? 'sr-only' : styles.label}
-        >
+        <label htmlFor={inputId} className={plain ? 'sr-only' : styles.label}>
           <Src kind="agent" from="QuestionsView hero (draft copy)">
-            Search by symbol, title, mandating body, entity, subject or agenda item
+            Search by symbol, title, mandating body, entity, subject or agenda
+            item
           </Src>
         </label>
         <div className={styles.field} data-open={expanded || undefined}>
@@ -174,7 +183,11 @@ export function MandateAutocomplete({
             }
             autoComplete="off"
             spellCheck={false}
-            placeholder={plain ? 'For example: A/RES/79/1, climate, Haiti, DESA' : 'A/RES/79/1, climate, Haiti, Security Council …'}
+            placeholder={
+              plain
+                ? 'For example: A/RES/79/1, climate, Haiti, DESA'
+                : 'A/RES/79/1, climate, Haiti, Security Council …'
+            }
             value={query}
             onChange={(event) => {
               setQuery(event.target.value)
@@ -252,7 +265,10 @@ export function MandateAutocomplete({
                     <span className={styles.optionSub}>
                       {item.sub}
                       {item.chips && (
-                        <span className={styles.chips} aria-label="Earlier versions">
+                        <span
+                          className={styles.chips}
+                          aria-label="Earlier versions"
+                        >
                           {item.chips.map((chip) => (
                             <a
                               key={chip.href}
@@ -301,7 +317,10 @@ export function MandateAutocomplete({
         </p>
       </form>
       <p className={styles.examples}>
-        <Src kind="agent" from="QuestionsView hero: example queries chosen by the agent">
+        <Src
+          kind="agent"
+          from="QuestionsView hero: example queries chosen by the agent"
+        >
           <span className={styles.examplesLabel}>Try</span>
         </Src>
         {examples.map((example) => (
