@@ -85,55 +85,58 @@ export function SentenceFilter({
       className={styles.sentence}
     >
       Show documents{' '}
-      {slots.map((s) => {
-        const value = (filters[s.key] as string | undefined) ?? ''
-        const known = s.groups.some((g) =>
-          g.options.some((o) => o.value === value)
-        )
-        return (
-          <span key={s.key}>
-            {s.word === ',' ? ', ' : `${s.word} `}
-            <select
-              aria-label={s.label}
-              value={value}
-              onChange={(event) =>
-                setFilter(s.key, event.target.value || undefined)
-              }
-              data-chosen={value ? '' : undefined}
-            >
-              <option value="">{s.any}</option>
-              {/* A value set elsewhere (a column filter, a link) that is not
+      {slots
+        // A document with a citing entity is cited: no choice to make.
+        .filter((s) => !(s.key === 'cited' && filters.entity))
+        .map((s) => {
+          const value = (filters[s.key] as string | undefined) ?? ''
+          const known = s.groups.some((g) =>
+            g.options.some((o) => o.value === value)
+          )
+          return (
+            <span key={s.key}>
+              {s.word === ',' ? ', ' : `${s.word} `}
+              <select
+                aria-label={s.label}
+                value={value}
+                onChange={(event) =>
+                  setFilter(s.key, event.target.value || undefined)
+                }
+                data-chosen={value ? '' : undefined}
+              >
+                <option value="">{s.any}</option>
+                {/* A value set elsewhere (a column filter, a link) that is not
                   in the list still shows as chosen. */}
-              {value && !known && (
-                <option value={value}>
-                  {s.key === 'start_year' ? `since ${value}` : value}
-                </option>
-              )}
-              {s.groups.map((group) =>
-                group.label ? (
-                  <optgroup key={group.label} label={group.label}>
-                    {group.options.map((option) => (
+                {value && !known && (
+                  <option value={value}>
+                    {s.key === 'start_year' ? `since ${value}` : value}
+                  </option>
+                )}
+                {s.groups.map((group) =>
+                  group.label ? (
+                    <optgroup key={group.label} label={group.label}>
+                      {group.options.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ) : (
+                    group.options.map((option) => (
                       <option key={option.value} value={option.value}>
                         {option.label}
                       </option>
-                    ))}
-                  </optgroup>
-                ) : (
-                  group.options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))
-                )
-              )}
-            </select>
-            {/* The comma of the last slot follows the year directly. */}
-            {s.key === 'start_year'
-              ? filters.end_year && ` to ${filters.end_year}`
-              : ' '}
-          </span>
-        )
-      })}
+                    ))
+                  )
+                )}
+              </select>
+              {/* The comma of the last slot follows the year directly. */}
+              {s.key === 'start_year'
+                ? filters.end_year && ` to ${filters.end_year}`
+                : ' '}
+            </span>
+          )
+        })}
     </p>
   )
 }

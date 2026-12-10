@@ -109,9 +109,6 @@ const formatDate = (iso: string | null) =>
         timeZone: 'UTC',
       })
     : ''
-/** A link that filters the table of this page. */
-const tableHref = (key: string, value: string) =>
-  `/secretariat?${new URLSearchParams({ [key]: value })}#mandates`
 
 /**
  * Version "Familiar" of /secretariat: the look and the four questions of
@@ -124,7 +121,11 @@ export async function FamiliarView({ params }: { params: Params }) {
   // Build the search index while the page renders (see QuestionsView).
   void getSuggestIndex()
   const filters = parseSearchParams(params)
-  const expanded = first(params.table) === 'all'
+  // The full table: asked for, or a link to a page of it (old bookmarks).
+  const expanded =
+    first(params.table) === 'all' ||
+    !!first(params.page) ||
+    !!first(params.limit)
   const atTable = [...FILTER_PARAMS, ...CONTROL_PARAMS, 'mode', 'table'].some(
     (key) => first(params[key])
   )
@@ -132,6 +133,16 @@ export async function FamiliarView({ params }: { params: Params }) {
   for (const [key, value] of Object.entries(params)) {
     const v = first(value)
     if (v) query.set(key, v)
+  }
+  /** A link that shows only one body, entity or subject in the table. It
+   * keeps how the table is shown (full or short, order, budget year). */
+  const tableHref = (key: string, value: string) => {
+    const next = new URLSearchParams({ [key]: value })
+    for (const kept of ['table', 'sort_by', 'ppb_version']) {
+      const v = query.get(kept)
+      if (v) next.set(kept, v)
+    }
+    return `/secretariat?${next}#mandates`
   }
   const withTable = (all: boolean) => {
     const next = new URLSearchParams(query)
@@ -348,7 +359,7 @@ export async function FamiliarView({ params }: { params: Params }) {
               <p className={`${q.container} mt-4`}>
                 <Link
                   href={withTable(false)}
-                  scroll={false}
+
                   className={styles.more}
                 >
                   Show fewer: the first {SHORT_TABLE_ROWS} documents
@@ -413,10 +424,6 @@ export async function FamiliarView({ params }: { params: Params }) {
             <p className={`${styles.body} mt-3`}>
               {explainerTexts.mainHeader.whatIsAMandate}
             </p>
-            <p className={`${styles.body} mt-3`}>
-              Every document in the registry can hold mandates. The budget shows
-              which ones the Secretariat cites for its work in {year}.
-            </p>
             <Link href="/about" className={`${styles.more} mt-4`}>
               How the registry is made{' '}
               <ArrowRight aria-hidden className="size-4" />
@@ -453,6 +460,7 @@ export async function FamiliarView({ params }: { params: Params }) {
               </figcaption>
               <ExampleSheet
                 titleAs="h3"
+                numbered={false}
                 example={example}
                 names={names}
                 budgetYear={year}
@@ -560,7 +568,7 @@ export async function FamiliarView({ params }: { params: Params }) {
               <div>
                 <dt>
                   of the {n(figures.cited)} documents cited in the budget for{' '}
-                  {year} are cited by a named entity
+                  {year} name the entity that cites them
                 </dt>
                 <dd>{n(totals.byOffices)}</dd>
               </div>
@@ -729,8 +737,8 @@ export async function FamiliarView({ params }: { params: Params }) {
               resolution, are not linked yet.
             </p>
             <Link href="/reports" className={`${styles.more} mt-6`}>
-              All {n(reports.reports.length)} linked reports, by body, entity
-              and year <ArrowRight aria-hidden className="size-4" />
+              All linked reports, by body, entity and year{' '}
+              <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>
         </section>

@@ -141,6 +141,13 @@
   flex-wrap: wrap;
   gap: 0.75rem 1.75rem;
 }
+/* In the sticky bar: one line, which scrolls sideways on a phone. */
+.stickyNav .nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
 .nav a {
   display: inline-flex;
   align-items: center;

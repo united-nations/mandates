@@ -41,7 +41,7 @@ export const explainerTexts = {
     scope: {
       budget: 'Citation budget',
       budgetShort: 'Budget {year}',
-      citedOnly: 'Cited as mandates only',
+      citedOnly: 'Cited in the budget only',
     },
     explainers: {
       sources: {
@@ -121,7 +121,7 @@ export const explainerTexts = {
     learnMore: 'Learn more',
     /** Intro of the "Familiar" home: what a mandate is, in plain words. */
     whatIsAMandate:
-      'A mandate is a decision of a UN body, such as the General Assembly or the Security Council, that asks the UN to do something: hold a meeting, write a report, run a mission, help countries. Each year, the entities of the Secretariat list the mandates behind their work in the proposed programme budget. This registry collects these decisions, shows who adopted them and which entities cite them, and links the reports on what was done.',
+      'A mandate is a decision of a UN body, such as the General Assembly or the Security Council, that asks the UN to do something: hold a meeting, write a report, run a mission, help countries. This registry collects all such decisions since 1946. Each year, the entities of the Secretariat cite some of them in the proposed programme budget as the mandates behind their work. The registry shows who adopted each decision, which entities cite it, and the reports on what was done.',
     un80Link: 'https://www.un.org/un80-initiative/en',
     mandateImplementationLink:
       'https://www.un.org/un80-initiative/en/report-mandate-implementation-review',

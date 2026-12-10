@@ -34,6 +34,7 @@ export function ExampleSheet({
   previous,
   officeHref,
   askerHref = bodyHref,
+  numbered = true,
   titleAs: Title = 'h2',
 }: {
   example: ExampleParagraph
@@ -47,6 +48,8 @@ export function ExampleSheet({
   askerHref?: (code: string) => string
   /** The heading level of the document title. */
   titleAs?: 'h2' | 'h3' | 'h4'
+  /** Number the answers (off where the page numbers its own questions). */
+  numbered?: boolean
 }) {
   return (
     <article className={styles.sheet}>
@@ -101,7 +104,7 @@ export function ExampleSheet({
             <Link
               href={`${mandatePath(example.symbol)}#op-${(example.paragraph.prefix ?? '').replace(/\D/g, '')}`}
             >
-              <span className={styles.noteNumber}>1</span>
+              {numbered && <span className={styles.noteNumber}>1</span>}
               <span className={styles.noteQuestion}>What</span>
               <span
                 {...src(
@@ -116,7 +119,7 @@ export function ExampleSheet({
             </Link>
           ) : (
             <span className={styles.noteStatic}>
-              <span className={styles.noteNumber}>1</span>
+              {numbered && <span className={styles.noteNumber}>1</span>}
               <span className={styles.noteQuestion}>What</span>
               <span>No paragraph for the Secretariat found</span>
             </span>
@@ -124,7 +127,7 @@ export function ExampleSheet({
         </li>
         <li>
           <Link href={askerHref(example.body)}>
-            <span className={styles.noteNumber}>2</span>
+            {numbered && <span className={styles.noteNumber}>2</span>}
             <span className={styles.noteQuestion}>Who asks</span>
             <span {...src('data', 'public.unified_documents.ppb_body')}>
               The {bodyName(example.body, names)}
@@ -133,7 +136,7 @@ export function ExampleSheet({
         </li>
         <li>
           <span className={styles.noteStatic}>
-            <span className={styles.noteNumber}>3</span>
+            {numbered && <span className={styles.noteNumber}>3</span>}
             <span className={styles.noteQuestion}>Who implements</span>
             <span
               {...src(
@@ -141,7 +144,7 @@ export function ExampleSheet({
                 'ppb2026.source_document_citations (default budget version)'
               )}
             >
-              {example.offices.length} offices cite it in the budget for{' '}
+              {example.offices.length} entities cite it in the budget for{' '}
               {budgetYear}:{' '}
               {example.offices.slice(0, 4).map((office, i) => (
                 <span key={office.code}>
@@ -176,7 +179,7 @@ export function ExampleSheet({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className={styles.noteNumber}>4</span>
+              {numbered && <span className={styles.noteNumber}>4</span>}
               <span className={styles.noteQuestion}>How</span>
               <span
                 {...src(
@@ -193,7 +196,7 @@ export function ExampleSheet({
             </a>
           ) : (
             <span className={styles.noteStatic}>
-              <span className={styles.noteNumber}>4</span>
+              {numbered && <span className={styles.noteNumber}>4</span>}
               <span className={styles.noteQuestion}>How</span>
               <span>No linked report yet</span>
             </span>
@@ -202,7 +205,7 @@ export function ExampleSheet({
         {previous && (
           <li>
             <Link href={compareHref(previous, example.symbol)}>
-              <span className={styles.noteNumber}>⇄</span>
+              {numbered && <span className={styles.noteNumber}>⇄</span>}
               <span className={styles.noteQuestion}>What changed</span>
               <span
                 {...src(
