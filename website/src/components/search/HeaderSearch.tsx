@@ -1,6 +1,6 @@
 'use client'
 
-import { Search } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Command,
@@ -8,7 +8,13 @@ import {
   CommandItem,
   CommandList,
 } from '@/components/ui/command'
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Command as CommandPrimitive } from 'cmdk'
 import {
   TABLE_ANCHOR,
@@ -19,7 +25,13 @@ import {
 } from './suggestions'
 
 /** The same examples as the search field of the home. */
-const EXAMPLES = ['A/RES/79/1', 'climate', 'Haiti', 'DESA', 'pattern of conferences']
+const EXAMPLES = [
+  'A/RES/79/1',
+  'climate',
+  'Haiti',
+  'DESA',
+  'pattern of conferences',
+]
 
 const SHORTCUTS = '/ Control+K Meta+K'
 
@@ -33,37 +45,61 @@ const SHORTCUTS = '/ Control+K Meta+K'
 export function HeaderSearch() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const [value, setValue] = useState('')
+  // The row the reader moved to, for one result set only.
+  const [picked, setPicked] = useState({ results: '', value: '' })
   const input = useRef<HTMLInputElement>(null)
-  const { trimmed, searchable, loading, failed, groups, didYouMean } = useSuggestions(query)
+  const { trimmed, searchable, loading, failed, groups, didYouMean } =
+    useSuggestions(query)
   const openSuggestion = useOpenSuggestion(TABLE_ANCHOR)
   const shown = groups.map((group) => onSitePages(group, TABLE_ANCHOR))
 
   const show = useCallback(() => {
     setQuery('')
-    setValue('')
     setOpen(true)
   }, [])
 
+  // The first row is selected after each new result set, so Enter opens
+  // it: the full search, or the entry whose code the query is.
+  const exact = shown[0]?.items[0]?.exact === true
+  const first = !trimmed
+    ? ''
+    : exact
+      ? `${shown[0].id}:${shown[0].items[0].id}`
+      : 'search-all'
+  const results = `${trimmed}|${loading}|${failed}`
+  const value = picked.results === results ? picked.value : first
+  const setValue = (next: string) => setPicked({ results, value: next })
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      const shortcut =
+        ((event.key === 'k' || event.key === 'K') &&
+          (event.metaKey || event.ctrlKey)) ||
+        (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey)
+      if (!shortcut) return
+      // Open: the shortcut goes back to the field and keeps the query.
+      if (document.activeElement && input.current?.isConnected) {
+        if (event.key === '/' && document.activeElement === input.current)
+          return
+        event.preventDefault()
+        input.current.focus()
+        input.current.select()
+        return
+      }
+      // Another dialog (the mandate panel, a menu) has the keys.
+      if (
+        document.querySelector(
+          '[role="dialog"][data-state="open"], [role="menu"]'
+        )
+      )
+        return
       const target = event.target as HTMLElement | null
       const typing =
         target?.isContentEditable ||
         ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '')
-      if ((event.key === 'k' || event.key === 'K') && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault()
-        show()
-      } else if (
-        event.key === '/' &&
-        !typing &&
-        !event.metaKey &&
-        !event.ctrlKey &&
-        !event.altKey
-      ) {
-        event.preventDefault()
-        show()
-      }
+      if (event.key === '/' && typing) return
+      event.preventDefault()
+      show()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -74,9 +110,6 @@ export function HeaderSearch() {
     openSuggestion(href)
   }
 
-  // Enter opens the first row, as in the field of the home: the full
-  // search, or the entry whose code the query is ("DESA", "GA").
-  const exact = shown[0]?.items[0]?.exact === true
   const searchAll = (
     <CommandGroup>
       <CommandItem
@@ -93,7 +126,7 @@ export function HeaderSearch() {
   const status = !searchable
     ? ''
     : loading
-      ? 'Searching'
+      ? ''
       : failed
         ? 'Suggestions are not available. Press Enter to search all documents.'
         : `${count} ${count === 1 ? 'suggestion' : 'suggestions'}`
@@ -105,16 +138,19 @@ export function HeaderSearch() {
         onClick={show}
         aria-keyshortcuts={SHORTCUTS}
         aria-haspopup="dialog"
-        className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none lg:border lg:px-3"
+        className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md px-1.5 text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none lg:border lg:px-3"
       >
         <Search aria-hidden className="size-5 lg:size-4" />
         <span className="max-lg:sr-only">Search</span>
-        <kbd aria-hidden className="hidden font-sans text-xs text-muted-foreground lg:inline">
+        <kbd
+          aria-hidden
+          className="hidden font-sans text-xs text-muted-foreground lg:inline"
+        >
           /
         </kbd>
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="top-0 left-0 flex h-dvh max-h-none w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 sm:top-[12vh] sm:left-1/2 sm:h-auto sm:max-h-[76vh] sm:max-w-2xl sm:-translate-x-1/2 sm:rounded-lg">
+        <DialogContent className="top-0 left-0 flex h-dvh max-h-none w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 max-sm:data-[state=closed]:slide-out-to-left-0 max-sm:data-[state=closed]:slide-out-to-top-0 max-sm:data-[state=closed]:zoom-out-100 max-sm:data-[state=open]:slide-in-from-left-0 max-sm:data-[state=open]:slide-in-from-top-0 max-sm:data-[state=open]:zoom-in-100 sm:top-[12vh] sm:left-1/2 sm:h-auto sm:max-h-[76vh] sm:max-w-2xl sm:-translate-x-1/2 sm:rounded-lg [&>button:last-child]:hidden">
           <DialogTitle className="sr-only">Search the registry</DialogTitle>
           <DialogDescription className="sr-only">
             Search documents by symbol or title, mandating bodies, entities,
@@ -126,16 +162,19 @@ export function HeaderSearch() {
             value={value}
             onValueChange={setValue}
             loop
+            vimBindings={false}
             className="min-h-0 flex-1 rounded-none [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground"
           >
-            <div className="flex h-14 items-center gap-2 border-b px-4 pe-12">
-              <Search aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+            <div className="flex h-14 items-center gap-2 border-b ps-4 pe-1.5">
+              <Search
+                aria-hidden
+                className="size-5 shrink-0 text-muted-foreground"
+              />
               <CommandPrimitive.Input
                 ref={input}
                 value={query}
                 onValueChange={(next) => {
                   setQuery(next)
-                  setValue('')
                 }}
                 placeholder="Symbol, title, body, entity, subject or agenda item"
                 aria-label="Search the registry"
@@ -147,6 +186,10 @@ export function HeaderSearch() {
                   className="size-4 shrink-0 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-muted-foreground"
                 />
               )}
+              <DialogClose className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none">
+                <X aria-hidden className="size-5" />
+                <span className="sr-only">Close</span>
+              </DialogClose>
             </div>
             <p aria-live="polite" role="status" className="sr-only">
               {status}
@@ -193,7 +236,7 @@ export function HeaderSearch() {
                 </p>
               )}
               {failed && (
-                <p role="alert" className="px-4 pt-3 text-sm text-destructive">
+                <p aria-hidden className="px-4 pt-3 text-sm text-destructive">
                   Suggestions are not available. Press Enter to search all
                   documents.
                 </p>
@@ -207,39 +250,19 @@ export function HeaderSearch() {
               {shown.map((group) => (
                 <CommandGroup key={group.id} heading={group.label}>
                   {group.items.map((item) => (
-                    <div key={item.id} className="contents">
-                      <CommandItem
-                        value={`${group.id}:${item.id}`}
-                        onSelect={() => go(item.href)}
-                        className="min-h-11 flex-col items-start gap-0.5 px-3 py-2"
-                      >
-                        <span className="w-full truncate">{item.label}</span>
-                        {item.sub && (
-                          <span className="w-full truncate text-xs text-muted-foreground">
-                            {item.sub}
-                          </span>
-                        )}
-                      </CommandItem>
-                      {item.chips && (
-                        // Pointer only: the row itself opens the latest version.
-                        <p
-                          aria-label="Earlier versions"
-                          className="ms-3 mb-1.5 flex flex-wrap gap-x-3 text-xs"
-                        >
-                          {item.chips.map((chip) => (
-                            <button
-                              key={chip.href}
-                              type="button"
-                              tabIndex={-1}
-                              onClick={() => go(chip.href)}
-                              className="cursor-pointer text-un-blue-text underline underline-offset-2 hover:no-underline"
-                            >
-                              {chip.label}
-                            </button>
-                          ))}
-                        </p>
+                    <CommandItem
+                      key={item.id}
+                      value={`${group.id}:${item.id}`}
+                      onSelect={() => go(item.href)}
+                      className="min-h-11 flex-col items-start gap-0.5 px-3 py-2"
+                    >
+                      <span className="w-full truncate">{item.label}</span>
+                      {item.sub && (
+                        <span className="w-full truncate text-xs text-muted-foreground">
+                          {item.sub}
+                        </span>
                       )}
-                    </div>
+                    </CommandItem>
                   ))}
                 </CommandGroup>
               ))}
