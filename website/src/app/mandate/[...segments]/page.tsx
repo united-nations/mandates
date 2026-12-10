@@ -175,9 +175,7 @@ export default async function MandatePage({
           })}
           pdfUrl={mandate.link ?? getDocumentPdfUrl(documentSymbol)}
           details={
-            <div className={detailSectionListClassName}>
-              {registrySections}
-            </div>
+            <div className={detailSectionListClassName}>{registrySections}</div>
           }
           answers={answers}
         />

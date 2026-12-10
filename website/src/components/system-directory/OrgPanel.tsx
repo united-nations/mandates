@@ -1,17 +1,11 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, ChevronDown, Globe, Mail } from 'lucide-react'
 import { SidePanel } from '@/components/look/SidePanel'
 import { formatBudgetUsd } from '@/lib/format-budget'
-import {
-  goalColors,
-  goalShortNames,
-  inkOn,
-  neutralTone,
-  toneStyle,
-} from '@/lib/system-directory'
+import { goalShortNames } from '@/lib/system-directory'
 import facets from '@/components/redesign/redesign.module.css'
 import type { Body, Contact, DirectoryOrg, Resource } from './model'
 import styles from './directory.module.css'
@@ -37,7 +31,6 @@ export function OrgPanel({
     <SidePanel
       open={org !== null}
       onOpenChange={(value) => !value && onClose()}
-      color={shown.color ?? undefined}
       eyebrow={
         shown.regionalCommission
           ? `${groupName} · Regional commission`
@@ -59,7 +52,6 @@ export function OrgPanel({
           ? shown.officialName
           : undefined
       }
-      style={toneStyle(shown.color ?? neutralTone) as CSSProperties}
     >
       <PanelBody org={shown} />
     </SidePanel>
@@ -276,23 +268,9 @@ function AcrossSites({ org }: { org: DirectoryOrg }) {
               <ArrowUpRight aria-hidden className="ms-0.5 inline size-3.5" />
             </a>
             <span className={facets.facetNote}>
-              {goal !== undefined ? (
-                <>
-                  <span
-                    aria-hidden
-                    className={styles.goalBadge}
-                    style={{
-                      background: goalColors[goal],
-                      color: inkOn(goalColors[goal]),
-                    }}
-                  >
-                    {goal || '–'}
-                  </span>
-                  Largest: {goalShortNames[goal]}
-                </>
-              ) : (
-                'UN Results'
-              )}
+              {goal === undefined
+                ? 'UN Results'
+                : `Largest: ${goal ? `Goal ${goal}, ` : ''}${goalShortNames[goal]}`}
             </span>
           </dd>
         </div>
