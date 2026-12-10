@@ -13,6 +13,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { HeaderSearch } from '@/components/search/HeaderSearch'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { cn } from '@/lib/utils'
 import { Menu } from 'lucide-react'
@@ -177,7 +178,10 @@ export function SiteHeader() {
           </Tooltip>
         }
       >
-        <SiteMenu activeHref={activeHref} />
+        <div className="flex items-center gap-1">
+          <HeaderSearch />
+          <SiteMenu activeHref={activeHref} />
+        </div>
       </SharedSiteHeader>
     </div>
   )

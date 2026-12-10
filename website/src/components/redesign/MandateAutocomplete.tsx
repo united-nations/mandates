@@ -1,7 +1,6 @@
 'use client'
 
 import { Search } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 import {
   useCallback,
   useEffect,
@@ -11,64 +10,15 @@ import {
   type KeyboardEvent,
 } from 'react'
 import { Src } from '@/components/look/SourceOverlay'
-import type { SuggestGroup } from '@/lib/suggest/search-index'
+import {
+  fullSearchHref,
+  onSitePages,
+  useOpenSuggestion,
+  useSuggestions,
+} from '@/components/search/suggestions'
 import styles from './autocomplete.module.css'
 
 type Option = { id: string; label: string; sub: string; href: string; exact?: boolean }
-type Answer = { groups: SuggestGroup[]; didYouMean: string | null }
-
-const DEBOUNCE_MS = 120
-
-/** Where Enter goes when no suggestion is chosen: the full search. */
-const searchHref = (query: string) =>
-  `/secretariat?${new URLSearchParams({ view: 'search', keyword: query })}`
-
-/** On a page that holds the table (the "Familiar" home), bodies and
- * entities filter that table instead of opening their prototype pages, and
- * the groups use the site's own words. */
-const ON_PAGE: Partial<
-  Record<SuggestGroup['id'], { label: string; key: string; code: (url: URL) => string | null }>
-> = {
-  body: {
-    label: 'Mandating bodies',
-    key: 'organ',
-    code: (url) =>
-      url.pathname.startsWith('/bodies/')
-        ? decodeURIComponent(url.pathname.slice('/bodies/'.length))
-        : url.searchParams.get('organ'),
-  },
-  office: {
-    label: 'Entities',
-    key: 'entity',
-    code: (url) => (url.pathname === '/programme' ? url.searchParams.get('entity') : null),
-  },
-}
-
-/** Agenda items open the site's agenda page (with "Related items"), not
- * the prototype body page. */
-function agendaOnPage(href: string) {
-  const url = new URL(href, 'https://local.invalid')
-  if (!url.pathname.startsWith('/bodies/')) return href
-  const body = decodeURIComponent(url.pathname.slice('/bodies/'.length))
-  const session = url.searchParams.get('session')
-  return `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: body, ...(session ? { agenda_session: session } : {}) })}`
-}
-function onPage(group: SuggestGroup, anchor: string): SuggestGroup {
-  if (group.id === 'agenda')
-    return { ...group, items: group.items.map((item) => ({ ...item, href: agendaOnPage(item.href) })) }
-  const rule = ON_PAGE[group.id]
-  if (!rule) return group
-  return {
-    ...group,
-    label: rule.label,
-    items: group.items.map((item) => {
-      const code = rule.code(new URL(item.href, 'https://local.invalid'))
-      return code
-        ? { ...item, href: `/secretariat?${new URLSearchParams({ [rule.key]: code })}#${anchor}` }
-        : item
-    }),
-  }
-}
 
 /**
  * The search of the home: an ARIA 1.2 combobox with a grouped listbox.
@@ -90,33 +40,21 @@ export function MandateAutocomplete({
    * explorer stay on this page. Without it, the "Search first" version. */
   searchAnchor?: string
 }) {
-  const router = useRouter()
   const inputId = useId()
   const listId = useId()
   const hintId = useId()
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
-  // Answers by query; 'failed' when the request failed. Kept for the
-  // session, so typing back is instant.
-  const [results, setResults] = useState<Record<string, Answer | 'failed'>>({})
   const input = useRef<HTMLInputElement>(null)
+  const { trimmed, loading, failed, groups, didYouMean } = useSuggestions(query)
+  const openSuggestion = useOpenSuggestion(searchAnchor)
 
   const fullSearch = useCallback(
-    (words: string) =>
-      searchAnchor
-        ? `/secretariat?${new URLSearchParams({ keyword: words })}#${searchAnchor}`
-        : searchHref(words),
+    (words: string) => fullSearchHref(words, searchAnchor),
     [searchAnchor]
   )
-  const trimmed = query.trim()
-  const searchable = trimmed.replace(/\s/g, '').length >= 2
-  const answer = searchable ? results[trimmed] : undefined
-  const failed = answer === 'failed'
-  const groups = answer && answer !== 'failed' ? answer.groups : []
-  const shown = searchAnchor ? groups.map((g) => onPage(g, searchAnchor)) : groups
-  const didYouMean = answer && answer !== 'failed' ? answer.didYouMean : null
-  const loading = searchable && answer === undefined
+  const shown = searchAnchor ? groups.map((g) => onSitePages(g, searchAnchor)) : groups
   // The last option is always "search all documents" for the words.
   const options: Option[] = [
     ...shown.flatMap((group) => group.items),
@@ -138,49 +76,12 @@ export function MandateAutocomplete({
     []
   )
 
-  useEffect(() => {
-    if (!searchable || results[trimmed] !== undefined) return
-    const controller = new AbortController()
-    const timer = window.setTimeout(async () => {
-      try {
-        const response = await fetch(
-          `/api/suggest?${new URLSearchParams({ q: trimmed })}`,
-          { signal: controller.signal }
-        )
-        if (!response.ok)
-          throw new Error(`Suggestions failed: HTTP ${response.status}`)
-        const data = (await response.json()) as Answer
-        setResults((all) => ({ ...all, [trimmed]: { groups: data.groups, didYouMean: data.didYouMean ?? null } }))
-      } catch (error) {
-        if (controller.signal.aborted) return
-        // Visible in the list and in the console; the field still works
-        // as a plain search.
-        console.error(error)
-        setResults((all) => ({ ...all, [trimmed]: 'failed' }))
-      }
-    }, DEBOUNCE_MS)
-    return () => {
-      controller.abort()
-      window.clearTimeout(timer)
-    }
-  }, [trimmed, searchable, results])
-
   const go = useCallback(
     (href: string) => {
       setOpen(false)
-      // On a page with the table, a link into the "Current" explorer
-      // (subjects) filters that table instead of switching versions.
-      if (searchAnchor && href.startsWith('/secretariat?')) {
-        const url = new URL(href, window.location.origin)
-        if (url.searchParams.get('view') === 'current') {
-          url.searchParams.delete('view')
-          router.push(`/secretariat?${url.searchParams}#${searchAnchor}`)
-          return
-        }
-      }
-      router.push(href)
+      openSuggestion(href)
     },
-    [router, searchAnchor]
+    [openSuggestion]
   )
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

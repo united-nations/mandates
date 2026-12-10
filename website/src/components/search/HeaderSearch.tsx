@@ -1,0 +1,258 @@
+'use client'
+
+import { Search } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  Command,
+  CommandGroup,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { Command as CommandPrimitive } from 'cmdk'
+import {
+  TABLE_ANCHOR,
+  fullSearchHref,
+  onSitePages,
+  useOpenSuggestion,
+  useSuggestions,
+} from './suggestions'
+
+/** The same examples as the search field of the home. */
+const EXAMPLES = ['A/RES/79/1', 'climate', 'Haiti', 'DESA', 'pattern of conferences']
+
+const SHORTCUTS = '/ Control+K Meta+K'
+
+/**
+ * The search of the site header, on every page: a button that opens a
+ * search dialog (as on OpenUN). "/" and Ctrl/Cmd+K open it too. It uses the
+ * same suggestions as the field of the home; bodies, entities and subjects
+ * filter the documents table of the home. The first row searches all
+ * documents; a new search clears the active filters.
+ */
+export function HeaderSearch() {
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [value, setValue] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  const { trimmed, searchable, loading, failed, groups, didYouMean } = useSuggestions(query)
+  const openSuggestion = useOpenSuggestion(TABLE_ANCHOR)
+  const shown = groups.map((group) => onSitePages(group, TABLE_ANCHOR))
+
+  const show = useCallback(() => {
+    setQuery('')
+    setValue('')
+    setOpen(true)
+  }, [])
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null
+      const typing =
+        target?.isContentEditable ||
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '')
+      if ((event.key === 'k' || event.key === 'K') && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault()
+        show()
+      } else if (
+        event.key === '/' &&
+        !typing &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey
+      ) {
+        event.preventDefault()
+        show()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [show])
+
+  const go = (href: string) => {
+    setOpen(false)
+    openSuggestion(href)
+  }
+
+  // Enter opens the first row, as in the field of the home: the full
+  // search, or the entry whose code the query is ("DESA", "GA").
+  const exact = shown[0]?.items[0]?.exact === true
+  const searchAll = (
+    <CommandGroup>
+      <CommandItem
+        value="search-all"
+        onSelect={() => go(fullSearchHref(trimmed, TABLE_ANCHOR))}
+        className="min-h-11 px-3 py-2 text-un-blue-text"
+      >
+        Search all documents for “{trimmed}”
+      </CommandItem>
+    </CommandGroup>
+  )
+
+  const count = shown.reduce((sum, group) => sum + group.items.length, 0)
+  const status = !searchable
+    ? ''
+    : loading
+      ? 'Searching'
+      : failed
+        ? 'Suggestions are not available. Press Enter to search all documents.'
+        : `${count} ${count === 1 ? 'suggestion' : 'suggestions'}`
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={show}
+        aria-keyshortcuts={SHORTCUTS}
+        aria-haspopup="dialog"
+        className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none lg:border lg:px-3"
+      >
+        <Search aria-hidden className="size-5 lg:size-4" />
+        <span className="max-lg:sr-only">Search</span>
+        <kbd aria-hidden className="hidden font-sans text-xs text-muted-foreground lg:inline">
+          /
+        </kbd>
+      </button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="top-0 left-0 flex h-dvh max-h-none w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 sm:top-[12vh] sm:left-1/2 sm:h-auto sm:max-h-[76vh] sm:max-w-2xl sm:-translate-x-1/2 sm:rounded-lg">
+          <DialogTitle className="sr-only">Search the registry</DialogTitle>
+          <DialogDescription className="sr-only">
+            Search documents by symbol or title, mandating bodies, entities,
+            subjects, agenda items and reports. Use the arrow keys to move and
+            Enter to open. The first row searches all documents.
+          </DialogDescription>
+          <Command
+            shouldFilter={false}
+            value={value}
+            onValueChange={setValue}
+            loop
+            className="min-h-0 flex-1 rounded-none [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground"
+          >
+            <div className="flex h-14 items-center gap-2 border-b px-4 pe-12">
+              <Search aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+              <CommandPrimitive.Input
+                ref={input}
+                value={query}
+                onValueChange={(next) => {
+                  setQuery(next)
+                  setValue('')
+                }}
+                placeholder="Symbol, title, body, entity, subject or agenda item"
+                aria-label="Search the registry"
+                className="h-full w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
+              />
+              {loading && (
+                <span
+                  aria-hidden
+                  className="size-4 shrink-0 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-muted-foreground"
+                />
+              )}
+            </div>
+            <p aria-live="polite" role="status" className="sr-only">
+              {status}
+            </p>
+            <CommandList className="max-h-none min-h-0 flex-1 overscroll-contain pb-2 sm:max-h-[calc(76vh-6rem)]">
+              {!searchable && (
+                <div className="px-4 py-5 text-sm text-muted-foreground">
+                  <p>
+                    Find a document by its symbol or title, a mandating body, an
+                    entity, a subject, an agenda item or a report.
+                  </p>
+                  <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <span>Try:</span>
+                    {EXAMPLES.map((example) => (
+                      <button
+                        key={example}
+                        type="button"
+                        onClick={() => {
+                          setQuery(example)
+                          input.current?.focus()
+                        }}
+                        className="cursor-pointer text-un-blue-text underline underline-offset-4 hover:no-underline focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
+                      >
+                        {example}
+                      </button>
+                    ))}
+                  </p>
+                </div>
+              )}
+              {didYouMean && (
+                <p className="px-4 pt-3 text-sm text-muted-foreground">
+                  No match for “{trimmed}”. Did you mean{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery(didYouMean)
+                      input.current?.focus()
+                    }}
+                    className="cursor-pointer text-un-blue-text underline underline-offset-4 hover:no-underline"
+                  >
+                    {didYouMean}
+                  </button>
+                  ? Showing results for it.
+                </p>
+              )}
+              {failed && (
+                <p role="alert" className="px-4 pt-3 text-sm text-destructive">
+                  Suggestions are not available. Press Enter to search all
+                  documents.
+                </p>
+              )}
+              {searchable && !loading && !failed && count === 0 && (
+                <p className="px-4 pt-3 text-sm text-muted-foreground">
+                  No suggestions for “{trimmed}”.
+                </p>
+              )}
+              {trimmed && !exact && searchAll}
+              {shown.map((group) => (
+                <CommandGroup key={group.id} heading={group.label}>
+                  {group.items.map((item) => (
+                    <div key={item.id} className="contents">
+                      <CommandItem
+                        value={`${group.id}:${item.id}`}
+                        onSelect={() => go(item.href)}
+                        className="min-h-11 flex-col items-start gap-0.5 px-3 py-2"
+                      >
+                        <span className="w-full truncate">{item.label}</span>
+                        {item.sub && (
+                          <span className="w-full truncate text-xs text-muted-foreground">
+                            {item.sub}
+                          </span>
+                        )}
+                      </CommandItem>
+                      {item.chips && (
+                        // Pointer only: the row itself opens the latest version.
+                        <p
+                          aria-label="Earlier versions"
+                          className="ms-3 mb-1.5 flex flex-wrap gap-x-3 text-xs"
+                        >
+                          {item.chips.map((chip) => (
+                            <button
+                              key={chip.href}
+                              type="button"
+                              tabIndex={-1}
+                              onClick={() => go(chip.href)}
+                              className="cursor-pointer text-un-blue-text underline underline-offset-2 hover:no-underline"
+                            >
+                              {chip.label}
+                            </button>
+                          ))}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </CommandGroup>
+              ))}
+              {trimmed && exact && searchAll}
+            </CommandList>
+            <p className="hidden border-t px-4 py-2 text-xs text-muted-foreground sm:block">
+              <kbd className="font-sans">↑↓</kbd> move ·{' '}
+              <kbd className="font-sans">Enter</kbd> open ·{' '}
+              <kbd className="font-sans">Esc</kbd> close
+            </p>
+          </Command>
+        </DialogContent>
+      </Dialog>
+    </>
+  )
+}
