@@ -61,59 +61,63 @@ export function OfficeRows({
   const max = Math.max(1, ...offices.map((office) => office.count))
   return (
     <>
-      <div
-        className={styles.officeHead}
-        data-no-spend={showSpend ? undefined : ''}
-        aria-hidden
-      >
-        <span>Entity</span>
-        <span>Documents cited</span>
-        {showSpend && <span>Expenditure {EXPENDITURE_YEAR}</span>}
-      </div>
-      <ul
-        className={styles.officeRows}
-        data-no-spend={showSpend ? undefined : ''}
-      >
-        {sorted.map((office) => {
-          const amount = office.links.resources?.amount
-          return (
-            <li key={office.id}>
-              <button
-                type="button"
-                className={styles.officeRow}
-                onClick={() => setOpen(office)}
-                aria-haspopup="dialog"
-              >
-                <span className={styles.officeCode}>{office.code}</span>
-                <span className={styles.officeName}>
-                  {office.code !== office.name ? office.name : ''}
-                </span>
-                <span className={styles.officeCount}>
-                  <span className={styles.officeBar} aria-hidden>
-                    <span style={{ width: `${(office.count / max) * 100}%` }} />
+      <div className={styles.officeFrame}>
+        <div
+          className={styles.officeHead}
+          data-no-spend={showSpend ? undefined : ''}
+          aria-hidden
+        >
+          <span>Entity</span>
+          <span>Documents cited</span>
+          {showSpend && <span>Expenditure {EXPENDITURE_YEAR}</span>}
+        </div>
+        <ul
+          className={styles.officeRows}
+          data-no-spend={showSpend ? undefined : ''}
+        >
+          {sorted.map((office) => {
+            const amount = office.links.resources?.amount
+            return (
+              <li key={office.id}>
+                <button
+                  type="button"
+                  className={styles.officeRow}
+                  onClick={() => setOpen(office)}
+                  aria-haspopup="dialog"
+                >
+                  <span className={styles.officeCode}>{office.code}</span>
+                  <span className={styles.officeName}>
+                    {office.code !== office.name ? office.name : ''}
                   </span>
-                  {office.count.toLocaleString('en')}
-                  <span className={styles.officeUnit} aria-hidden>
-                    {' '}
-                    documents
-                  </span>
-                  <span className="sr-only"> cited</span>
-                </span>
-                {showSpend && (
-                  <span className={styles.officeSpend}>
-                    {amount ? formatBudgetUsd(amount) : '—'}
-                    <span className="sr-only">
-                      {amount
-                        ? ` expenditure in ${EXPENDITURE_YEAR}`
-                        : ' no expenditure figure'}
+                  <span className={styles.officeCount}>
+                    <span className={styles.officeBar} aria-hidden>
+                      <span
+                        style={{ width: `${(office.count / max) * 100}%` }}
+                      />
                     </span>
+                    {office.count.toLocaleString('en')}
+                    <span className={styles.officeUnit} aria-hidden>
+                      {' '}
+                      documents
+                    </span>
+                    <span className="sr-only"> cited</span>
                   </span>
-                )}
-              </button>
-            </li>
-          )
-        })}
-      </ul>
+                  {showSpend && (
+                    <span className={styles.officeSpend}>
+                      {amount ? formatBudgetUsd(amount) : '—'}
+                      <span className="sr-only">
+                        {amount
+                          ? ` expenditure in ${EXPENDITURE_YEAR}`
+                          : ' no expenditure figure'}
+                      </span>
+                    </span>
+                  )}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
       <SidePanel
         open={open !== null}
         onOpenChange={(value) => !value && setOpen(null)}

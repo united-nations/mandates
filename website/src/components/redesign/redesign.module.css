@@ -276,9 +276,20 @@
 .officeRows[data-no-spend] .officeRow {
   grid-template-columns: 4.5rem minmax(0, 1fr) 7.5rem;
 }
+/* The look of the documents table: a frame, a header row on a muted
+   ground, hairlines between the rows. */
+.officeFrame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 0.5rem);
+}
 .officeHead {
-  padding: 0 0 0.375rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
   font-size: 0.875rem;
+  font-weight: 500;
   color: var(--muted-foreground);
 }
 /* "Entity" is over the code and the name. */
@@ -288,23 +299,19 @@
 .officeHead > span:nth-child(n + 2) {
   text-align: right;
 }
-.officeRows {
+.officeRows > li + li {
   border-top: 1px solid var(--border);
 }
-.officeRows > li {
-  border-bottom: 1px solid var(--border);
-}
 .officeRow {
-  width: calc(100% + 1rem);
-  margin-inline: -0.5rem;
-  padding: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
   text-align: left;
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1.5rem;
   cursor: pointer;
 }
 .officeRow:hover {
-  background: var(--surface-warm);
+  background: var(--muted);
 }
 .officeRow:hover .officeName {
   text-decoration: underline;
