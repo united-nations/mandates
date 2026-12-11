@@ -84,13 +84,8 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      // Temporary while the / landing page is undecided: the Secretariat
-      // mandate explorer is the de-facto home.
-      {
-        source: '/',
-        destination: '/secretariat',
-        permanent: false,
-      },
+      // "/" is a page (app/page.tsx): the landing page in the landing
+      // layouts, else a redirect to /secretariat.
       // The reports moved under the Secretariat pages (question 4).
       {
         source: '/reports',

@@ -11,6 +11,7 @@ import { OpenSharedMandate } from '@/components/OpenSharedMandate'
 import {
   LookScope,
   areaShortName,
+  areaSlug,
   areaStyle,
   priorityAreas,
 } from '@/components/look'
@@ -54,7 +55,7 @@ import { SidebarExamples } from './SidebarExamples'
 import { SortToggle } from './SortToggle'
 import { EXPENDITURE_YEAR } from '@/lib/entity-expenditure'
 import { ScrollToTable } from './ScrollToTable'
-import type { HomeLayout } from '@/lib/home-layout'
+import { isLanding, type HomeLayout } from '@/lib/home-layout'
 import { SentenceFilter, type SentenceGroup } from './SentenceFilter'
 
 type Params = Record<string, string | string[] | undefined>
@@ -148,9 +149,11 @@ export async function FamiliarView({
   tab?: HomeTab
 }) {
   const shows = (section: HomeTab) => layout === 'scroll' || tab === section
+  // Landing layouts: the page title and intro are in the section header.
+  const landing = isLanding(layout)
   // In the tabs layout a section has no top rule: the tabs are above it.
   const firstStyle: CSSProperties | undefined =
-    layout === 'tabs'
+    layout !== 'scroll'
       ? { borderTop: 0, paddingTop: 0, marginTop: 0 }
       : undefined
   // Build the search index while the page renders (see QuestionsView).
@@ -331,13 +334,13 @@ export async function FamiliarView({
             takes the full width. */}
             <header className={q.container}>
               <div className="border-t pt-10" style={firstStyle}>
-                <h2 id="what-title" className={styles.h2}>
+                <h2 id="what-title" className={landing ? 'sr-only' : styles.h2}>
                   <span className={styles.number} aria-hidden>
                     1
                   </span>
                   What is the UN asked to do?
                 </h2>
-                <p className={`${styles.body} mt-3 max-w-3xl`}>
+                <p className={`${styles.body} mt-3 max-w-3xl`} hidden={landing}>
                   All documents in the registry. Choose a body, entity, subject
                   or year, or search; open a document to see who adopted it, who
                   cites it and what it says.
@@ -435,16 +438,20 @@ export async function FamiliarView({
               id="who-asks"
               aria-labelledby="who-asks-title"
               className={`${styles.section} ${q.question} mt-14`}
+              data-landing={landing || undefined}
               style={firstStyle}
             >
               <header className={`${q.questionHead} ${styles.headBelowNav}`}>
-                <h2 id="who-asks-title" className={styles.h2}>
+                <h2
+                  id="who-asks-title"
+                  className={landing ? 'sr-only' : styles.h2}
+                >
                   <span className={styles.number} aria-hidden>
                     2
                   </span>
                   Who asks?
                 </h2>
-                <p className={`${styles.body} mt-3`}>
+                <p className={`${styles.body} mt-3`} hidden={landing}>
                   Most documents in this registry come from four bodies: the
                   General Assembly, the Security Council, the Economic and
                   Social Council and the Human Rights Council. Open one to see
@@ -453,6 +460,7 @@ export async function FamiliarView({
                 <Link
                   href="/secretariat/agenda-items"
                   className={`${styles.more} mt-6`}
+                  hidden={landing}
                 >
                   All agenda items, with related items in other bodies{' '}
                   <ArrowRight aria-hidden className="size-4" />
@@ -504,16 +512,20 @@ export async function FamiliarView({
               id="who-implements"
               aria-labelledby="who-implements-title"
               className={`${styles.section} ${q.question} mt-14`}
+              data-landing={landing || undefined}
               style={firstStyle}
             >
               <header className={`${q.questionHead} ${styles.headBelowNav}`}>
-                <h2 id="who-implements-title" className={styles.h2}>
+                <h2
+                  id="who-implements-title"
+                  className={landing ? 'sr-only' : styles.h2}
+                >
                   <span className={styles.number} aria-hidden>
                     3
                   </span>
                   Who implements?
                 </h2>
-                <p className={`${styles.body} mt-3`}>
+                <p className={`${styles.body} mt-3`} hidden={landing}>
                   The entities in the programme and peacekeeping budgets cite
                   the documents behind their work. Here they are by priority
                   area; open an entity to see who asks it and its subprogrammes.
@@ -534,6 +546,7 @@ export async function FamiliarView({
                 <Link
                   href="/secretariat/entities-and-programs"
                   className={`${styles.more} mt-6`}
+                  hidden={landing}
                 >
                   Browse by budget structure{' '}
                   <ArrowRight aria-hidden className="size-4" />
@@ -546,6 +559,13 @@ export async function FamiliarView({
                     return (
                       <details
                         key={area.name ?? 'other'}
+                        id={
+                          area.name ? `area-${areaSlug(area.name)}` : undefined
+                        }
+                        open={
+                          area.name !== null &&
+                          areaSlug(area.name) === first(params.area)
+                        }
                         className={q.area}
                         style={areaStyle(area.name) as CSSProperties}
                       >
@@ -608,16 +628,17 @@ export async function FamiliarView({
               id="how"
               aria-labelledby="how-title"
               className={`${styles.section} ${q.question} mt-14`}
+              data-landing={landing || undefined}
               style={firstStyle}
             >
               <header className={`${q.questionHead} ${styles.headBelowNav}`}>
-                <h2 id="how-title" className={styles.h2}>
+                <h2 id="how-title" className={landing ? 'sr-only' : styles.h2}>
                   <span className={styles.number} aria-hidden>
                     4
                   </span>
                   How is it implemented?
                 </h2>
-                <p className={`${styles.body} mt-3`}>
+                <p className={`${styles.body} mt-3`} hidden={landing}>
                   Many documents ask the Secretary-General to report. The
                   reports describe the follow-up. Each report below is linked to
                   the documents it responds to.
@@ -704,7 +725,7 @@ export async function FamiliarView({
             <CompareBand
               pairs={pairs}
               names={names}
-              className={layout === 'tabs' ? undefined : 'mt-14'}
+              className={layout === 'scroll' ? 'mt-14' : undefined}
             />
           )}
         </div>

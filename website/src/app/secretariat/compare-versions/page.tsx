@@ -29,6 +29,6 @@ export default async function Page({
     redirect(`/secretariat${kept.size ? `?${kept}` : ''}#compare`)
   }
   return withRequestQueryCache(async () => (
-    <FamiliarView params={params} layout="tabs" tab="compare" />
+    <FamiliarView params={params} layout={layout} tab="compare" />
   ))
 }

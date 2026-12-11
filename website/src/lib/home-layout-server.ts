@@ -4,6 +4,7 @@ import {
   DEFAULT_HOME_LAYOUT,
   HOME_LAYOUT_COOKIE,
   HOME_LAYOUT_PARAM,
+  HOME_LAYOUTS,
   parseHomeLayout,
   type HomeLayout,
 } from './home-layout'
@@ -18,7 +19,7 @@ export async function getHomeLayout(
     const layout = parseHomeLayout(requested)
     if (!layout)
       throw new Error(
-        `Unknown ?${HOME_LAYOUT_PARAM}=${String(requested)}; use scroll or tabs`
+        `Unknown ?${HOME_LAYOUT_PARAM}=${String(requested)}; use ${HOME_LAYOUTS.join(', ')}`
       )
     return layout
   }

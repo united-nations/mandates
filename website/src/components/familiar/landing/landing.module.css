@@ -1,0 +1,474 @@
+/* The landing pages (prototype). Copied from the UN Results home
+   (results/src/components/home/home.module.css, 11 Dec 2026) so the sister
+   sites share one look; the tokens come from components/look/tokens.css. */
+
+/* ---------- Home header (sister-site title; owner, 10 Dec 2026) ---------- */
+
+/* The intro under the title: the lead of the sister sites (18px, relaxed,
+   regular weight, at most 48rem wide). The title itself: HomeHero.tsx. */
+.sisterLead {
+  max-width: 48rem;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: var(--foreground);
+  text-wrap: pretty;
+}
+/* Below a 36px page title, the section titles of the page step down to
+   24px (the section heading of mandates.un.org); every h2 is one weight,
+   700 (HomeSystemBand, HomeShortcuts, HomeFeatured, Further resources). */
+.homePage {
+  --type-section: 1.5rem;
+}
+
+.number {
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Big figures: the look figure level (textStyles.figure lives in a client
+   module, so server components use the token directly). */
+.figure {
+  font-size: min(var(--type-figure), 8vw);
+  line-height: 1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+}
+
+/* A big figure with its label. Phone: one per row, the number left in a
+   fixed width, the label right. From 640px: the label under the number. */
+.figureItem {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.figureItem > dd {
+  flex: none;
+  width: 3em;
+}
+.figureItem > dt {
+  min-width: 0;
+  font-size: 0.8125rem;
+  line-height: 1.375;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+@media (min-width: 640px) {
+  .figureItem {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0;
+  }
+  .figureItem > dd {
+    width: auto;
+  }
+  .figureItem > dt {
+    margin-top: 0.375rem;
+  }
+}
+
+/* ---------- Nine priority areas: photo mosaic ---------- */
+
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .mosaic {
+    gap: 0.625rem;
+  }
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-tile);
+  background: var(--area);
+  isolation: isolate;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+@media (min-width: 640px) {
+  .tile {
+    aspect-ratio: 5 / 4;
+  }
+}
+.tile:hover,
+.tile:focus-within {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.tileImage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+.tile:hover .tileImage,
+.tile:focus-within .tileImage {
+  transform: scale(1.06);
+}
+
+.tileShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in oklab, var(--area) 70%, black) 0%,
+      color-mix(in oklab, var(--area) 55%, transparent) 42%,
+      transparent 78%
+    ),
+    linear-gradient(to top, rgb(0 0 0 / 0.45), transparent 60%);
+}
+@media (min-width: 640px) {
+  .tileShade {
+    background:
+      linear-gradient(
+        to top,
+        color-mix(in oklab, var(--area) 70%, black) 0%,
+        color-mix(in oklab, var(--area) 55%, transparent) 42%,
+        transparent 78%
+      ),
+      linear-gradient(to top, rgb(0 0 0 / 0.45), transparent 60%),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 28%);
+  }
+}
+
+.tileLink {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.125rem;
+  padding: 0.5rem 0.5625rem;
+  color: white;
+  border-radius: inherit;
+  text-decoration: none;
+}
+@media (min-width: 640px) {
+  .tileLink {
+    padding: 0.875rem 1rem;
+  }
+}
+.tileLink:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+
+.tileName {
+  font-size: 0.75rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .tileName {
+    font-size: 1rem;
+  }
+}
+
+.tileCount {
+  display: none;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  opacity: 0.9;
+}
+@media (min-width: 640px) {
+  .tileCount {
+    display: block;
+  }
+}
+.tileCount b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Credits sit on the photos from 640px; below that the tiles are too small,
+   and the credits are listed under the grid (.credits). */
+.tileCredit {
+  display: none;
+}
+@media (min-width: 640px) {
+  .tileCredit {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.625rem;
+    left: 0.625rem;
+    display: block;
+    text-align: right;
+    font-size: 0.625rem;
+    line-height: 0.875rem;
+    color: rgb(255 255 255 / 0.9);
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.7);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.credits summary {
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.credits summary::-webkit-details-marker {
+  display: none;
+}
+.credits summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (min-width: 640px) {
+  .credits {
+    display: none;
+  }
+}
+
+/* ---------- Bands and cards ---------- */
+
+.band {
+  border-radius: var(--radius-band);
+  background: var(--surface-warm);
+}
+
+.card {
+  border-radius: var(--radius-card);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.lift {
+  transition:
+    transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+.lift:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Entry links of the two cards: primary = ink, others = warm surface. */
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface-warm);
+  color: var(--foreground);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.entry:hover {
+  background: var(--surface-warm-strong);
+}
+/* On the warm band, the plain entry is white so it stands out. */
+.band .entry:not([data-primary]) {
+  background: white;
+}
+.band .entry:not([data-primary]):hover {
+  background: var(--surface-warm-strong);
+}
+.entry[data-primary] {
+  background: #1a1a1a;
+  color: white;
+}
+.entry[data-primary]:hover {
+  background: var(--data-ink);
+}
+.entry:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.entry svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.entry:hover svg {
+  transform: translateX(2px);
+}
+
+/* Shortcut cards: an accent colour per card. */
+.shortcut {
+  --accent: var(--data-ink);
+}
+.shortcutIcon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 13%, white);
+  color: color-mix(in oklab, var(--accent) 80%, black);
+}
+.shortcutIcon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.shortcutArrow {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  color: var(--link);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.shortcut:hover .shortcutArrow,
+.shortcut:focus-visible .shortcutArrow {
+  transform: translateX(3px);
+}
+
+/* Text link with an arrow. */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: none;
+  border-radius: 0.25rem;
+}
+.more svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.more:hover svg {
+  transform: translateX(3px);
+}
+.more:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile:hover,
+  .tile:focus-within,
+  .tileImage,
+  .tile:hover .tileImage,
+  .tile:focus-within .tileImage,
+  .lift,
+  .lift:hover,
+  .entry svg,
+  .entry:hover svg,
+  .shortcutArrow,
+  .more svg {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---------- Mandates additions ---------- */
+
+/* The small documents table: no filters, one line per document. */
+.docTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.docTable th {
+  padding: 0 0.75rem 0.5rem 0;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.docTable td {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+.docTable th:last-child,
+.docTable td:last-child {
+  padding-right: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.docTable a {
+  font-weight: 600;
+}
+.docTable a:hover {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .docTable .hideSmall {
+    display: none;
+  }
+}
+
+/* A white box on the page (Open UN home): a column of entry cards. */
+.box {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  border-radius: var(--radius-band);
+  background: var(--surface-warm);
+  padding: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .box {
+    padding: 1.5rem;
+  }
+}
+.countCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  border-radius: var(--radius-card);
+  background: white;
+  padding: 0.875rem 1rem;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+.countCard:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lift);
+}
+.countCard:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.countCard svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--link);
+}
+.countValue {
+  min-width: 3.5rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+}

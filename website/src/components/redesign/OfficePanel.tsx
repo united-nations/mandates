@@ -298,6 +298,25 @@ function OfficeDetail({
         </section>
       )}
 
+      {office.focalPoints > 0 && (
+        <section>
+          <h3 className="text-lg font-semibold">Contacts</h3>
+          <p className="mt-2 text-sm">
+            <Link
+              href={`/focal-points/directory?${new URLSearchParams({ q: office.code })}`}
+              className={styles.link}
+            >
+              {plural(office.focalPoints, 'focal point')} of {office.code}
+              <ArrowRight aria-hidden className="ms-0.5 inline size-3.5" />
+            </Link>
+            <span className={styles.muted}>
+              {' '}
+              help Member States with its mandates.
+            </span>
+          </p>
+        </section>
+      )}
+
       {office.subprogrammes.length > 0 && (
         <section>
           <h3 className="text-lg font-semibold">

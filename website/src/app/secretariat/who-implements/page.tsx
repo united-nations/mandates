@@ -29,6 +29,6 @@ export default async function Page({
     redirect(`/secretariat${kept.size ? `?${kept}` : ''}#who-implements`)
   }
   return withRequestQueryCache(async () => (
-    <FamiliarView params={params} layout="tabs" tab="who-implements" />
+    <FamiliarView params={params} layout={layout} tab="who-implements" />
   ))
 }

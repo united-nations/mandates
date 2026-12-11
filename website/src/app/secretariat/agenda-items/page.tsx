@@ -51,7 +51,7 @@ export default async function AgendaItemsPage({
         <AgendaItemsView
           key={`${data.body}/${data.status === 'ready' ? data.session : ''}`}
           data={data}
-          showBodyPicker={layout === 'scroll'}
+          showBodyPicker={layout !== 'tabs'}
           mainCounts={mainCounts}
           relatedCounts={relatedCounts}
         />

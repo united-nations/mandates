@@ -20,6 +20,8 @@ import { ChevronDown, Menu } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
+import { isLanding } from '@/lib/home-layout'
+import { useHomeLayout } from '@/lib/home-layout-client'
 
 const menuText = explainerTexts.siteMenu
 
@@ -46,21 +48,38 @@ const focalPoints: MenuEntry = {
 
 const about: MenuEntry = { href: '/about', label: menuText.about }
 
-/** The inline links, shown from the lg breakpoint up: the two views. The
- * rest (About too) is under "More", a named menu, not a bare icon. */
-const navItems = [secretariatView, systemView]
+const briefing: MenuEntry = {
+  href: '/technical-briefing',
+  label: menuText.technicalBriefing,
+}
 
 /**
- * Below lg the same button reads "Menu" and also carries the inline links,
- * because the shared header's own mobile menu is switched off: one menu at
- * every width, not two side by side.
+ * The inline links (from the lg breakpoint up) and the rest under "More",
+ * a named menu, not a bare icon. Below lg the same button reads "Menu" and
+ * also carries the inline links, because the shared header's own mobile
+ * menu is switched off: one menu at every width, not two side by side.
+ *
+ * In the landing layouts (prototype) the header is the first level of the
+ * site, as on Open UN: the four sections inline, the rest under "More".
  */
-const narrowOnlyMenuItems = [secretariatView, systemView]
-const menuItems: MenuEntry[] = [
-  { href: '/technical-briefing', label: menuText.technicalBriefing },
-  focalPoints,
-  about,
-]
+const NAV: Record<
+  'default' | 'landing',
+  { inline: MenuEntry[]; more: MenuEntry[] }
+> = {
+  default: {
+    inline: [secretariatView, systemView],
+    more: [briefing, focalPoints, about],
+  },
+  landing: {
+    inline: [
+      { href: '/secretariat', label: 'UN Secretariat' },
+      { href: '/system/resources', label: 'UN System' },
+      focalPoints,
+      { href: '/secretariat/compare-versions', label: 'Compare' },
+    ],
+    more: [briefing, about],
+  },
+}
 
 function SiteMenuItem({
   entry,
@@ -88,7 +107,15 @@ function SiteMenuItem({
   )
 }
 
-function SiteMenu({ activeHref }: { activeHref: string }) {
+function SiteMenu({
+  activeHref,
+  inline,
+  more,
+}: {
+  activeHref: string
+  inline: MenuEntry[]
+  more: MenuEntry[]
+}) {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
@@ -106,7 +133,7 @@ function SiteMenu({ activeHref }: { activeHref: string }) {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-48">
-        {narrowOnlyMenuItems.map((entry) => (
+        {inline.map((entry) => (
           <SiteMenuItem
             key={entry.href}
             entry={entry}
@@ -115,7 +142,7 @@ function SiteMenu({ activeHref }: { activeHref: string }) {
           />
         ))}
         <DropdownMenuSeparator className="lg:hidden" />
-        {menuItems.map((entry) => (
+        {more.map((entry) => (
           <SiteMenuItem
             key={entry.href}
             entry={entry}
@@ -129,11 +156,18 @@ function SiteMenu({ activeHref }: { activeHref: string }) {
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const activeHref = pathname.startsWith('/secretariat/')
-    ? '/secretariat'
-    : pathname.startsWith('/system/')
-      ? '/system/resources'
-      : pathname
+  const landing = isLanding(useHomeLayout())
+  const nav = NAV[landing ? 'landing' : 'default']
+  const activeHref =
+    landing &&
+    (pathname === '/secretariat/compare-versions' ||
+      pathname.startsWith('/compare'))
+      ? '/secretariat/compare-versions'
+      : pathname.startsWith('/secretariat/')
+        ? '/secretariat'
+        : pathname.startsWith('/system/')
+          ? '/system/resources'
+          : pathname
   const headerContainer = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const header = headerContainer.current?.querySelector('header')
@@ -156,9 +190,9 @@ export function SiteHeader() {
       <SharedSiteHeader
         brand="United Nations"
         descriptor="Mandate Registry"
-        href="/secretariat"
+        href={landing ? '/' : '/secretariat'}
         homeLabel="Mandate Registry — home"
-        navItems={navItems}
+        navItems={nav.inline}
         activeHref={activeHref}
         transparency="none"
         showMobileMenu={false}
@@ -189,7 +223,11 @@ export function SiteHeader() {
       >
         <div className="flex items-center gap-2">
           {/* Search at the far right, as on OpenUN. */}
-          <SiteMenu activeHref={activeHref} />
+          <SiteMenu
+            activeHref={activeHref}
+            inline={nav.inline}
+            more={nav.more}
+          />
           <HeaderSearch />
         </div>
       </SharedSiteHeader>

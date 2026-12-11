@@ -3,11 +3,13 @@ import { HomeSearchField } from '@/components/search/HomeSearchField'
 import { explainerTexts } from '@/lib/en_text_contents'
 import {
   HOME_LAYOUT_PARAM,
+  isLanding,
   parseHomeLayout,
   type HomeLayout,
 } from '@/lib/home-layout'
 import styles from './familiar.module.css'
 import { HomeTabs } from './HomeTabs'
+import { LandingSectionNav } from './LandingSectionNav'
 import { LayoutBand } from './LayoutBand'
 import { SubpageHeader } from './SubpageHeader'
 
@@ -43,7 +45,13 @@ export function SecretariatHeader({
         params={flat}
         remember={parseHomeLayout(flat[HOME_LAYOUT_PARAM]) ?? undefined}
       />
-      {layout === 'tabs' ? (
+      {isLanding(layout) ? (
+        <LandingSectionNav
+          layout={layout}
+          pathname={pathname}
+          ppbVersion={flat.ppb_version}
+        />
+      ) : layout === 'tabs' ? (
         <LookScope className="mx-auto max-w-6xl px-6 pt-8 pb-10 md:px-12 lg:px-16">
           <h1 className={styles.h1}>{explainerTexts.mainHeader.headline}</h1>
           <p className={styles.intro}>

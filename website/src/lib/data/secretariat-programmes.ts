@@ -12,6 +12,7 @@
  * (src/data/results-programmes-2027.json, see scripts/prepare-results-programmes.mjs).
  */
 
+import { getFocalPointDirectorySummary } from '@/lib/data/focal-points'
 import { cache } from 'react'
 import { priorityAreas } from '@/components/look/area'
 import resultsSnapshot from '@/data/results-programmes-2027.json'
@@ -74,6 +75,8 @@ export type OfficeEntry = ProgrammeLocation & {
   subprogrammes: SubprogrammeEntry[]
   /** Entities that cite the same documents (none: no shared document). */
   crossCitations?: CrossCitations
+  /** Focal points the entity named (the focal-point directory). */
+  focalPoints: number
 }
 
 export type AreaEntry = {
@@ -149,6 +152,12 @@ export const getSecretariatProgrammes = cache(async () => {
   const version = tree.budgetVersion.slug
   // The same budget version as the entity counts (office.count).
   const cross = await getEntityCrossCitations(version)
+  const focalPoints = new Map<string, number>()
+  for (const designation of (await getFocalPointDirectorySummary())
+    .designations) {
+    const code = designation.entity.code
+    if (code) focalPoints.set(code, (focalPoints.get(code) ?? 0) + 1)
+  }
   const match = createResultsMatcher(resultsSnapshot as ResultsSnapshot)
   const streamOf = (row: EntityProgrammeRow) =>
     (JSON.parse(row.id) as string[])[1]
@@ -245,6 +254,7 @@ export const getSecretariatProgrammes = cache(async () => {
       },
       subprogrammes,
       crossCitations: cross[code],
+      focalPoints: focalPoints.get(code) ?? 0,
     }
     offices.push(office)
     // Coverage counts what the page shows: offices that cite mandates.

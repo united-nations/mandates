@@ -383,6 +383,14 @@
     padding-top: 3.5rem;
   }
 }
+/* Landing layouts: the page header has the title and intro, so the
+   question is one column. */
+.question[data-landing] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  border-top: 0;
+  padding-top: 0;
+}
 .questionHead {
   align-self: start;
 }

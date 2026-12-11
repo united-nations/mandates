@@ -9,6 +9,7 @@ import {
   HOME_LAYOUT_PARAM,
   type HomeLayout,
 } from '@/lib/home-layout'
+import { HOME_LAYOUT_EVENT } from '@/lib/home-layout-client'
 import { cn } from '@/lib/utils'
 
 const LAYOUTS: { id: HomeLayout; label: string; title: string }[] = [
@@ -18,6 +19,18 @@ const LAYOUTS: { id: HomeLayout; label: string; title: string }[] = [
     title: 'One page: the four questions one under the other',
   },
   { id: 'tabs', label: 'Tabs', title: 'One tab per question, with subtabs' },
+  {
+    id: 'landing',
+    label: 'Landing A',
+    title:
+      'A landing page as on UN Results; sections in the header, subtabs as on Open UN',
+  },
+  {
+    id: 'landing-cards',
+    label: 'Landing B',
+    title:
+      'A landing page as on Open UN (two boxes); Secretariat subtabs as count cards',
+  },
 ]
 
 /**
@@ -39,8 +52,9 @@ export function LayoutBand({
   remember?: HomeLayout
 }) {
   useEffect(() => {
-    if (remember)
-      document.cookie = `${HOME_LAYOUT_COOKIE}=${remember}; path=/; max-age=31536000; samesite=lax`
+    if (!remember) return
+    document.cookie = `${HOME_LAYOUT_COOKIE}=${remember}; path=/; max-age=31536000; samesite=lax`
+    window.dispatchEvent(new Event(HOME_LAYOUT_EVENT))
   }, [remember])
   const href = (id: HomeLayout) => {
     const query = new URLSearchParams(

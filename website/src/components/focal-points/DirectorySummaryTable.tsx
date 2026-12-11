@@ -64,8 +64,11 @@ const ALIGN_CLASS: Record<string, string> = {
 export function DirectorySummaryTable({
   designations,
   searchVocabulary,
+  initialQuery = '',
 }: {
   designations: DirectorySummaryDesignation[]
+  /** The search a link asked for (`?q=`), e.g. an entity code. */
+  initialQuery?: string
   /** Every live EOSG search term. Read to widen a query; never rendered. */
   searchVocabulary: SearchVocabularyTerm[]
 }) {
@@ -76,7 +79,7 @@ export function DirectorySummaryTable({
   // replaces it.
   const [shown, setShown] = useState<DirectorySummaryDesignation | null>(null)
   const [open, setOpen] = useState(false)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(initialQuery)
 
   // The added columns, in component state and nowhere else — not localStorage,
   // the way the focal points application's own directory keeps them.
