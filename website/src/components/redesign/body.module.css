@@ -305,11 +305,15 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
+  border: 1px solid var(--color-un-blue, var(--border));
   border-radius: var(--radius-chip);
-  background: var(--data-ink);
-  color: white;
+  background: var(--accent);
+  color: var(--foreground);
   padding: 0.25rem 0.75rem;
   font-size: 0.8125rem;
+}
+.chips a:hover {
+  background: var(--muted);
 }
 .chips a:focus-visible {
   outline: 2px solid var(--focus);
@@ -417,10 +421,14 @@
   font-size: 0.875rem;
 }
 .pager a {
-  border-radius: 999px;
-  background: var(--surface-warm-strong);
-  padding: 0.5rem 1rem;
-  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 0.375rem);
+  background: white;
+  padding: 0.375rem 0.75rem;
+  font-weight: 500;
+}
+.pager a:hover {
+  background: var(--muted);
 }
 .pager a:focus-visible {
   outline: 2px solid var(--focus);
