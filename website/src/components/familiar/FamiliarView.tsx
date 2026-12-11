@@ -227,6 +227,7 @@ export async function FamiliarView({
       areaOfEntity.set(office.code, area.name)
       entityNames.set(office.code, office.name)
     }
+  const entityNameRecord = Object.fromEntries(entityNames)
   const entityGroups: SentenceGroup[] = [
     ...priorityAreas.map((a) => a.name),
     null,
@@ -549,6 +550,7 @@ export async function FamiliarView({
                             (o) => o.stream === 'ppb'
                           )}
                           names={names}
+                          entityNames={entityNameRecord}
                           budgetYear={year}
                           tablePath="/secretariat"
                         />
@@ -562,6 +564,7 @@ export async function FamiliarView({
                                 (o) => o.stream === 'pko'
                               )}
                               names={names}
+                              entityNames={entityNameRecord}
                               budgetYear={year}
                               tablePath="/secretariat"
                               showSpend={false}

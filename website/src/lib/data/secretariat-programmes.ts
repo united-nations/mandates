@@ -25,6 +25,10 @@ import { programmeHref } from '@/lib/programme-backbone'
 import { resultsEntityUrl, resultsSubprogrammeUrl } from '@/lib/sister-sites'
 import { getEntitiesProgrammesData } from './entities-programmes'
 import {
+  getEntityCrossCitations,
+  type CrossCitations,
+} from './entity-cross-citations'
+import {
   getProgrammeBodyCounts,
   locationKey,
   PKO_SECTION,
@@ -68,6 +72,8 @@ export type OfficeEntry = ProgrammeLocation & {
   otherSections: string[]
   area: string | null
   subprogrammes: SubprogrammeEntry[]
+  /** Entities that cite the same documents (none: no shared document). */
+  crossCitations?: CrossCitations
 }
 
 export type AreaEntry = {
@@ -141,6 +147,8 @@ export const getSecretariatProgrammes = cache(async () => {
     getProgrammeBodyCounts(),
   ])
   const version = tree.budgetVersion.slug
+  // The same budget version as the entity counts (office.count).
+  const cross = await getEntityCrossCitations(version)
   const match = createResultsMatcher(resultsSnapshot as ResultsSnapshot)
   const streamOf = (row: EntityProgrammeRow) =>
     (JSON.parse(row.id) as string[])[1]
@@ -236,6 +244,7 @@ export const getSecretariatProgrammes = cache(async () => {
         programme: stream === 'ppb' ? programmeHref(code) : undefined,
       },
       subprogrammes,
+      crossCitations: cross[code],
     }
     offices.push(office)
     // Coverage counts what the page shows: offices that cite mandates.

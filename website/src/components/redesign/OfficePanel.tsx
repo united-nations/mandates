@@ -2,12 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SidePanel } from '@/components/look/SidePanel'
 import { areaColor, areaShortName, areaStyle } from '@/components/look/area'
 import type { OfficeEntry } from '@/lib/data/secretariat-programmes'
 import { officeBudgetPlace } from '@/lib/office-budget-place'
-import { AcrossSites, AcrossSitesInline } from './AcrossSites'
+import { AcrossSitesInline } from './AcrossSites'
 import { EXPENDITURE_YEAR } from '@/lib/entity-expenditure'
 import { formatBudgetUsd } from '@/lib/format-budget'
 import { bodyName, bodySummary, type BodyNames } from './bodies'
@@ -22,12 +22,15 @@ const plural = (count: number, one: string, many = `${one}s`) =>
 export function OfficeRows({
   offices,
   names,
+  entityNames,
   budgetYear,
   tablePath,
   showSpend = true,
 }: {
   offices: OfficeEntry[]
   names: BodyNames
+  /** Names of all entities, for the cross-citations. */
+  entityNames: Record<string, string>
   budgetYear: number
   /** False: no expenditure column (peacekeeping, where no entity matches). */
   showSpend?: boolean
@@ -136,6 +139,7 @@ export function OfficeRows({
           <OfficeDetail
             office={open}
             names={names}
+            entityNames={entityNames}
             budgetYear={budgetYear}
             tablePath={tablePath}
           />
@@ -148,71 +152,150 @@ export function OfficeRows({
 function OfficeDetail({
   office,
   names,
+  entityNames,
   budgetYear,
   tablePath,
 }: {
   office: OfficeEntry
   names: BodyNames
+  entityNames: Record<string, string>
   budgetYear: number
   tablePath?: string
 }) {
   const bodies = office.bodies.filter((entry) => entry.body)
   const unrecorded = office.bodies.find((entry) => !entry.body)?.count ?? 0
   const max = Math.max(...bodies.map((entry) => entry.count))
+  const budget =
+    office.stream === 'pko'
+      ? 'the peacekeeping budget'
+      : `the proposed programme budget for ${budgetYear}`
+  const tableHref = (extra: Record<string, string> = {}) =>
+    `${tablePath}?${new URLSearchParams({ entity: office.code, ...extra })}#mandates`
+  const cross = office.crossCitations
+  const amount = office.links.resources
+  // Sections in the order and with the names of the programme page.
   return (
     <div className="grid gap-10">
-      <p className={styles.prose}>
-        In the{' '}
-        {office.stream === 'pko'
-          ? 'peacekeeping budget'
-          : `proposed programme budget for ${budgetYear}`}
-        , this entity cites <strong>{plural(office.count, 'document')}</strong>:
-        documents that ask it to do its work.
-      </p>
-      {tablePath && (
-        <p className="-mt-6 text-sm">
-          <Link
-            href={`${tablePath}?${new URLSearchParams({ entity: office.code })}#mandates`}
-            className={`${styles.link} font-semibold`}
-          >
-            Show these {plural(office.count, 'document')} in the table
-            <ArrowRight aria-hidden className="ms-1 inline size-3.5" />
-          </Link>
+      <section>
+        <h3 className="text-lg font-semibold">Mandates</h3>
+        <p className={`${styles.prose} mt-2`}>
+          <strong>{plural(office.count, 'document')}</strong> cited in {budget}:
+          documents that ask the entity to do its work.
         </p>
-      )}
-      <AcrossSites count={office.count} links={office.links} />
-      {office.links.programme && (
-        <ProgrammeLink href={office.links.programme} />
-      )}
-      {bodies.length > 0 && (
+        {tablePath && (
+          <p className="mt-2 text-sm">
+            <Link href={tableHref()} className={`${styles.link} font-semibold`}>
+              Show these {plural(office.count, 'document')} in the table
+              <ArrowRight aria-hidden className="ms-1 inline size-3.5" />
+            </Link>
+          </p>
+        )}
+        {bodies.length > 0 && (
+          <>
+            <h4 className="mt-6 text-base font-semibold">Who asks</h4>
+            <ul className={`${styles.bodies} mt-3`}>
+              {bodies.map((entry) => (
+                <li key={entry.body ?? 'none'}>
+                  <span>{bodyName(entry.body, names)}</span>
+                  <span className={styles.number}>{entry.count}</span>
+                  <span className={styles.bar} aria-hidden>
+                    <span
+                      style={{
+                        width: `${(entry.count / max) * 100}%`,
+                        background: bodyColor(entry.body),
+                      }}
+                    />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {unrecorded > 0 && (
+              <p className={`${styles.muted} mt-3 text-sm`}>
+                For {plural(unrecorded, 'document')}, the source names no body.
+              </p>
+            )}
+          </>
+        )}
+      </section>
+
+      {cross && cross.others.length > 0 && (
         <section>
-          <h3 className="text-base font-semibold">Who asks</h3>
-          <ul className={`${styles.bodies} mt-4`}>
-            {bodies.map((entry) => (
-              <li key={entry.body ?? 'none'}>
-                <span>{bodyName(entry.body, names)}</span>
-                <span className={styles.number}>{entry.count}</span>
+          <h3 className="text-lg font-semibold">Cross-citations</h3>
+          <p className={`${styles.muted} mt-1 text-sm`}>
+            Entities that cite the same documents, of the{' '}
+            {plural(office.count, 'document')} of {office.code}.{' '}
+            {plural(cross.onlyHere, 'document')}{' '}
+            {cross.onlyHere === 1 ? 'is' : 'are'} cited by {office.code} only.
+          </p>
+          <ul className={`${styles.bodies} mt-3`}>
+            {cross.others.map((other) => (
+              <li key={other.code}>
+                <span>
+                  {tablePath ? (
+                    <Link
+                      href={tableHref({ crossCitingEntity: other.code })}
+                      className={styles.link}
+                    >
+                      {other.code}
+                    </Link>
+                  ) : (
+                    other.code
+                  )}
+                  {entityNames[other.code] &&
+                    entityNames[other.code] !== other.code && (
+                      <span className={`${styles.muted} ms-1.5`}>
+                        {entityNames[other.code]}
+                      </span>
+                    )}
+                </span>
+                <span className={styles.number}>
+                  {other.shared}
+                  <span className="sr-only"> shared documents</span>
+                </span>
                 <span className={styles.bar} aria-hidden>
                   <span
                     style={{
-                      width: `${(entry.count / max) * 100}%`,
-                      background: bodyColor(entry.body),
+                      width: `${(other.shared / Math.max(1, office.count)) * 100}%`,
+                      background:
+                        'color-mix(in oklab, var(--foreground) 35%, transparent)',
                     }}
                   />
                 </span>
               </li>
             ))}
           </ul>
-          {unrecorded > 0 && (
-            <p className={`${styles.muted} mt-3 text-sm`}>
-              For {plural(unrecorded, 'mandate')}, the source names no body.
-            </p>
-          )}
         </section>
       )}
+
+      {amount && (
+        <section>
+          <h3 className="text-lg font-semibold">Resources</h3>
+          <p className={`${styles.prose} mt-2`}>
+            <strong>{formatBudgetUsd(amount.amount)}</strong> expenditure in{' '}
+            {EXPENDITURE_YEAR}, all funding sources.{' '}
+            <a href={amount.href} className={styles.link}>
+              Open UN
+              <ArrowUpRight aria-hidden className="ms-0.5 inline size-3.5" />
+            </a>
+          </p>
+        </section>
+      )}
+
+      {office.links.results && (
+        <section>
+          <h3 className="text-lg font-semibold">Results</h3>
+          <p className="mt-2 text-sm">
+            <a href={office.links.results} className={styles.link}>
+              What {office.code} reports it achieved, on UN Results
+              <ArrowUpRight aria-hidden className="ms-0.5 inline size-3.5" />
+            </a>
+          </p>
+        </section>
+      )}
+
       {office.subprogrammes.length > 0 && (
         <section>
-          <h3 className="text-base font-semibold">
+          <h3 className="text-lg font-semibold">
             {plural(office.subprogrammes.length, 'subprogramme')}
           </h3>
           <p className={`${styles.muted} mt-1 text-sm`}>
@@ -227,7 +310,7 @@ function OfficeDetail({
                     Subprogramme {programme.number}
                   </p>
                 )}
-                <h4 className="mt-1 text-[1.0625rem] leading-snug font-semibold">
+                <h4 className="mt-1 text-base leading-snug font-semibold">
                   {programme.title || 'No title in the budget'}
                 </h4>
                 {programme.bodies.length > 0 && (
@@ -241,13 +324,22 @@ function OfficeDetail({
                     links={programme.links}
                   />
                 </div>
-                {programme.links.programme && (
-                  <ProgrammeLink href={programme.links.programme} />
-                )}
               </li>
             ))}
           </ol>
         </section>
+      )}
+
+      {office.links.programme && (
+        <p className="border-t pt-6">
+          <Link
+            href={office.links.programme}
+            className={`${styles.link} font-semibold`}
+          >
+            {office.code} programme page: all documents, resources and results
+            <ArrowRight aria-hidden className="ms-1 inline size-3.5" />
+          </Link>
+        </p>
       )}
     </div>
   )
