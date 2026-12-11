@@ -399,9 +399,9 @@
 }
 .panelHeading {
   margin-bottom: 0.75rem;
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .panelLead {
   font-size: 1.0625rem;

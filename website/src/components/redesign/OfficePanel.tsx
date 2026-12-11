@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SidePanel } from '@/components/look/SidePanel'
-import { areaColor, areaShortName, areaStyle } from '@/components/look/area'
+import { areaShortName, areaStyle } from '@/components/look/area'
 import type { OfficeEntry } from '@/lib/data/secretariat-programmes'
 import { officeBudgetPlace } from '@/lib/office-budget-place'
 import { AcrossSitesInline } from './AcrossSites'
@@ -119,7 +119,15 @@ export function OfficeRows({
         onOpenChange={(value) => !value && setOpen(null)}
         title={open?.name ?? ''}
         eyebrow={open ? areaShortName(open.area) : undefined}
-        color={open ? areaColor(open.area) : undefined}
+        expand={
+          open?.links.programme
+            ? {
+                href: open.links.programme,
+                label: 'Open the programme page',
+              }
+            : undefined
+        }
+        description="The entity: the documents it cites, who asks, cross-citations, resources, results and contacts."
         meta={
           open
             ? [
@@ -177,7 +185,7 @@ function OfficeDetail({
   return (
     <div className="grid gap-10">
       <section>
-        <h3 className="text-lg font-semibold">Mandates</h3>
+        <h3 className="text-base font-semibold">Mandates</h3>
         <p className={`${styles.prose} mt-2`}>
           <strong>{plural(office.count, 'document')}</strong> cited for its work
           in {budget}.
@@ -220,7 +228,7 @@ function OfficeDetail({
 
       {cross && (
         <section>
-          <h3 className="text-lg font-semibold">Cross-citations</h3>
+          <h3 className="text-base font-semibold">Cross-citations</h3>
           <p className={`${styles.muted} mt-1 text-sm`}>
             Of the {plural(office.count, 'document')} of {office.code},{' '}
             {cross.onlyHere.toLocaleString('en')}{' '}
@@ -274,7 +282,7 @@ function OfficeDetail({
 
       {amount && (
         <section>
-          <h3 className="text-lg font-semibold">Resources</h3>
+          <h3 className="text-base font-semibold">Resources</h3>
           <p className={`${styles.prose} mt-2`}>
             <strong>{formatBudgetUsd(amount.amount)}</strong> expenditure in{' '}
             {EXPENDITURE_YEAR}, all funding sources.{' '}
@@ -288,7 +296,7 @@ function OfficeDetail({
 
       {office.links.results && (
         <section>
-          <h3 className="text-lg font-semibold">Results</h3>
+          <h3 className="text-base font-semibold">Results</h3>
           <p className="mt-2 text-sm">
             <a href={office.links.results} className={styles.link}>
               What {office.code} reports it achieved, on UN Results
@@ -300,7 +308,7 @@ function OfficeDetail({
 
       {office.focalPoints > 0 && (
         <section>
-          <h3 className="text-lg font-semibold">Contacts</h3>
+          <h3 className="text-base font-semibold">Contacts</h3>
           <p className="mt-2 text-sm">
             <Link
               href={`/focal-points/directory?${new URLSearchParams({ q: office.code })}`}
@@ -319,7 +327,7 @@ function OfficeDetail({
 
       {office.subprogrammes.length > 0 && (
         <section>
-          <h3 className="text-lg font-semibold">
+          <h3 className="text-base font-semibold">
             {plural(office.subprogrammes.length, 'subprogramme')}
           </h3>
           <p className={`${styles.muted} mt-1 text-sm`}>
