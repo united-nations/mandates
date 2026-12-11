@@ -1,5 +1,6 @@
 'use client'
 
+import { groupId } from '@/lib/system-directory'
 import { useState, type CSSProperties } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
@@ -11,9 +12,6 @@ import styles from './directory.module.css'
 
 const plural = (count: number, one: string, many = `${one}s`) =>
   `${count} ${count === 1 ? one : many}`
-
-const groupId = (key: string) =>
-  `group-${key.toLowerCase().replace(/\W+/g, '-')}`
 
 /** Replace one query parameter without a navigation (Next keeps
  * useSearchParams in step with the History API). */

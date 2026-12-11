@@ -236,3 +236,7 @@ export function toneStyle(color: string) {
 
 /** Neutral identity for organizations that are not on Results. */
 export const neutralTone = '#625f5a'
+
+/** The anchor of a group on /system/resources. */
+export const groupId = (key: string) =>
+  `group-${key.toLowerCase().replace(/\W+/g, '-')}`

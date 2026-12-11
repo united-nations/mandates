@@ -290,7 +290,7 @@ function HeroBoxes({ data }: { data: LandingData }) {
               .map((group) => (
                 <CountCard
                   key={group.name}
-                  href="/system/resources"
+                  href={group.href}
                   value={group.count}
                   label={group.name}
                   text="organizations"

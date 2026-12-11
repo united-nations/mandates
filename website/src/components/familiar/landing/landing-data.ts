@@ -6,6 +6,7 @@ import {
   directoryGroups,
 } from '@/components/system-directory/model'
 import { priorityAreas } from '@/components/look'
+import { groupId } from '@/lib/system-directory'
 import { getFocalPointDirectorySummary } from '@/lib/data/focal-points'
 import { getLinkedReports } from '@/lib/data/linked-reports'
 import { getMandates } from '@/lib/data/mandates'
@@ -69,7 +70,11 @@ export async function getLandingData() {
       code,
       documents: bodyCounts[code] ?? 0,
     })),
-    systemGroups: groups.map((g) => ({ name: g.name, count: g.orgs.length })),
+    systemGroups: groups.map((g) => ({
+      name: g.name,
+      href: `/system/resources#${groupId(g.key)}`,
+      count: g.orgs.length,
+    })),
     areas,
     organs,
     top: top.mandates.slice(0, LANDING_ROWS),

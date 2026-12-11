@@ -20,9 +20,9 @@ export default async function Page({
   const params = await searchParams
   const layout = await getHomeLayout(params)
   if (layout === 'scroll') {
-    // Keep the layout, the budget version and an open entity panel.
+    // Keep the layout, the budget version, an open entity panel and area.
     const kept = new URLSearchParams()
-    for (const key of ['home', 'ppb_version', 'office']) {
+    for (const key of ['home', 'ppb_version', 'office', 'area']) {
       const value = params[key]
       if (typeof value === 'string') kept.set(key, value)
     }
