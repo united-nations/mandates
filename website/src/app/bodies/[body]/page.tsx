@@ -404,18 +404,30 @@ export default async function BodyPage({ params, searchParams }: Props) {
             </dl>
           </div>
 
-          <section aria-labelledby="agenda-title" className="mt-16 sm:mt-20">
-            <SectionTitle
-              id="agenda-title"
-              light={
-                code === 'SC'
+          <section
+            aria-labelledby="agenda-title"
+            className={d ? 'mt-14' : 'mt-16 sm:mt-20'}
+          >
+            {d ? (
+              <h2 id="agenda-title" className={familiar.h2}>
+                {code === 'SC' ? 'What the Council considered' : 'The agenda'}
+                {code === 'SC'
                   ? ` in ${agenda.session}`
-                  : `, ${sessionLabel(code, agenda.session)}`
-              }
-              {...src('agent', 'body page')}
-            >
-              {code === 'SC' ? 'What the Council considered' : 'The agenda'}
-            </SectionTitle>
+                  : `, ${sessionLabel(code, agenda.session)}`}
+              </h2>
+            ) : (
+              <SectionTitle
+                id="agenda-title"
+                light={
+                  code === 'SC'
+                    ? ` in ${agenda.session}`
+                    : `, ${sessionLabel(code, agenda.session)}`
+                }
+                {...src('agent', 'body page')}
+              >
+                {code === 'SC' ? 'What the Council considered' : 'The agenda'}
+              </SectionTitle>
+            )}
             {opening.rule && (
               <p
                 className="mt-2 text-sm font-medium"
@@ -518,10 +530,13 @@ export default async function BodyPage({ params, searchParams }: Props) {
             </div>
           </section>
 
-          <section aria-labelledby="other-chambers" className="mt-20">
+          <section
+            aria-labelledby="other-chambers"
+            className={d ? 'mt-14' : 'mt-20'}
+          >
             <h2
               id="other-chambers"
-              className="text-lg font-semibold"
+              className={d ? familiar.h2 : 'text-lg font-semibold'}
               {...src('agent', 'body page')}
             >
               The other main bodies

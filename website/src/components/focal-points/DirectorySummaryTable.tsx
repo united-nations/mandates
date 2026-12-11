@@ -14,7 +14,6 @@ import {
 } from '@/components/ui/table'
 import { SHOW_ENTITY_CLASSIFICATION } from '@/lib/feature-flags'
 import { explainerTexts } from '@/lib/en_text_contents'
-import { typography } from '@/lib/typography'
 import {
   contactTelephone,
   COVERAGE_KINDS,
@@ -164,10 +163,17 @@ export function DirectorySummaryTable({
     }
     return Array.from(byClass)
       .sort(([a], [b]) =>
-        a === null ? 1 : b === null ? -1 : entityClassGroupLabel(a).localeCompare(entityClassGroupLabel(b))
+        a === null
+          ? 1
+          : b === null
+            ? -1
+            : entityClassGroupLabel(a).localeCompare(entityClassGroupLabel(b))
       )
       .map(([key, entries]) => ({
-        label: key === null ? explainerTexts.focalPointGrouping.unclassified : entityClassGroupLabel(key),
+        label:
+          key === null
+            ? explainerTexts.focalPointGrouping.unclassified
+            : entityClassGroupLabel(key),
         designations: entries,
       }))
   }, [visible, showsEntityClass])
@@ -240,7 +246,7 @@ export function DirectorySummaryTable({
                 active-tab border, so the blue already means "this labels what
                 is below". It sits on the cells, not the row: a sticky cell
                 drops a collapsed row border. */}
-            <TableRow className="bg-un-blue-tint-50 hover:bg-un-blue-tint-50">
+            <TableRow className="bg-muted hover:bg-muted">
               {columns.map((column, index) => (
                 <TableHead
                   key={column.id}
@@ -252,10 +258,8 @@ export function DirectorySummaryTable({
                      column would overflow visibly instead of quietly wrapping,
                      which is the failure worth having. */
                   className={`${ALIGN_CLASS[column.align ?? 'left']} ${
-                    column.id === 'detail'
-                      ? 'sticky right-0 z-10 bg-un-blue-tint-50'
-                      : ''
-                  } h-10 border-b-2 border-un-blue px-3 whitespace-nowrap ${typography.tableHeader} text-foreground`}
+                    column.id === 'detail' ? 'sticky right-0 z-10 bg-muted' : ''
+                  } h-10 border-b px-3 text-sm font-medium whitespace-nowrap text-muted-foreground`}
                 >
                   {/* The detail rail's header is empty on purpose: it labels a
                       row affordance, not a column of data. */}
@@ -286,45 +290,47 @@ export function DirectorySummaryTable({
                 </TableCell>
               </TableRow>
             </TableBody>
-          ) : groups.map((group) => (
-            <TableBody key={group.label ?? 'all'}>
-              {group.label !== null && (
-                <TableRow className="bg-muted hover:bg-muted">
-                  <th
-                    scope="rowgroup"
-                    colSpan={columns.length}
-                    className="px-3 py-2 text-left text-sm font-semibold text-foreground"
-                  >
-                    {group.label}
-                  </th>
-                </TableRow>
-              )}
-              {group.designations.map((designation) => (
-                <TableRow
-                  key={designation.id}
-                  className="group cursor-pointer border-b border-border hover:bg-muted"
-                  onClick={() => openDesignation(designation)}
-                >
-                  {columns.map((column) => (
-                    <TableCell
-                      key={column.id}
-                      className={`${ALIGN_CLASS[column.align ?? 'left']} ${
-                        column.id === 'detail'
-                          ? `${STICKY_DETAIL_CELL} bg-white group-hover:bg-muted`
-                          : ''
-                      } overflow-hidden px-3 py-3 align-top text-sm`}
+          ) : (
+            groups.map((group) => (
+              <TableBody key={group.label ?? 'all'}>
+                {group.label !== null && (
+                  <TableRow className="bg-muted hover:bg-muted">
+                    <th
+                      scope="rowgroup"
+                      colSpan={columns.length}
+                      className="px-3 py-2 text-left text-sm font-semibold text-foreground"
                     >
-                      <DirectorySummaryCell
-                        columnId={column.id}
-                        designation={designation}
-                        match={matches.get(designation.id) ?? null}
-                      />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))}
-            </TableBody>
-          ))}
+                      {group.label}
+                    </th>
+                  </TableRow>
+                )}
+                {group.designations.map((designation) => (
+                  <TableRow
+                    key={designation.id}
+                    className="group cursor-pointer border-b border-border hover:bg-muted"
+                    onClick={() => openDesignation(designation)}
+                  >
+                    {columns.map((column) => (
+                      <TableCell
+                        key={column.id}
+                        className={`${ALIGN_CLASS[column.align ?? 'left']} ${
+                          column.id === 'detail'
+                            ? `${STICKY_DETAIL_CELL} bg-white group-hover:bg-muted`
+                            : ''
+                        } overflow-hidden px-3 py-3 align-top text-sm`}
+                      >
+                        <DirectorySummaryCell
+                          columnId={column.id}
+                          designation={designation}
+                          match={matches.get(designation.id) ?? null}
+                        />
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+              </TableBody>
+            ))
+          )}
         </Table>
       </div>
 
@@ -370,7 +376,10 @@ function DirectorySummaryCell({
               them mid-word. Two lines carry the common case whole, `title`
               carries the rest on hover, and the panel has it in full. */}
           {name ? (
-            <div className="line-clamp-2 font-bold text-foreground" title={name}>
+            <div
+              className="line-clamp-2 font-bold text-foreground"
+              title={name}
+            >
               {name}
             </div>
           ) : (
@@ -470,7 +479,9 @@ function DirectorySummaryCell({
                       </a>
                     )}
                     {languages.map((language) => (
-                      <Chip key={language} density="dense">{language}</Chip>
+                      <Chip key={language} density="dense">
+                        {language}
+                      </Chip>
                     ))}
                   </div>
                 )}

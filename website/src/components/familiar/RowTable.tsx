@@ -49,7 +49,7 @@ export function Row({
     <li className="border-b last:border-b-0">
       <Link
         href={href}
-        className="group flex min-h-12 items-center gap-4 px-3 py-2 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-un-blue"
+        className="group flex min-h-10 items-center gap-4 px-3 py-2 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-un-blue"
       >
         {lead && <span className="flex shrink-0 items-center">{lead}</span>}
         <span className="min-w-0 flex-1">

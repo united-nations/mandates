@@ -1,4 +1,4 @@
-import { Suspense, type CSSProperties, type ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
@@ -63,10 +63,10 @@ const COMPARE_EXAMPLES = [
 
 const SECTIONS = [
   { number: '', label: 'What is a mandate?', href: '#what-is-a-mandate' },
-  { number: '1', label: 'What is the UN asked to do?', href: '#what' },
-  { number: '2', label: 'Who asks?', href: '#who-asks' },
-  { number: '3', label: 'Who implements?', href: '#who-implements' },
-  { number: '4', label: 'How is it implemented?', href: '#how' },
+  { number: '', label: 'What is the UN asked to do?', href: '#what' },
+  { number: '', label: 'Who asks?', href: '#who-asks' },
+  { number: '', label: 'Who implements?', href: '#who-implements' },
+  { number: '', label: 'How is it implemented?', href: '#how' },
   { number: '', label: 'UN System', href: '#system' },
   { number: '', label: 'Whom to contact', href: '#contact' },
   { number: '', label: 'Compare versions', href: '#compare' },
@@ -245,7 +245,7 @@ export async function LandingD() {
               defaultPageSize={PREVIEW_ROWS}
               preview={
                 <MoreLink href="/secretariat">
-                  All {n(figures.documents)} documents, with filters
+                  All {n(figures.documents)} documents
                 </MoreLink>
               }
             />
@@ -259,7 +259,10 @@ export async function LandingD() {
           id="who-asks"
           title="Who asks?"
           answer="Member States adopt mandates in UN bodies. Most documents here come from four bodies; each body page has its agenda, session by session, with the documents adopted under each item."
-          more={{ href: '/secretariat/who-asks', label: 'All bodies' }}
+          more={{
+            href: '/secretariat/who-asks',
+            label: `All ${n(mandating.length)} bodies`,
+          }}
         >
           <Rows label="The four main bodies">
             {CHAMBER_ORDER.map((code) => {
@@ -312,13 +315,6 @@ export async function LandingD() {
               <Row
                 key={area.name}
                 href={`/secretariat/who-implements?${new URLSearchParams({ area: areaSlug(area.name) })}#area-${areaSlug(area.name)}`}
-                lead={
-                  <span
-                    aria-hidden
-                    className="size-2 rounded-full bg-[var(--area)]"
-                    style={{ '--area': area.color } as CSSProperties}
-                  />
-                }
                 title={areaShortName(area.name)}
                 figures={[
                   { value: n(area.codes.length), label: 'entities' },
@@ -370,7 +366,7 @@ export async function LandingD() {
           answer={`The UN System has ${system.organizations} organizations: funds and programmes, specialized agencies and others. Each has its own governing bodies, which give it its mandate and approve its plans and budget.`}
           more={{
             href: '/system/resources',
-            label: 'All UN System organizations',
+            label: `All ${n(system.organizations)} organizations`,
           }}
         >
           <Rows label="Types of organization" columns={['Organizations']}>
@@ -392,7 +388,10 @@ export async function LandingD() {
           id="contact"
           title="Whom to contact?"
           answer={`Focal points are people in UN entities who help Member States with mandates. ${n(focalEntities.size)} entities have named ${n(focal.designations.length)} focal points.`}
-          more={{ href: '/focal-points/directory', label: 'All focal points' }}
+          more={{
+            href: '/focal-points/directory',
+            label: `All ${n(focal.designations.length)} focal points`,
+          }}
         >
           <div className="max-w-xl">
             <FocalSearch id="landing-d-focal" />

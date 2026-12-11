@@ -474,13 +474,15 @@ export async function FamiliarView({
               </header>
               {layout === 'landing-d' ? (
                 <div className="grid gap-10">
-                  <Rows label="Body" columns={['Documents']}>
+                  <Rows
+                    label="Main bodies: each opens its agenda"
+                    columns={['Documents']}
+                  >
                     {CHAMBER_ORDER.map((code) => (
                       <Row
                         key={code}
                         href={`/bodies/${code}`}
                         title={bodyName(code, names)}
-                        sub="Agenda by session, with the documents under each item"
                         figures={[
                           { value: n(counts[code] ?? 0), label: 'documents' },
                         ]}

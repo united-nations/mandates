@@ -197,7 +197,7 @@ export const explainerTexts = {
   },
 
   focalPoints: {
-    heading: 'Find the right person to talk to.',
+    heading: 'Focal points',
     introduction:
       'To support Member States during the design of mandates, UN entities have designated focal points.\nSearch by keyword to find relevant contact points across entities, and click on an entry for more details.',
     designationIntroduction: 'UN entities can designate their focal points',

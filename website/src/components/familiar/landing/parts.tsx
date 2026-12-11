@@ -260,7 +260,7 @@ export function FocalSearch({ id }: { id: string }) {
       />
       <button
         type="submit"
-        className="h-10 shrink-0 cursor-pointer rounded-lg bg-[#1a1a1a] px-4 text-sm font-semibold text-white hover:bg-[var(--data-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue"
+        className="h-10 shrink-0 cursor-pointer rounded-lg border border-border bg-white px-4 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue"
       >
         Search
       </button>
