@@ -1,9 +1,10 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { SecretariatHeader } from '@/components/familiar/SecretariatHeader'
 import { getHomeLayout } from '@/lib/home-layout-server'
 import Link from 'next/link'
 import { X } from 'lucide-react'
-import { FilterForm } from '@/components/familiar/FilterForm'
+import { ReportFilters } from '@/components/familiar/ReportFilters'
 import { LookScope } from '@/components/look'
 import body from '@/components/redesign/body.module.css'
 import questions from '@/components/redesign/questions.module.css'
@@ -211,70 +212,24 @@ export default async function ReportsPage({
             this site.
           </details>
 
-          <FilterForm
-            action="/secretariat/reports"
-            method="get"
-            className={`${body.filters} mt-6`}
-            aria-label="Filter the reports"
-          >
-            <label>
-              Symbol or words
-              <input
-                name="q"
-                defaultValue={filters.q}
-                placeholder="A/80/94, Haiti, A/RES/79/248"
+          <div className="mt-6">
+            <Suspense>
+              <ReportFilters
+                bodies={BODIES.map((code) => ({
+                  value: code,
+                  label: bodyNames[code] ?? code,
+                }))}
+                offices={allOffices.map((code) => ({
+                  value: code,
+                  label: `${names.get(code) ?? code} (${code})`,
+                }))}
+                years={years.map((year) => ({
+                  value: String(year),
+                  label: String(year),
+                }))}
               />
-            </label>
-            <label>
-              Asked for by
-              <select name="body" defaultValue={filters.body}>
-                <option value="">All bodies</option>
-                {BODIES.map((code) => (
-                  <option key={code} value={code}>
-                    {bodyNames[code] ?? code}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Entity citing the mandate
-              <select name="office" defaultValue={filters.office}>
-                <option value="">All entities</option>
-                {allOffices.map((code) => (
-                  <option key={code} value={code}>
-                    {names.get(code) ?? code} ({code})
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Year
-              <select name="year" defaultValue={filters.year}>
-                <option value="">All years</option>
-                {years.map((year) => (
-                  <option key={year} value={year}>
-                    {year}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button type="submit">Search</button>
-            <label className={body.check}>
-              <input
-                type="checkbox"
-                name="series"
-                value="1"
-                defaultChecked={filters.series}
-              />
-              Latest report of each series only
-            </label>
-            {filters.agenda && (
-              <input type="hidden" name="agenda" value={filters.agenda} />
-            )}
-            {filters.item && (
-              <input type="hidden" name="item" value={filters.item} />
-            )}
-          </FilterForm>
+            </Suspense>
+          </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
             <p
@@ -301,101 +256,108 @@ export default async function ReportsPage({
             )}
           </div>
 
-          <ol className={`${body.reportRows} mt-4`}>
-            {shown.map((report) => {
-              const seriesYears = data.seriesYears.get(report.seriesKey) ?? []
-              const size = data.seriesSize.get(report.seriesKey) ?? 1
-              return (
-                <li key={report.recid} className={body.reportRow}>
-                  <p className={body.reportSymbol}>
-                    <a
-                      href={officialDocument(report.symbol)}
-                      {...src(
-                        'data',
-                        'digitallibrary.documents.document_symbol'
-                      )}
-                    >
-                      {report.symbol}
-                    </a>
-                    <span
-                      className={body.reportDate}
-                      {...src(
-                        'data',
-                        'digitallibrary.documents.date_publication'
-                      )}
-                    >
-                      {formatDate(report.date)}
-                    </span>
-                  </p>
-                  <div>
-                    <p
-                      className={body.reportTitle}
-                      {...src(
-                        'data',
-                        'digitallibrary.documents.title',
-                        `Data transformation: subject first, kind apart (src/lib/report-title.ts). Raw: ${report.title}`
-                      )}
-                    >
-                      {reportTitle(report.title).title}
-                      {reportTitle(report.title).kind === 'Note' && (
-                        <span className="text-muted-foreground"> (note)</span>
-                      )}
+          <div className={`${body.reportFrame} mt-4`}>
+            <div className={body.reportHead} aria-hidden>
+              <span>Report</span>
+              <span>Title and the documents it answers</span>
+              <span>Series</span>
+            </div>
+            <ol>
+              {shown.map((report) => {
+                const seriesYears = data.seriesYears.get(report.seriesKey) ?? []
+                const size = data.seriesSize.get(report.seriesKey) ?? 1
+                return (
+                  <li key={report.recid} className={body.reportRow}>
+                    <p className={body.reportSymbol}>
+                      <a
+                        href={officialDocument(report.symbol)}
+                        {...src(
+                          'data',
+                          'digitallibrary.documents.document_symbol'
+                        )}
+                      >
+                        {report.symbol}
+                      </a>
+                      <span
+                        className={body.reportDate}
+                        {...src(
+                          'data',
+                          'digitallibrary.documents.date_publication'
+                        )}
+                      >
+                        {formatDate(report.date)}
+                      </span>
                     </p>
-                    <p
-                      className={body.reportMandates}
-                      {...src(
-                        'data',
-                        'catalogue notes ∪ page-one links; public.unified_documents'
-                      )}
-                    >
-                      Linked to{' '}
-                      {report.mandates.slice(0, 4).map((mandate, i) => (
-                        <span key={mandate.symbol}>
-                          {i > 0 && ', '}
-                          <Link href={mandatePath(mandate.symbol)}>
-                            {mandate.symbol}
-                          </Link>
-                          {mandate.sources.includes('title') && (
-                            <span
-                              className="text-muted-foreground"
-                              {...src(
-                                'data',
-                                'src/lib/report-title.ts resolutionsInTitle',
-                                'Derived: the report title names this resolution; no catalogue or first-page link'
-                              )}
-                            >
-                              {' '}
-                              (from the title)
-                            </span>
-                          )}
-                        </span>
-                      ))}
-                      {report.mandates.length > 4 &&
-                        ` and ${report.mandates.length - 4} more`}
-                    </p>
-                  </div>
-                  <div className={body.reportSeries}>
-                    <ReportStrip
-                      years={seriesYears}
-                      year={report.year}
-                      from={thisYear - 11}
-                      to={thisYear}
-                    />
-                    <span
-                      {...src(
-                        'data',
-                        'calculated series (lib/report-series.ts)'
-                      )}
-                    >
-                      {size > 1
-                        ? `${n(size)} reports of this series on this site, ${seriesYears[0]}–${seriesYears.at(-1)}`
-                        : 'No other report with this title on this site'}
-                    </span>
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
+                    <div>
+                      <p
+                        className={body.reportTitle}
+                        {...src(
+                          'data',
+                          'digitallibrary.documents.title',
+                          `Data transformation: subject first, kind apart (src/lib/report-title.ts). Raw: ${report.title}`
+                        )}
+                      >
+                        {reportTitle(report.title).title}
+                        {reportTitle(report.title).kind === 'Note' && (
+                          <span className="text-muted-foreground"> (note)</span>
+                        )}
+                      </p>
+                      <p
+                        className={body.reportMandates}
+                        {...src(
+                          'data',
+                          'catalogue notes ∪ page-one links; public.unified_documents'
+                        )}
+                      >
+                        Linked to{' '}
+                        {report.mandates.slice(0, 4).map((mandate, i) => (
+                          <span key={mandate.symbol}>
+                            {i > 0 && ', '}
+                            <Link href={mandatePath(mandate.symbol)}>
+                              {mandate.symbol}
+                            </Link>
+                            {mandate.sources.includes('title') && (
+                              <span
+                                className="text-muted-foreground"
+                                {...src(
+                                  'data',
+                                  'src/lib/report-title.ts resolutionsInTitle',
+                                  'Derived: the report title names this resolution; no catalogue or first-page link'
+                                )}
+                              >
+                                {' '}
+                                (from the title)
+                              </span>
+                            )}
+                          </span>
+                        ))}
+                        {report.mandates.length > 4 &&
+                          ` and ${report.mandates.length - 4} more`}
+                      </p>
+                    </div>
+                    <div className={body.reportSeries}>
+                      <ReportStrip
+                        years={seriesYears}
+                        year={report.year}
+                        from={thisYear - 11}
+                        to={thisYear}
+                      />
+                      <span
+                        {...src(
+                          'data',
+                          'calculated series (lib/report-series.ts)'
+                        )}
+                      >
+                        {size > 1
+                          ? `${n(size)} reports of this series on this site, ${seriesYears[0]}–${seriesYears.at(-1)}`
+                          : 'No other report with this title on this site'}
+                      </span>
+                    </div>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
           {!shown.length && (
             <p className="mt-6 text-muted-foreground">
               No linked report matches these filters.
