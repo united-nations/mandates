@@ -1,5 +1,6 @@
 import { explainerTexts } from '@/lib/en_text_contents'
 import { AgendaItemsView } from '@/components/AgendaItemsView'
+import { getHomeLayout } from '@/lib/home-layout-server'
 import { getProgressiveAgendaPageData } from '@/lib/data/agenda-items'
 
 export const metadata = {
@@ -12,6 +13,7 @@ export default async function AgendaItemsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const params = await searchParams
+  const layout = await getHomeLayout(params)
   const body =
     params.agenda_body === 'SC'
       ? 'SC'
@@ -42,6 +44,7 @@ export default async function AgendaItemsPage({
       <AgendaItemsView
         key={`${data.body}/${data.status === 'ready' ? data.session : ''}`}
         data={data}
+        showBodyPicker={layout === 'scroll'}
         mainCounts={mainCounts}
         relatedCounts={relatedCounts}
       />

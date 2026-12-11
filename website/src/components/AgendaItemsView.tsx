@@ -49,11 +49,19 @@ type Props = {
   data: AgendaTitleData
   mainCounts?: Promise<AgendaMainCounts>
   relatedCounts?: Promise<AgendaRelatedCounts>
+  /** False where the page header already chooses the body (the tabs
+   * layout). */
+  showBodyPicker?: boolean
 }
 const viewHref = (body: AgendaBody, session?: string) =>
   `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: body, ...(session ? { agenda_session: session } : {}) })}`
 
-export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
+export function AgendaItemsView({
+  data,
+  mainCounts,
+  relatedCounts,
+  showBodyPicker = true,
+}: Props) {
   const [mainResult, setMainResult] = useState<{
     promise: Promise<AgendaMainCounts>
     result: AgendaMainCounts
@@ -175,19 +183,23 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
       )}
       <div className="flex flex-wrap items-center gap-3">
         {/* Body dots use the shared UN brand tokens and Transcripts' category mapping. */}
-        <div className="[&_label:nth-of-type(1)>span]:after:bg-un-green [&_label:nth-of-type(2)>span]:after:bg-un-orange [&_label:nth-of-type(3)>span]:after:bg-un-blue [&_label:nth-of-type(4)>span]:after:bg-un-purple [&_label>span]:inline-flex [&_label>span]:items-center [&_label>span]:gap-1.5 [&_label>span]:after:size-1.5 [&_label>span]:after:shrink-0 [&_label>span]:after:rounded-full">
-          <SegmentedControl
-            label={text.body}
-            options={[
-              { value: 'GA', label: text.ga },
-              { value: 'SC', label: text.sc },
-              { value: 'ECOSOC', label: text.ecosoc },
-              { value: 'HRC', label: text.hrc },
-            ]}
-            value={data.body}
-            onValueChange={(body) => router.push(viewHref(body as AgendaBody))}
-          />
-        </div>
+        {showBodyPicker && (
+          <div className="[&_label:nth-of-type(1)>span]:after:bg-un-green [&_label:nth-of-type(2)>span]:after:bg-un-orange [&_label:nth-of-type(3)>span]:after:bg-un-blue [&_label:nth-of-type(4)>span]:after:bg-un-purple [&_label>span]:inline-flex [&_label>span]:items-center [&_label>span]:gap-1.5 [&_label>span]:after:size-1.5 [&_label>span]:after:shrink-0 [&_label>span]:after:rounded-full">
+            <SegmentedControl
+              label={text.body}
+              options={[
+                { value: 'GA', label: text.ga },
+                { value: 'SC', label: text.sc },
+                { value: 'ECOSOC', label: text.ecosoc },
+                { value: 'HRC', label: text.hrc },
+              ]}
+              value={data.body}
+              onValueChange={(body) =>
+                router.push(viewHref(body as AgendaBody))
+              }
+            />
+          </div>
+        )}
         <div className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">{periodLabel}</span>
           {ready && data.sessions.length > 1 ? (

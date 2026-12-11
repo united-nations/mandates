@@ -53,6 +53,7 @@ import { SidebarExamples } from './SidebarExamples'
 import { SortToggle } from './SortToggle'
 import { EXPENDITURE_YEAR } from '@/lib/entity-expenditure'
 import { ScrollToTable } from './ScrollToTable'
+import type { HomeLayout } from '@/lib/home-layout'
 import { SentenceFilter, type SentenceGroup } from './SentenceFilter'
 
 type Params = Record<string, string | string[] | undefined>
@@ -123,7 +124,25 @@ const formatDate = (iso: string | null) =>
  * full table (filters, pagination, export) in place. A URL with filters
  * (any old link or bookmark) opens the page at the table.
  */
-export async function FamiliarView({ params }: { params: Params }) {
+export type HomeTab = 'what' | 'who-asks' | 'who-implements' | 'how' | 'compare'
+
+export async function FamiliarView({
+  params,
+  layout,
+  tab = 'what',
+}: {
+  params: Params
+  /** "scroll": every section on one page; "tabs": only `tab` (the title,
+   * search and tabs are in the Secretariat layout). */
+  layout: HomeLayout
+  tab?: HomeTab
+}) {
+  const shows = (section: HomeTab) => layout === 'scroll' || tab === section
+  // In the tabs layout a section has no top rule: the tabs are above it.
+  const firstStyle: CSSProperties | undefined =
+    layout === 'tabs'
+      ? { borderTop: 0, paddingTop: 0, marginTop: 0 }
+      : undefined
   // Build the search index while the page renders (see QuestionsView).
   void getSuggestIndex()
   const filters = parseSearchParams(params)
@@ -156,19 +175,21 @@ export async function FamiliarView({ params }: { params: Params }) {
     reports,
     pairs,
   ] = await Promise.all([
-    loadSecretariatPageData({
-      ...filters,
-      limit: first(params.limit) ?? String(TABLE_ROWS),
-    }),
+    shows('what')
+      ? loadSecretariatPageData({
+          ...filters,
+          limit: first(params.limit) ?? String(TABLE_ROWS),
+        })
+      : null,
     getRegistryFigures(),
     getBodyFigures(),
     getSecretariatProgrammes(),
     getAllOrgans(),
     getCitationTotals(),
-    getLinkedReports(),
-    getComparePairs(COMPARE_EXAMPLES),
+    shows('how') ? getLinkedReports() : null,
+    shows('compare') ? getComparePairs(COMPARE_EXAMPLES) : null,
   ])
-  if (!pairs.length)
+  if (pairs && !pairs.length)
     throw new Error('Familiar home: no example pair has a previous version')
   const names = bodyNames(organs)
   const year = programmes.budgetVersion.ppb_year
@@ -183,7 +204,7 @@ export async function FamiliarView({ params }: { params: Params }) {
   const notBodies = bodies.filter(
     (b) => b.documents > 0 && !isMandatingBody(b.short)
   )
-  const latestReports = reports.reports.slice(0, 5)
+  const latestReports = reports?.reports.slice(0, 5) ?? []
   const thisYear = new Date().getUTCFullYear()
   const areas = programmes.areas.filter((area) => area.offices.length > 0)
   const entityCodes = new Set(
@@ -242,7 +263,7 @@ export async function FamiliarView({ params }: { params: Params }) {
       entities={entityGroups}
       subjects={subjectGroups}
       years={years}
-      citedLabel={`cited in the ${pageData.active.version?.ppb_year ?? year} budget documents`}
+      citedLabel={`cited in the ${pageData?.active.version?.ppb_year ?? year} budget documents`}
     />
   )
 
@@ -251,394 +272,427 @@ export async function FamiliarView({ params }: { params: Params }) {
       <OpenSharedMandate />
       <ScrollToTable targetId="mandates" enabled={atTable} />
 
-      {/* ---------------- Title, intro, search (as on OpenUN) ---------------- */}
-      <section aria-labelledby="page-title" className={`${q.container} pt-8`}>
-        <h1 id="page-title" className={styles.h1}>
-          {explainerTexts.mainHeader.headline}
-        </h1>
-        {/* Two lines, one per sentence (one flowing paragraph on phones). */}
-        <p className={styles.intro}>
-          {explainerTexts.mainHeader.introLines.map((line, i) => (
-            <span key={i} className="sm:block">
-              {line}{' '}
-            </span>
-          ))}
-        </p>
-        <HomeSearchField query={filters.keyword} className="mt-6" />
-      </section>
+      {layout === 'scroll' && (
+        <>
+          {/* ---------------- Title, intro, search (as on OpenUN) ---------------- */}
+          <section
+            aria-labelledby="page-title"
+            className={`${q.container} pt-8`}
+          >
+            <h1 id="page-title" className={styles.h1}>
+              {explainerTexts.mainHeader.headline}
+            </h1>
+            {/* Two lines, one per sentence (one flowing paragraph on phones). */}
+            <p className={styles.intro}>
+              {explainerTexts.mainHeader.introLines.map((line, i) => (
+                <span key={i} className="sm:block">
+                  {line}{' '}
+                </span>
+              ))}
+            </p>
+            <HomeSearchField query={filters.keyword} className="mt-6" />
+          </section>
 
-      {/* "On this page": appears once question 1 has scrolled away. */}
-      <ScrollSpyNav
-        items={QUESTIONS}
-        label="On this page"
-        showAfter="what-title"
-      />
+          {/* "On this page": appears once question 1 has scrolled away. */}
+          <ScrollSpyNav
+            items={QUESTIONS}
+            label="On this page"
+            showAfter="what-title"
+          />
+        </>
+      )}
 
       {/* ---------------- 1. What: the table ---------------- */}
-      <section
-        id="what"
-        aria-labelledby="what-title"
-        className={`${styles.section} mt-14`}
-      >
-        {/* The same rule and spacing as questions 2–4; the table below
+      {pageData && (
+        <section
+          id="what"
+          aria-labelledby="what-title"
+          className={`${styles.section} mt-14`}
+          style={firstStyle}
+        >
+          {/* The same rule and spacing as questions 2–4; the table below
             takes the full width. */}
-        <header className={q.container}>
-          <div className="border-t pt-10">
-            <h2 id="what-title" className={styles.h2}>
-              <span className={styles.number} aria-hidden>
-                1
-              </span>
-              What is the UN asked to do?
-            </h2>
-            <p className={`${styles.body} mt-3 max-w-3xl`}>
-              All documents in the registry. Choose a body, entity, subject or
-              year, or search; open a document to see who adopted it, who cites
-              it and what it says.
-            </p>
-          </div>
-        </header>
-        <div id="mandates" className={`${styles.section} mt-6`}>
-          <Suspense
-            fallback={
-              <div className={q.container}>
-                <div className="mb-4 space-y-3">
-                  {sentence}
-                  <div className="h-8" />
-                </div>
-                <LoadingSkeleton variant="list" count={TABLE_ROWS} />
-              </div>
-            }
-          >
-            <MandateExplorerServer
-              filters={pageData.filters}
-              dataPromise={pageData.dataPromise}
-              versions={pageData.versions}
-              activeVersionSlug={pageData.active.slug}
-              foldedToolbar
-              defaultPageSize={TABLE_ROWS}
-              lead={sentence}
-              order={<SortToggle />}
-            />
-          </Suspense>
-        </div>
-
-        {/* What is a mandate: part of question 1, under the table. */}
-        <div className={q.container}>
-          <div id="what-is-a-mandate" className={`${q.question} mt-14`}>
-            <header className={`${q.questionHead} ${styles.headBelowNav}`}>
-              <h3 className={styles.h3}>What is a mandate?</h3>
-              <p className={`${styles.body} mt-3`}>
-                {explainerTexts.mainHeader.whatIsAMandate}
+          <header className={q.container}>
+            <div className="border-t pt-10" style={firstStyle}>
+              <h2 id="what-title" className={styles.h2}>
+                <span className={styles.number} aria-hidden>
+                  1
+                </span>
+                What is the UN asked to do?
+              </h2>
+              <p className={`${styles.body} mt-3 max-w-3xl`}>
+                All documents in the registry. Choose a body, entity, subject or
+                year, or search; open a document to see who adopted it, who
+                cites it and what it says.
               </p>
-              <Link href="/about" className={`${styles.more} mt-6`}>
-                How the registry is made{' '}
+            </div>
+          </header>
+          <div id="mandates" className={`${styles.section} mt-6`}>
+            <Suspense
+              fallback={
+                <div className={q.container}>
+                  <div className="mb-4 space-y-3">
+                    {sentence}
+                    <div className="h-8" />
+                  </div>
+                  <LoadingSkeleton variant="list" count={TABLE_ROWS} />
+                </div>
+              }
+            >
+              <MandateExplorerServer
+                filters={pageData.filters}
+                dataPromise={pageData.dataPromise}
+                versions={pageData.versions}
+                activeVersionSlug={pageData.active.slug}
+                foldedToolbar
+                defaultPageSize={TABLE_ROWS}
+                lead={sentence}
+                order={<SortToggle />}
+              />
+            </Suspense>
+          </div>
+
+          {/* What is a mandate: part of question 1, under the table. */}
+          <div className={q.container}>
+            <div id="what-is-a-mandate" className={`${q.question} mt-14`}>
+              <header className={`${q.questionHead} ${styles.headBelowNav}`}>
+                <h3 className={styles.h3}>What is a mandate?</h3>
+                <p className={`${styles.body} mt-3`}>
+                  {explainerTexts.mainHeader.whatIsAMandate}
+                </p>
+                <Link href="/about" className={`${styles.more} mt-6`}>
+                  How the registry is made{' '}
+                  <ArrowRight aria-hidden className="size-4" />
+                </Link>
+              </header>
+              <div>
+                <dl className={styles.figuresRow}>
+                  <div>
+                    <dt>mandate documents</dt>
+                    <dd>{n(figures.documents)}</dd>
+                  </div>
+                  <div>
+                    <dt>mandating bodies</dt>
+                    <dd>{mandatingBodies.length}</dd>
+                  </div>
+                  <div>
+                    <dt>years covered</dt>
+                    <dd>
+                      {figures.firstYear}–{figures.lastYear}
+                    </dd>
+                  </div>
+                </dl>
+                <figure aria-labelledby="example-caption" className="mt-10">
+                  <figcaption
+                    id="example-caption"
+                    className={`${styles.h3} mb-3`}
+                  >
+                    What a document shows when you open it
+                    <span
+                      className={`${styles.body} mt-1 block font-normal text-muted-foreground`}
+                    >
+                      A preview with one line per section. The sidebar has the
+                      full lists, the text and the links.
+                    </span>
+                  </figcaption>
+                  <Suspense
+                    fallback={<LoadingSkeleton variant="list" count={6} />}
+                  >
+                    <SidebarExamples
+                      symbols={SIDEBAR_EXAMPLES}
+                      budgetVersion={pageData.active.slug}
+                      ppbVersion={query.get('ppb_version') ?? undefined}
+                    />
+                  </Suspense>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className={q.container}>
+        {/* ---------------- 2. Who asks ---------------- */}
+        {shows('who-asks') && (
+          <section
+            id="who-asks"
+            aria-labelledby="who-asks-title"
+            className={`${styles.section} ${q.question} mt-14`}
+            style={firstStyle}
+          >
+            <header className={`${q.questionHead} ${styles.headBelowNav}`}>
+              <h2 id="who-asks-title" className={styles.h2}>
+                <span className={styles.number} aria-hidden>
+                  2
+                </span>
+                Who asks?
+              </h2>
+              <p className={`${styles.body} mt-3`}>
+                Most documents in this registry come from four bodies: the
+                General Assembly, the Security Council, the Economic and Social
+                Council and the Human Rights Council. Open one to see its agenda
+                and the documents under each item.
+              </p>
+              <Link
+                href="/secretariat/agenda-items"
+                className={`${styles.more} mt-6`}
+              >
+                All agenda items, with related items in other bodies{' '}
                 <ArrowRight aria-hidden className="size-4" />
               </Link>
             </header>
             <div>
-              <dl className={styles.figuresRow}>
-                <div>
-                  <dt>mandate documents</dt>
-                  <dd>{n(figures.documents)}</dd>
-                </div>
-                <div>
-                  <dt>mandating bodies</dt>
-                  <dd>{mandatingBodies.length}</dd>
-                </div>
-                <div>
-                  <dt>years covered</dt>
-                  <dd>
-                    {figures.firstYear}–{figures.lastYear}
-                  </dd>
-                </div>
-              </dl>
-              <figure aria-labelledby="example-caption" className="mt-10">
-                <figcaption
-                  id="example-caption"
-                  className={`${styles.h3} mb-3`}
-                >
-                  What a document shows when you open it
-                  <span
-                    className={`${styles.body} mt-1 block font-normal text-muted-foreground`}
-                  >
-                    A preview with one line per section. The sidebar has the
-                    full lists, the text and the links.
-                  </span>
-                </figcaption>
-                <Suspense
-                  fallback={<LoadingSkeleton variant="list" count={6} />}
-                >
-                  <SidebarExamples
-                    symbols={SIDEBAR_EXAMPLES}
-                    budgetVersion={pageData.active.slug}
-                    ppbVersion={query.get('ppb_version') ?? undefined}
-                  />
-                </Suspense>
-              </figure>
+              <ChamberCards
+                codes={CHAMBER_ORDER}
+                counts={counts}
+                href={(code) =>
+                  `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: code })}`
+                }
+              />
+              <h3 className={`${styles.h3} mt-10`}>
+                Other bodies and commissions
+              </h3>
+              <ul className={q.otherBodies}>
+                {otherBodies.map((body) => (
+                  <li key={body.short}>
+                    <Link href={tableHref('organ', body.short)}>
+                      {bodyName(body.short, names)}
+                    </Link>
+                    <span>{n(body.documents)}</span>
+                  </li>
+                ))}
+              </ul>
+              {notBodies.length > 0 && (
+                <>
+                  <h3 className={`${styles.h3} mt-10`}>Also cited</h3>
+                  <ul className={q.otherBodies}>
+                    {notBodies.map((body) => (
+                      <li key={body.short}>
+                        <Link href={tableHref('organ', body.short)}>
+                          {bodyName(body.short, names)}
+                        </Link>
+                        <span>{n(body.documents)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <div className={q.container}>
-        {/* ---------------- 2. Who asks ---------------- */}
-        <section
-          id="who-asks"
-          aria-labelledby="who-asks-title"
-          className={`${styles.section} ${q.question} mt-14`}
-        >
-          <header className={`${q.questionHead} ${styles.headBelowNav}`}>
-            <h2 id="who-asks-title" className={styles.h2}>
-              <span className={styles.number} aria-hidden>
-                2
-              </span>
-              Who asks?
-            </h2>
-            <p className={`${styles.body} mt-3`}>
-              Most documents in this registry come from four bodies: the General
-              Assembly, the Security Council, the Economic and Social Council
-              and the Human Rights Council. Open one to see its agenda and the
-              documents under each item.
-            </p>
-            <Link
-              href="/secretariat/agenda-items"
-              className={`${styles.more} mt-6`}
-            >
-              All agenda items, with related items in other bodies{' '}
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </header>
-          <div>
-            <ChamberCards
-              codes={CHAMBER_ORDER}
-              counts={counts}
-              href={(code) =>
-                `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: code })}`
-              }
-            />
-            <h3 className={`${styles.h3} mt-10`}>
-              Other bodies and commissions
-            </h3>
-            <ul className={q.otherBodies}>
-              {otherBodies.map((body) => (
-                <li key={body.short}>
-                  <Link href={tableHref('organ', body.short)}>
-                    {bodyName(body.short, names)}
-                  </Link>
-                  <span>{n(body.documents)}</span>
-                </li>
-              ))}
-            </ul>
-            {notBodies.length > 0 && (
-              <>
-                <h3 className={`${styles.h3} mt-10`}>Also cited</h3>
-                <ul className={q.otherBodies}>
-                  {notBodies.map((body) => (
-                    <li key={body.short}>
-                      <Link href={tableHref('organ', body.short)}>
-                        {bodyName(body.short, names)}
-                      </Link>
-                      <span>{n(body.documents)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* ---------------- 3. Who implements ---------------- */}
-        <section
-          id="who-implements"
-          aria-labelledby="who-implements-title"
-          className={`${styles.section} ${q.question} mt-14`}
-        >
-          <header className={`${q.questionHead} ${styles.headBelowNav}`}>
-            <h2 id="who-implements-title" className={styles.h2}>
-              <span className={styles.number} aria-hidden>
-                3
-              </span>
-              Who implements?
-            </h2>
-            <p className={`${styles.body} mt-3`}>
-              The entities in the programme and peacekeeping budgets cite the
-              documents behind their work. Here they are by priority area; open
-              an entity to see who asks it and its subprogrammes.
-            </p>
-            <dl className={q.figures}>
-              <div>
-                <dt>
-                  of {n(figures.cited)} cited documents are cited by a named
-                  entity
-                </dt>
-                <dd>{n(totals.byOffices)}</dd>
+        {shows('who-implements') && (
+          <section
+            id="who-implements"
+            aria-labelledby="who-implements-title"
+            className={`${styles.section} ${q.question} mt-14`}
+            style={firstStyle}
+          >
+            <header className={`${q.questionHead} ${styles.headBelowNav}`}>
+              <h2 id="who-implements-title" className={styles.h2}>
+                <span className={styles.number} aria-hidden>
+                  3
+                </span>
+                Who implements?
+              </h2>
+              <p className={`${styles.body} mt-3`}>
+                The entities in the programme and peacekeeping budgets cite the
+                documents behind their work. Here they are by priority area;
+                open an entity to see who asks it and its subprogrammes.
+              </p>
+              <dl className={q.figures}>
+                <div>
+                  <dt>
+                    of {n(figures.cited)} cited documents are cited by a named
+                    entity
+                  </dt>
+                  <dd>{n(totals.byOffices)}</dd>
+                </div>
+                <div>
+                  <dt>entities that cite documents</dt>
+                  <dd>{n(entityCodes.size)}</dd>
+                </div>
+              </dl>
+              <Link
+                href="/secretariat/entities-and-programs"
+                className={`${styles.more} mt-6`}
+              >
+                Browse by budget structure{' '}
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </header>
+            <div>
+              <div className={q.areas}>
+                {areas.map((area) => {
+                  const codes = new Set(area.offices.map((o) => o.code))
+                  return (
+                    <details
+                      key={area.name ?? 'other'}
+                      className={q.area}
+                      style={areaStyle(area.name) as CSSProperties}
+                    >
+                      <summary>
+                        <span className={q.areaDot} aria-hidden />
+                        <span className={q.areaName}>
+                          {areaShortName(area.name)}
+                        </span>
+                        <span className={q.areaMeta}>
+                          {codes.size}{' '}
+                          {codes.size === 1 ? 'entity' : 'entities'}
+                        </span>
+                        <ChevronRight aria-hidden className={q.chevron} />
+                      </summary>
+                      <div className={q.areaBody}>
+                        <OfficeRows
+                          offices={area.offices.filter(
+                            (o) => o.stream === 'ppb'
+                          )}
+                          names={names}
+                          budgetYear={year}
+                          tablePath="/secretariat"
+                        />
+                        {area.offices.some((o) => o.stream === 'pko') && (
+                          <>
+                            <h4 className="mt-6 mb-2 text-base font-semibold">
+                              Peacekeeping missions and support offices
+                            </h4>
+                            <OfficeRows
+                              offices={area.offices.filter(
+                                (o) => o.stream === 'pko'
+                              )}
+                              names={names}
+                              budgetYear={year}
+                              tablePath="/secretariat"
+                              showSpend={false}
+                            />
+                          </>
+                        )}
+                      </div>
+                    </details>
+                  )
+                })}
               </div>
-              <div>
-                <dt>entities that cite documents</dt>
-                <dd>{n(entityCodes.size)}</dd>
-              </div>
-            </dl>
-            <Link
-              href="/secretariat/entities-and-programs"
-              className={`${styles.more} mt-6`}
-            >
-              Browse by budget structure{' '}
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </header>
-          <div>
-            <div className={q.areas}>
-              {areas.map((area) => {
-                const codes = new Set(area.offices.map((o) => o.code))
-                return (
-                  <details
-                    key={area.name ?? 'other'}
-                    className={q.area}
-                    style={areaStyle(area.name) as CSSProperties}
-                  >
-                    <summary>
-                      <span className={q.areaDot} aria-hidden />
-                      <span className={q.areaName}>
-                        {areaShortName(area.name)}
-                      </span>
-                      <span className={q.areaMeta}>
-                        {codes.size} {codes.size === 1 ? 'entity' : 'entities'}
-                      </span>
-                      <ChevronRight aria-hidden className={q.chevron} />
-                    </summary>
-                    <div className={q.areaBody}>
-                      <OfficeRows
-                        offices={area.offices.filter((o) => o.stream === 'ppb')}
-                        names={names}
-                        budgetYear={year}
-                        tablePath="/secretariat"
-                      />
-                      {area.offices.some((o) => o.stream === 'pko') && (
-                        <>
-                          <h4 className="mt-6 mb-2 text-base font-semibold">
-                            Peacekeeping missions and support offices
-                          </h4>
-                          <OfficeRows
-                            offices={area.offices.filter(
-                              (o) => o.stream === 'pko'
-                            )}
-                            names={names}
-                            budgetYear={year}
-                            tablePath="/secretariat"
-                            showSpend={false}
-                          />
-                        </>
-                      )}
-                    </div>
-                  </details>
-                )
-              })}
+              <p className={`${q.note} mt-4`}>
+                Entities by documents cited, most first. Expenditure:{' '}
+                {EXPENDITURE_YEAR} (regular budget, other assessed and
+                extrabudgetary), as reported in A/81/6; “—” where we could not
+                match the entity.
+              </p>
             </div>
-            <p className={`${q.note} mt-4`}>
-              Entities by documents cited, most first. Expenditure:{' '}
-              {EXPENDITURE_YEAR} (regular budget, other assessed and
-              extrabudgetary), as reported in A/81/6; “—” where we could not
-              match the entity.
-            </p>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* ---------------- 4. How ---------------- */}
-        <section
-          id="how"
-          aria-labelledby="how-title"
-          className={`${styles.section} ${q.question} mt-14`}
-        >
-          <header className={`${q.questionHead} ${styles.headBelowNav}`}>
-            <h2 id="how-title" className={styles.h2}>
-              <span className={styles.number} aria-hidden>
-                4
-              </span>
-              How is it implemented?
-            </h2>
-            <p className={`${styles.body} mt-3`}>
-              Many documents ask the Secretary-General to report. The reports
-              describe the follow-up. Each report below is linked to the
-              documents it responds to.
-            </p>
-            <dl className={q.figures}>
-              <div>
-                <dt>reports of the Secretary-General linked to a mandate</dt>
-                <dd>{n(reports.reports.length)}</dd>
-              </div>
-              <div>
-                <dt>documents with at least one linked report</dt>
-                <dd>{n(reports.mandateCount)}</dd>
-              </div>
-            </dl>
-          </header>
-          <div>
-            <h3 className={styles.h3}>Latest linked reports</h3>
-            <ul className={q.docList}>
-              {latestReports.map((report) => {
-                const seriesYears =
-                  reports.seriesYears.get(report.seriesKey) ?? []
-                return (
-                  <li key={report.recid}>
-                    <a
-                      href={officialDocument(report.symbol)}
-                      className={q.docTitle}
-                    >
-                      {reportTitle(report.title).title}
-                    </a>
-                    <p className={q.docMeta}>
-                      <span className={q.symbol}>{report.symbol}</span> ·{' '}
-                      {formatDate(report.date)} · linked to{' '}
-                      {report.mandates.slice(0, 2).map((mandate, i) => (
-                        <span key={mandate.symbol}>
-                          {i > 0 && ', '}
-                          <Link
-                            href={mandatePath(mandate.symbol)}
-                            className="underline underline-offset-2"
-                          >
-                            {mandate.symbol}
-                          </Link>
+        {reports && (
+          <section
+            id="how"
+            aria-labelledby="how-title"
+            className={`${styles.section} ${q.question} mt-14`}
+            style={firstStyle}
+          >
+            <header className={`${q.questionHead} ${styles.headBelowNav}`}>
+              <h2 id="how-title" className={styles.h2}>
+                <span className={styles.number} aria-hidden>
+                  4
+                </span>
+                How is it implemented?
+              </h2>
+              <p className={`${styles.body} mt-3`}>
+                Many documents ask the Secretary-General to report. The reports
+                describe the follow-up. Each report below is linked to the
+                documents it responds to.
+              </p>
+              <dl className={q.figures}>
+                <div>
+                  <dt>reports of the Secretary-General linked to a mandate</dt>
+                  <dd>{n(reports.reports.length)}</dd>
+                </div>
+                <div>
+                  <dt>documents with at least one linked report</dt>
+                  <dd>{n(reports.mandateCount)}</dd>
+                </div>
+              </dl>
+            </header>
+            <div>
+              <h3 className={styles.h3}>Latest linked reports</h3>
+              <ul className={q.docList}>
+                {latestReports.map((report) => {
+                  const seriesYears =
+                    reports.seriesYears.get(report.seriesKey) ?? []
+                  return (
+                    <li key={report.recid}>
+                      <a
+                        href={officialDocument(report.symbol)}
+                        className={q.docTitle}
+                      >
+                        {reportTitle(report.title).title}
+                      </a>
+                      <p className={q.docMeta}>
+                        <span className={q.symbol}>{report.symbol}</span> ·{' '}
+                        {formatDate(report.date)} · linked to{' '}
+                        {report.mandates.slice(0, 2).map((mandate, i) => (
+                          <span key={mandate.symbol}>
+                            {i > 0 && ', '}
+                            <Link
+                              href={mandatePath(mandate.symbol)}
+                              className="underline underline-offset-2"
+                            >
+                              {mandate.symbol}
+                            </Link>
+                          </span>
+                        ))}
+                        {report.mandates.length > 2 &&
+                          ` and ${report.mandates.length - 2} more`}
+                      </p>
+                      <p className={`${q.docMeta} flex items-center gap-2`}>
+                        <ReportStrip
+                          years={seriesYears}
+                          year={report.year}
+                          from={thisYear - 11}
+                          to={thisYear}
+                        />
+                        <span>
+                          {seriesYears.length > 1
+                            ? `${seriesYears.length} years with a report of this series on this site`
+                            : 'the only report of this series on this site'}
                         </span>
-                      ))}
-                      {report.mandates.length > 2 &&
-                        ` and ${report.mandates.length - 2} more`}
-                    </p>
-                    <p className={`${q.docMeta} flex items-center gap-2`}>
-                      <ReportStrip
-                        years={seriesYears}
-                        year={report.year}
-                        from={thisYear - 11}
-                        to={thisYear}
-                      />
-                      <span>
-                        {seriesYears.length > 1
-                          ? `${seriesYears.length} years with a report of this series on this site`
-                          : 'the only report of this series on this site'}
-                      </span>
-                    </p>
-                  </li>
-                )
-              })}
-            </ul>
-            <p className={`${q.note} mt-6`}>
-              <strong>Not complete.</strong> Links come from the library
-              catalogue notes and from the first page of the reports. Reports
-              issued after the last run, and reports that do not name a
-              resolution, are not linked yet.
-            </p>
-            <Link href="/secretariat/reports" className={`${styles.more} mt-6`}>
-              All linked reports, by body, entity and year{' '}
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
-        </section>
+                      </p>
+                    </li>
+                  )
+                })}
+              </ul>
+              <p className={`${q.note} mt-6`}>
+                <strong>Not complete.</strong> Links come from the library
+                catalogue notes and from the first page of the reports. Reports
+                issued after the last run, and reports that do not name a
+                resolution, are not linked yet.
+              </p>
+              <Link
+                href="/secretariat/reports"
+                className={`${styles.more} mt-6`}
+              >
+                All linked reports, by body, entity and year{' '}
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
+          </section>
+        )}
 
-        <CompareBand pairs={pairs} names={names} className="mt-14" />
+        {pairs && (
+          <CompareBand
+            pairs={pairs}
+            names={names}
+            className={layout === 'tabs' ? undefined : 'mt-14'}
+          />
+        )}
       </div>
 
-      <div className="mt-14">
-        <FurtherResources />
-      </div>
+      {layout === 'scroll' && (
+        <div className="mt-14">
+          <FurtherResources />
+        </div>
+      )}
     </LookScope>
   )
 }

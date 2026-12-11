@@ -35,6 +35,11 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
       '/secretariat/entities-and-programs',
       '/secretariat/agenda-items',
       '/secretariat/reports',
+      // The tabs of the tabs layout.
+      '/secretariat/who-asks',
+      '/secretariat/who-implements',
+      '/secretariat/how',
+      '/secretariat/compare-versions',
       '/system',
       '/system/resources',
       '/focal-points/directory',

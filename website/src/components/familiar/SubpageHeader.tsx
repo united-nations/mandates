@@ -9,7 +9,7 @@ import styles from './familiar.module.css'
 
 /** Title, one-line intro and the question (a section of the home) of each
  * subpage. */
-const PAGES: Record<
+export const PAGES: Record<
   string,
   { question: { label: string; anchor: string }; title: string; intro: string }
 > = {

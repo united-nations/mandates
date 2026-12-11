@@ -5,6 +5,7 @@ import { explainerTexts } from '@/lib/en_text_contents'
 import { FILTER_PARAMS } from '@/lib/filter-constants'
 
 import { FamiliarView } from '@/components/familiar/FamiliarView'
+import { getHomeLayout } from '@/lib/home-layout-server'
 
 const baseMetadata: Metadata = {
   title: explainerTexts.pageTitles.sources,
@@ -37,5 +38,8 @@ interface PageProps {
 /** Loads the page inside one SQL-deduplication scope. */
 export default async function Page({ searchParams }: PageProps) {
   const params = await searchParams
-  return withRequestQueryCache(async () => <FamiliarView params={params} />)
+  const layout = await getHomeLayout(params)
+  return withRequestQueryCache(async () => (
+    <FamiliarView params={params} layout={layout} />
+  ))
 }
