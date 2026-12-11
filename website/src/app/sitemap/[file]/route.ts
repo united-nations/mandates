@@ -22,7 +22,6 @@ export async function GET(
           '/secretariat/entities-and-programs',
           '/about',
           '/technical-briefing',
-          '/system/contacts',
           '/system/resources',
         ]
       : []

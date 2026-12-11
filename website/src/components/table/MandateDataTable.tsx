@@ -87,6 +87,8 @@ interface MandateDataTableProps {
   /** Which columns to render. The picker that edits this set lives in the
    *  explorer toolbar (ColumnPicker), not in the table header. */
   visibleColumns: Set<string>
+  /** Column names without filters or sorting (the landing preview). */
+  staticHeader?: boolean
 }
 
 export function MandateDataTable({
@@ -97,6 +99,7 @@ export function MandateDataTable({
   entityCounts,
   filterOptions,
   visibleColumns,
+  staticHeader = false,
 }: MandateDataTableProps) {
   const { filters, setFilter, isPending } = useFilters()
   const router = useRouter()
@@ -202,12 +205,14 @@ export function MandateDataTable({
                   <TableHead
                     key={col.id}
                     style={{ width: col.flexible ? undefined : col.width }}
-                    className={`${ALIGN_CLASS[col.align ?? ''] ?? ''} ${col.id === 'detail' ? STICKY_DETAIL_CELL + ' bg-muted' : ''} h-10 px-3 text-xs font-medium tracking-wider text-muted-foreground uppercase`}
+                    className={`${ALIGN_CLASS[col.align ?? ''] ?? ''} ${col.id === 'detail' ? STICKY_DETAIL_CELL + ' bg-muted' : ''} h-10 px-3 text-sm font-medium text-muted-foreground`}
                   >
                     {col.id === 'detail' ? (
                       // The rail carries no filter or sort, but the header cell
                       // still has to name its column for assistive tech.
                       <span className="sr-only">Details</span>
+                    ) : staticHeader ? (
+                      col.label
                     ) : (
                       <ColumnHeaderFilter
                         column={col}
@@ -264,7 +269,9 @@ export function MandateDataTable({
                               className={`flex min-h-6 min-w-0 items-center gap-1.5 ${col.align === 'right' ? 'justify-end' : col.align === 'center' ? 'justify-center' : ''}`}
                             >
                               {cell}
-                              {showMarkers && <SeriesMarkers mandate={mandate} />}
+                              {showMarkers && (
+                                <SeriesMarkers mandate={mandate} />
+                              )}
                               {showExpander && (
                                 <GroupBadge
                                   mandate={mandate}
@@ -488,7 +495,10 @@ function CellContent({
                 real <a> so it can be opened in a new tab or copied; a plain
                 click bubbles to the row, which preventDefaults and pushes the
                 same URL. */}
-            <DocumentSymbol href={href} className="inline-flex items-center whitespace-nowrap">
+            <DocumentSymbol
+              href={href}
+              className="inline-flex items-center whitespace-nowrap"
+            >
               {highlighted ? (
                 <span dangerouslySetInnerHTML={{ __html: highlighted }} />
               ) : (

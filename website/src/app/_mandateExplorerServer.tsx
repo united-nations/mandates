@@ -1,7 +1,7 @@
 import { MandateExplorerClient } from '@/components/MandateExplorerClient'
 import type { BudgetVersion } from '@/lib/data/budget-documents'
 import type { ApiResponse, FilterOptions } from '@/types'
-import { Suspense } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import { hasDocumentScope } from '@/lib/document-filter-scope'
 import {
   FilteredResultsSummary,
@@ -13,6 +13,13 @@ interface Props {
   versions: BudgetVersion[]
   activeVersionSlug: string
   filters: FilterOptions
+  /** See MandateExplorerClient. */
+  foldedToolbar?: boolean
+  defaultPageSize?: number
+  /** See MandateExplorerClient. */
+  lead?: ReactNode
+  order?: ReactNode
+  preview?: ReactNode
 }
 
 export async function MandateExplorerServer({
@@ -20,6 +27,11 @@ export async function MandateExplorerServer({
   versions,
   activeVersionSlug,
   filters,
+  foldedToolbar,
+  defaultPageSize,
+  lead,
+  order,
+  preview,
 }: Props) {
   const data = await dataPromise
   const selections = {
@@ -49,6 +61,11 @@ export async function MandateExplorerServer({
       data={data}
       versions={versions}
       activeVersionSlug={activeVersionSlug}
+      foldedToolbar={foldedToolbar}
+      defaultPageSize={defaultPageSize}
+      lead={lead}
+      order={order}
+      preview={preview}
       filteredSummary={
         hasDocumentScope(filters) ? (
           <Suspense

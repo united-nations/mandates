@@ -9,6 +9,9 @@ import {
   createExpenditureIndex,
   type ExpenditureIndex,
 } from '#lib/expenditure-index'
+/** The year of the expenditure files read from Open UN. */
+export const EXPENDITURE_YEAR = 2025
+
 export {
   parseExpenditureDataset,
   FUNDING_SOURCES,

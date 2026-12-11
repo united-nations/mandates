@@ -97,9 +97,8 @@ export function EntitiesProgrammesTable({
             getLabel={(value) =>
               value === 'all'
                 ? text.cluster
-                : (clusters.find(
-                    (cluster) => `cluster:${cluster.id}` === value
-                  )?.title ?? text.cluster)
+                : (clusters.find((cluster) => `cluster:${cluster.id}` === value)
+                    ?.title ?? text.cluster)
             }
             groups={[
               { id: 'all', label: text.allClusters, children: [] },
@@ -145,185 +144,192 @@ export function EntitiesProgrammesTable({
       {rows.length === 0 ? (
         <p>{text.empty}</p>
       ) : (
-        <Table className="table-fixed [--budget-indent:4px] sm:[--budget-indent:16px]">
-          <TableHeader>
-            <TableRow>
-              <TableHead className="h-8 px-2">{text.location}</TableHead>
-              <TableHead
-                className="h-8 w-24 px-1 text-right sm:w-37 sm:px-2"
-                title={text.coverage}
-              >
-                {text.documents}
-              </TableHead>
-              <TableHead
-                className="h-8 w-28 pr-1 pl-3 text-right sm:w-43 sm:pr-2 sm:pl-4"
-                title={text.moneyNote}
-              >
-                {text.expenditure}
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {visibleRows.length === 0 && (
-              <TableRow>
-                <TableCell
-                  colSpan={3}
-                  className="px-2 py-3 text-muted-foreground"
+        // The look of the documents table: a frame and a muted header row.
+        <div className="overflow-hidden rounded-lg border">
+          <Table className="table-fixed [--budget-indent:4px] sm:[--budget-indent:16px]">
+            <TableHeader>
+              <TableRow className="bg-muted hover:bg-muted">
+                <TableHead className="h-10 px-3 font-medium text-muted-foreground">
+                  {text.location}
+                </TableHead>
+                <TableHead
+                  className="h-10 w-24 px-1 text-right font-medium text-muted-foreground sm:w-37 sm:px-2"
+                  title={text.coverage}
                 >
-                  {text.noResults}
-                </TableCell>
+                  {text.documents}
+                </TableHead>
+                <TableHead
+                  className="h-10 w-28 pr-1 pl-3 text-right font-medium text-muted-foreground sm:w-43 sm:pr-3 sm:pl-4"
+                  title={text.moneyNote}
+                >
+                  {text.expenditure}
+                </TableHead>
               </TableRow>
-            )}
-            {visibleRows.map((row) => {
-              const open =
-                filtered ||
-                (row.kind === 'entity'
-                  ? toggled.has(row.id)
-                  : !toggled.has(row.id))
-              const expenditure = expenditures[row.id]
-              const showExpenditure =
-                row.kind === 'entity' || row.kind === 'subprogramme'
-              const mandateHref =
-                row.citationAvailable === false
-                  ? undefined
-                  : budgetLocationHref(row, budgetVersion)
-              return (
-                <TableRow key={row.id}>
+            </TableHeader>
+            <TableBody>
+              {visibleRows.length === 0 && (
+                <TableRow>
                   <TableCell
-                    className="overflow-hidden px-1 py-1 leading-5 sm:px-2"
-                    title={[row.label, row.detail].filter(Boolean).join(' — ')}
+                    colSpan={3}
+                    className="px-2 py-3 text-muted-foreground"
                   >
-                    <div
-                      style={{
-                        paddingLeft: `calc(var(--budget-indent) * ${row.depth})`,
-                      }}
-                      className="min-w-0 whitespace-nowrap"
-                    >
-                      {row.hasChildren ? (
-                        <button
-                          type="button"
-                          disabled={filtered}
-                          onClick={() => toggle(row.id)}
-                          aria-expanded={open}
-                          aria-label={`${open ? text.collapse : text.expand} ${row.label}`}
-                          className="flex w-full min-w-0 items-center gap-1.5 text-left font-medium hover:text-un-blue-text"
-                        >
-                          {open ? (
-                            <ChevronDown
-                              className="size-4 shrink-0"
-                              aria-hidden
-                            />
-                          ) : (
-                            <ChevronRight
-                              className="size-4 shrink-0"
-                              aria-hidden
-                            />
-                          )}
-                          {row.kind === 'entity' ? (
-                            <EntityBadge
-                              entity={row.label}
-                              entityLong={row.detail}
-                              className="font-normal"
-                            />
-                          ) : (
-                            <span className="truncate">{row.label}</span>
-                          )}
-                          {row.detail && (
-                            <span className="truncate font-normal text-muted-foreground">
-                              {row.detail}
-                            </span>
-                          )}
-                        </button>
-                      ) : (
-                        <span className="flex min-w-0 items-center gap-1.5 pl-[22px]">
-                          {row.kind === 'entity' ? (
-                            <EntityBadge
-                              entity={row.label}
-                              entityLong={row.detail}
-                              className="font-normal"
-                            />
-                          ) : (
-                            <span className="truncate">{row.label}</span>
-                          )}
-                          {row.detail && (
-                            <span className="truncate font-normal text-muted-foreground">
-                              {row.detail}
-                            </span>
-                          )}
-                        </span>
-                      )}
-                    </div>
-                  </TableCell>
-                  <TableCell className="px-1 py-1 text-right leading-5 tabular-nums sm:px-2">
-                    <span className="grid w-full grid-cols-[1.5rem_minmax(0,1fr)_1rem] items-center gap-1 sm:grid-cols-[3.75rem_minmax(0,1fr)_1rem] sm:gap-1.5">
-                      <span
-                        aria-hidden
-                        className="h-1.5 w-full rounded-sm bg-muted"
-                      >
-                        <span
-                          className="block h-full rounded-sm bg-un-blue"
-                          style={{
-                            width: `${Math.min(1, Math.max(0, row.count / maximumCount)) * 100}%`,
-                          }}
-                        />
-                      </span>
-                      <span className="text-right">
-                        {row.count.toLocaleString('en-US')}
-                      </span>
-                      {mandateHref && (
-                        <Link
-                          href={mandateHref}
-                          prefetch={false}
-                          aria-label={`${text.openMandates}: ${row.label}`}
-                          title={`${text.openMandates}: ${row.label}`}
-                          className="shrink-0 rounded-full text-un-blue-text hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                        >
-                          <CircleArrowRight className="size-4" aria-hidden />
-                        </Link>
-                      )}
-                    </span>
-                  </TableCell>
-                  <TableCell className="py-1 pr-1 pl-3 text-right leading-5 tabular-nums sm:pr-2 sm:pl-4">
-                    {showExpenditure &&
-                      (expenditure?.status === 'matched' ? (
-                        <span className="grid w-full grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-1 whitespace-nowrap sm:grid-cols-[3.75rem_minmax(0,1fr)] sm:gap-1.5">
-                          <span
-                            aria-hidden
-                            className="h-1.5 w-full rounded-sm bg-muted"
-                          >
-                            <span
-                              className="block h-full rounded-sm bg-un-blue"
-                              style={{
-                                width: `${Math.min(1, Math.max(0, expenditure.amount / maximumExpenditure)) * 100}%`,
-                              }}
-                            />
-                          </span>
-                          <ExpenditureAmount
-                            expenditure={expenditure}
-                            scopeLabel={row.label}
-                            className="justify-self-end"
-                          />
-                        </span>
-                      ) : (
-                        <span
-                          className="text-muted-foreground"
-                          title={
-                            expenditure?.status === 'unavailable'
-                              ? expenditure.reason === 'not_matched'
-                                ? text.unavailableScope
-                                : moneyText.unavailable[expenditure.reason]
-                              : moneyText.unavailable.source_unavailable
-                          }
-                        >
-                          {text.unavailable}
-                        </span>
-                      ))}
+                    {text.noResults}
                   </TableCell>
                 </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
+              )}
+              {visibleRows.map((row) => {
+                const open =
+                  filtered ||
+                  (row.kind === 'entity'
+                    ? toggled.has(row.id)
+                    : !toggled.has(row.id))
+                const expenditure = expenditures[row.id]
+                const showExpenditure =
+                  row.kind === 'entity' || row.kind === 'subprogramme'
+                const mandateHref =
+                  row.citationAvailable === false
+                    ? undefined
+                    : budgetLocationHref(row, budgetVersion)
+                return (
+                  <TableRow key={row.id} className="hover:bg-muted">
+                    <TableCell
+                      className="overflow-hidden px-2 py-2 leading-5 sm:px-3"
+                      title={[row.label, row.detail]
+                        .filter(Boolean)
+                        .join(' — ')}
+                    >
+                      <div
+                        style={{
+                          paddingLeft: `calc(var(--budget-indent) * ${row.depth})`,
+                        }}
+                        className="min-w-0 whitespace-nowrap"
+                      >
+                        {row.hasChildren ? (
+                          <button
+                            type="button"
+                            disabled={filtered}
+                            onClick={() => toggle(row.id)}
+                            aria-expanded={open}
+                            aria-label={`${open ? text.collapse : text.expand} ${row.label}`}
+                            className="flex w-full min-w-0 items-center gap-1.5 text-left font-medium hover:text-un-blue-text"
+                          >
+                            {open ? (
+                              <ChevronDown
+                                className="size-4 shrink-0"
+                                aria-hidden
+                              />
+                            ) : (
+                              <ChevronRight
+                                className="size-4 shrink-0"
+                                aria-hidden
+                              />
+                            )}
+                            {row.kind === 'entity' ? (
+                              <EntityBadge
+                                entity={row.label}
+                                entityLong={row.detail}
+                                className="font-normal"
+                              />
+                            ) : (
+                              <span className="truncate">{row.label}</span>
+                            )}
+                            {row.detail && (
+                              <span className="truncate font-normal text-muted-foreground">
+                                {row.detail}
+                              </span>
+                            )}
+                          </button>
+                        ) : (
+                          <span className="flex min-w-0 items-center gap-1.5 pl-[22px]">
+                            {row.kind === 'entity' ? (
+                              <EntityBadge
+                                entity={row.label}
+                                entityLong={row.detail}
+                                className="font-normal"
+                              />
+                            ) : (
+                              <span className="truncate">{row.label}</span>
+                            )}
+                            {row.detail && (
+                              <span className="truncate font-normal text-muted-foreground">
+                                {row.detail}
+                              </span>
+                            )}
+                          </span>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-2 py-2 text-right leading-5 tabular-nums sm:px-3">
+                      <span className="grid w-full grid-cols-[1.5rem_minmax(0,1fr)_1rem] items-center gap-1 sm:grid-cols-[3.75rem_minmax(0,1fr)_1rem] sm:gap-1.5">
+                        <span
+                          aria-hidden
+                          className="h-1.5 w-full rounded-sm bg-muted"
+                        >
+                          <span
+                            className="block h-full rounded-sm bg-foreground/40"
+                            style={{
+                              width: `${Math.min(1, Math.max(0, row.count / maximumCount)) * 100}%`,
+                            }}
+                          />
+                        </span>
+                        <span className="text-right">
+                          {row.count.toLocaleString('en-US')}
+                        </span>
+                        {mandateHref && (
+                          <Link
+                            href={mandateHref}
+                            prefetch={false}
+                            aria-label={`${text.openMandates}: ${row.label}`}
+                            title={`${text.openMandates}: ${row.label}`}
+                            className="shrink-0 rounded-full text-un-blue-text hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                          >
+                            <CircleArrowRight className="size-4" aria-hidden />
+                          </Link>
+                        )}
+                      </span>
+                    </TableCell>
+                    <TableCell className="py-2 pr-2 pl-3 text-right leading-5 tabular-nums sm:pr-3 sm:pl-4">
+                      {showExpenditure &&
+                        (expenditure?.status === 'matched' ? (
+                          <span className="grid w-full grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-1 whitespace-nowrap sm:grid-cols-[3.75rem_minmax(0,1fr)] sm:gap-1.5">
+                            <span
+                              aria-hidden
+                              className="h-1.5 w-full rounded-sm bg-muted"
+                            >
+                              <span
+                                className="block h-full rounded-sm bg-foreground/40"
+                                style={{
+                                  width: `${Math.min(1, Math.max(0, expenditure.amount / maximumExpenditure)) * 100}%`,
+                                }}
+                              />
+                            </span>
+                            <ExpenditureAmount
+                              expenditure={expenditure}
+                              scopeLabel={row.label}
+                              className="justify-self-end"
+                            />
+                          </span>
+                        ) : (
+                          <span
+                            className="text-muted-foreground"
+                            title={
+                              expenditure?.status === 'unavailable'
+                                ? expenditure.reason === 'not_matched'
+                                  ? text.unavailableScope
+                                  : moneyText.unavailable[expenditure.reason]
+                                : moneyText.unavailable.source_unavailable
+                            }
+                          >
+                            {text.unavailable}
+                          </span>
+                        ))}
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </div>
   )

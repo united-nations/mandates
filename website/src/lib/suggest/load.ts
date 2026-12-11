@@ -187,7 +187,7 @@ async function build(): Promise<SuggestIndex> {
       kind: 'report',
       label: reportTitle(report.title).title,
       sub: [report.symbol, report.year].filter(Boolean).join(' · '),
-      href: `/reports?${new URLSearchParams({ q: report.symbol })}`,
+      href: `/secretariat/reports?${new URLSearchParams({ q: report.symbol })}`,
       codes: [report.symbol],
       keys: report.symbol,
       weight: report.year ?? 0,

@@ -6,12 +6,8 @@
 .container {
   margin-inline: auto;
   max-width: 72rem;
-  padding-inline: 1rem;
-}
-@media (min-width: 640px) {
-  .container {
-    padding-inline: 1.5rem;
-  }
+  /* As the table band of the site (px-6 md:px-12 lg:px-16). */
+  padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
   .container {
@@ -25,7 +21,8 @@
 }
 
 .section {
-  scroll-margin-top: 1.5rem;
+  /* Below the site header and the "On this page" bar. */
+  scroll-margin-top: calc(var(--site-header-height, 4rem) + 3.5rem);
 }
 
 /* ---------- Hero ---------- */
@@ -49,7 +46,7 @@
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
   margin-top: 1.75rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
 }
 .heroFacts b {
@@ -132,7 +129,7 @@
   gap: 1rem;
   border-bottom: 1px solid var(--data-track);
   padding-bottom: 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
 }
 .sheetHead b {
@@ -143,7 +140,7 @@
 
 .sheetTitle {
   margin-top: 1rem;
-  font-size: 1.375rem;
+  font-size: 1.125rem;
   line-height: 1.25;
   font-weight: 600;
   text-wrap: balance;
@@ -153,7 +150,7 @@
   position: relative;
   margin-top: 1rem;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   color: color-mix(in oklab, var(--foreground) 85%, transparent);
 }
@@ -208,10 +205,8 @@
   font-weight: 700;
 }
 .noteQuestion {
-  font-size: 0.6875rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
 }
 
@@ -229,20 +224,19 @@
   }
 }
 .compare h2 {
-  font-size: var(--type-section);
-  line-height: 1.1;
+  font-size: 1.5rem;
+  line-height: 2rem;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 .compare h2 span {
-  font-weight: 300;
+  font-weight: 400;
 }
 .compareLead {
   margin-top: 0.875rem;
   max-width: 40rem;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.625;
   color: rgb(255 255 255 / 0.82);
 }
 .pairs {
@@ -273,14 +267,12 @@
   outline-offset: 2px;
 }
 .pairBody {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: rgb(255 255 255 / 0.6);
 }
 .pairTitle {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.35;
   font-weight: 600;
   text-wrap: pretty;
@@ -291,7 +283,7 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 .pairDoc {
@@ -319,27 +311,31 @@
 }
 
 .compareForm {
-  display: grid;
-  gap: 0.75rem;
   margin-top: 2rem;
   border-top: 1px solid rgb(255 255 255 / 0.14);
   padding-top: 1.5rem;
 }
+/* The legend on its own line, then the two fields and the button on one
+   line, their bottoms aligned. */
+.compareForm fieldset {
+  display: grid;
+  gap: 0.75rem;
+}
 @media (min-width: 768px) {
-  .compareForm {
-    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+  .compareForm fieldset {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
     align-items: end;
   }
 }
-.compareForm p {
-  font-size: 0.9375rem;
+.compareForm legend {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
   font-weight: 600;
-  align-self: center;
 }
 .compareForm label {
   display: grid;
   gap: 0.25rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: rgb(255 255 255 / 0.7);
 }
 .compareForm input {
@@ -363,7 +359,7 @@
   border-radius: 999px;
   background: #f2c94c;
   padding: 0 1.375rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #1b1a17;
 }
@@ -387,13 +383,21 @@
     padding-top: 3.5rem;
   }
 }
+/* Landing layouts: the page header has the title and intro, so the
+   question is one column. */
+.question[data-landing] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  border-top: 0;
+  padding-top: 0;
+}
 .questionHead {
   align-self: start;
 }
 @media (min-width: 1024px) {
   .questionHead {
     position: sticky;
-    top: 1.5rem;
+    top: calc(var(--site-header-height, 4rem) + 1.5rem);
   }
 }
 .questionNumber {
@@ -415,12 +419,12 @@
   margin-top: 1.75rem;
 }
 .figures dt {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.375;
   color: var(--muted-foreground);
 }
 .figures dd {
-  font-size: min(var(--type-figure), 9vw);
+  font-size: 2.25rem;
   line-height: 1;
   font-weight: 300;
   font-variant-numeric: tabular-nums lining-nums;
@@ -438,7 +442,7 @@
 }
 .blockNote {
   margin-top: 0.25rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
 }
 
@@ -452,7 +456,7 @@
   padding: 0.875rem 0;
 }
 .docTitle {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.35;
   font-weight: 400;
   text-wrap: pretty;
@@ -467,7 +471,7 @@ a.docTitle:focus-visible {
 }
 .docMeta {
   margin-top: 0.25rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
 }
@@ -586,7 +590,31 @@ a.docTitle:focus-visible {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.1) 55%, transparent 75%);
+  /* As the area tiles of UN Results: a tone of the photo over a dark
+     base where the text is, and a light shade at the top for the credit. */
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in oklab, var(--tint, #1b1a17) 70%, black) 0%,
+      color-mix(in oklab, var(--tint, #1b1a17) 55%, transparent) 42%,
+      transparent 78%
+    ),
+    linear-gradient(to top, rgb(0 0 0 / 0.5), transparent 60%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 28%);
+}
+.chamberCredit {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.625rem;
+  left: 0.625rem;
+  text-align: right;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: rgb(255 255 255 / 0.92);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .chamberText {
   position: absolute;
@@ -607,19 +635,19 @@ a.docTitle:focus-visible {
 }
 @media (min-width: 640px) {
   .chamberName {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
   }
 }
 .chamberCount {
   display: block;
   margin-top: 0.25rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   opacity: 0.9;
   font-variant-numeric: tabular-nums;
 }
 .credit {
-  margin-top: 0.375rem;
-  font-size: 0.6875rem;
+  margin-top: 0.625rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   color: var(--muted-foreground);
 }
@@ -646,7 +674,7 @@ a.docTitle:focus-visible {
   gap: 1rem;
   border-bottom: 1px solid var(--border);
   padding: 0.5rem 0;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 .otherBodies a:hover {
   text-decoration: underline;
@@ -691,11 +719,11 @@ a.docTitle:focus-visible {
   background: var(--area, var(--data-ink));
 }
 .areaName {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 .areaMeta {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -757,7 +785,7 @@ a.docTitle:focus-visible {
   align-items: center;
   gap: 0.375rem;
   margin-top: 1.25rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--link);
 }
@@ -779,4 +807,22 @@ a.docTitle:focus-visible {
 }
 .note strong {
   font-weight: 600;
+}
+
+/* The three example cards are one height, and their documents and links
+   line up at the bottom, whatever the length of the titles. */
+.pairs > li {
+  display: flex;
+}
+.pairs .pair {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pairs .pairDocs {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.pairs .pairDocs > .pairDoc {
+  height: 100%;
 }

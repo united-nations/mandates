@@ -1,17 +1,11 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, ChevronDown, Globe, Mail } from 'lucide-react'
 import { SidePanel } from '@/components/look/SidePanel'
 import { formatBudgetUsd } from '@/lib/format-budget'
-import {
-  goalColors,
-  goalShortNames,
-  inkOn,
-  neutralTone,
-  toneStyle,
-} from '@/lib/system-directory'
+import { goalShortNames } from '@/lib/system-directory'
 import facets from '@/components/redesign/redesign.module.css'
 import type { Body, Contact, DirectoryOrg, Resource } from './model'
 import styles from './directory.module.css'
@@ -22,9 +16,12 @@ import styles from './directory.module.css'
 export function OrgPanel({
   org,
   groupName,
+  focalPoints,
   onClose,
 }: {
   org: DirectoryOrg | null
+  /** Focal points per entity code (the focal-point directory). */
+  focalPoints: Record<string, number>
   groupName?: string
   onClose: () => void
 }) {
@@ -37,7 +34,6 @@ export function OrgPanel({
     <SidePanel
       open={org !== null}
       onOpenChange={(value) => !value && onClose()}
-      color={shown.color ?? undefined}
       eyebrow={
         shown.regionalCommission
           ? `${groupName} · Regional commission`
@@ -59,14 +55,19 @@ export function OrgPanel({
           ? shown.officialName
           : undefined
       }
-      style={toneStyle(shown.color ?? neutralTone) as CSSProperties}
     >
-      <PanelBody org={shown} />
+      <PanelBody org={shown} focalPoints={focalPoints[shown.code] ?? 0} />
     </SidePanel>
   )
 }
 
-function PanelBody({ org }: { org: DirectoryOrg }) {
+function PanelBody({
+  org,
+  focalPoints,
+}: {
+  org: DirectoryOrg
+  focalPoints: number
+}) {
   const bodyText = org.bodies.flatMap((body) => body.details).join(' ')
   const note = org.note && !bodyText.includes(org.note.trim()) ? org.note : null
   return (
@@ -112,6 +113,27 @@ function PanelBody({ org }: { org: DirectoryOrg }) {
           </p>
         )}
       </section>
+
+      {focalPoints > 0 && (
+        <section aria-labelledby="panel-focal">
+          <h3 id="panel-focal" className={styles.panelHeading}>
+            Focal points
+          </h3>
+          <p>
+            <Link
+              href={`/focal-points/directory?${new URLSearchParams({ q: org.code })}`}
+              className={facets.link}
+            >
+              {focalPoints === 1
+                ? `1 focal point of ${org.code}`
+                : `${focalPoints} focal points of ${org.code}`}
+            </Link>{' '}
+            <span className={styles.panelNote}>
+              help Member States with its mandates.
+            </span>
+          </p>
+        </section>
+      )}
 
       {org.contacts.length > 0 && (
         <section aria-labelledby="panel-contacts">
@@ -276,23 +298,9 @@ function AcrossSites({ org }: { org: DirectoryOrg }) {
               <ArrowUpRight aria-hidden className="ms-0.5 inline size-3.5" />
             </a>
             <span className={facets.facetNote}>
-              {goal !== undefined ? (
-                <>
-                  <span
-                    aria-hidden
-                    className={styles.goalBadge}
-                    style={{
-                      background: goalColors[goal],
-                      color: inkOn(goalColors[goal]),
-                    }}
-                  >
-                    {goal || '–'}
-                  </span>
-                  Largest: {goalShortNames[goal]}
-                </>
-              ) : (
-                'UN Results'
-              )}
+              {goal === undefined
+                ? 'UN Results'
+                : `Largest: ${goal ? `Goal ${goal}, ` : ''}${goalShortNames[goal]}`}
             </span>
           </dd>
         </div>

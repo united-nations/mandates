@@ -35,7 +35,13 @@ export const dynamic = 'force-dynamic'
  * both conditions are applied in the query, and the reasoning is in
  * `lib/data/focal-points.ts`.
  */
-export default async function FocalPointDirectoryPage() {
+export default async function FocalPointDirectoryPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const params = await searchParams
+  const q = typeof params.q === 'string' ? params.q.trim() : ''
   const { designations, searchVocabulary } =
     await getFocalPointDirectorySummary()
 
@@ -74,6 +80,7 @@ export default async function FocalPointDirectoryPage() {
       <DirectorySummaryTable
         designations={designations}
         searchVocabulary={searchVocabulary}
+        initialQuery={q}
       />
     </div>
   )

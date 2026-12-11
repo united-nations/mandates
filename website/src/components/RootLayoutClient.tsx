@@ -1,15 +1,14 @@
 'use client'
 // Separate client boundary so RootLayout stays a Server Component while usePathname and context providers work here.
 
-import { BackButton } from '@/components/BackButton'
+import { useHomeLayout } from '@/lib/home-layout-client'
+import { Breadcrumbs, trailFor } from '@/components/familiar/Breadcrumbs'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
-import { MandateChrome } from '@/components/versions/MandateChrome'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { FilterProvider } from '@/contexts/FilterContext'
 import dynamic from 'next/dynamic'
-import { Suspense } from 'react'
 import { usePathname, useSelectedLayoutSegment } from 'next/navigation'
 
 // Dynamic import to prevent SSR and eliminate hydration errors
@@ -31,23 +30,30 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
   // narrowing the list behind it. Detect the active modal slot and treat the
   // interception as if we were still on the underlying (full-bleed) list.
   const isModalOpen = useSelectedLayoutSegment('modal') !== null
-  const isSectionPage = [
-    '/secretariat',
-    '/secretariat/entities-and-programs',
-    '/secretariat/agenda-items',
-    '/secretariat/reports',
-    '/system',
-    '/system/contacts',
-    '/system/resources',
-    '/focal-points/directory',
-    '/reports',
-    // The shared programme page has its own shell (prototype bar, width).
-    '/programme',
-  ].includes(pathname) || pathname.startsWith('/bodies/')
+  const isSectionPage =
+    [
+      // The landing page of the landing layouts.
+      '/',
+      '/secretariat',
+      '/secretariat/entities-and-programs',
+      '/secretariat/agenda-items',
+      '/secretariat/reports',
+      // The tabs of the tabs layout.
+      '/secretariat/who-asks',
+      '/secretariat/who-implements',
+      '/secretariat/how',
+      '/secretariat/compare-versions',
+      '/system',
+      '/system/resources',
+      '/focal-points/directory',
+      // The shared programme page has its own shell (prototype bar, width).
+      '/programme',
+    ].includes(pathname) || pathname.startsWith('/bodies/')
   // Top-level nav destinations don't get a back button — it's reserved for
   // detail pages reached from within the app.
   const isMainPage = isModalOpen || isSectionPage
   const isDiffPage = pathname === '/diff'
+  const trail = trailFor(pathname, useHomeLayout() === 'landing-d')
   // Section pages manage their own content widths and page headings.
   const isFullBleed = isModalOpen || isSectionPage
   const columnClass = 'max-w-4xl px-8 sm:px-12 lg:max-w-6xl lg:px-16'
@@ -56,14 +62,13 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
     <TooltipProvider>
       <FilterProvider>
         <SiteHeader />
-        <Suspense fallback={null}>
-          <MandateChrome modalOpen={isModalOpen} />
-        </Suspense>
 
-        {/* Back Button - shown on all pages except main page and diff page */}
-        {!isMainPage && !isDiffPage && (
-          <div className={`mx-auto mb-2 w-full pt-6 ${columnClass}`}>
-            <BackButton />
+        {/* Where the page sits in the site (in place of a "Go Back"
+            button), on all pages but the section pages, which have their
+            own header, and the diff page. */}
+        {!isMainPage && !isDiffPage && trail && (
+          <div className={`mx-auto w-full pt-6 ${columnClass}`}>
+            <Breadcrumbs items={trail} />
           </div>
         )}
 

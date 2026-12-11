@@ -1,11 +1,9 @@
 /* Shared visual language of the Results look (mirrors results/src/components/look/look.module.css). Colours come from the area custom properties (see area.ts) with UN blue for interaction and focus. */
 
 .eyebrow {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
 }
 

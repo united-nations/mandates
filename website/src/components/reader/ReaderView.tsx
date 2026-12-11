@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { ArrowRight, FileText } from 'lucide-react'
 import { ActionPill, Eyebrow, LookScope, SectionTitle } from '@/components/look'
 import { Src } from '@/components/look/SourceOverlay'
@@ -69,7 +70,7 @@ export function ReaderView({
   bodyLabel,
   kindLabel,
   pdfUrl,
-  summaryHref,
+  details,
   answers,
 }: {
   data: ReaderData
@@ -78,7 +79,9 @@ export function ReaderView({
   /** "Resolution" */
   kindLabel: string | null
   pdfUrl: string
-  summaryHref: string
+  /** The registry sections below the text: versions, budget citations,
+   * reports and subjects. */
+  details: ReactNode
   /** Who asks, who implements, the latest report (from the registry). */
   answers: ReaderAnswers
 }) {
@@ -364,9 +367,12 @@ export function ReaderView({
             </section>
           )}
 
-          <p className={styles.more} {...srcAttrs('agent', 'ReaderView')}>
-            Subprogrammes, all reports and subjects: <Link href={summaryHref}>see the summary</Link>.
-          </p>
+          <section className={styles.details} aria-labelledby="reader-details">
+            <h2 id="reader-details" className={styles.part}>
+              In this registry
+            </h2>
+            {details}
+          </section>
         </article>
       </div>
     </LookScope>

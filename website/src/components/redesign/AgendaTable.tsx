@@ -1,3 +1,4 @@
+import { OpenTargetGroup } from './OpenTargetGroup'
 import Link from 'next/link'
 import { groupAgendaNodes, type AgendaNode } from '@/lib/agenda-tree'
 import { agendaScopeHref } from '@/lib/agenda-scope-client'
@@ -9,7 +10,10 @@ export type ReportLink = { count: number; href: string } | null
 
 const n = (value: number) => value.toLocaleString('en')
 
-export type Counts = (node: AgendaNode) => { mandates: number; elections: number }
+export type Counts = (node: AgendaNode) => {
+  mandates: number
+  elections: number
+}
 
 function Row({
   node,
@@ -23,7 +27,9 @@ function Row({
   counts: Counts
 }) {
   const { mandates, elections } = counts(node)
-  const title = sc ? scHeadingDisplayTitle(node.titles[0] ?? '') : node.titles[0]
+  const title = sc
+    ? scHeadingDisplayTitle(node.titles[0] ?? '')
+    : node.titles[0]
   return (
     <li
       id={`item-${node.token}`}
@@ -31,10 +37,24 @@ function Row({
       data-sc={sc ? '' : undefined}
       style={{ paddingInlineStart: `${node.depth * 1.25}rem` }}
     >
-      <span className={styles.itemNumber} {...src('data', sc ? 'lib/data/sc-agenda-years.json heading' : 'agenda item number')}>
+      <span
+        className={styles.itemNumber}
+        {...src(
+          'data',
+          sc ? 'lib/data/sc-agenda-years.json heading' : 'agenda item number'
+        )}
+      >
         {sc ? `${node.meetingCount ?? 0}` : node.item}
       </span>
-      <span className={styles.itemTitle} {...src('data', sc ? 'lib/data/sc-agenda-years.json (research.un.org)' : 'un_daily_mirror.igov_agenda_items.title / hrc-agenda-snapshot.json')}>
+      <span
+        className={styles.itemTitle}
+        {...src(
+          'data',
+          sc
+            ? 'lib/data/sc-agenda-years.json (research.un.org)'
+            : 'un_daily_mirror.igov_agenda_items.title / hrc-agenda-snapshot.json'
+        )}
+      >
         {title || 'No title in the source'}
       </span>
       <span className={styles.itemCount}>
@@ -42,7 +62,10 @@ function Row({
           <Link
             href={agendaScopeHref(node.scope)}
             aria-label={`${n(mandates)} mandates${elections ? ` (and ${elections} elections, not counted)` : ''} under ${sc ? '' : `item ${node.item}: `}${title}`}
-            {...src('data', 'agenda_items of unified_documents and digitallibrary.documents (agenda-items.ts)')}
+            {...src(
+              'data',
+              'agenda_items of unified_documents and digitallibrary.documents (agenda-items.ts)'
+            )}
           >
             {n(mandates)}
           </Link>
@@ -62,25 +85,28 @@ function Row({
         )}
       </span>
       {!sc && (
-      <span className={styles.itemCount}>
-        {reports === null ? (
-          <span className={styles.zero} aria-label="Not available">
-            –
-          </span>
-        ) : reports && reports.count > 0 ? (
-          <Link
-            href={reports.href}
-            aria-label={`${n(reports.count)} linked reports under ${sc ? '' : `item ${node.item}: `}${title}`}
-            {...src('data', 'linked SG reports: digitallibrary.documents.agenda_items')}
-          >
-            {n(reports.count)}
-          </Link>
-        ) : (
-          <span className={styles.zero} aria-label="No linked reports">
-            0
-          </span>
-        )}
-      </span>
+        <span className={styles.itemCount}>
+          {reports === null ? (
+            <span className={styles.zero} aria-label="Not available">
+              –
+            </span>
+          ) : reports && reports.count > 0 ? (
+            <Link
+              href={reports.href}
+              aria-label={`${n(reports.count)} linked reports under ${sc ? '' : `item ${node.item}: `}${title}`}
+              {...src(
+                'data',
+                'linked SG reports: digitallibrary.documents.agenda_items'
+              )}
+            >
+              {n(reports.count)}
+            </Link>
+          ) : (
+            <span className={styles.zero} aria-label="No linked reports">
+              0
+            </span>
+          )}
+        </span>
       )}
     </li>
   )
@@ -123,27 +149,45 @@ export function AgendaTable({
   const list = (items: AgendaNode[]) => (
     <ol className={styles.items}>
       {items.map((node) => (
-        <Row key={node.id} node={node} reports={reportsFor(node)} sc={sc} counts={count} />
+        <Row
+          key={node.id}
+          node={node}
+          reports={reportsFor(node)}
+          sc={sc}
+          counts={count}
+        />
       ))}
     </ol>
   )
   if (groups.every((group) => group.label === null))
     return (
-      <div>
+      <div className={styles.agendaFrame}>
         {head}
         {list(nodes)}
       </div>
     )
   return (
-    <div>
+    <div className={styles.agendaFrame}>
+      <OpenTargetGroup />
       {head}
       {groups.map((group, index) => {
         if (!group.label) return <div key={index}>{list(group.nodes)}</div>
-        const withMandates = group.nodes.filter((node) => count(node).mandates > 0).length
+        const withMandates = group.nodes.filter(
+          (node) => count(node).mandates > 0
+        ).length
         return (
-          <details key={group.label} className={styles.agendaGroup} open={index === 0}>
+          <details
+            key={group.label}
+            className={styles.agendaGroup}
+            open={index === 0}
+          >
             <summary>
-              <span {...src('data', 'un_daily_mirror.igov_agenda_items.data.AG_Heading')}>
+              <span
+                {...src(
+                  'data',
+                  'un_daily_mirror.igov_agenda_items.data.AG_Heading'
+                )}
+              >
                 {group.label}
               </span>
               <small>

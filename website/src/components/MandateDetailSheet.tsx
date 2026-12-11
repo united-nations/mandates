@@ -19,8 +19,6 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet'
 import { DocumentSymbol } from '@/components/DocumentSymbol'
-import { SidePanel } from '@/components/look/SidePanel'
-import { mandateVersions, selectVersion } from '@/components/versions/registry'
 import { DetailPanel } from '@un-eosg/ui/components/detail-panel'
 import { DetailPanelControls } from '@un-eosg/ui/components/detail-panel-controls'
 import { useEffect, useState, useRef, type ReactNode } from 'react'
@@ -34,9 +32,6 @@ interface MandateDetailSheetProps {
   symbol?: string
   /** Source PDF, if there is one. */
   link?: string | null
-  /** Header of the "Summary first" prototype version (sentence-case title,
-   * "Resolution · A/RES/70/1"); it uses the look's side panel. */
-  summary?: { title: string; eyebrow: string }
   children: ReactNode
 }
 
@@ -67,7 +62,6 @@ export function MandateDetailSheet({
   eyebrow,
   symbol,
   link,
-  summary,
   children,
 }: MandateDetailSheetProps) {
   const [copied, setCopied] = useState(false)
@@ -114,44 +108,6 @@ export function MandateDetailSheet({
         toast.error('Could not copy the link. Please try again.')
     }
   }
-
-  if (
-    summary &&
-    selectVersion(mandateVersions, searchParams.get('view')) === 'summary'
-  )
-    return (
-      <SidePanel
-        open
-        onOpenChange={(open) => !open && router.back()}
-        title={summary.title}
-        eyebrow={summary.eyebrow}
-        meta={
-          <span className="flex flex-wrap gap-x-5 gap-y-1">
-            <button
-              type="button"
-              onClick={copyLink}
-              className="inline-flex items-center gap-1.5 hover:underline"
-            >
-              {copied ? (
-                <Check aria-hidden className="size-4" />
-              ) : (
-                <Share2 aria-hidden className="size-4" />
-              )}
-              {copied ? 'Link copied' : 'Copy link'}
-            </button>
-            <a
-              href={fullPageHref}
-              className="inline-flex items-center gap-1.5 hover:underline"
-            >
-              <Maximize2 aria-hidden className="size-4" />
-              Open as a full page
-            </a>
-          </span>
-        }
-      >
-        {children}
-      </SidePanel>
-    )
 
   return (
     <Sheet open onOpenChange={(open) => !open && router.back()}>

@@ -13,6 +13,7 @@ export const explainerTexts = {
   },
   siteMenu: {
     label: 'Menu',
+    more: 'More',
     about: 'About',
     technicalBriefing: 'Technical briefing',
   },
@@ -41,7 +42,7 @@ export const explainerTexts = {
     scope: {
       budget: 'Citation budget',
       budgetShort: 'Budget {year}',
-      citedOnly: 'Cited as mandates only',
+      citedOnly: 'Cited in the budget only',
     },
     explainers: {
       sources: {
@@ -118,7 +119,15 @@ export const explainerTexts = {
       'Member States establish mandates for UN entities by adopting resolutions and other documents.\nExplore these mandates, see who implements them, and find reports on their implementation.',
     shortDescriptionPlain:
       'Member States establish mandates for UN entities by adopting resolutions and other documents. Explore these mandates, see who implements them, and find reports on their implementation.',
+    /** The same intro as two lines, one per sentence (home). */
+    introLines: [
+      'Member States establish mandates for UN entities by adopting resolutions and other documents.',
+      'Explore these mandates, see who implements them, and find reports on their implementation.',
+    ],
     learnMore: 'Learn more',
+    /** Intro of the "Familiar" home: what a mandate is, in plain words. */
+    whatIsAMandate:
+      'Mandates are set in resolutions, decisions and other documents of UN bodies: they ask the UN to hold a meeting, write a report, run a mission or help countries. The registry holds all documents of the four main bodies since 1946, and the documents of other bodies that the budget cites. It shows who adopted each document, which entities cite it in the budget, and the related reports.',
     un80Link: 'https://www.un.org/un80-initiative/en',
     mandateImplementationLink:
       'https://www.un.org/un80-initiative/en/report-mandate-implementation-review',
@@ -175,7 +184,7 @@ export const explainerTexts = {
       'The mandate registry has been developed to support the work of the UN80 Initiative, workstream 2: mandate implementation review, and in response to paragraphs 4, 29 and 30 of General Assembly resolution 80/251 of 31 March 2026. It gives detailed insights into the mandates of the UN Secretariat and an overview of governing bodies across the UN System, as well as focal points for Member States to contact about mandate design.',
     methodologyHeading: 'Methodology and scope',
     scope:
-      'The mandate registry includes more than 40,000 resolutions and other mandate source documents from 1946 to today. These cover all resolutions, decisions, and presidential statements of the four largest mandating bodies: General Assembly, Security Council, Economic and Social Council, and Human Rights Council. Nineteen other mandating bodies and other sources are also included, to the extent that their documents are cited by entities as mandates.',
+      'The mandate registry includes more than 40,000 resolutions and other mandate source documents from 1946 to today. These cover all resolutions, decisions, and presidential statements of the four largest mandating bodies: General Assembly, Security Council, Economic and Social Council, and Human Rights Council. Other bodies and sources are also included, to the extent that their documents are cited by entities as mandates.',
     sourcesIntroduction: 'The specific data sources are:',
     sources: [
       'The metadata for these documents is retrieved from the Dag Hammarskjöld Library, along with full texts from the Official Document System.',
@@ -188,7 +197,7 @@ export const explainerTexts = {
   },
 
   focalPoints: {
-    heading: 'Find the right person to talk to.',
+    heading: 'Focal points',
     introduction:
       'To support Member States during the design of mandates, UN entities have designated focal points.\nSearch by keyword to find relevant contact points across entities, and click on an entry for more details.',
     designationIntroduction: 'UN entities can designate their focal points',
@@ -218,15 +227,6 @@ export const explainerTexts = {
       { seconds: 962, title: 'Filtering by programmes and agenda' },
       { seconds: 1119, title: 'Other tools' },
     ],
-  },
-
-  // Shared UN system header and navigation
-  systemHeader: {
-    headline: 'Understand mandates across the UN system',
-    introduction: 'Beyond the',
-    secretariat: 'UN Secretariat',
-    description:
-      ', the UN system comprises dozens of funds, programmes, specialized agencies, related organizations, and other entities. Explore their governing bodies, find contact information, and access resources that provide transparency over mandates, finances and results.',
   },
 
   systemResources: {
@@ -287,12 +287,6 @@ export const explainerTexts = {
       additional:
         'Other institutional resources that provide context beyond the categories above.',
     },
-  },
-
-  systemNavigation: {
-    label: 'UN system navigation',
-    contacts: 'Contacts',
-    resources: 'Resources',
   },
 
   // Page metadata (reuses mainHeader content)

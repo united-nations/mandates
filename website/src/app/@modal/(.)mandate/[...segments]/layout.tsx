@@ -1,6 +1,5 @@
 import { MandateDetailSheet } from '@/components/MandateDetailSheet'
 import { getMandateBySymbol } from '@/lib/data/mandates'
-import { documentKind, readableTitle } from '@/lib/readable-title'
 import { decodeUrlSegments, getMandateDisplayTitle } from '@/lib/utils'
 
 /**
@@ -25,17 +24,6 @@ export default async function ModalMandateLayout({
       title={mandate ? getMandateDisplayTitle(mandate) : symbol}
       symbol={mandate?.full_document_symbol ?? symbol}
       link={mandate?.link ?? null}
-      summary={
-        mandate
-          ? {
-              title: readableTitle(mandate),
-              eyebrow: `${documentKind({
-                type: mandate.type,
-                full_document_symbol: mandate.full_document_symbol,
-              })} · ${mandate.full_document_symbol}`,
-            }
-          : undefined
-      }
     >
       {children}
     </MandateDetailSheet>

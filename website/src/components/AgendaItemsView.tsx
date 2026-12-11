@@ -49,11 +49,19 @@ type Props = {
   data: AgendaTitleData
   mainCounts?: Promise<AgendaMainCounts>
   relatedCounts?: Promise<AgendaRelatedCounts>
+  /** False where the page header already chooses the body (the tabs
+   * layout). */
+  showBodyPicker?: boolean
 }
 const viewHref = (body: AgendaBody, session?: string) =>
   `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: body, ...(session ? { agenda_session: session } : {}) })}`
 
-export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
+export function AgendaItemsView({
+  data,
+  mainCounts,
+  relatedCounts,
+  showBodyPicker = true,
+}: Props) {
   const [mainResult, setMainResult] = useState<{
     promise: Promise<AgendaMainCounts>
     result: AgendaMainCounts
@@ -175,19 +183,23 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
       )}
       <div className="flex flex-wrap items-center gap-3">
         {/* Body dots use the shared UN brand tokens and Transcripts' category mapping. */}
-        <div className="[&_label:nth-of-type(1)>span]:after:bg-un-green [&_label:nth-of-type(2)>span]:after:bg-un-orange [&_label:nth-of-type(3)>span]:after:bg-un-blue [&_label:nth-of-type(4)>span]:after:bg-un-purple [&_label>span]:inline-flex [&_label>span]:items-center [&_label>span]:gap-1.5 [&_label>span]:after:size-1.5 [&_label>span]:after:shrink-0 [&_label>span]:after:rounded-full">
-          <SegmentedControl
-            label={text.body}
-            options={[
-              { value: 'GA', label: text.ga },
-              { value: 'SC', label: text.sc },
-              { value: 'ECOSOC', label: text.ecosoc },
-              { value: 'HRC', label: text.hrc },
-            ]}
-            value={data.body}
-            onValueChange={(body) => router.push(viewHref(body as AgendaBody))}
-          />
-        </div>
+        {showBodyPicker && (
+          <div className="[&_label:nth-of-type(1)>span]:after:bg-un-green [&_label:nth-of-type(2)>span]:after:bg-un-orange [&_label:nth-of-type(3)>span]:after:bg-un-blue [&_label:nth-of-type(4)>span]:after:bg-un-purple [&_label>span]:inline-flex [&_label>span]:items-center [&_label>span]:gap-1.5 [&_label>span]:after:size-1.5 [&_label>span]:after:shrink-0 [&_label>span]:after:rounded-full">
+            <SegmentedControl
+              label={text.body}
+              options={[
+                { value: 'GA', label: text.ga },
+                { value: 'SC', label: text.sc },
+                { value: 'ECOSOC', label: text.ecosoc },
+                { value: 'HRC', label: text.hrc },
+              ]}
+              value={data.body}
+              onValueChange={(body) =>
+                router.push(viewHref(body as AgendaBody))
+              }
+            />
+          </div>
+        )}
         <div className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">{periodLabel}</span>
           {ready && data.sessions.length > 1 ? (
@@ -214,7 +226,7 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
       </div>
       {(main?.status === 'unavailable' ||
         related?.status === 'unavailable') && (
-        <p role="status" className="text-xs text-muted-foreground">
+        <p role="status" className="text-sm text-muted-foreground">
           {text.countsUnavailable}{' '}
           <button
             type="button"
@@ -286,13 +298,13 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
               <TableRow>
                 <TableHead
                   className="h-8 px-2"
-                  style={{ fontSize: '12px', fontWeight: 500 }}
+                  style={{ fontSize: '0.875rem', fontWeight: 500 }}
                 >
                   {isSc ? text.matters : text.item}
                 </TableHead>
                 <TableHead
                   className="h-8 w-40 ps-2 pe-1"
-                  style={{ fontSize: '12px', fontWeight: 500 }}
+                  style={{ fontSize: '0.875rem', fontWeight: 500 }}
                 >
                   <DisclosurePopover
                     label={text.relatedItems}
@@ -306,14 +318,14 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                 {isSc && data.status === 'ready' && (
                   <TableHead
                     className="h-8 w-20 px-2 text-right sm:w-24"
-                    style={{ fontSize: '12px', fontWeight: 500 }}
+                    style={{ fontSize: '0.875rem', fontWeight: 500 }}
                   >
                     {text.meetings}
                   </TableHead>
                 )}
                 <TableHead
                   className="h-8 w-20 ps-1 pe-2 text-right sm:w-24"
-                  style={{ fontSize: '12px', fontWeight: 500 }}
+                  style={{ fontSize: '0.875rem', fontWeight: 500 }}
                 >
                   {text.resolutions}
                 </TableHead>
@@ -389,7 +401,12 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                     ? main.nodes[node.id]
                     : undefined
                 return (
-                  <TableRow key={node.id}>
+                  <TableRow
+                    key={node.id}
+                    // A link to one item (from a document) lands on its row.
+                    id={`item-${node.token}`}
+                    className="scroll-mt-40 target:bg-accent"
+                  >
                     <TableCell
                       className="overflow-hidden px-2 py-1.5 leading-5"
                       title={[
@@ -429,7 +446,7 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                         )}
                         {!isSc && (
                           <span
-                            className="inline-flex min-w-5 shrink-0 items-center text-xs"
+                            className="inline-flex min-w-5 shrink-0 items-center text-sm tabular-nums"
                             style={{
                               width: `calc(${numberCharacters}ch + 0.75rem)`,
                             }}
@@ -445,7 +462,7 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                               text.unclassifiedTitle}
                           </span>
                           {node.allocations.length > 0 && (
-                            <span className="max-w-1/2 shrink-0 truncate text-xs text-muted-foreground">
+                            <span className="max-w-1/2 shrink-0 truncate text-sm text-muted-foreground">
                               {[
                                 ...new Set(
                                   node.allocations.flatMap((allocation) =>
@@ -488,7 +505,7 @@ export function AgendaItemsView({ data, mainCounts, relatedCounts }: Props) {
                       {!main ? (
                         <AgendaCountSkeleton label={text.countsLoading} />
                       ) : !countData ? (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-sm text-muted-foreground">
                           {text.unavailable}
                         </span>
                       ) : (

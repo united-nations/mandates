@@ -27,8 +27,6 @@ import { MandatedSgReportsBlock } from '@/components/MandatedSgReportsBlock'
 import { MandateTopics } from '@/components/MandateTopics'
 import { MandateVersionHistory } from '@/components/MandateVersionHistory'
 import { ScrollToTop } from '@/components/ScrollToTop'
-import { Fold, MandateSummary } from '@/components/redesign/MandateSummary'
-import { mandateVersions, selectVersion } from '@/components/versions/registry'
 import { ReaderView } from '@/components/reader/ReaderView'
 import { bodyName, bodyNames } from '@/components/redesign/bodies'
 import { getReaderData } from '@/lib/diff/reader'
@@ -67,28 +65,82 @@ export default async function MandatePage({
   const sp = await searchParams
   const ppbVersion =
     typeof sp.ppb_version === 'string' ? sp.ppb_version : undefined
-  const view = selectVersion(mandateVersions, sp.view)
 
-  // The reader needs only the registry record and the Digital Library text;
-  // a document without parsed text falls back to the summary version.
-  if (view === 'reader') {
-    const [mandate, organs, reader, linked] = await Promise.all([
-      getMandateBySymbol(documentSymbol, ppbVersion),
-      getAllOrgans(),
-      getReaderData(documentSymbol),
-      getLinkedReports(),
-    ])
-    if (!mandate) notFound()
+  const [
+    mandate,
+    entities,
+    organs,
+    series,
+    related,
+    sgReports,
+    reader,
+    linked,
+  ] = await Promise.all([
+    getMandateBySymbol(documentSymbol, ppbVersion),
+    getAllEntities(),
+    getAllOrgans(),
+    getResolutionSeries(documentSymbol),
+    // Flagged-off sections are skipped entirely, so the detail page does not
+    // pay for their queries.
+    SHOW_RELATED_MANDATES ? getRelatedMandates(documentSymbol) : [],
+    SHOW_MANDATED_SG_REPORTS ? getMandatedSgReports(documentSymbol) : null,
+    getReaderData(documentSymbol),
+    getLinkedReports(),
+  ])
+  if (!mandate) notFound()
+
+  // The registry sections that the reader shows below the text, and the
+  // classic page shows around the paragraphs.
+  const registrySections = (
+    <>
+      {series && (
+        <MandateVersionHistory
+          currentSymbol={mandate.full_document_symbol}
+          series={series}
+        />
+      )}
+      <Suspense
+        fallback={
+          <CitationCounts
+            mandate={mandate}
+            entities={entities}
+            budgetVersion={ppbVersion}
+          />
+        }
+      >
+        <CitationCountsWithExpenditure
+          mandate={mandate}
+          entities={entities}
+          budgetVersion={ppbVersion}
+        />
+      </Suspense>
+      {sgReports && <MandatedSgReportsBlock block={sgReports} />}
+      <MandateTopics
+        subjects={mandate.subject_headings ?? []}
+        related={related}
+      />
+    </>
+  )
+
+  // The reader needs the parsed Digital Library text; a document without it
+  // gets the classic page.
+  if (reader) {
     // The five answers: who asks (body, agenda item), who implements (the
-    // offices that cite it in the budget), the latest linked report.
+    // entities that cite it in the budget), the latest linked report.
     const key = symbolKey(documentSymbol)
-    const latest = linked.reports.find((report) => report.mandates.some((m) => symbolKey(m.symbol) === key))
+    const latest = linked.reports.find((report) =>
+      report.mandates.some((m) => symbolKey(m.symbol) === key)
+    )
     const docs = mandate.agenda_document_symbols ?? []
     const numbers = mandate.agenda_item_numbers ?? []
     const titles = mandate.agenda_item_titles ?? []
     const answers: ReaderAnswers = {
       body: mandate.body
-        ? { code: mandate.body, label: bodyName(mandate.body, bodyNames(organs)), href: bodyHref(mandate.body) }
+        ? {
+            code: mandate.body,
+            label: bodyName(mandate.body, bodyNames(organs)),
+            href: bodyHref(mandate.body),
+          }
         : null,
       agenda: numbers.map((item, i) => ({
         label: `Item ${item}${titles[i] ? `: ${titles[i].replace(/\.$/, '')}` : ''}`,
@@ -96,102 +148,43 @@ export default async function MandatePage({
       })),
       offices: [...new Set(mandate.entities ?? [])].sort().map((code) => ({
         code,
-        href: `/programme?${new URLSearchParams({ entity: code })}`,
+        href: `/secretariat?${new URLSearchParams({ entity: code })}#mandates`,
       })),
       report: latest
         ? {
             symbol: latest.symbol,
             date: latest.date,
-            href: `/reports?${new URLSearchParams({ q: latest.symbol })}`,
-            fromTitle: latest.mandates.find((m) => symbolKey(m.symbol) === key)?.sources.every((s) => s === 'title') ?? false,
+            href: `/secretariat/reports?${new URLSearchParams({ q: latest.symbol })}`,
+            fromTitle:
+              latest.mandates
+                .find((m) => symbolKey(m.symbol) === key)
+                ?.sources.every((s) => s === 'title') ?? false,
           }
         : null,
     }
-    if (reader)
-      return (
-        <>
-          <ReaderView
-            data={reader}
-            bodyLabel={mandate.body ? bodyName(mandate.body, bodyNames(organs)) : null}
-            kindLabel={documentKind({ type: mandate.type, full_document_symbol: mandate.full_document_symbol })}
-            pdfUrl={mandate.link ?? getDocumentPdfUrl(documentSymbol)}
-            summaryHref={`${mandatePath(documentSymbol)}?view=summary`}
-            answers={answers}
-          />
-          <ScrollToTop />
-        </>
-      )
-  }
-
-  const [mandate, entities, organs, paragraphs, series, related, sgReports] =
-    await Promise.all([
-      getMandateBySymbol(documentSymbol, ppbVersion),
-      getAllEntities(),
-      getAllOrgans(),
-      getParagraphsBySymbol(documentSymbol),
-      getResolutionSeries(documentSymbol),
-      // Flagged-off sections are skipped entirely, so the detail page does not
-      // pay for their queries.
-      SHOW_RELATED_MANDATES ? getRelatedMandates(documentSymbol) : [],
-      SHOW_MANDATED_SG_REPORTS ? getMandatedSgReports(documentSymbol) : null,
-    ])
-
-  if (!mandate) notFound()
-
-  if (view === 'summary' || view === 'reader')
     return (
-      <div className="pb-12">
-        <MandateSummary
-          mandate={mandate}
-          organs={organs}
-          titleAs="h1"
-          folds={
-            <>
-              {series && (
-                <Fold title="Other versions of this mandate">
-                  <MandateVersionHistory
-                    currentSymbol={mandate.full_document_symbol}
-                    series={series}
-                  />
-                </Fold>
-              )}
-              {sgReports && (
-                <Fold title="Reports of the Secretary-General">
-                  <MandatedSgReportsBlock block={sgReports} />
-                </Fold>
-              )}
-              {(mandate.subject_headings?.length ?? 0) + related.length > 0 && (
-                <Fold
-                  title={
-                    related.length
-                      ? 'Subjects and related mandates'
-                      : 'Subjects'
-                  }
-                >
-                  <MandateTopics
-                    subjects={mandate.subject_headings ?? []}
-                    related={related}
-                  />
-                </Fold>
-              )}
-              <Fold title="Full text" note="Show the full text">
-                <ParagraphsSection
-                  standalone
-                  headingOffset={2}
-                  paragraphs={paragraphs}
-                  sourceUrl={mandate.link}
-                  documentSymbol={documentSymbol}
-                  isLoading={false}
-                  error={null}
-                  entities={entities}
-                />
-              </Fold>
-            </>
+      <>
+        <ReaderView
+          data={reader}
+          bodyLabel={
+            mandate.body ? bodyName(mandate.body, bodyNames(organs)) : null
           }
+          kindLabel={documentKind({
+            type: mandate.type,
+            full_document_symbol: mandate.full_document_symbol,
+          })}
+          pdfUrl={mandate.link ?? getDocumentPdfUrl(documentSymbol)}
+          details={
+            <div className={detailSectionListClassName}>{registrySections}</div>
+          }
+          answers={answers}
         />
         <ScrollToTop />
-      </div>
+      </>
     )
+  }
+
+  const paragraphs = await getParagraphsBySymbol(documentSymbol)
 
   return (
     <div className="pb-12">
@@ -225,32 +218,7 @@ export default async function MandatePage({
           doc for why this is a shared constant and not its own tuning. */}
       <div className={detailSectionListClassName}>
         <MandateMetadata mandate={mandate} organs={organs} />
-        {series && (
-          <MandateVersionHistory
-            currentSymbol={mandate.full_document_symbol}
-            series={series}
-          />
-        )}
-        <Suspense
-          fallback={
-            <CitationCounts
-              mandate={mandate}
-              entities={entities}
-              budgetVersion={ppbVersion}
-            />
-          }
-        >
-          <CitationCountsWithExpenditure
-            mandate={mandate}
-            entities={entities}
-            budgetVersion={ppbVersion}
-          />
-        </Suspense>
-        {sgReports && <MandatedSgReportsBlock block={sgReports} />}
-        <MandateTopics
-          subjects={mandate.subject_headings ?? []}
-          related={related}
-        />
+        {registrySections}
         <ParagraphsSection
           standalone
           paragraphs={paragraphs}

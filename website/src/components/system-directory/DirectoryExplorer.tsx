@@ -1,45 +1,17 @@
 'use client'
 
+import { groupId } from '@/lib/system-directory'
 import { useState, type CSSProperties } from 'react'
 import { useSearchParams } from 'next/navigation'
-import {
-  Boxes,
-  Building2,
-  GraduationCap,
-  Landmark,
-  Link2,
-  Search,
-  Shapes,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
-import { SectionTitle } from '@/components/look'
-import {
-  goalColors,
-  neutralTone,
-  searchText,
-  toneStyle,
-  type SystemGroupKey,
-} from '@/lib/system-directory'
+import Link from 'next/link'
+import { ArrowUpRight, ChevronRight, Search, X } from 'lucide-react'
+import { searchText, toneStyle } from '@/lib/system-directory'
 import type { DirectoryGroup, DirectoryOrg } from './model'
 import { OrgPanel } from './OrgPanel'
 import styles from './directory.module.css'
 
-/* Icons of the Results groups (categoryLooks in its model.ts). */
-const groupIcons: Record<SystemGroupKey, LucideIcon> = {
-  'UN Secretariat': Landmark,
-  'Funds and Programmes': Boxes,
-  'Research and Training': GraduationCap,
-  'Specialized Agencies': Building2,
-  'Related Organizations': Link2,
-  'Other Entities': Shapes,
-}
-
 const plural = (count: number, one: string, many = `${one}s`) =>
   `${count} ${count === 1 ? one : many}`
-
-const groupId = (key: string) =>
-  `group-${key.toLowerCase().replace(/\W+/g, '-')}`
 
 /** Replace one query parameter without a navigation (Next keeps
  * useSearchParams in step with the History API). */
@@ -55,12 +27,19 @@ function setParam(name: string, value: string | null) {
   )
 }
 
-/** The directory: group tiles as a filter, a search, the cards of each
- * group, and the side panel of one organization (`?org=<code>`). */
-export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
+/** The directory: a search, a jump list to the groups, the cards of each
+ * group, and the side panel of one organization (`?org=<code>`). As the
+ * "Type of organization" view of the Organizations page of UN Results. */
+export function DirectoryExplorer({
+  groups,
+  focalPoints,
+}: {
+  groups: DirectoryGroup[]
+  /** Focal points per entity code (the focal-point directory). */
+  focalPoints: Record<string, number>
+}) {
   const params = useSearchParams()
   const [query, setQuery] = useState('')
-  const [only, setOnly] = useState<SystemGroupKey | null>(null)
   const orgs = groups.flatMap((group) => group.orgs)
   const open = orgs.find((org) => org.code === params.get('org')) ?? null
 
@@ -68,43 +47,12 @@ export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
   const matches = (org: DirectoryOrg) =>
     terms.every((term) => org.search.includes(term))
   const shown = groups
-    .filter((group) => !only || group.key === only)
     .map((group) => ({ ...group, orgs: group.orgs.filter(matches) }))
     .filter((group) => group.orgs.length > 0)
   const count = shown.reduce((sum, group) => sum + group.orgs.length, 0)
 
   return (
     <>
-      <div
-        role="group"
-        aria-label="Show one type of organization"
-        className={styles.groupTiles}
-      >
-        {groups.map((group) => {
-          const Icon = groupIcons[group.key]
-          const pressed = only === group.key
-          return (
-            <button
-              key={group.key}
-              type="button"
-              aria-pressed={pressed}
-              onClick={() => setOnly(pressed ? null : group.key)}
-              className={styles.groupTile}
-              style={toneStyle(group.color) as CSSProperties}
-            >
-              <Icon aria-hidden />
-              <span>
-                <span className={styles.groupTileName}>{group.name}</span>
-                <br />
-                <span className={styles.groupTileCount}>
-                  {plural(group.orgs.length, 'organization')}
-                </span>
-              </span>
-            </button>
-          )
-        })}
-      </div>
-
       <div className={styles.toolbar}>
         <label className={styles.search}>
           <Search aria-hidden className={styles.searchIcon} />
@@ -129,21 +77,20 @@ export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
         <p className={styles.count} aria-live="polite">
           <strong>{count}</strong>{' '}
           {count === 1 ? 'organization' : 'organizations'}
-          {only && (
-            <>
-              {' '}
-              in {groups.find((group) => group.key === only)?.name}{' '}
-              <button
-                type="button"
-                className={styles.textButton}
-                onClick={() => setOnly(null)}
-              >
-                Show all
-              </button>
-            </>
-          )}
         </p>
       </div>
+
+      {!terms.length && (
+        <nav aria-label="Types of organization" className={styles.jumpList}>
+          <ul>
+            {groups.map((group) => (
+              <li key={group.key}>
+                <a href={`#${groupId(group.key)}`}>{group.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {shown.length === 0 && (
         <div className={styles.empty}>
@@ -151,10 +98,7 @@ export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
           <button
             type="button"
             className={styles.textButton}
-            onClick={() => {
-              setQuery('')
-              setOnly(null)
-            }}
+            onClick={() => setQuery('')}
           >
             Show all organizations
           </button>
@@ -162,7 +106,6 @@ export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
       )}
 
       {shown.map((group) => {
-        const Icon = groupIcons[group.key]
         const main = group.orgs.filter((org) => !org.regionalCommission)
         const commissions = group.orgs.filter((org) => org.regionalCommission)
         return (
@@ -173,20 +116,13 @@ export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
             className={styles.group}
             style={toneStyle(group.color) as CSSProperties}
           >
-            <div className={styles.groupHead}>
-              <span aria-hidden className={styles.groupIcon}>
-                <Icon />
-              </span>
-              <div>
-                <SectionTitle
-                  id={`${groupId(group.key)}-title`}
-                  light={` · ${group.orgs.length}`}
-                >
-                  {group.name}
-                </SectionTitle>
-                <p className={styles.groupDescription}>{group.description}</p>
-              </div>
-            </div>
+            <h2
+              id={`${groupId(group.key)}-title`}
+              className={styles.groupTitle}
+            >
+              {group.name}
+            </h2>
+            <p className={styles.groupDescription}>{group.description}</p>
             <CardGrid orgs={main} onOpen={(org) => setParam('org', org.code)} />
             {commissions.length > 0 && (
               <>
@@ -209,6 +145,7 @@ export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
 
       <OrgPanel
         org={open}
+        focalPoints={focalPoints}
         groupName={
           open ? groups.find((group) => group.key === open.group)?.name : ''
         }
@@ -237,26 +174,6 @@ function CardGrid({
   )
 }
 
-/** Thin bar of the organization's Goal split (as on Results). */
-export function GoalSplitBar({
-  goals,
-  className,
-}: {
-  goals: [number, number][]
-  className?: string
-}) {
-  return (
-    <span aria-hidden className={`${styles.splitBar} ${className ?? ''}`}>
-      {goals.map(([goal, share]) => (
-        <span
-          key={goal}
-          style={{ flexGrow: share, background: goalColors[goal] }}
-        />
-      ))}
-    </span>
-  )
-}
-
 export function Monogram({ org }: { org: DirectoryOrg }) {
   return (
     <span
@@ -269,8 +186,12 @@ export function Monogram({ org }: { org: DirectoryOrg }) {
   )
 }
 
-/** An organization: monogram, acronym and plain name, its governing
- * bodies, and how much the panel holds. The whole card opens the panel. */
+/** An organization, in the same three rows on every card (the rows line
+ * up across a grid row, as on UN Results):
+ * 1. monogram, acronym and plain name;
+ * 2. its governing bodies, in a quiet warm grey frame;
+ * 3. grey link pills: its mandates here, UN Results, Open UN.
+ * The acronym opens the panel; the whole card is its click target. */
 function OrgCard({
   org,
   onOpen,
@@ -280,18 +201,9 @@ function OrgCard({
 }) {
   const bodies = org.bodies.slice(0, 3)
   const more = org.bodies.length - bodies.length
-  const contacts =
-    org.contacts.length +
-    org.bodies.reduce((sum, body) => sum + body.contacts.length, 0)
   const resources = org.mandateSources.length + org.resources.length
   return (
-    <article
-      className={styles.card}
-      style={toneStyle(org.color ?? neutralTone) as CSSProperties}
-    >
-      {org.goals.length > 0 && (
-        <GoalSplitBar goals={org.goals} className={styles.cardBar} />
-      )}
+    <article className={styles.card}>
       <div className={styles.cardHead}>
         <Monogram org={org} />
         <div className="min-w-0">
@@ -310,8 +222,9 @@ function OrgCard({
           )}
         </div>
       </div>
-      <div>
-        <p className={styles.cardLabel}>
+
+      <div className={styles.frame}>
+        <p className={styles.frameLabel}>
           {org.bodies.length === 1 ? 'Governing body' : 'Governing bodies'}
         </p>
         <ul className={styles.cardBodies}>
@@ -322,11 +235,49 @@ function OrgCard({
             <li className={styles.cardMore}>and {plural(more, 'other')}</li>
           )}
         </ul>
+        <p className={styles.frameFoot}>
+          <span>{plural(resources, 'official page')}</span>
+          <button
+            type="button"
+            className={styles.frameMore}
+            aria-haspopup="dialog"
+            aria-label={`Details of ${org.title}`}
+            onClick={() => onOpen(org)}
+          >
+            Details
+            <ChevronRight aria-hidden />
+          </button>
+        </p>
       </div>
-      <p className={styles.cardFoot}>
-        {plural(resources, 'official resource')} ·{' '}
-        {contacts === 0 ? 'no contact listed' : plural(contacts, 'contact')}
-      </p>
+
+      <div className={styles.cardDocs}>
+        {org.links.mandates && (
+          <Link href={org.links.mandates} className={styles.docPill}>
+            Mandates
+            <ChevronRight aria-hidden className={styles.docArrow} />
+          </Link>
+        )}
+        {org.links.results && (
+          <a
+            href={org.links.results}
+            className={styles.docPill}
+            aria-label={`${org.title} on UN Results`}
+          >
+            UN Results
+            <ArrowUpRight aria-hidden className={styles.docArrow} />
+          </a>
+        )}
+        {org.links.open && (
+          <a
+            href={org.links.open.href}
+            className={styles.docPill}
+            aria-label={`${org.title} on Open UN`}
+          >
+            Open UN
+            <ArrowUpRight aria-hidden className={styles.docArrow} />
+          </a>
+        )}
+      </div>
     </article>
   )
 }

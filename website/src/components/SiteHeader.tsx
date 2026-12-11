@@ -13,12 +13,15 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { HeaderSearch } from '@/components/search/HeaderSearch'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { cn } from '@/lib/utils'
-import { Menu } from 'lucide-react'
+import { ChevronDown, Menu } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
+import { isLanding } from '@/lib/home-layout'
+import { useHomeLayout } from '@/lib/home-layout-client'
 
 const menuText = explainerTexts.siteMenu
 
@@ -32,7 +35,7 @@ const secretariatView: MenuEntry = {
   label: 'UN Secretariat View',
 }
 const systemView: MenuEntry = {
-  href: '/system/contacts',
+  href: '/system/resources',
   label: 'UN System View',
 }
 // The full path, not '/focal-points'. The shared header decides the active
@@ -43,19 +46,55 @@ const focalPoints: MenuEntry = {
   label: 'Focal points',
 }
 
-/** The inline tabs, shown from the lg breakpoint up. */
-const navItems = [secretariatView, systemView, focalPoints]
+const about: MenuEntry = { href: '/about', label: menuText.about }
+
+const briefing: MenuEntry = {
+  href: '/technical-briefing',
+  label: menuText.technicalBriefing,
+}
 
 /**
- * The menu carries the views itself below lg, because the shared header's own
- * mobile menu is switched off: one menu at every width, not two side by side.
+ * The inline links (from the lg breakpoint up) and the rest under "More",
+ * a named menu, not a bare icon. Below lg the same button reads "Menu" and
+ * also carries the inline links, because the shared header's own mobile
+ * menu is switched off: one menu at every width, not two side by side.
+ *
+ * In the landing layouts (prototype) the header is the first level of the
+ * site, as on Open UN: the four sections inline, the rest under "More".
  */
-const narrowOnlyMenuItems = [secretariatView, systemView]
-const menuItems: MenuEntry[] = [
-  { href: '/about', label: menuText.about },
-  { href: '/technical-briefing', label: menuText.technicalBriefing },
-  focalPoints,
-]
+const NAV: Record<
+  'default' | 'landing' | 'landing-d',
+  { inline: MenuEntry[]; more: MenuEntry[] }
+> = {
+  default: {
+    inline: [secretariatView, systemView],
+    more: [briefing, focalPoints, about],
+  },
+  landing: {
+    inline: [
+      { href: '/secretariat', label: 'UN Secretariat' },
+      { href: '/system/resources', label: 'UN System' },
+      focalPoints,
+      { href: '/secretariat/compare-versions', label: 'Compare' },
+    ],
+    more: [briefing, about],
+  },
+  // Landing D: two sections, as UN Results and Open UN; the rest under
+  // "More". Focal points and Compare also have a section on the home page.
+  'landing-d': {
+    inline: [
+      { href: '/secretariat', label: 'UN Secretariat' },
+      { href: '/system/resources', label: 'UN System' },
+    ],
+    more: [
+      focalPoints,
+      { href: '/compare', label: 'Compare versions' },
+      { href: '/pbi', label: 'Budget impact' },
+      briefing,
+      about,
+    ],
+  },
+}
 
 function SiteMenuItem({
   entry,
@@ -83,20 +122,33 @@ function SiteMenuItem({
   )
 }
 
-function SiteMenu({ activeHref }: { activeHref: string }) {
+function SiteMenu({
+  activeHref,
+  inline,
+  more,
+}: {
+  activeHref: string
+  inline: MenuEntry[]
+  more: MenuEntry[]
+}) {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={menuText.label}
-          className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
+          className="group inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
         >
-          <Menu aria-hidden className="size-6" />
+          <Menu aria-hidden className="size-5 lg:hidden" />
+          <span className="lg:hidden">{menuText.label}</span>
+          <span className="max-lg:hidden">{menuText.more}</span>
+          <ChevronDown
+            aria-hidden
+            className="size-4 transition-transform group-data-[state=open]:rotate-180 max-lg:hidden"
+          />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-48">
-        {narrowOnlyMenuItems.map((entry) => (
+        {inline.map((entry) => (
           <SiteMenuItem
             key={entry.href}
             entry={entry}
@@ -105,7 +157,7 @@ function SiteMenu({ activeHref }: { activeHref: string }) {
           />
         ))}
         <DropdownMenuSeparator className="lg:hidden" />
-        {menuItems.map((entry) => (
+        {more.map((entry) => (
           <SiteMenuItem
             key={entry.href}
             entry={entry}
@@ -119,11 +171,29 @@ function SiteMenu({ activeHref }: { activeHref: string }) {
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const activeHref = pathname.startsWith('/secretariat/')
-    ? '/secretariat'
-    : pathname.startsWith('/system/')
-      ? '/system/contacts'
-      : pathname
+  const layout = useHomeLayout()
+  const landing = isLanding(layout)
+  const nav =
+    NAV[layout === 'landing-d' ? 'landing-d' : landing ? 'landing' : 'default']
+  const activeHref =
+    layout === 'landing-d'
+      ? pathname.startsWith('/compare')
+        ? '/compare'
+        : pathname.startsWith('/secretariat/') ||
+            /^\/(mandate|bodies|programme)(\/|$)/.test(pathname)
+          ? '/secretariat'
+          : pathname.startsWith('/system/')
+            ? '/system/resources'
+            : pathname
+      : landing &&
+          (pathname === '/secretariat/compare-versions' ||
+            pathname.startsWith('/compare'))
+        ? '/secretariat/compare-versions'
+        : pathname.startsWith('/secretariat/')
+          ? '/secretariat'
+          : pathname.startsWith('/system/')
+            ? '/system/resources'
+            : pathname
   const headerContainer = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const header = headerContainer.current?.querySelector('header')
@@ -146,9 +216,9 @@ export function SiteHeader() {
       <SharedSiteHeader
         brand="United Nations"
         descriptor="Mandate Registry"
-        href="/secretariat"
+        href={landing ? '/' : '/secretariat'}
         homeLabel="Mandate Registry — home"
-        navItems={navItems}
+        navItems={nav.inline}
         activeHref={activeHref}
         transparency="none"
         showMobileMenu={false}
@@ -177,7 +247,15 @@ export function SiteHeader() {
           </Tooltip>
         }
       >
-        <SiteMenu activeHref={activeHref} />
+        <div className="flex items-center gap-2">
+          {/* Search at the far right, as on OpenUN. */}
+          <SiteMenu
+            activeHref={activeHref}
+            inline={nav.inline}
+            more={nav.more}
+          />
+          <HeaderSearch />
+        </div>
       </SharedSiteHeader>
     </div>
   )

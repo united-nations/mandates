@@ -84,22 +84,35 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      // Temporary while the / landing page is undecided: the Secretariat
-      // mandate explorer is the de-facto home.
+      // "/" is a page (app/page.tsx): the landing page in the landing
+      // layouts, else a redirect to /secretariat.
+      // The reports moved under the Secretariat pages (question 4).
       {
-        source: '/',
-        destination: '/secretariat',
+        source: '/reports',
+        destination: '/secretariat/reports',
         permanent: false,
       },
       // Old routes folded into the new navigation structure.
       {
         source: '/contact',
-        destination: '/system/contacts',
+        destination: '/system/resources',
         permanent: false,
       },
       {
         source: '/contacts',
-        destination: '/system/contacts',
+        destination: '/system/resources',
+        permanent: false,
+      },
+      // The charts page is gone; its table filters live on the home.
+      {
+        source: '/secretariat/analytics',
+        destination: '/secretariat',
+        permanent: false,
+      },
+      // The contacts are in the organization panels of the one system page.
+      {
+        source: '/system/contacts',
+        destination: '/system/resources',
         permanent: false,
       },
       // Legacy directory routes point to the matching Secretariat sections.

@@ -312,7 +312,7 @@ function entryMatches(
 const GROUP_LABELS: Record<SuggestGroup['id'], string> = {
   documents: 'Documents',
   body: 'Bodies',
-  office: 'Offices',
+  office: 'Entities',
   subject: 'Subjects',
   agenda: 'Agenda items',
   report: 'Reports of the Secretary-General',
