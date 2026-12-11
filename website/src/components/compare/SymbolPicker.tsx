@@ -1,9 +1,9 @@
 'use client'
 
+import { Button } from '@/components/ui/button'
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowLeftRight } from 'lucide-react'
-import look from '@/components/look/look.module.css'
 import { srcAttrs } from '@/components/compare/src-attrs'
 import { compareHref } from './classes'
 import styles from './compare.module.css'
@@ -28,7 +28,6 @@ interface Item {
  * typing. */
 function SymbolField({
   label,
-  index,
   value,
   onChange,
   onPick,
@@ -106,7 +105,6 @@ function SymbolField({
   return (
     <div className={styles.doc}>
       <label htmlFor={id} className={styles.docTag}>
-        <i aria-hidden>{index}</i>
         {label}
       </label>
       <input
@@ -230,9 +228,9 @@ export function SymbolPicker({
         />
       </div>
       {(changed || !a || !b) && (
-        <button type="submit" className={`${look.action} justify-self-start`} data-variant="primary">
+        <Button type="submit" className="justify-self-start">
           Compare
-        </button>
+        </Button>
       )}
     </form>
   )

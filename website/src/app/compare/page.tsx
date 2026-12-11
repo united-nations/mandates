@@ -177,13 +177,7 @@ async function Landing({ error }: { error?: string }) {
         )}
         <SymbolPicker a="" b="" suggestionsA={[]} suggestionsB={[]} />
       </header>
-      <SectionTitle
-        as="h2"
-        className="mb-4 text-2xl!"
-        {...srcAttrs('agent', 'compare page')}
-      >
-        Examples
-      </SectionTitle>
+      <h2 className={`${familiar.h2} mb-4`}>Examples</h2>
       <div className={styles.examples}>
         {pairs.map((c) => (
           <Link
