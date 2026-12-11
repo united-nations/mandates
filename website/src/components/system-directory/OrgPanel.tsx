@@ -16,9 +16,12 @@ import styles from './directory.module.css'
 export function OrgPanel({
   org,
   groupName,
+  focalPoints,
   onClose,
 }: {
   org: DirectoryOrg | null
+  /** Focal points per entity code (the focal-point directory). */
+  focalPoints: Record<string, number>
   groupName?: string
   onClose: () => void
 }) {
@@ -53,12 +56,18 @@ export function OrgPanel({
           : undefined
       }
     >
-      <PanelBody org={shown} />
+      <PanelBody org={shown} focalPoints={focalPoints[shown.code] ?? 0} />
     </SidePanel>
   )
 }
 
-function PanelBody({ org }: { org: DirectoryOrg }) {
+function PanelBody({
+  org,
+  focalPoints,
+}: {
+  org: DirectoryOrg
+  focalPoints: number
+}) {
   const bodyText = org.bodies.flatMap((body) => body.details).join(' ')
   const note = org.note && !bodyText.includes(org.note.trim()) ? org.note : null
   return (
@@ -104,6 +113,27 @@ function PanelBody({ org }: { org: DirectoryOrg }) {
           </p>
         )}
       </section>
+
+      {focalPoints > 0 && (
+        <section aria-labelledby="panel-focal">
+          <h3 id="panel-focal" className={styles.panelHeading}>
+            Focal points
+          </h3>
+          <p>
+            <Link
+              href={`/focal-points/directory?${new URLSearchParams({ q: org.code })}`}
+              className={facets.link}
+            >
+              {focalPoints === 1
+                ? `1 focal point of ${org.code}`
+                : `${focalPoints} focal points of ${org.code}`}
+            </Link>{' '}
+            <span className={styles.panelNote}>
+              help Member States with its mandates.
+            </span>
+          </p>
+        </section>
+      )}
 
       {org.contacts.length > 0 && (
         <section aria-labelledby="panel-contacts">

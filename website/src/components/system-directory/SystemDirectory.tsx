@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import { getFocalPointDirectorySummary } from '@/lib/data/focal-points'
 import familiar from '@/components/familiar/familiar.module.css'
 import q from '@/components/redesign/questions.module.css'
 import redesign from '@/components/redesign/redesign.module.css'
@@ -18,8 +19,15 @@ import styles from './directory.module.css'
  * panel with the governing bodies, the founding texts, the plans, finances
  * and results pages, the contacts, and the same organization on Open UN
  * and UN Results. Title and intro as on the Secretariat home. */
-export function SystemDirectory() {
+export async function SystemDirectory() {
   const groups = directoryGroups()
+  // Focal points per entity code, for the link in each panel.
+  const focalPoints: Record<string, number> = {}
+  for (const designation of (await getFocalPointDirectorySummary())
+    .designations) {
+    const code = designation.entity.code
+    if (code) focalPoints[code] = (focalPoints[code] ?? 0) + 1
+  }
   const figures = directoryFigures(groups)
   const organs = principalOrgans()
   return (
@@ -42,7 +50,7 @@ export function SystemDirectory() {
       </header>
 
       <section aria-label="Organizations" className="mt-8">
-        <DirectoryExplorer groups={groups} />
+        <DirectoryExplorer groups={groups} focalPoints={focalPoints} />
       </section>
 
       <PrincipalOrgans organs={organs} />

@@ -32,7 +32,14 @@ function setParam(name: string, value: string | null) {
 /** The directory: a search, a jump list to the groups, the cards of each
  * group, and the side panel of one organization (`?org=<code>`). As the
  * "Type of organization" view of the Organizations page of UN Results. */
-export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
+export function DirectoryExplorer({
+  groups,
+  focalPoints,
+}: {
+  groups: DirectoryGroup[]
+  /** Focal points per entity code (the focal-point directory). */
+  focalPoints: Record<string, number>
+}) {
   const params = useSearchParams()
   const [query, setQuery] = useState('')
   const orgs = groups.flatMap((group) => group.orgs)
@@ -140,6 +147,7 @@ export function DirectoryExplorer({ groups }: { groups: DirectoryGroup[] }) {
 
       <OrgPanel
         org={open}
+        focalPoints={focalPoints}
         groupName={
           open ? groups.find((group) => group.key === open.group)?.name : ''
         }
