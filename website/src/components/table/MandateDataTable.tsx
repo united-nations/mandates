@@ -87,6 +87,8 @@ interface MandateDataTableProps {
   /** Which columns to render. The picker that edits this set lives in the
    *  explorer toolbar (ColumnPicker), not in the table header. */
   visibleColumns: Set<string>
+  /** Column names without filters or sorting (the landing preview). */
+  staticHeader?: boolean
 }
 
 export function MandateDataTable({
@@ -97,6 +99,7 @@ export function MandateDataTable({
   entityCounts,
   filterOptions,
   visibleColumns,
+  staticHeader = false,
 }: MandateDataTableProps) {
   const { filters, setFilter, isPending } = useFilters()
   const router = useRouter()
@@ -208,6 +211,8 @@ export function MandateDataTable({
                       // The rail carries no filter or sort, but the header cell
                       // still has to name its column for assistive tech.
                       <span className="sr-only">Details</span>
+                    ) : staticHeader ? (
+                      col.label
                     ) : (
                       <ColumnHeaderFilter
                         column={col}

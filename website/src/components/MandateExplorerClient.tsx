@@ -51,6 +51,10 @@ interface MandateExplorerClientProps {
   lead?: ReactNode
   /** The order control, on the line under `lead`. */
   order?: ReactNode
+  /** A preview of the table (landing page): the same rows and look, with
+   * no toolbar, no header filters and no pagination; this node (a link to
+   * the full table) takes the place of the pagination. */
+  preview?: ReactNode
 }
 
 export function MandateExplorerClient({
@@ -62,6 +66,7 @@ export function MandateExplorerClient({
   defaultPageSize = 15,
   lead,
   order,
+  preview,
 }: MandateExplorerClientProps) {
   const { filters, setFilter } = useFilters()
   const searchParams = useSearchParams()
@@ -160,7 +165,7 @@ export function MandateExplorerClient({
             column set outgrows it the table scrolls sideways rather than the
             band widening. */}
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
-          {foldedToolbar ? (
+          {preview ? null : foldedToolbar ? (
             // Line 1: the filter sentence. Line 2: the order (every choice
             // visible) and the table options.
             <div className="mb-4 space-y-3">
@@ -254,7 +259,7 @@ export function MandateExplorerClient({
             </div>
           )}
 
-          {hasDocumentScope(filters) && (
+          {!preview && hasDocumentScope(filters) && (
             <div className="mb-4">
               <ActiveFilters
                 entitiesData={allEntities}
@@ -277,7 +282,10 @@ export function MandateExplorerClient({
               organCounts={organs}
               entityCounts={entities}
               filterOptions={filterOptions}
-              visibleColumns={visibleColumns}
+              visibleColumns={
+                preview ? DEFAULT_VISIBLE_COLUMNS : visibleColumns
+              }
+              staticHeader={Boolean(preview)}
             />
           </div>
 
@@ -290,24 +298,28 @@ export function MandateExplorerClient({
             />
           </div>
 
-          <div className="mt-4">
-            <PaginationControls
-              currentPage={pagination.page}
-              totalPages={pagination.totalPages}
-              pageSize={pageSize}
-              totalItems={pagination.totalItems}
-              trailingAction={
-                <ExportMenu
-                  totalDocuments={
-                    filters.group === '1' ? undefined : pagination.totalItems
-                  }
-                  minimumDocuments={
-                    filters.group === '1' ? pagination.totalItems : undefined
-                  }
-                />
-              }
-            />
-          </div>
+          {preview ? (
+            <div className="mt-4">{preview}</div>
+          ) : (
+            <div className="mt-4">
+              <PaginationControls
+                currentPage={pagination.page}
+                totalPages={pagination.totalPages}
+                pageSize={pageSize}
+                totalItems={pagination.totalItems}
+                trailingAction={
+                  <ExportMenu
+                    totalDocuments={
+                      filters.group === '1' ? undefined : pagination.totalItems
+                    }
+                    minimumDocuments={
+                      filters.group === '1' ? pagination.totalItems : undefined
+                    }
+                  />
+                }
+              />
+            </div>
+          )}
         </div>
       </div>
     </div>

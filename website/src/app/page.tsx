@@ -44,7 +44,7 @@ export default async function Home({
         params={{}}
         remember={requested ?? undefined}
       />
-      <LandingPage data={data} layout={layout} />
+      <LandingPage data={data} />
     </>
   )
 }

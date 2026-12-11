@@ -1,9 +1,5 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { isMandatingBody } from '@/components/redesign/bodies'
-import { getLinkedReports } from '@/lib/data/linked-reports'
-import { getBodyFigures, getRegistryFigures } from '@/lib/data/questions-home'
-import { getSecretariatProgrammes } from '@/lib/data/secretariat-programmes'
 import type { HomeLayout } from '@/lib/home-layout'
 import { cn } from '@/lib/utils'
 import styles from './familiar.module.css'
@@ -82,33 +78,6 @@ export const subtabOf = (pathname: string) =>
     (tab) => tab.href === pathname || tab.paths.includes(pathname)
   )
 
-async function subtabCounts(): Promise<Record<Subtab['key'], number>> {
-  const [figures, bodies, programmes, reports] = await Promise.all([
-    getRegistryFigures(),
-    getBodyFigures(),
-    getSecretariatProgrammes(),
-    getLinkedReports(),
-  ])
-  return {
-    documents: figures.documents,
-    bodies: bodies.filter((b) => b.documents > 0 && isMandatingBody(b.short))
-      .length,
-    entities: new Set(
-      programmes.areas.flatMap((area) =>
-        area.offices.filter((o) => o.count > 0).map((o) => o.code)
-      )
-    ).size,
-    reports: reports.reports.length,
-  }
-}
-
-const COUNT_TEXT: Record<Subtab['key'], string> = {
-  documents: 'documents',
-  bodies: 'mandating bodies',
-  entities: 'entities that cite documents',
-  reports: 'linked reports',
-}
-
 /**
  * The header of a page of the landing layouts under /secretariat: the
  * subtabs of the UN Secretariat (A: plain tabs as on Open UN; B: count
@@ -137,11 +106,10 @@ export async function LandingSectionNav({
       ? 'Compare versions'
       : (page?.title ?? '')
   const intro = INTROS[pathname] ?? page?.intro
-  const counts = layout === 'landing-cards' ? await subtabCounts() : null
   return (
     <>
       {/* Outside the page container, so it stays sticky over the page. */}
-      {current && !counts && (
+      {current && (
         <nav
           aria-label="UN Secretariat"
           className="sticky top-[var(--site-header-height,4rem)] z-30 border-b bg-white/95 backdrop-blur-sm"
@@ -176,44 +144,6 @@ export async function LandingSectionNav({
         </nav>
       )}
       <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
-        {current && counts && (
-          <nav aria-label="UN Secretariat" className="pt-6">
-            <ul className="grid grid-cols-2 gap-3 border-b border-un-blue pb-3 lg:grid-cols-4">
-              {SECRETARIAT_SUBTABS.map((tab) => {
-                const active = tab === current
-                return (
-                  <li key={tab.key} className="grid">
-                    <Link
-                      href={keep(tab.href)}
-                      aria-current={
-                        active
-                          ? tab.href === pathname
-                            ? 'page'
-                            : 'true'
-                          : undefined
-                      }
-                      className={cn(
-                        'relative flex min-w-0 flex-col gap-1.5 rounded-xl border px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue',
-                        active
-                          ? 'border-un-blue bg-un-blue-surface lg:after:absolute lg:after:top-full lg:after:left-1/2 lg:after:h-[calc(0.75rem+1px)] lg:after:w-px lg:after:bg-un-blue'
-                          : 'bg-white hover:border-un-blue/50 hover:bg-accent'
-                      )}
-                    >
-                      <span className="text-3xl leading-none font-light tabular-nums">
-                        {counts[tab.key].toLocaleString('en')}
-                        <span className="sr-only"> {COUNT_TEXT[tab.key]}</span>
-                      </span>
-                      <span className="font-semibold">{tab.label}</span>
-                      <span className="text-sm text-muted-foreground">
-                        {tab.question}
-                      </span>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-        )}
         <header className="pt-8 pb-8">
           {current && (
             <p className="text-sm font-semibold text-muted-foreground">

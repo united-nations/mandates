@@ -26,15 +26,10 @@ const LAYOUTS: { id: HomeLayout; label: string; title: string }[] = [
       'A landing page as on UN Results; sections in the header, subtabs as on Open UN',
   },
   {
-    id: 'landing-cards',
-    label: 'Landing B',
+    id: 'landing-d',
+    label: 'Landing D',
     title:
-      'A landing page as on Open UN (two boxes); Secretariat subtabs as count cards',
-  },
-  {
-    id: 'landing-tasks',
-    label: 'Landing C',
-    title: 'A short landing page: six tasks, then the documents table',
+      'The revised landing page: the questions in order, each with a short answer and one way in',
   },
 ]
 

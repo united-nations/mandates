@@ -19,6 +19,7 @@ interface Props {
   /** See MandateExplorerClient. */
   lead?: ReactNode
   order?: ReactNode
+  preview?: ReactNode
 }
 
 export async function MandateExplorerServer({
@@ -30,6 +31,7 @@ export async function MandateExplorerServer({
   defaultPageSize,
   lead,
   order,
+  preview,
 }: Props) {
   const data = await dataPromise
   const selections = {
@@ -63,6 +65,7 @@ export async function MandateExplorerServer({
       defaultPageSize={defaultPageSize}
       lead={lead}
       order={order}
+      preview={preview}
       filteredSummary={
         hasDocumentScope(filters) ? (
           <Suspense

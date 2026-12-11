@@ -1,15 +1,14 @@
 /** The prototype layouts of the registry: one scrolling home with an "On
  * this page" bar; one tab (and subtabs) per question; or a landing page
- * with sections in tabs ("landing": plain tabs as on Open UN;
- * "landing-cards": the Secretariat subtabs as count cards, as on the dev
- * site). The choice comes from `?home=` and is kept in a cookie. No
- * imports: client and server code read it. */
+ * on "/" with the sections in tabs ("landing": the first version, after
+ * the UN Results home; "landing-d": the revised one). The choice comes
+ * from `?home=` and is kept in a cookie. No imports: client and server
+ * code read it. */
 export const HOME_LAYOUTS = [
   'scroll',
   'tabs',
   'landing',
-  'landing-cards',
-  'landing-tasks',
+  'landing-d',
 ] as const
 export type HomeLayout = (typeof HOME_LAYOUTS)[number]
 
@@ -25,6 +24,4 @@ export function parseHomeLayout(value: unknown): HomeLayout | null {
 
 /** The landing layouts (a landing page and sections in tabs). */
 export const isLanding = (layout: HomeLayout) =>
-  layout === 'landing' ||
-  layout === 'landing-cards' ||
-  layout === 'landing-tasks'
+  layout === 'landing' || layout === 'landing-d'
