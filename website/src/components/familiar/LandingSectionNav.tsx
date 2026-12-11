@@ -75,8 +75,6 @@ const INTROS: Record<string, string> = {
     'The entities in the programme and peacekeeping budgets cite the documents behind their work. Open an entity to see who asks it, which entities cite the same documents, and its money and results on the sister sites.',
   '/secretariat/how':
     'Reports of the Secretary-General, each linked to the documents it responds to.',
-  '/secretariat/compare-versions':
-    'Many resolutions are adopted again every year or two. Compare two versions, paragraph by paragraph.',
 }
 
 export const subtabOf = (pathname: string) =>
@@ -141,13 +139,14 @@ export async function LandingSectionNav({
   const intro = INTROS[pathname] ?? page?.intro
   const counts = layout === 'landing-cards' ? await subtabCounts() : null
   return (
-    <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
+    <>
+      {/* Outside the page container, so it stays sticky over the page. */}
       {current && !counts && (
         <nav
           aria-label="UN Secretariat"
-          className="sticky top-[var(--site-header-height,4rem)] z-30 -mx-6 border-b bg-white/95 px-6 backdrop-blur-sm md:-mx-12 md:px-12 lg:-mx-16 lg:px-16"
+          className="sticky top-[var(--site-header-height,4rem)] z-30 border-b bg-white/95 backdrop-blur-sm"
         >
-          <ul className="flex [scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden">
+          <ul className="mx-auto flex max-w-6xl [scrollbar-width:none] overflow-x-auto px-6 md:px-12 lg:px-16 [&::-webkit-scrollbar]:hidden">
             {SECRETARIAT_SUBTABS.map((tab) => {
               const active = tab === current
               return (
@@ -176,84 +175,86 @@ export async function LandingSectionNav({
           </ul>
         </nav>
       )}
-      {current && counts && (
-        <nav aria-label="UN Secretariat" className="pt-6">
-          <ul className="grid grid-cols-2 gap-3 border-b border-un-blue pb-3 lg:grid-cols-4">
-            {SECRETARIAT_SUBTABS.map((tab) => {
-              const active = tab === current
-              return (
-                <li key={tab.key} className="grid">
+      <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
+        {current && counts && (
+          <nav aria-label="UN Secretariat" className="pt-6">
+            <ul className="grid grid-cols-2 gap-3 border-b border-un-blue pb-3 lg:grid-cols-4">
+              {SECRETARIAT_SUBTABS.map((tab) => {
+                const active = tab === current
+                return (
+                  <li key={tab.key} className="grid">
+                    <Link
+                      href={keep(tab.href)}
+                      aria-current={
+                        active
+                          ? tab.href === pathname
+                            ? 'page'
+                            : 'true'
+                          : undefined
+                      }
+                      className={cn(
+                        'relative flex min-w-0 flex-col gap-1.5 rounded-xl border px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue',
+                        active
+                          ? 'border-un-blue bg-un-blue-surface lg:after:absolute lg:after:top-full lg:after:left-1/2 lg:after:h-[calc(0.75rem+1px)] lg:after:w-px lg:after:bg-un-blue'
+                          : 'bg-white hover:border-un-blue/50 hover:bg-accent'
+                      )}
+                    >
+                      <span className="text-3xl leading-none font-light tabular-nums">
+                        {counts[tab.key].toLocaleString('en')}
+                        <span className="sr-only"> {COUNT_TEXT[tab.key]}</span>
+                      </span>
+                      <span className="font-semibold">{tab.label}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {tab.question}
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+        )}
+        <header className="pt-8 pb-8">
+          {current && (
+            <p className="text-sm font-semibold text-muted-foreground">
+              UN Secretariat · {current.question}
+            </p>
+          )}
+          <h1 className={`${styles.h1} mt-1`}>{title}</h1>
+          {intro && <p className={`${styles.intro} max-w-3xl`}>{intro}</p>}
+          {current?.views && (
+            <ul
+              aria-label="Views"
+              className="mt-6 inline-flex rounded-full border p-0.5 text-sm"
+            >
+              {current.views.map((view) => (
+                <li key={view.href}>
                   <Link
-                    href={keep(tab.href)}
-                    aria-current={
-                      active
-                        ? tab.href === pathname
-                          ? 'page'
-                          : 'true'
-                        : undefined
-                    }
+                    href={keep(view.href)}
+                    aria-current={view.href === pathname ? 'page' : undefined}
                     className={cn(
-                      'relative flex min-w-0 flex-col gap-1.5 rounded-xl border px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue',
-                      active
-                        ? 'border-un-blue bg-un-blue-surface lg:after:absolute lg:after:top-full lg:after:left-1/2 lg:after:h-[calc(0.75rem+1px)] lg:after:w-px lg:after:bg-un-blue'
-                        : 'bg-white hover:border-un-blue/50 hover:bg-accent'
+                      'inline-flex h-8 items-center rounded-full px-3',
+                      view.href === pathname
+                        ? 'bg-un-blue-surface font-semibold text-un-blue-text'
+                        : 'text-muted-foreground hover:text-foreground'
                     )}
                   >
-                    <span className="text-3xl leading-none font-light tabular-nums">
-                      {counts[tab.key].toLocaleString('en')}
-                      <span className="sr-only"> {COUNT_TEXT[tab.key]}</span>
-                    </span>
-                    <span className="font-semibold">{tab.label}</span>
-                    <span className="text-sm text-muted-foreground">
-                      {tab.question}
-                    </span>
+                    {view.label}
                   </Link>
                 </li>
-              )
-            })}
-          </ul>
-        </nav>
-      )}
-      <header className="pt-8 pb-8">
-        {current && (
-          <p className="text-sm font-semibold text-muted-foreground">
-            UN Secretariat · {current.question}
-          </p>
-        )}
-        <h1 className={`${styles.h1} mt-1`}>{title}</h1>
-        {intro && <p className={`${styles.intro} max-w-3xl`}>{intro}</p>}
-        {current?.views && (
-          <ul
-            aria-label="Views"
-            className="mt-6 inline-flex rounded-full border p-0.5 text-sm"
-          >
-            {current.views.map((view) => (
-              <li key={view.href}>
-                <Link
-                  href={keep(view.href)}
-                  aria-current={view.href === pathname ? 'page' : undefined}
-                  className={cn(
-                    'inline-flex h-8 items-center rounded-full px-3',
-                    view.href === pathname
-                      ? 'bg-un-blue-surface font-semibold text-un-blue-text'
-                      : 'text-muted-foreground hover:text-foreground'
-                  )}
-                >
-                  {view.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-        {current?.key === 'reports' && pathname === '/secretariat/how' && (
-          <Link
-            href={keep('/secretariat/reports')}
-            className={`${styles.more} mt-4`}
-          >
-            All linked reports <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        )}
-      </header>
-    </div>
+              ))}
+            </ul>
+          )}
+          {current?.key === 'reports' && pathname === '/secretariat/how' && (
+            <Link
+              href={keep('/secretariat/reports')}
+              className={`${styles.more} mt-4`}
+            >
+              All linked reports <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          )}
+        </header>
+      </div>
+    </>
   )
 }

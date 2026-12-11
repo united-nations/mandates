@@ -1,6 +1,5 @@
 import 'server-only'
 import { isMandatingBody } from '@/components/redesign/bodies'
-import { CHAMBER_ORDER } from '@/components/redesign/chambers'
 import {
   directoryFigures,
   directoryGroups,
@@ -50,9 +49,6 @@ export async function getLandingData() {
   const focalEntities = new Set(
     focal.designations.map((d) => d.entity.code ?? d.entity.name ?? '')
   )
-  const bodyCounts = Object.fromEntries(
-    bodies.map((b) => [b.short, b.documents])
-  )
   return {
     figures,
     budgetYear: programmes.budgetVersion.ppb_year,
@@ -62,23 +58,24 @@ export async function getLandingData() {
       bodies: mandatingBodies.length,
       entities: new Set(offices.map((o) => o.code)).size,
       reports: reports.reports.length,
+      reportDocuments: reports.mandateCount,
+      inAreas: areas.reduce((sum, a) => sum + a.entities, 0),
       organizations: system.organizations,
       focalPoints: focal.designations.length,
       focalEntities: focalEntities.size,
     },
-    chambers: CHAMBER_ORDER.map((code) => ({
-      code,
-      documents: bodyCounts[code] ?? 0,
-    })),
-    systemGroups: groups.map((g) => ({
-      name: g.name,
-      href: `/system/resources#${groupId(g.key)}`,
-      count: g.orgs.length,
-    })),
+    // Without the Secretariat group: its entities are the UN Secretariat
+    // section of this site.
+    systemGroups: groups
+      .filter((g) => g.key !== 'UN Secretariat')
+      .map((g) => ({
+        name: g.name,
+        href: `/system/resources#${groupId(g.key)}`,
+        count: g.orgs.length,
+      })),
     areas,
     organs,
     top: top.mandates.slice(0, LANDING_ROWS),
-    latestReports: reports.reports.slice(0, 3),
   }
 }
 

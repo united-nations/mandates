@@ -97,7 +97,7 @@ export function OfficeRows({
                     {' '}
                     documents
                   </span>
-                  <span className="sr-only"> documents cited</span>
+                  <span className="sr-only"> cited</span>
                 </span>
                 {showSpend && (
                   <span className={styles.officeSpend}>

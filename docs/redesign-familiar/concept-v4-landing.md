@@ -137,3 +137,26 @@ count cards, the Open UN home and the UN Results home. The build follows it:
 Not done yet: Compare still is a first-level item (the review suggests it is
 niche); the document sidebar has no "contacts for this body" line; the System
 organization cards have no focal-point link.
+
+## Review round 2 (built pages) and what changed
+
+- Sticky subtabs (A) now sit outside the page container, so they stay on screen.
+- Texts no longer claim more than the data: the Secretariat box says
+  "Resolutions and decisions of UN bodies, and the entities that cite them";
+  the UN System texts say "governing bodies and founding texts, with links to
+  their money and results" (most System organizations have no mandate link).
+- The area tiles say "105 of the 107 entities … the others are on the Entities
+  page" (computed).
+- A: the hero entries are UN Secretariat · Reports · UN System · Compare; Focal
+  points has one entry, the "Whom to contact" band with a search.
+- B: the UN System box leaves out the Secretariat group and links each group
+  to its anchor.
+- Sister sites use `lib/sister-sites.ts` (draft hosts). Further resources on
+  the landing page leaves out Open UN and UN Results (the "three views" band
+  has them).
+- The reviewer prefers **B** (every section with its count in one screen).
+
+Ideas for a further variant, not built: a "task list" home (six task links
+with counts, then the table only); or the entity as the hub (an entity search
+in the hero that opens the entity panel with mandates, contacts, money and
+results).

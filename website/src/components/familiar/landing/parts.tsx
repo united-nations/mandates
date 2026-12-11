@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react'
 import { areaSlug } from '@/components/look'
 import { bodyName, bodyNames } from '@/components/redesign/bodies'
 import { mandatePath } from '@/lib/seo'
+import { SISTER_SITES } from '@/lib/sister-sites'
 import { getMandateDisplayTitle } from '@/lib/utils'
 import type { LandingData } from './landing-data'
 import styles from './landing.module.css'
@@ -194,12 +195,12 @@ export function SisterSites() {
     {
       name: 'Open UN',
       text: 'What it spends: budgets, contributions and expenditure.',
-      href: 'https://open.un.org',
+      href: SISTER_SITES.open,
     },
     {
       name: 'UN Results',
       text: 'What it delivers: the results it planned and achieved.',
-      href: 'https://results.un.org',
+      href: SISTER_SITES.results,
     },
   ]
   return (

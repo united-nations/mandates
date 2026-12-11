@@ -1,16 +1,19 @@
 import { ResourceLink } from '@/components/ResourceLink'
+import { SISTER_SITES } from '@/lib/sister-sites'
 
 const resources = [
   {
     title: 'UN Transparency Portal',
     description:
       'Visual exploration of the budget of the UN Secretariat and the wider UN System.',
-    href: 'https://open.un.org/',
+    href: SISTER_SITES.open,
+    sister: true,
   },
   {
     title: 'Programme Budget Results',
     description: 'Results information for the proposed UN programme budget.',
-    href: 'https://results.un.org/',
+    href: SISTER_SITES.results,
+    sister: true,
   },
   {
     title: 'UN Meeting Transcripts',
@@ -39,7 +42,12 @@ const resources = [
 
 /** "Further resources": one section title with a rule (as on UN Results)
  * and compact link cards, three per row. */
-export const FurtherResources = () => (
+export const FurtherResources = ({
+  sisterSites = true,
+}: {
+  /** False where the page already presents Open UN and UN Results. */
+  sisterSites?: boolean
+}) => (
   <section
     id="resources"
     aria-labelledby="resources-title"
@@ -51,11 +59,17 @@ export const FurtherResources = () => (
       </h2>
     </div>
     <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {resources.map((resource) => (
-        <li key={resource.title}>
-          <ResourceLink {...resource} />
-        </li>
-      ))}
+      {resources
+        .filter((resource) => sisterSites || !resource.sister)
+        .map((resource) => (
+          <li key={resource.title}>
+            <ResourceLink
+              title={resource.title}
+              description={resource.description}
+              href={resource.href}
+            />
+          </li>
+        ))}
     </ul>
   </section>
 )

@@ -33,8 +33,7 @@ const LEAD =
  *   System, Focal points), each with its pages as count cards; then the
  *   same teasers.
  *
- * Each section has one entry on the page, so no section has two paths
- * from here.
+ * Each section has one entry in the page body (the header has them too).
  */
 export function LandingPage({
   data,
@@ -68,7 +67,7 @@ export function LandingPage({
         <SectionHead
           id="areas"
           title="Who implements, by priority area"
-          lead="The Secretariat entities that cite documents, in the nine priority areas of the budget."
+          lead={`${n(data.counts.inAreas)} of the ${n(data.counts.entities)} Secretariat entities that cite documents are in the nine priority areas of the budget; the others are listed on the Entities page.`}
           more={{
             href: '/secretariat/who-implements',
             label: `All ${n(data.counts.entities)} entities`,
@@ -128,8 +127,8 @@ export function LandingPage({
         </div>
       </section>
 
-      <div className={`${container} mt-16`}>
-        <FurtherResources />
+      <div className="mt-16">
+        <FurtherResources sisterSites={false} />
       </div>
     </LookScope>
   )
@@ -156,7 +155,7 @@ function HeroEntries({ data }: { data: LandingData }) {
       <Hero />
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         <dl className="grid grid-cols-1 gap-x-6 gap-y-4 border-t pt-5 sm:grid-cols-2 lg:col-span-5">
-          <Figure value={n(c.documents)} label="documents, cited or not" />
+          <Figure value={n(c.documents)} label="documents" />
           <Figure value={n(c.bodies)} label="bodies that adopted them" />
           <Figure
             value={n(c.entities)}
@@ -173,14 +172,14 @@ function HeroEntries({ data }: { data: LandingData }) {
               text="The documents behind the work of the Secretariat: who asks, who implements, and the reports on it."
             />
             <Entry
-              href="/system/resources"
-              title="UN System"
-              text={`${c.organizations} funds, programmes, specialized agencies and other organizations, with links to their mandates.`}
+              href="/secretariat/reports"
+              title="Reports of the Secretary-General"
+              text={`${n(c.reports)} reports, linked to the ${n(c.reportDocuments)} documents that ask for them.`}
             />
             <Entry
-              href="/focal-points/directory"
-              title="Focal points"
-              text="Contacts in UN entities who help Member States with mandates."
+              href="/system/resources"
+              title="UN System"
+              text={`${c.organizations} organizations: their governing bodies and founding texts, with links to their money and results.`}
             />
             <Entry
               href="/secretariat/compare-versions"
@@ -234,8 +233,8 @@ function HeroBoxes({ data }: { data: LandingData }) {
               </Link>
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Documents cited in the proposed programme budget for{' '}
-              {data.budgetYear}.
+              Resolutions and decisions of UN bodies, and the entities that cite
+              them in the {data.budgetYear} budget.
             </p>
           </div>
           <ul className="grid gap-2">
@@ -261,7 +260,7 @@ function HeroBoxes({ data }: { data: LandingData }) {
               href="/secretariat/reports"
               value={c.reports}
               label="Reports"
-              text="What did the Secretary-General report?"
+              text={`of the Secretary-General, linked to ${n(c.reportDocuments)} documents`}
             />
           </ul>
           <Link
@@ -280,8 +279,9 @@ function HeroBoxes({ data }: { data: LandingData }) {
               </Link>
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              The organizations of the UN System, with links to their mandates,
-              money and results.
+              Funds, programmes, agencies and other organizations: their
+              governing bodies and founding texts, with links to their money and
+              results.
             </p>
           </div>
           <ul className="grid gap-2">
