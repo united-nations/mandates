@@ -50,6 +50,7 @@ import { getSuggestIndex } from '@/lib/suggest/load'
 import styles from './familiar.module.css'
 import { ScrollSpyNav } from './ScrollSpyNav'
 import { SidebarExamples } from './SidebarExamples'
+import { EXPENDITURE_YEAR } from '@/lib/entity-expenditure'
 import { ScrollToTable } from './ScrollToTable'
 import { SentenceFilter, type SentenceGroup } from './SentenceFilter'
 
@@ -277,20 +278,24 @@ export async function FamiliarView({ params }: { params: Params }) {
       <section
         id="what"
         aria-labelledby="what-title"
-        className={`${styles.section} mt-12`}
+        className={`${styles.section} mt-14`}
       >
+        {/* The same rule and spacing as questions 2–4; the table below
+            takes the full width. */}
         <header className={q.container}>
-          <h2 id="what-title" className={styles.h2}>
-            <span className={styles.number} aria-hidden>
-              1
-            </span>
-            What is the UN asked to do?
-          </h2>
-          <p className={`${styles.body} mt-3 max-w-3xl`}>
-            All documents in the registry. Choose a body, entity, subject or
-            year, or search; open a document to see who adopted it, who cites it
-            and what it says.
-          </p>
+          <div className="border-t pt-10">
+            <h2 id="what-title" className={styles.h2}>
+              <span className={styles.number} aria-hidden>
+                1
+              </span>
+              What is the UN asked to do?
+            </h2>
+            <p className={`${styles.body} mt-3 max-w-3xl`}>
+              All documents in the registry. Choose a body, entity, subject or
+              year, or search; open a document to see who adopted it, who cites
+              it and what it says.
+            </p>
+          </div>
         </header>
         <div id="mandates" className={`${styles.section} mt-6`}>
           <Suspense
@@ -358,6 +363,7 @@ export async function FamiliarView({ params }: { params: Params }) {
                 <SidebarExamples
                   symbols={SIDEBAR_EXAMPLES}
                   budgetVersion={pageData.active.slug}
+                  ppbVersion={query.get('ppb_version') ?? undefined}
                 />
               </Suspense>
             </figure>
@@ -510,6 +516,7 @@ export async function FamiliarView({ params }: { params: Params }) {
                             names={names}
                             budgetYear={year}
                             tablePath="/secretariat"
+                            showSpend={false}
                           />
                         </>
                       )}
@@ -519,10 +526,10 @@ export async function FamiliarView({ params }: { params: Params }) {
               })}
             </div>
             <p className={`${q.note} mt-4`}>
-              Entities by documents cited, most first. Expenditure: 2025
-              (regular budget, other assessed and extrabudgetary), as reported
-              in A/81/6; “—” where we could not match the entity, and for
-              peacekeeping.
+              Entities by documents cited, most first. Expenditure:{' '}
+              {EXPENDITURE_YEAR} (regular budget, other assessed and
+              extrabudgetary), as reported in A/81/6; “—” where we could not
+              match the entity.
             </p>
           </div>
         </section>

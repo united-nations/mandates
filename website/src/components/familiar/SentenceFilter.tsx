@@ -102,18 +102,24 @@ export function SentenceFilter({
       aria-label="Filter the documents"
       className={styles.sentence}
     >
-      Show documents{' '}
+      Show documents
       {slots
         // A document with a citing entity is cited: no choice to make.
         .filter((s) => !(s.key === 'cited' && filters.entity))
         .map((s) => {
-          const value = (filters[s.key] as string | undefined) ?? ''
+          const raw = (filters[s.key] as string | undefined) ?? ''
+          // Without a search, "most cited" is the default order: a sort
+          // left over from a cleared search reads as no choice.
+          const value =
+            s.key === 'sort_by' && !ranked && raw === 'citing_entities_desc'
+              ? ''
+              : raw
           const known = s.groups.some((g) =>
             g.options.some((o) => o.value === value)
           )
           return (
             <span key={s.key}>
-              {s.word === ',' ? ', ' : `${s.word} `}
+              {s.word === ',' ? ', ' : ` ${s.word} `}
               <select
                 aria-label={s.label}
                 value={value}
@@ -154,10 +160,9 @@ export function SentenceFilter({
                   )
                 )}
               </select>
-              {/* The comma of the last slot follows the year directly. */}
-              {s.key === 'start_year'
-                ? filters.end_year && ` to ${filters.end_year}`
-                : ' '}
+              {s.key === 'start_year' &&
+                filters.end_year &&
+                ` to ${filters.end_year}`}
             </span>
           )
         })}

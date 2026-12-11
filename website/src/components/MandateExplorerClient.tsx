@@ -31,6 +31,7 @@ import { useSearchParams } from 'next/navigation'
 import { ColumnPicker } from './table/ColumnPicker'
 import { MandateCompactList } from './table/MandateCompactList'
 import { MandateDataTable } from './table/MandateDataTable'
+import { DEFAULT_VISIBLE_COLUMNS } from './table/MandateColumns'
 import { useColumnVisibility } from './table/useColumnVisibility'
 // import { YearBarCard } from './YearBarCard' // Years card hidden — see summary cards section
 
@@ -70,7 +71,11 @@ export function MandateExplorerClient({
     10
   )
   // The "Options" button shows a dot while one of its options is changed.
-  const optionsChanged = filters.group === '1' || !!filters.ppb_version
+  const columnsChanged =
+    visibleColumns.size !== DEFAULT_VISIBLE_COLUMNS.size ||
+    [...visibleColumns].some((id) => !DEFAULT_VISIBLE_COLUMNS.has(id))
+  const optionsChanged =
+    filters.group === '1' || !!filters.ppb_version || columnsChanged
   const { mandates, pagination, filterOptions, reference, sidebar } = data
   const allOrgans = reference?.organs || []
   const allEntities = reference?.entities || []
@@ -159,7 +164,7 @@ export function MandateExplorerClient({
                 <PopoverTrigger asChild>
                   <button
                     type="button"
-                    className="relative inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-un-blue data-[state=open]:bg-accent data-[state=open]:text-foreground"
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-un-blue data-[state=open]:bg-accent data-[state=open]:text-foreground"
                   >
                     <SlidersHorizontal aria-hidden className="size-4" />
                     Options
@@ -179,18 +184,24 @@ export function MandateExplorerClient({
                     <label className="flex cursor-pointer items-center justify-between gap-3 font-medium">
                       Group versions
                       <Switch
+                        aria-describedby="options-group-help"
                         checked={filters.group === '1'}
                         onCheckedChange={(checked) =>
                           setFilter('group', checked ? '1' : undefined)
                         }
                       />
                     </label>
-                    <p className="mt-1 text-muted-foreground">
+                    <p
+                      id="options-group-help"
+                      className="mt-1 text-muted-foreground"
+                    >
                       {explainerTexts.versionMatching.groupTooltip}
                     </p>
                   </div>
-                  <div>
-                    <p className="font-medium">Citations from</p>
+                  <div role="group" aria-labelledby="options-citations">
+                    <p id="options-citations" className="font-medium">
+                      Citations from
+                    </p>
                     <div className="-ms-1.5 mt-1">
                       <CitationBudgetSelect
                         versions={versions}
@@ -198,8 +209,14 @@ export function MandateExplorerClient({
                       />
                     </div>
                   </div>
-                  <div className="hidden lg:block">
-                    <p className="font-medium">Columns</p>
+                  <div
+                    role="group"
+                    aria-labelledby="options-columns"
+                    className="hidden lg:block"
+                  >
+                    <p id="options-columns" className="font-medium">
+                      Columns
+                    </p>
                     <div className="-ms-1.5 mt-1">
                       <ColumnPicker
                         visibleColumns={visibleColumns}

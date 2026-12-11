@@ -37,7 +37,9 @@ export function ScrollSpyNav({
             '--site-header-height'
           )
         ) || 64
-      setShown(!!start && start.getBoundingClientRect().top < header)
+      // Shown once question 1's heading reaches the bar's place under the
+      // header, so a jump to question 1 (which stops there) keeps it.
+      setShown(!!start && start.getBoundingClientRect().top < header + 72)
       // A section counts as read once its top passes a line a little below
       // the bar.
       const line = window.innerHeight * 0.3
@@ -55,11 +57,19 @@ export function ScrollSpyNav({
     }
   }, [items, showAfter])
   // On a phone the bar scrolls sideways: keep the marked item in view.
+  // Only the list scrolls, never the page.
   useEffect(() => {
-    bar.current
-      ?.querySelector('[aria-current]')
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  }, [current])
+    if (!shown) return
+    const item = bar.current?.querySelector<HTMLElement>('[aria-current]')
+    const list = item?.closest('ol')
+    if (!item || !list) return
+    const left = item.offsetLeft - list.offsetLeft
+    if (
+      left < list.scrollLeft ||
+      left + item.offsetWidth > list.scrollLeft + list.clientWidth
+    )
+      list.scrollTo({ left: Math.max(0, left - 16) })
+  }, [current, shown])
   return (
     <div
       ref={bar}

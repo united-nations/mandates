@@ -232,7 +232,7 @@ interface AgendaItem {
  * about as often as bare (`118`). Both are cleaned for display only; the filter
  * still travels on the raw title.
  */
-function pairAgendaItems(
+export function pairAgendaItems(
   numbers: string[] | undefined,
   titles: string[] | undefined
 ): AgendaItem[] {

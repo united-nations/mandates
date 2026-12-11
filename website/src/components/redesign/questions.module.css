@@ -21,7 +21,8 @@
 }
 
 .section {
-  scroll-margin-top: 1.5rem;
+  /* Below the site header and the "On this page" bar. */
+  scroll-margin-top: calc(var(--site-header-height, 4rem) + 3.5rem);
 }
 
 /* ---------- Hero ---------- */
@@ -224,19 +225,18 @@
 }
 .compare h2 {
   font-size: 1.5rem;
-  line-height: 1.1;
+  line-height: 2rem;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 .compare h2 span {
-  font-weight: 300;
+  font-weight: 400;
 }
 .compareLead {
   margin-top: 0.875rem;
   max-width: 40rem;
   font-size: 1rem;
-  line-height: 1.55;
-  font-weight: 300;
+  line-height: 1.625;
   color: rgb(255 255 255 / 0.82);
 }
 .pairs {
@@ -600,7 +600,7 @@ a.docTitle:focus-visible {
   right: 0.625rem;
   left: 0.625rem;
   text-align: right;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1rem;
   color: rgb(255 255 255 / 0.92);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.7);

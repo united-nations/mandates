@@ -1,4 +1,5 @@
 import { DocumentSymbol } from '@/components/DocumentSymbol'
+import { pairAgendaItems } from '@/components/MandateMetadata'
 import { bodyName, bodyNames } from '@/components/redesign/bodies'
 import { getMandatedSgReports } from '@/lib/data/mandated-sg-reports'
 import { getMandateBySymbol, getResolutionSeries } from '@/lib/data/mandates'
@@ -27,10 +28,13 @@ const list = (items: string[], max: number) =>
 export async function SidebarExamples({
   symbols,
   budgetVersion,
+  ppbVersion,
 }: {
   symbols: readonly string[]
   /** The budget version of the table, so the citations match it. */
   budgetVersion: string
+  /** The `ppb_version` of the page URL, kept on the links. */
+  ppbVersion?: string
 }) {
   const [organs, allEntities] = await Promise.all([
     getAllOrgans(),
@@ -53,42 +57,58 @@ export async function SidebarExamples({
         mandate,
         allEntities
       ).tree.map((e) => e.entity)
+      // The same count and heading as the sidebar's reports block.
       const reportCount =
         reports?.source === 'union'
           ? reports.data.reports.length
           : reports?.source === 'catalogue_notes'
             ? reports.reports.length
-            : 0
+            : reports?.source === 'page_one' &&
+                reports.data.acceptedRunId !== null
+              ? reports.data.reports.length
+              : 0
+      const reportsHeading =
+        reports?.source === 'page_one'
+          ? text.sgReportsPageOne.title
+          : text.sgReportsUnion.title
       const firstOperative = paragraphs.find(
         (p) => p.paragraph_type === 'operative'
       )
       const subjects = mandate.subject_headings ?? []
-      const sections: Section[] = [
+      // Only agenda items with a title, as in the sidebar.
+      const agendaItem = pairAgendaItems(
+        mandate.agenda_item_numbers,
+        mandate.agenda_item_titles
+      )[0]
+      const sections: (Section | null)[] = [
         {
           heading: 'Who adopted this document and its mandates?',
           summary: [
             bodyName(mandate.body, names),
             mandate.year,
-            mandate.agenda_item_numbers?.length
-              ? `agenda item ${mandate.agenda_item_numbers[0]}`
+            agendaItem
+              ? `agenda item ${agendaItem.number ? `${agendaItem.number}: ` : ''}${agendaItem.label}`
               : null,
           ]
             .filter(Boolean)
             .join(', '),
         },
-        {
-          heading: series?.is_collection
-            ? 'What else is in this group?'
-            : 'What other versions does this mandate have?',
-          summary:
-            series && series.series_count > 1
-              ? `${series.series_count} documents${
-                  series.first_year && series.last_year
-                    ? `, ${series.first_year}–${series.last_year}`
-                    : ''
-                }`
-              : 'None in the registry',
-        },
+        // The sidebar leaves this section out when there is no series.
+        series
+          ? {
+              heading: series.is_collection
+                ? 'What else is in this group?'
+                : 'What other versions does this mandate have?',
+              summary:
+                series.series_count > 1
+                  ? `${series.series_count} documents${
+                      series.first_year && series.last_year
+                        ? `, ${series.first_year}–${series.last_year}`
+                        : ''
+                    }`
+                  : 'None in the registry',
+            }
+          : null,
         {
           heading: text.citationCounts.title,
           summary: entities.length
@@ -96,10 +116,10 @@ export async function SidebarExamples({
             : 'Not cited in the budget',
         },
         {
-          heading: text.sgReportsUnion.title,
+          heading: reportsHeading,
           summary: reportCount
             ? `${reportCount} ${reportCount === 1 ? 'report' : 'reports'}`
-            : 'None linked yet',
+            : 'None linked',
         },
         {
           heading: 'What subjects does this mandate have?',
@@ -116,7 +136,11 @@ export async function SidebarExamples({
       return {
         symbol: mandate.full_document_symbol,
         title,
-        href: mandatePath(mandate.full_document_symbol),
+        href: `${mandatePath(mandate.full_document_symbol)}${
+          ppbVersion
+            ? `?${new URLSearchParams({ ppb_version: ppbVersion })}`
+            : ''
+        }`,
         body: (
           <>
             <header className="border-b px-5 pt-5 pb-4">
@@ -126,14 +150,16 @@ export async function SidebarExamples({
               </DocumentSymbol>
             </header>
             <dl className="divide-y px-5">
-              {sections.map((section) => (
-                <div key={section.heading} className="py-3">
-                  <dt className="font-semibold">{section.heading}</dt>
-                  <dd className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
-                    {section.summary}
-                  </dd>
-                </div>
-              ))}
+              {sections
+                .filter((x) => x !== null)
+                .map((section) => (
+                  <div key={section.heading} className="py-3">
+                    <dt className="font-semibold">{section.heading}</dt>
+                    <dd className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
+                      {section.summary}
+                    </dd>
+                  </div>
+                ))}
             </dl>
           </>
         ),

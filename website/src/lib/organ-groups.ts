@@ -29,7 +29,7 @@
  *
  * Every short code in the database should appear in exactly one category.
  * getOrganHierarchy folds any DB code not listed here into the category flagged
- * `isCatchAll`, and the organ-entity heatmap does the same, so a newly-seeded
+ * `isCatchAll`, so a newly-seeded
  * code is grouped there rather than dropped. The Organ column filter has no such
  * catch-all: it walks the declared categories and looks up each code, never the
  * reverse, so a code in no category is offered as no filter option at all while

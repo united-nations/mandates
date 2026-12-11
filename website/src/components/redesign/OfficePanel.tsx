@@ -8,6 +8,7 @@ import { areaColor, areaShortName, areaStyle } from '@/components/look/area'
 import type { OfficeEntry } from '@/lib/data/secretariat-programmes'
 import { officeBudgetPlace } from '@/lib/office-budget-place'
 import { AcrossSites, AcrossSitesInline } from './AcrossSites'
+import { EXPENDITURE_YEAR } from '@/lib/entity-expenditure'
 import { formatBudgetUsd } from '@/lib/format-budget'
 import { bodyName, bodySummary, type BodyNames } from './bodies'
 import { bodyColor } from './body-colors'
@@ -23,10 +24,13 @@ export function OfficeRows({
   names,
   budgetYear,
   tablePath,
+  showSpend = true,
 }: {
   offices: OfficeEntry[]
   names: BodyNames
   budgetYear: number
+  /** False: no expenditure column (peacekeeping, where no entity matches). */
+  showSpend?: boolean
   /** The page with the documents table (the home): the panel links to the
    * office's documents there. */
   tablePath?: string
@@ -54,12 +58,19 @@ export function OfficeRows({
   const max = Math.max(1, ...offices.map((office) => office.count))
   return (
     <>
-      <div className={styles.officeHead} aria-hidden>
+      <div
+        className={styles.officeHead}
+        data-no-spend={showSpend ? undefined : ''}
+        aria-hidden
+      >
         <span>Entity</span>
         <span>Documents cited</span>
-        <span>Expenditure {budgetYear - 2}</span>
+        {showSpend && <span>Expenditure {EXPENDITURE_YEAR}</span>}
       </div>
-      <ul className={styles.officeRows}>
+      <ul
+        className={styles.officeRows}
+        data-no-spend={showSpend ? undefined : ''}
+      >
         {sorted.map((office) => {
           const amount = office.links.resources?.amount
           return (
@@ -85,14 +96,16 @@ export function OfficeRows({
                   </span>
                   <span className="sr-only"> documents cited</span>
                 </span>
-                <span className={styles.officeSpend}>
-                  {amount ? formatBudgetUsd(amount) : '—'}
-                  <span className="sr-only">
-                    {amount
-                      ? ` expenditure in ${budgetYear - 2}`
-                      : ' no expenditure figure'}
+                {showSpend && (
+                  <span className={styles.officeSpend}>
+                    {amount ? formatBudgetUsd(amount) : '—'}
+                    <span className="sr-only">
+                      {amount
+                        ? ` expenditure in ${EXPENDITURE_YEAR}`
+                        : ' no expenditure figure'}
+                    </span>
                   </span>
-                </span>
+                )}
               </button>
             </li>
           )

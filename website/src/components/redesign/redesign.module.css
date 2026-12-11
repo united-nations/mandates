@@ -261,8 +261,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* An entity as one line: code and name, a bar (length: mandates cited,
-   colours: the bodies that ask), the number. */
 /* Entities of an area: one line each, in aligned columns (code, name,
    documents cited with a small bar, expenditure). Long names are cut with
    "…" on wide screens (the panel shows the full name); on a phone the name
@@ -273,6 +271,10 @@
   grid-template-columns: 4.5rem minmax(0, 1fr) 7.5rem 6rem;
   align-items: center;
   gap: 0.75rem;
+}
+.officeHead[data-no-spend],
+.officeRows[data-no-spend] .officeRow {
+  grid-template-columns: 4.5rem minmax(0, 1fr) 7.5rem;
 }
 .officeHead {
   padding: 0 0 0.375rem;
