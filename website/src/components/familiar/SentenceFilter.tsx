@@ -2,6 +2,7 @@
 
 import { useFilters } from '@/contexts/FilterContext'
 import type { FilterParamKey } from '@/lib/filter-constants'
+import { ChoicePicker } from './ChoicePicker'
 import styles from './familiar.module.css'
 
 export type SentenceOption = { value: string; label: string }
@@ -91,46 +92,19 @@ export function SentenceFilter({
         .filter((s) => !(s.key === 'cited' && filters.entity))
         .map((s) => {
           const value = (filters[s.key] as string | undefined) ?? ''
-          const known = s.groups.some((g) =>
-            g.options.some((o) => o.value === value)
-          )
           return (
             <span key={s.key}>
               {s.word === ',' ? ', ' : ` ${s.word} `}
-              <select
-                aria-label={s.label}
+              <ChoicePicker
+                label={s.label}
+                any={s.any}
                 value={value}
-                onChange={(event) =>
-                  setFilter(s.key, event.target.value || undefined)
+                groups={s.groups}
+                onChange={(next) => setFilter(s.key, next)}
+                display={
+                  s.key === 'start_year' ? (year) => `since ${year}` : undefined
                 }
-                data-chosen={value ? '' : undefined}
-              >
-                <option value="">{s.any}</option>
-                {/* A value set elsewhere (a column filter, a link) that is not
-                  in the list still shows as chosen. */}
-                {value && !known && (
-                  <option value={value}>
-                    {s.key === 'start_year' ? `since ${value}` : value}
-                  </option>
-                )}
-                {s.groups.map((group) =>
-                  group.label ? (
-                    <optgroup key={group.label} label={group.label}>
-                      {group.options.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ) : (
-                    group.options.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))
-                  )
-                )}
-              </select>
+              />
               {s.key === 'start_year' &&
                 filters.end_year &&
                 ` to ${filters.end_year}`}

@@ -226,42 +226,6 @@
   font-size: 1rem;
   line-height: 2.25rem;
 }
-.sentence select {
-  /* Size each choice to its chosen option, so the sentence reads as one. */
-  field-sizing: content;
-  max-width: 100%;
-  text-overflow: ellipsis;
-  appearance: none;
-  border: 0;
-  border-bottom: 1px solid var(--muted-foreground);
-  border-radius: 0;
-  background: transparent
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-    no-repeat right 0.125rem center / 0.875rem;
-  padding: 0 1.125rem 0 0.125rem;
-  font-weight: 600;
-  color: var(--foreground);
-  cursor: pointer;
-}
-/* Where a select cannot size to its content (Firefox, older Safari), a
-   long option must not break the sentence apart. */
-@supports not (field-sizing: content) {
-  .sentence select {
-    max-width: 14rem;
-  }
-}
-.sentence select:hover {
-  border-bottom-color: var(--foreground);
-}
-.sentence select[data-chosen] {
-  border-bottom: 2px solid var(--link);
-  color: var(--link);
-}
-.sentence select:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
 /* Under the short table: how many, and the way to all of them. */
 .tableFooter {
   display: flex;
