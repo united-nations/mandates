@@ -122,8 +122,6 @@
   scroll-margin-top: 6rem;
 }
 .groupTitle {
-  border-inline-start: 4px solid var(--tone, var(--border));
-  padding-inline-start: 0.75rem;
   font-size: 1.5rem;
   line-height: 2rem;
   font-weight: 700;
@@ -149,8 +147,7 @@
   color: var(--muted-foreground);
 }
 
-/* Organization cards (Results' EntityCard): white, a hairline border and
-   a soft shadow; no group or Goal colour. Every card has the same three
+/* Organization cards: white, a hairline border, no shadow or lift; no group or Goal colour. Every card has the same three
    rows (head, frame, links); subgrid lines the rows up across a grid row. */
 .grid {
   display: grid;
@@ -173,21 +170,12 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 1rem;
-  padding: 1.25rem 1.25rem 1rem;
+  border-radius: var(--radius-lg, 0.5rem);
+  padding: 1rem;
   background: white;
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.05),
-    0 6px 20px -8px rgb(0 0 0 / 0.14);
-  transition:
-    transform 200ms var(--ease-out),
-    box-shadow 200ms var(--ease-out);
 }
 .card:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 2px 4px rgb(0 0 0 / 0.06),
-    0 14px 32px -10px rgb(0 0 0 / 0.22);
+  background: var(--muted);
 }
 .card:has(.cardOpen:focus-visible) {
   outline: 2px solid var(--color-un-blue);
