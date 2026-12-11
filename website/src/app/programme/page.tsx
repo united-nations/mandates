@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { LookScope, SectionTitle } from '@/components/look'
@@ -61,12 +62,16 @@ export default async function ProgrammeRoute({
   const found = findProgramme(one(params, 'entity'), one(params, 'sp'))
   return (
     <LookScope>
-      <PrototypeBar
-        newPage="The shared programme page: one entity or subprogramme with its mandates, resources and results, the same on all three sites."
-      />
+      <PrototypeBar newPage="The shared programme page: one entity or subprogramme with its mandates, resources and results, the same on all three sites." />
       <div className={`${questions.container} pt-8 pb-24 sm:pt-12`}>
         {found ? (
-          <Programme entity={found.entity} subprogramme={found.subprogramme} />
+          <>
+            <Programme
+              entity={found.entity}
+              subprogramme={found.subprogramme}
+            />
+            <AlsoHere code={found.entity.code} />
+          </>
         ) : (
           <Missing sp={one(params, 'sp').toUpperCase()} />
         )}
@@ -201,8 +206,17 @@ function CitedDocuments({
               >
                 {document.symbol}
               </Link>
-              <span className="text-sm leading-snug" {...titleSrc(document.title, 'public.unified_documents.display_title', document.symbol)}>
-                {document.title ? plainTitle(document.title, document.symbol) : (
+              <span
+                className="text-sm leading-snug"
+                {...titleSrc(
+                  document.title,
+                  'public.unified_documents.display_title',
+                  document.symbol
+                )}
+              >
+                {document.title ? (
+                  plainTitle(document.title, document.symbol)
+                ) : (
                   <span className="text-[var(--muted-foreground)]">
                     No title in the registry
                   </span>
@@ -267,6 +281,44 @@ function Missing({ sp }: { sp: string }) {
               href={links.programme(entity.key)}
             >
               <b>{entity.code}</b> {entity.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** Links from the entity to the other pages of this site about it (not
+ * in the shared component, which is the same on all three sites). */
+function AlsoHere({ code }: { code: string }) {
+  const links = [
+    {
+      href: `/secretariat/reports?${new URLSearchParams({ office: code })}`,
+      label: `Reports of the Secretary-General on documents ${code} cites`,
+    },
+    {
+      href: `/focal-points/directory?${new URLSearchParams({ q: code })}`,
+      label: `Focal points of ${code}`,
+    },
+    {
+      href: `/secretariat/who-implements?${new URLSearchParams({ office: code })}`,
+      label: `${code} among all entities: who asks it, cross-citations`,
+    },
+  ]
+  return (
+    <section aria-labelledby="also-here" className="mt-14 border-t pt-8">
+      <h2 id="also-here" className="text-2xl font-bold tracking-tight">
+        Also on this site
+      </h2>
+      <ul className="mt-4 grid gap-2">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-un-blue-text hover:underline"
+            >
+              {link.label} <ArrowRight aria-hidden className="size-4" />
             </Link>
           </li>
         ))}
