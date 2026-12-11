@@ -214,12 +214,20 @@ export function CitationCounts({
                       title={entity.entityLong ?? entity.entity}
                     >
                       <div className="flex min-w-0 items-center gap-1.5 whitespace-nowrap">
-                        <EntityBadge
-                          entity={entity.entity}
-                          entityLong={entity.entityLong}
-                          className="font-normal"
-                          truncate
-                        />
+                        {/* The entity opens its panel (all entities have
+                            one; it links to the entity page where there is
+                            one). The arrow at the end opens its documents. */}
+                        <Link
+                          href={`/secretariat/who-implements?${new URLSearchParams({ office: entity.entity })}`}
+                          className="min-w-0 rounded hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                        >
+                          <EntityBadge
+                            entity={entity.entity}
+                            entityLong={entity.entityLong}
+                            className="font-normal"
+                            truncate
+                          />
+                        </Link>
                         {marked && <ChipDot />}
                       </div>
                     </TableCell>

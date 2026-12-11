@@ -122,8 +122,32 @@ function agendaOnPage(href: string) {
   })}`
 }
 
-/** A suggestion group with links into the site's own pages. */
-export function onSitePages(group: SuggestGroup, anchor: string): SuggestGroup {
+/** Landing D: each thing opens its own page. An entity opens its entity
+ * page and an agenda item its body page (as the suggestions give them);
+ * one of the four main bodies opens its body page, not the agenda view. */
+function toOwnPage(group: SuggestGroup): SuggestGroup {
+  if (group.id !== 'body') return group
+  return {
+    ...group,
+    items: group.items.map((item) => {
+      const url = new URL(item.href, 'https://local.invalid')
+      const body = url.searchParams.get('agenda_body')
+      return url.pathname === '/secretariat/agenda-items' && body
+        ? { ...item, href: `/bodies/${encodeURIComponent(body)}` }
+        : item
+    }),
+  }
+}
+
+/** A suggestion group with links into the site's own pages. With
+ * `ownPages` (Landing D), entities, bodies and agenda items open their
+ * own page, not a filtered table. */
+export function onSitePages(
+  group: SuggestGroup,
+  anchor: string,
+  ownPages = false
+): SuggestGroup {
+  if (ownPages) return toOwnPage(group)
   if (group.id === 'agenda')
     return {
       ...group,

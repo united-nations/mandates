@@ -100,8 +100,16 @@ export async function LandingSectionNav({
       : href
   const current = subtabOf(pathname)
   const page = PAGES[pathname]
+  // Landing D: the tab names the place (a noun); the h1 asks its question.
+  // The agenda of a body is on the body page, so Bodies has one view.
+  const d = layout === 'landing-d'
+  const views = d && current?.key === 'bodies' ? undefined : current?.views
   const title = current
-    ? current.label
+    ? d
+      ? current.key === 'reports'
+        ? 'How is it implemented?'
+        : current.question
+      : current.label
     : pathname === '/secretariat/compare-versions'
       ? 'Compare versions'
       : (page?.title ?? '')
@@ -147,12 +155,12 @@ export async function LandingSectionNav({
         <header className="pt-8 pb-8">
           <h1 className={styles.h1}>{title}</h1>
           {intro && <p className={`${styles.intro} max-w-3xl`}>{intro}</p>}
-          {current?.views && (
+          {views && (
             <ul
               aria-label="Views"
               className="mt-6 inline-flex rounded-full border p-0.5 text-sm"
             >
-              {current.views.map((view) => (
+              {views.map((view) => (
                 <li key={view.href}>
                   <Link
                     href={keep(view.href)}

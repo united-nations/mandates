@@ -204,7 +204,18 @@ function OfficeDetail({
             <ul className={`${styles.bodies} mt-3`}>
               {bodies.map((entry) => (
                 <li key={entry.body ?? 'none'}>
-                  <span>{bodyName(entry.body, names)}</span>
+                  <span>
+                    {tablePath && entry.body ? (
+                      <Link
+                        href={tableHref({ organ: entry.body })}
+                        className={styles.link}
+                      >
+                        {bodyName(entry.body, names)}
+                      </Link>
+                    ) : (
+                      bodyName(entry.body, names)
+                    )}
+                  </span>
                   <span className={styles.number}>{entry.count}</span>
                   <span className={styles.bar} aria-hidden>
                     <span
@@ -224,6 +235,19 @@ function OfficeDetail({
             )}
           </>
         )}
+      </section>
+
+      <section>
+        <h3 className="text-base font-semibold">Reports</h3>
+        <p className="mt-2 text-sm">
+          <Link
+            href={`/secretariat/reports?${new URLSearchParams({ office: office.code })}`}
+            className={`${styles.link} font-semibold`}
+          >
+            Reports of the Secretary-General on its documents
+            <ArrowRight aria-hidden className="ms-1 inline size-3.5" />
+          </Link>
+        </p>
       </section>
 
       {cross && (

@@ -23,6 +23,7 @@ import {
   useOpenSuggestion,
   useSuggestions,
 } from './suggestions'
+import { useHomeLayout } from '@/lib/home-layout-client'
 import { OPEN_SEARCH_EVENT } from './events'
 
 /** The same examples as the search field of the home. */
@@ -52,7 +53,10 @@ export function HeaderSearch() {
   const { trimmed, searchable, loading, failed, groups, didYouMean } =
     useSuggestions(query)
   const openSuggestion = useOpenSuggestion(TABLE_ANCHOR)
-  const shown = groups.map((group) => onSitePages(group, TABLE_ANCHOR))
+  const ownPages = useHomeLayout() === 'landing-d'
+  const shown = groups.map((group) =>
+    onSitePages(group, TABLE_ANCHOR, ownPages)
+  )
 
   const show = useCallback((initial = '') => {
     setQuery(initial)

@@ -372,62 +372,67 @@ export async function FamiliarView({
               </Suspense>
             </div>
 
-            {/* What is a mandate: part of question 1, under the table. */}
-            <div className={q.container}>
-              <div id="what-is-a-mandate" className={`${q.question} mt-14`}>
-                <header className={`${q.questionHead} ${styles.headBelowNav}`}>
-                  <h3 className={styles.h3}>What is a mandate?</h3>
-                  <p className={`${styles.body} mt-3`}>
-                    {explainerTexts.mainHeader.whatIsAMandate}
-                  </p>
-                  <Link href="/about" className={`${styles.more} mt-6`}>
-                    How the registry is made{' '}
-                    <ArrowRight aria-hidden className="size-4" />
-                  </Link>
-                </header>
-                <div>
-                  <dl className={styles.figuresRow}>
-                    <div>
-                      <dt>mandate documents</dt>
-                      <dd>{n(figures.documents)}</dd>
-                    </div>
-                    <div>
-                      <dt>mandating bodies</dt>
-                      <dd>{mandatingBodies.length}</dd>
-                    </div>
-                    <div>
-                      <dt>years covered</dt>
-                      <dd>
-                        {figures.firstYear}–{figures.lastYear}
-                      </dd>
-                    </div>
-                  </dl>
-                  <figure aria-labelledby="example-caption" className="mt-10">
-                    <figcaption
-                      id="example-caption"
-                      className={`${styles.h3} mb-3`}
-                    >
-                      What a document shows when you open it
-                      <span
-                        className={`${styles.body} mt-1 block font-normal text-muted-foreground`}
+            {/* What is a mandate: part of question 1, under the table. In the
+                landing layouts it is on the landing page. */}
+            {!landing && (
+              <div className={q.container}>
+                <div id="what-is-a-mandate" className={`${q.question} mt-14`}>
+                  <header
+                    className={`${q.questionHead} ${styles.headBelowNav}`}
+                  >
+                    <h3 className={styles.h3}>What is a mandate?</h3>
+                    <p className={`${styles.body} mt-3`}>
+                      {explainerTexts.mainHeader.whatIsAMandate}
+                    </p>
+                    <Link href="/about" className={`${styles.more} mt-6`}>
+                      How the registry is made{' '}
+                      <ArrowRight aria-hidden className="size-4" />
+                    </Link>
+                  </header>
+                  <div>
+                    <dl className={styles.figuresRow}>
+                      <div>
+                        <dt>mandate documents</dt>
+                        <dd>{n(figures.documents)}</dd>
+                      </div>
+                      <div>
+                        <dt>mandating bodies</dt>
+                        <dd>{mandatingBodies.length}</dd>
+                      </div>
+                      <div>
+                        <dt>years covered</dt>
+                        <dd>
+                          {figures.firstYear}–{figures.lastYear}
+                        </dd>
+                      </div>
+                    </dl>
+                    <figure aria-labelledby="example-caption" className="mt-10">
+                      <figcaption
+                        id="example-caption"
+                        className={`${styles.h3} mb-3`}
                       >
-                        A preview with one line per section. The sidebar has the
-                        full lists, the text and the links.
-                      </span>
-                    </figcaption>
-                    <Suspense
-                      fallback={<LoadingSkeleton variant="list" count={6} />}
-                    >
-                      <SidebarExamples
-                        symbols={SIDEBAR_EXAMPLES}
-                        budgetVersion={pageData.active.slug}
-                        ppbVersion={query.get('ppb_version') ?? undefined}
-                      />
-                    </Suspense>
-                  </figure>
+                        What a document shows when you open it
+                        <span
+                          className={`${styles.body} mt-1 block font-normal text-muted-foreground`}
+                        >
+                          A preview with one line per section. The sidebar has
+                          the full lists, the text and the links.
+                        </span>
+                      </figcaption>
+                      <Suspense
+                        fallback={<LoadingSkeleton variant="list" count={6} />}
+                      >
+                        <SidebarExamples
+                          symbols={SIDEBAR_EXAMPLES}
+                          budgetVersion={pageData.active.slug}
+                          ppbVersion={query.get('ppb_version') ?? undefined}
+                        />
+                      </Suspense>
+                    </figure>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </section>
         )}
 
