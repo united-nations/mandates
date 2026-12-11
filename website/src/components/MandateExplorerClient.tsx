@@ -49,6 +49,8 @@ interface MandateExplorerClientProps {
   /** With `foldedToolbar`: the filter sentence, on one row with the
    * "Options" button, right above the table. */
   lead?: ReactNode
+  /** The order control, on the line under `lead`. */
+  order?: ReactNode
 }
 
 export function MandateExplorerClient({
@@ -59,6 +61,7 @@ export function MandateExplorerClient({
   foldedToolbar = false,
   defaultPageSize = 15,
   lead,
+  order,
 }: MandateExplorerClientProps) {
   const { filters, setFilter } = useFilters()
   const searchParams = useSearchParams()
@@ -158,80 +161,88 @@ export function MandateExplorerClient({
             band widening. */}
         <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
           {foldedToolbar ? (
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-              <div className="min-w-0 flex-1">{lead}</div>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <button
-                    type="button"
-                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-un-blue data-[state=open]:bg-accent data-[state=open]:text-foreground"
-                  >
-                    <SlidersHorizontal aria-hidden className="size-4" />
-                    Options
-                    {optionsChanged && (
-                      <>
-                        <span
-                          aria-hidden
-                          className="size-1.5 rounded-full bg-un-blue"
-                        />
-                        <span className="sr-only">(changed)</span>
-                      </>
-                    )}
-                  </button>
-                </PopoverTrigger>
-                <PopoverContent align="end" className="w-80 space-y-4 text-sm">
-                  <div>
-                    <label className="flex cursor-pointer items-center justify-between gap-3 font-medium">
-                      Group versions
-                      <Switch
-                        aria-describedby="options-group-help"
-                        checked={filters.group === '1'}
-                        onCheckedChange={(checked) =>
-                          setFilter('group', checked ? '1' : undefined)
-                        }
-                      />
-                    </label>
-                    <p
-                      id="options-group-help"
-                      className="mt-1 text-muted-foreground"
+            // Line 1: the filter sentence. Line 2: the order (every choice
+            // visible) and the table options.
+            <div className="mb-4 space-y-3">
+              {lead}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                {order}
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <button
+                      type="button"
+                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-un-blue data-[state=open]:bg-accent data-[state=open]:text-foreground"
                     >
-                      {explainerTexts.versionMatching.groupTooltip}
-                    </p>
-                  </div>
-                  <div role="group" aria-labelledby="options-citations">
-                    <p id="options-citations" className="font-medium">
-                      Citations from
-                    </p>
-                    <div className="-ms-1.5 mt-1">
-                      <CitationBudgetSelect
-                        versions={versions}
-                        activeVersionSlug={activeVersionSlug}
-                      />
-                    </div>
-                  </div>
-                  <div
-                    role="group"
-                    aria-labelledby="options-columns"
-                    className="hidden lg:block"
+                      <SlidersHorizontal aria-hidden className="size-4" />
+                      Options
+                      {optionsChanged && (
+                        <>
+                          <span
+                            aria-hidden
+                            className="size-1.5 rounded-full bg-un-blue"
+                          />
+                          <span className="sr-only">(changed)</span>
+                        </>
+                      )}
+                    </button>
+                  </PopoverTrigger>
+                  <PopoverContent
+                    align="end"
+                    className="w-80 space-y-4 text-sm"
                   >
-                    <p id="options-columns" className="font-medium">
-                      Columns
-                    </p>
-                    <div className="-ms-1.5 mt-1">
-                      <ColumnPicker
-                        visibleColumns={visibleColumns}
-                        onToggle={handleToggleColumn}
-                        onReset={handleResetColumns}
-                        facets={{
-                          organCounts: organs,
-                          entityCounts: entities,
-                          filterOptions,
-                        }}
-                      />
+                    <div>
+                      <label className="flex cursor-pointer items-center justify-between gap-3 font-medium">
+                        Group versions
+                        <Switch
+                          aria-describedby="options-group-help"
+                          checked={filters.group === '1'}
+                          onCheckedChange={(checked) =>
+                            setFilter('group', checked ? '1' : undefined)
+                          }
+                        />
+                      </label>
+                      <p
+                        id="options-group-help"
+                        className="mt-1 text-muted-foreground"
+                      >
+                        {explainerTexts.versionMatching.groupTooltip}
+                      </p>
                     </div>
-                  </div>
-                </PopoverContent>
-              </Popover>
+                    <div role="group" aria-labelledby="options-citations">
+                      <p id="options-citations" className="font-medium">
+                        Citations from
+                      </p>
+                      <div className="-ms-1.5 mt-1">
+                        <CitationBudgetSelect
+                          versions={versions}
+                          activeVersionSlug={activeVersionSlug}
+                        />
+                      </div>
+                    </div>
+                    <div
+                      role="group"
+                      aria-labelledby="options-columns"
+                      className="hidden lg:block"
+                    >
+                      <p id="options-columns" className="font-medium">
+                        Columns
+                      </p>
+                      <div className="-ms-1.5 mt-1">
+                        <ColumnPicker
+                          visibleColumns={visibleColumns}
+                          onToggle={handleToggleColumn}
+                          onReset={handleResetColumns}
+                          facets={{
+                            organCounts: organs,
+                            entityCounts: entities,
+                            filterOptions,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </PopoverContent>
+                </Popover>
+              </div>
             </div>
           ) : (
             <div className="mb-4">

@@ -582,13 +582,13 @@ a.docTitle:focus-visible {
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* As the area tiles of UN Results: the colour of the body over a dark
+  /* As the area tiles of UN Results: a tone of the photo over a dark
      base where the text is, and a light shade at the top for the credit. */
   background:
     linear-gradient(
       to top,
-      color-mix(in oklab, var(--body, #1b1a17) 55%, black) 0%,
-      color-mix(in oklab, var(--body, #1b1a17) 45%, transparent) 42%,
+      color-mix(in oklab, var(--tint, #1b1a17) 70%, black) 0%,
+      color-mix(in oklab, var(--tint, #1b1a17) 55%, transparent) 42%,
       transparent 78%
     ),
     linear-gradient(to top, rgb(0 0 0 / 0.5), transparent 60%),

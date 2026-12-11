@@ -46,7 +46,7 @@ export function ExampleCarousel({ slides }: { slides: Slide[] }) {
       <Link
         href={slide.href}
         scroll={false}
-        aria-label={`Open ${slide.symbol} in the sidebar`}
+        aria-label={`See all of it: open ${slide.symbol} in the sidebar`}
         className="group relative mt-3 block rounded-lg border bg-white shadow-[-8px_0_24px_-12px_rgb(0_0_0/0.25)] transition-shadow hover:shadow-[-8px_0_28px_-10px_rgb(0_0_0/0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue"
       >
         {/* A preview: the label names the link, the real sidebar has the
@@ -54,7 +54,7 @@ export function ExampleCarousel({ slides }: { slides: Slide[] }) {
         <div aria-hidden>{slide.body}</div>
         <span className="flex items-center gap-1.5 border-t px-5 py-3 text-sm font-medium text-un-blue-text group-hover:underline">
           <PanelRightOpen aria-hidden className="size-4" />
-          Open {slide.symbol} in the sidebar
+          See all of it: open {slide.symbol} in the sidebar
         </span>
       </Link>
     </div>

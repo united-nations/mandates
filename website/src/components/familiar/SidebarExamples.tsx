@@ -154,8 +154,15 @@ export async function SidebarExamples({
                 .filter((x) => x !== null)
                 .map((section) => (
                   <div key={section.heading} className="py-3">
-                    <dt className="font-semibold">{section.heading}</dt>
-                    <dd className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
+                    {/* Each section is cut to one line, with a "more" mark:
+                        the sidebar has all of it. */}
+                    <dt className="flex items-baseline justify-between gap-3 font-semibold">
+                      {section.heading}
+                      <span className="shrink-0 text-sm font-medium text-un-blue-text">
+                        more ›
+                      </span>
+                    </dt>
+                    <dd className="mt-0.5 line-clamp-1 text-sm text-muted-foreground">
                       {section.summary}
                     </dd>
                   </div>

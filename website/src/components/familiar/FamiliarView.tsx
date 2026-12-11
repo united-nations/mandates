@@ -50,6 +50,7 @@ import { getSuggestIndex } from '@/lib/suggest/load'
 import styles from './familiar.module.css'
 import { ScrollSpyNav } from './ScrollSpyNav'
 import { SidebarExamples } from './SidebarExamples'
+import { SortToggle } from './SortToggle'
 import { EXPENDITURE_YEAR } from '@/lib/entity-expenditure'
 import { ScrollToTable } from './ScrollToTable'
 import { SentenceFilter, type SentenceGroup } from './SentenceFilter'
@@ -94,7 +95,6 @@ const SUBJECT_GROUPS = [
 /** The sections of the page, for the "On this page" bar. */
 const QUESTIONS = [
   { number: '1', label: 'What is the UN asked to do?', href: '#what' },
-  { number: '', label: 'What is a mandate?', href: '#what-is-a-mandate' },
   { number: '2', label: 'Who asks?', href: '#who-asks' },
   { number: '3', label: 'Who implements?', href: '#who-implements' },
   { number: '4', label: 'How is it implemented?', href: '#how' },
@@ -301,7 +301,10 @@ export async function FamiliarView({ params }: { params: Params }) {
           <Suspense
             fallback={
               <div className={q.container}>
-                <div className="mb-4">{sentence}</div>
+                <div className="mb-4 space-y-3">
+                  {sentence}
+                  <div className="h-8" />
+                </div>
                 <LoadingSkeleton variant="list" count={TABLE_ROWS} />
               </div>
             }
@@ -314,62 +317,68 @@ export async function FamiliarView({ params }: { params: Params }) {
               foldedToolbar
               defaultPageSize={TABLE_ROWS}
               lead={sentence}
+              order={<SortToggle />}
             />
           </Suspense>
         </div>
-      </section>
 
-      <div className={q.container}>
-        {/* ---------------- What is a mandate: the registry in numbers ---------------- */}
-        <section
-          id="what-is-a-mandate"
-          aria-labelledby="what-is-a-mandate-title"
-          className={`${styles.section} ${q.question} mt-14`}
-        >
-          <header className={`${q.questionHead} ${styles.headBelowNav}`}>
-            <h2 id="what-is-a-mandate-title" className={styles.h2}>
-              What is a mandate?
-            </h2>
-            <p className={`${styles.body} mt-3`}>
-              {explainerTexts.mainHeader.whatIsAMandate}
-            </p>
-            <Link href="/about" className={`${styles.more} mt-6`}>
-              How the registry is made{' '}
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </header>
-          <div>
-            <dl className={styles.figuresRow}>
-              <div>
-                <dt>mandate documents</dt>
-                <dd>{n(figures.documents)}</dd>
-              </div>
-              <div>
-                <dt>mandating bodies</dt>
-                <dd>{mandatingBodies.length}</dd>
-              </div>
-              <div>
-                <dt>years covered</dt>
-                <dd>
-                  {figures.firstYear}–{figures.lastYear}
-                </dd>
-              </div>
-            </dl>
-            <figure aria-labelledby="example-caption" className="mt-10">
-              <figcaption id="example-caption" className={`${styles.h3} mb-3`}>
-                What a document shows when you open it
-              </figcaption>
-              <Suspense fallback={<LoadingSkeleton variant="list" count={6} />}>
-                <SidebarExamples
-                  symbols={SIDEBAR_EXAMPLES}
-                  budgetVersion={pageData.active.slug}
-                  ppbVersion={query.get('ppb_version') ?? undefined}
-                />
-              </Suspense>
-            </figure>
+        {/* What is a mandate: part of question 1, under the table. */}
+        <div className={q.container}>
+          <div id="what-is-a-mandate" className={`${q.question} mt-14`}>
+            <header className={`${q.questionHead} ${styles.headBelowNav}`}>
+              <h3 className={styles.h3}>What is a mandate?</h3>
+              <p className={`${styles.body} mt-3`}>
+                {explainerTexts.mainHeader.whatIsAMandate}
+              </p>
+              <Link href="/about" className={`${styles.more} mt-6`}>
+                How the registry is made{' '}
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </header>
+            <div>
+              <dl className={styles.figuresRow}>
+                <div>
+                  <dt>mandate documents</dt>
+                  <dd>{n(figures.documents)}</dd>
+                </div>
+                <div>
+                  <dt>mandating bodies</dt>
+                  <dd>{mandatingBodies.length}</dd>
+                </div>
+                <div>
+                  <dt>years covered</dt>
+                  <dd>
+                    {figures.firstYear}–{figures.lastYear}
+                  </dd>
+                </div>
+              </dl>
+              <figure aria-labelledby="example-caption" className="mt-10">
+                <figcaption
+                  id="example-caption"
+                  className={`${styles.h3} mb-3`}
+                >
+                  What a document shows when you open it
+                  <span
+                    className={`${styles.body} mt-1 block font-normal text-muted-foreground`}
+                  >
+                    A preview with one line per section. The sidebar has the
+                    full lists, the text and the links.
+                  </span>
+                </figcaption>
+                <Suspense
+                  fallback={<LoadingSkeleton variant="list" count={6} />}
+                >
+                  <SidebarExamples
+                    symbols={SIDEBAR_EXAMPLES}
+                    budgetVersion={pageData.active.slug}
+                    ppbVersion={query.get('ppb_version') ?? undefined}
+                  />
+                </Suspense>
+              </figure>
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <div className={q.container}>
         {/* ---------------- 2. Who asks ---------------- */}

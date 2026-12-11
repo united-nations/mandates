@@ -19,6 +19,9 @@ export type Chamber = {
     height: number
     alt: string
     credit: string
+    /** The overlay colour: a dark tone sampled from the photo (median-cut
+     * palette of the whole image), so the gradient matches the photo. */
+    tint: string
     licence: string
     licenceUrl: string | null
     sourceUrl: string
@@ -42,6 +45,7 @@ export const CHAMBERS: Record<ChamberCode, Chamber> = {
       height: 1363,
       alt: 'The General Assembly Hall in New York before the general debate of 2015: the rows of delegation seats under the dome lights.',
       credit: 'UN Photo/Cia Pak',
+      tint: '#4f4a2e',
       licence: 'UN Photo guidelines',
       licenceUrl: 'https://media.un.org/photo/en/guidelines',
       sourceUrl: 'https://www.flickr.com/photos/un_photo/21726534098/',
@@ -60,6 +64,7 @@ export const CHAMBERS: Record<ChamberCode, Chamber> = {
       height: 1365,
       alt: 'The empty Security Council Chamber: the horseshoe table under the mural by Per Krohg.',
       credit: 'UN Photo/Manuel Elías',
+      tint: '#5b482e',
       licence: 'UN Photo guidelines',
       licenceUrl: 'https://media.un.org/photo/en/guidelines',
       sourceUrl: 'https://www.flickr.com/photos/un_photo/43377019454/',
@@ -78,6 +83,7 @@ export const CHAMBERS: Record<ChamberCode, Chamber> = {
       height: 1363,
       alt: 'The Economic and Social Council Chamber in New York during a meeting, with its striped curtain behind the podium.',
       credit: 'UN Photo/Manuel Elías',
+      tint: '#6b3a1e',
       licence: 'UN Photo guidelines',
       licenceUrl: 'https://media.un.org/photo/en/guidelines',
       sourceUrl: 'https://www.flickr.com/photos/un_photo/31877677223/',
@@ -96,6 +102,7 @@ export const CHAMBERS: Record<ChamberCode, Chamber> = {
       height: 1365,
       alt: 'Room XX of the Palais des Nations in Geneva, where the Human Rights Council meets, under the coloured ceiling by Miquel Barceló.',
       credit: 'UN Photo/Pierre Albouy',
+      tint: '#4f6f7e',
       licence: 'UN Photo guidelines',
       licenceUrl: 'https://media.un.org/photo/en/guidelines',
       sourceUrl: 'https://www.flickr.com/photos/unisgeneva/25377822715/',

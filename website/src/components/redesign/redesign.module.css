@@ -281,7 +281,11 @@
   font-size: 0.875rem;
   color: var(--muted-foreground);
 }
-.officeHead > span:nth-child(n + 3) {
+/* "Entity" is over the code and the name. */
+.officeHead > span:first-child {
+  grid-column: span 2;
+}
+.officeHead > span:nth-child(n + 2) {
   text-align: right;
 }
 .officeRows {

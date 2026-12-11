@@ -18,6 +18,7 @@ interface Props {
   defaultPageSize?: number
   /** See MandateExplorerClient. */
   lead?: ReactNode
+  order?: ReactNode
 }
 
 export async function MandateExplorerServer({
@@ -28,6 +29,7 @@ export async function MandateExplorerServer({
   foldedToolbar,
   defaultPageSize,
   lead,
+  order,
 }: Props) {
   const data = await dataPromise
   const selections = {
@@ -60,6 +62,7 @@ export async function MandateExplorerServer({
       foldedToolbar={foldedToolbar}
       defaultPageSize={defaultPageSize}
       lead={lead}
+      order={order}
       filteredSummary={
         hasDocumentScope(filters) ? (
           <Suspense

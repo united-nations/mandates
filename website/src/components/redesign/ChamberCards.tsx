@@ -1,15 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
-import { bodyColor } from './body-colors'
 import { CHAMBERS, type ChamberCode } from './chambers'
 import styles from './questions.module.css'
 import { src } from './src-attrs'
 
 /** The four chambers as photo tiles (as the area tiles of UN Results): a
- * dark gradient tinted in the colour of the body under the name, and the
- * credit as small text on the photo. The credits with their links are
- * repeated under the tiles (the tile itself is one link). */
+ * dark gradient in a tone of the photo under the name, and the credit on
+ * the photo. */
 export function ChamberCards({
   codes,
   counts,
@@ -27,7 +25,7 @@ export function ChamberCards({
 }) {
   const Heading = headingLevel
   return (
-    <figure>
+    <>
       <ul className={styles.chambers} data-count={codes.length}>
         {codes.map((code) => {
           const chamber = CHAMBERS[code]
@@ -36,7 +34,7 @@ export function ChamberCards({
             <li
               key={code}
               className={styles.chamber}
-              style={{ '--body': bodyColor(code) } as CSSProperties}
+              style={{ '--tint': chamber.photo.tint } as CSSProperties}
             >
               <Link href={href(code)} className={styles.chamberLink}>
                 <Image
@@ -80,17 +78,6 @@ export function ChamberCards({
           )
         })}
       </ul>
-      <figcaption className={styles.credit}>
-        Photos:{' '}
-        {codes.map((code, i) => (
-          <span key={code}>
-            {i > 0 && ' · '}
-            <a href={CHAMBERS[code].photo.sourceUrl}>
-              {CHAMBERS[code].name}, {CHAMBERS[code].photo.credit}
-            </a>
-          </span>
-        ))}
-      </figcaption>
-    </figure>
+    </>
   )
 }

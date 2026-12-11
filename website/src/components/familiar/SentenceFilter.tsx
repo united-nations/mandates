@@ -1,7 +1,6 @@
 'use client'
 
 import { useFilters } from '@/contexts/FilterContext'
-import { positiveTerms } from '@/lib/search-query'
 import type { FilterParamKey } from '@/lib/filter-constants'
 import styles from './familiar.module.css'
 
@@ -38,15 +37,6 @@ export function SentenceFilter({
   citedLabel: string
 }) {
   const { filters, setFilter } = useFilters()
-  // With a search the default order is the best match; without, the most
-  // cited (the table's default, no `sort_by`).
-  const ranked = !!filters.keyword && positiveTerms(filters.keyword).length > 0
-  const orders: SentenceOption[] = ranked
-    ? [
-        { value: 'citing_entities_desc', label: 'most cited first' },
-        { value: 'year_desc', label: 'newest first' },
-      ]
-    : [{ value: 'year_desc', label: 'newest first' }]
   const yearOptions = years.map((year) => ({
     value: String(year),
     label: `since ${year}`,
@@ -87,13 +77,6 @@ export function SentenceFilter({
       any: 'cited or not',
       groups: [{ label: '', options: [{ value: '1', label: citedLabel }] }],
     },
-    {
-      word: ',',
-      key: 'sort_by',
-      label: 'Order',
-      any: ranked ? 'best match first' : 'most cited first',
-      groups: [{ label: '', options: orders }],
-    },
   ]
 
   return (
@@ -107,13 +90,7 @@ export function SentenceFilter({
         // A document with a citing entity is cited: no choice to make.
         .filter((s) => !(s.key === 'cited' && filters.entity))
         .map((s) => {
-          const raw = (filters[s.key] as string | undefined) ?? ''
-          // Without a search, "most cited" is the default order: a sort
-          // left over from a cleared search reads as no choice.
-          const value =
-            s.key === 'sort_by' && !ranked && raw === 'citing_entities_desc'
-              ? ''
-              : raw
+          const value = (filters[s.key] as string | undefined) ?? ''
           const known = s.groups.some((g) =>
             g.options.some((o) => o.value === value)
           )
@@ -133,13 +110,7 @@ export function SentenceFilter({
                   in the list still shows as chosen. */}
                 {value && !known && (
                   <option value={value}>
-                    {s.key === 'start_year'
-                      ? `since ${value}`
-                      : s.key === 'sort_by'
-                        ? value === 'citing_entities_desc'
-                          ? 'most cited first'
-                          : 'in the order of a column'
-                        : value}
+                    {s.key === 'start_year' ? `since ${value}` : value}
                   </option>
                 )}
                 {s.groups.map((group) =>
