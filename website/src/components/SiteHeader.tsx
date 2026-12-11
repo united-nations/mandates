@@ -46,19 +46,20 @@ const focalPoints: MenuEntry = {
 
 const about: MenuEntry = { href: '/about', label: menuText.about }
 
-/** The inline links, shown from the lg breakpoint up: the two views and
- * About. The rest is under "More", a named menu, not a bare icon. */
-const navItems = [secretariatView, systemView, about]
+/** The inline links, shown from the lg breakpoint up: the two views. The
+ * rest (About too) is under "More", a named menu, not a bare icon. */
+const navItems = [secretariatView, systemView]
 
 /**
  * Below lg the same button reads "Menu" and also carries the inline links,
  * because the shared header's own mobile menu is switched off: one menu at
  * every width, not two side by side.
  */
-const narrowOnlyMenuItems = [secretariatView, systemView, about]
+const narrowOnlyMenuItems = [secretariatView, systemView]
 const menuItems: MenuEntry[] = [
   { href: '/technical-briefing', label: menuText.technicalBriefing },
   focalPoints,
+  about,
 ]
 
 function SiteMenuItem({
@@ -186,9 +187,10 @@ export function SiteHeader() {
           </Tooltip>
         }
       >
-        <div className="flex items-center gap-1">
-          <HeaderSearch />
+        <div className="flex items-center gap-2">
+          {/* Search at the far right, as on OpenUN. */}
           <SiteMenu activeHref={activeHref} />
+          <HeaderSearch />
         </div>
       </SharedSiteHeader>
     </div>

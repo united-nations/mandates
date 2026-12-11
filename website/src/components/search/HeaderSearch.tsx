@@ -146,9 +146,9 @@ export function HeaderSearch() {
         onClick={() => show()}
         aria-keyshortcuts={SHORTCUTS}
         aria-haspopup="dialog"
-        className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md px-1.5 text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none lg:border lg:px-3"
+        className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full px-2.5 text-sm text-foreground/80 ring-1 ring-border transition-colors ring-inset hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue focus-visible:outline-none lg:px-3"
       >
-        <Search aria-hidden className="size-5 lg:size-4" />
+        <Search aria-hidden className="size-4" />
         <span className="max-lg:sr-only">Search</span>
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
