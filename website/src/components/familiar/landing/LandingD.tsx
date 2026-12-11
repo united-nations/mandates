@@ -35,6 +35,7 @@ import {
 } from '@/lib/data/questions-home'
 import { getSecretariatProgrammes } from '@/lib/data/secretariat-programmes'
 import { explainerTexts } from '@/lib/en_text_contents'
+import { plainTitle } from '@/lib/plain-title'
 import { reportTitle } from '@/lib/report-title'
 import { SISTER_SITES } from '@/lib/sister-sites'
 import { groupId } from '@/lib/system-directory'
@@ -67,9 +68,9 @@ const SECTIONS = [
   { number: '', label: 'Who asks?', href: '#who-asks' },
   { number: '', label: 'Who implements?', href: '#who-implements' },
   { number: '', label: 'How is it implemented?', href: '#how' },
-  { number: '', label: 'Beyond the Secretariat', href: '#system' },
-  { number: '', label: 'Whom to contact', href: '#contact' },
-  { number: '', label: 'What changed', href: '#compare' },
+  { number: '', label: 'And beyond the Secretariat?', href: '#system' },
+  { number: '', label: 'Whom to contact?', href: '#contact' },
+  { number: '', label: 'What changed in a resolution?', href: '#compare' },
 ]
 
 /** "A/RES/79/206 (2024)"; Security Council symbols carry the year. */
@@ -182,12 +183,6 @@ export async function LandingD() {
             <div>
               <dt>bodies that adopted them</dt>
               <dd>{mandating.length}</dd>
-            </div>
-            <div>
-              <dt>years covered</dt>
-              <dd>
-                {figures.firstYear}–{figures.lastYear}
-              </dd>
             </div>
           </dl>
           <figure aria-labelledby="example-caption" className="mt-10">
@@ -304,10 +299,10 @@ export async function LandingD() {
         <Question
           id="who-implements"
           title="Who implements?"
-          answer={`Secretariat entities cite the documents behind their work in the budget. ${n(allEntities.size)} entities cite at least one document. Here they are by the nine priority areas of the budget${otherEntities.size ? `; ${otherEntities.size} more are in no area` : ''}.`}
+          answer={`Secretariat entities cite the documents behind their work in the budget. Here are the ${n(allEntities.size)} entities of the programme budget, by its nine priority areas${otherEntities.size ? ` (${otherEntities.size} are in no area)` : ''}. The page also lists the peacekeeping missions.`}
           more={{
             href: '/secretariat/who-implements',
-            label: `All ${n(allEntities.size)} entities`,
+            label: 'All entities',
           }}
         >
           <Rows label="Priority areas" columns={['Entities', 'Documents']}>
@@ -366,7 +361,7 @@ export async function LandingD() {
           answer={`The UN System has ${system.organizations} organizations: funds and programmes, specialized agencies and others. Each has its own governing bodies, which give it its mandate and approve its plans and budget.`}
           more={{
             href: '/system/resources',
-            label: `All ${n(system.organizations)} organizations`,
+            label: 'All UN System organizations',
           }}
         >
           <Rows label="Types of organization" columns={['Organizations']}>
@@ -410,7 +405,7 @@ export async function LandingD() {
               <Row
                 key={pair.newer.symbol}
                 href={`/compare?${new URLSearchParams({ a: pair.older.symbol, b: pair.newer.symbol })}`}
-                title={pair.newer.title}
+                title={plainTitle(pair.newer.title, pair.newer.symbol)}
                 sub={`${bodyName(pair.newer.body, names)} · ${withYear(pair.older)} → ${withYear(pair.newer)}`}
                 figures={[
                   {

@@ -98,15 +98,16 @@
   padding: 0 0.75rem;
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
-  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  background: white;
   color: var(--foreground);
 }
 .sessions a:hover {
-  background: var(--surface-warm-strong);
+  background: var(--muted);
 }
 .sessions a[aria-current='page'] {
-  background: var(--data-ink);
-  color: white;
+  border-color: var(--color-un-blue);
+  background: var(--accent);
   font-weight: 600;
 }
 .sessions a:focus-visible {

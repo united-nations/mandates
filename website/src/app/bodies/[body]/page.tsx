@@ -291,7 +291,6 @@ export default async function BodyPage({ params, searchParams }: Props) {
             <Breadcrumbs
               items={[
                 { href: '/', label: 'UN Mandate Registry' },
-                { href: '/secretariat', label: 'UN Secretariat' },
                 { href: '/secretariat/who-asks', label: 'Bodies' },
                 { label: chamber.name },
               ]}
@@ -358,7 +357,7 @@ export default async function BodyPage({ params, searchParams }: Props) {
                     'ppb2026.source_document_citations (default budget version)'
                   )}
                 >
-                  <dt>cited in the budget, by {n(cited.offices)} offices</dt>
+                  <dt>cited in the budget, by {n(cited.offices)} entities</dt>
                   <dd>
                     <Link
                       href={`/secretariat?${new URLSearchParams({ view: 'current', organ: code, cited: '1' })}`}
@@ -636,7 +635,7 @@ async function LightBodyPage({ short, long }: { short: string; long: string }) {
                   'ppb2026.source_document_citations (default budget version)'
                 )}
               >
-                <dt>cited in the budget, by {n(cited.offices)} offices</dt>
+                <dt>cited in the budget, by {n(cited.offices)} entities</dt>
                 <dd>
                   <Link
                     href={`/secretariat?${new URLSearchParams({ view: 'current', organ: short, cited: '1' })}`}

@@ -349,7 +349,7 @@ export default async function ReportsPage({
                         )}
                       >
                         {size > 1
-                          ? `${n(size)} reports of this series on this site, ${seriesYears[0]}–${seriesYears.at(-1)}`
+                          ? `${n(size)} reports of this series on this site, ${seriesYears[0] === seriesYears.at(-1) ? seriesYears[0] : `${seriesYears[0]}–${seriesYears.at(-1)}`}`
                           : 'No other report with this title on this site'}
                       </span>
                     </div>

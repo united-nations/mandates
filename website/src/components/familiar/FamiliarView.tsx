@@ -490,7 +490,7 @@ export async function FamiliarView({
                     ))}
                   </Rows>
                   <div>
-                    <h2 className={styles.h3}>Other bodies and commissions</h2>
+                    <h3 className={styles.h3}>Other bodies and commissions</h3>
                     <div className="mt-3">
                       <Rows label="Body" columns={['Documents']}>
                         {otherBodies.map((body) => (
@@ -508,7 +508,7 @@ export async function FamiliarView({
                   </div>
                   {notBodies.length > 0 && (
                     <div>
-                      <h2 className={styles.h3}>Also cited</h2>
+                      <h3 className={styles.h3}>Also cited</h3>
                       <p
                         className={`${styles.body} mt-1 text-muted-foreground`}
                       >

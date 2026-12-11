@@ -98,7 +98,7 @@ export function OfficeRows({
                     {office.count.toLocaleString('en')}
                     <span className={styles.officeUnit} aria-hidden>
                       {' '}
-                      documents
+                      {office.count === 1 ? 'document' : 'documents'}
                     </span>
                     <span className="sr-only"> cited</span>
                   </span>
