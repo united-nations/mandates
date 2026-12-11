@@ -145,12 +145,7 @@ export async function LandingSectionNav({
       )}
       <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
         <header className="pt-8 pb-8">
-          {current && (
-            <p className="text-sm font-semibold text-muted-foreground">
-              UN Secretariat · {current.question}
-            </p>
-          )}
-          <h1 className={`${styles.h1} mt-1`}>{title}</h1>
+          <h1 className={styles.h1}>{title}</h1>
           {intro && <p className={`${styles.intro} max-w-3xl`}>{intro}</p>}
           {current?.views && (
             <ul

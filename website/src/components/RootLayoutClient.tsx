@@ -31,6 +31,8 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
   const isModalOpen = useSelectedLayoutSegment('modal') !== null
   const isSectionPage =
     [
+      // The landing page of the landing layouts.
+      '/',
       '/secretariat',
       '/secretariat/entities-and-programs',
       '/secretariat/agenda-items',

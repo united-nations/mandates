@@ -1229,7 +1229,7 @@
           "scope": "this-site",
           "name": "Mandate Registry",
           "category": "Mandate Registry",
-          "url": "/secretariat?entity=UN-Women",
+          "url": "/secretariat?entity=UN+Women",
           "points": {
             "documents": {
               "value": true,
