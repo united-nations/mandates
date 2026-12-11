@@ -137,11 +137,21 @@
     grid-template-columns: 2.75rem minmax(0, 1fr) 4.5rem;
   }
 }
+/* The look of the documents table: a frame, a muted header row,
+   hairlines, 14px text. */
+.agendaFrame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 0.5rem);
+}
 .itemHead {
-  border-bottom: 1px solid var(--data-ink);
-  padding: 0 0 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+  align-items: center;
+  height: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0 0.75rem;
+  background: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--muted-foreground);
 }
 /* Two selectors, not nth-child(n + 3): the dev CSS compiler reads "+ 3"
@@ -152,11 +162,14 @@
 }
 .items > li {
   border-bottom: 1px solid var(--border);
-  padding: 0.625rem 0;
+  padding: 0.5rem 0.75rem;
   scroll-margin-top: 4rem;
 }
+.items > li:hover {
+  background: var(--muted);
+}
 .items > li:target {
-  background: color-mix(in oklab, #f2c94c 30%, white);
+  background: var(--accent);
 }
 .itemNumber {
   font-size: 0.875rem;
@@ -164,14 +177,14 @@
   font-variant-numeric: tabular-nums;
 }
 .itemTitle {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   text-wrap: pretty;
 }
 .itemCount {
   text-align: right;
-  font-size: 1.0625rem;
-  font-weight: 300;
+  font-size: 0.875rem;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 .itemCount a {
@@ -195,9 +208,10 @@
 .agendaGroup > summary {
   display: grid;
   gap: 0.125rem;
-  padding: 0.875rem 0.25rem;
+  padding: 0.5rem 0.75rem;
   cursor: pointer;
-  font-size: 1rem;
+  background: color-mix(in oklab, var(--muted) 60%, white);
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -207,7 +221,7 @@
   color: var(--muted-foreground);
 }
 .agendaGroup > summary:hover {
-  background: var(--surface-warm);
+  background: var(--muted);
 }
 .agendaGroup > summary:focus-visible {
   outline: 2px solid var(--focus);

@@ -160,13 +160,13 @@ export function AgendaTable({
   )
   if (groups.every((group) => group.label === null))
     return (
-      <div>
+      <div className={styles.agendaFrame}>
         {head}
         {list(nodes)}
       </div>
     )
   return (
-    <div>
+    <div className={styles.agendaFrame}>
       {head}
       {groups.map((group, index) => {
         if (!group.label) return <div key={index}>{list(group.nodes)}</div>
