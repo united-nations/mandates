@@ -63,7 +63,7 @@ const briefing: MenuEntry = {
  * site, as on Open UN: the four sections inline, the rest under "More".
  */
 const NAV: Record<
-  'default' | 'landing',
+  'default' | 'landing' | 'landing-d',
   { inline: MenuEntry[]; more: MenuEntry[] }
 > = {
   default: {
@@ -78,6 +78,20 @@ const NAV: Record<
       { href: '/secretariat/compare-versions', label: 'Compare' },
     ],
     more: [briefing, about],
+  },
+  // Landing D: two sections, as UN Results and Open UN; the rest under
+  // "More". Focal points and Compare also have a section on the home page.
+  'landing-d': {
+    inline: [
+      { href: '/secretariat', label: 'UN Secretariat' },
+      { href: '/system/resources', label: 'UN System' },
+    ],
+    more: [
+      focalPoints,
+      { href: '/compare', label: 'Compare versions' },
+      briefing,
+      about,
+    ],
   },
 }
 
@@ -156,18 +170,29 @@ function SiteMenu({
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const landing = isLanding(useHomeLayout())
-  const nav = NAV[landing ? 'landing' : 'default']
+  const layout = useHomeLayout()
+  const landing = isLanding(layout)
+  const nav =
+    NAV[layout === 'landing-d' ? 'landing-d' : landing ? 'landing' : 'default']
   const activeHref =
-    landing &&
-    (pathname === '/secretariat/compare-versions' ||
-      pathname.startsWith('/compare'))
-      ? '/secretariat/compare-versions'
-      : pathname.startsWith('/secretariat/')
-        ? '/secretariat'
-        : pathname.startsWith('/system/')
-          ? '/system/resources'
-          : pathname
+    layout === 'landing-d'
+      ? pathname.startsWith('/compare')
+        ? '/compare'
+        : pathname.startsWith('/secretariat/') ||
+            /^\/(mandate|bodies|programme)(\/|$)/.test(pathname)
+          ? '/secretariat'
+          : pathname.startsWith('/system/')
+            ? '/system/resources'
+            : pathname
+      : landing &&
+          (pathname === '/secretariat/compare-versions' ||
+            pathname.startsWith('/compare'))
+        ? '/secretariat/compare-versions'
+        : pathname.startsWith('/secretariat/')
+          ? '/secretariat'
+          : pathname.startsWith('/system/')
+            ? '/system/resources'
+            : pathname
   const headerContainer = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const header = headerContainer.current?.querySelector('header')

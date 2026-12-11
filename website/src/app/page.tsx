@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { LayoutBand } from '@/components/familiar/LayoutBand'
+import { LandingD } from '@/components/familiar/landing/LandingD'
 import { LandingPage } from '@/components/familiar/landing/LandingPage'
 import { getLandingData } from '@/components/familiar/landing/landing-data'
 import {
@@ -35,7 +36,12 @@ export default async function Home({
         : '/secretariat'
     )
   }
-  const data = await getLandingData()
+  const landing =
+    layout === 'landing-d' ? (
+      <LandingD />
+    ) : (
+      <LandingPage data={await getLandingData()} />
+    )
   return (
     <>
       <LayoutBand
@@ -44,7 +50,7 @@ export default async function Home({
         params={{}}
         remember={requested ?? undefined}
       />
-      <LandingPage data={data} />
+      {landing}
     </>
   )
 }
