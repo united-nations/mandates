@@ -31,6 +31,11 @@ const LAYOUTS: { id: HomeLayout; label: string; title: string }[] = [
     title:
       'A landing page as on Open UN (two boxes); Secretariat subtabs as count cards',
   },
+  {
+    id: 'landing-tasks',
+    label: 'Landing C',
+    title: 'A short landing page: six tasks, then the documents table',
+  },
 ]
 
 /**

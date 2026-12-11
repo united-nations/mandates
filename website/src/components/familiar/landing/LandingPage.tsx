@@ -42,9 +42,13 @@ export function LandingPage({
   data: LandingData
   layout: HomeLayout
 }) {
+  // C is the short page: the tasks and the table, then the footer zone.
+  const full = layout !== 'landing-tasks'
   return (
     <LookScope className={`${styles.homePage} pb-20`}>
-      {layout === 'landing-cards' ? (
+      {layout === 'landing-tasks' ? (
+        <HeroTasks data={data} />
+      ) : layout === 'landing-cards' ? (
         <HeroBoxes data={data} />
       ) : (
         <HeroEntries data={data} />
@@ -63,20 +67,22 @@ export function LandingPage({
         <DocumentsTable data={data} />
       </section>
 
-      <section aria-labelledby="areas" className={`${container} mt-16`}>
-        <SectionHead
-          id="areas"
-          title="Who implements, by priority area"
-          lead={`${n(data.counts.inAreas)} of the ${n(data.counts.entities)} Secretariat entities that cite documents are in the nine priority areas of the budget; the others are listed on the Entities page.`}
-          more={{
-            href: '/secretariat/who-implements',
-            label: `All ${n(data.counts.entities)} entities`,
-          }}
-        />
-        <div className="mt-6">
-          <AreaMosaic data={data} label="Priority areas" />
-        </div>
-      </section>
+      {full && (
+        <section aria-labelledby="areas" className={`${container} mt-16`}>
+          <SectionHead
+            id="areas"
+            title="Who implements, by priority area"
+            lead={`${n(data.counts.inAreas)} of the ${n(data.counts.entities)} Secretariat entities that cite documents are in the nine priority areas of the budget; the others are listed on the Entities page.`}
+            more={{
+              href: '/secretariat/who-implements',
+              label: `All ${n(data.counts.entities)} entities`,
+            }}
+          />
+          <div className="mt-6">
+            <AreaMosaic data={data} label="Priority areas" />
+          </div>
+        </section>
+      )}
 
       {layout === 'landing' && (
         <section aria-labelledby="contacts" className={`${container} mt-16`}>
@@ -106,9 +112,11 @@ export function LandingPage({
         </section>
       )}
 
-      <div className={`${container} mt-16`}>
-        <SisterSites />
-      </div>
+      {full && (
+        <div className={`${container} mt-16`}>
+          <SisterSites />
+        </div>
+      )}
 
       <section
         aria-labelledby="what-is-a-mandate"
@@ -321,6 +329,61 @@ function HeroBoxes({ data }: { data: LandingData }) {
           <FocalSearch id="box-focal-search" />
         </section>
       </div>
+    </header>
+  )
+}
+
+/** Variant C: six tasks, each one link with its count. */
+function HeroTasks({ data }: { data: LandingData }) {
+  const c = data.counts
+  const tasks = [
+    {
+      href: '/secretariat',
+      value: c.documents,
+      label: 'Find a document',
+      text: 'Resolutions and decisions, by body, entity, subject or year',
+    },
+    {
+      href: '/secretariat/who-asks',
+      value: c.bodies,
+      label: 'See what a body asked for',
+      text: 'The bodies, their agendas and the documents under each item',
+    },
+    {
+      href: '/secretariat/who-implements',
+      value: c.entities,
+      label: 'See what an entity is asked to do',
+      text: `Secretariat entities and the documents they cite in the ${data.budgetYear} budget`,
+    },
+    {
+      href: '/secretariat/reports',
+      value: c.reports,
+      label: 'Read the reports',
+      text: `Reports of the Secretary-General, linked to ${n(c.reportDocuments)} documents`,
+    },
+    {
+      href: '/focal-points/directory',
+      value: c.focalPoints,
+      label: 'Find whom to contact',
+      text: `Focal points in ${n(c.focalEntities)} UN entities who help Member States`,
+    },
+    {
+      href: '/system/resources',
+      value: c.organizations,
+      label: 'Look up a UN System organization',
+      text: 'Governing bodies and founding texts, with links to money and results',
+    },
+  ]
+  return (
+    <header className={`${container} pt-10 md:pt-14`}>
+      <Hero />
+      <nav aria-label="Tasks" className="mt-10">
+        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {tasks.map((task) => (
+            <CountCard key={task.href} {...task} />
+          ))}
+        </ul>
+      </nav>
     </header>
   )
 }

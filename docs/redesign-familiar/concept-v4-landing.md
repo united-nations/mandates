@@ -156,7 +156,7 @@ organization cards have no focal-point link.
   has them).
 - The reviewer prefers **B** (every section with its count in one screen).
 
-Ideas for a further variant, not built: a "task list" home (six task links
+Built as C (`?home=landing-tasks`): a "task list" home (six task links
 with counts, then the table only); or the entity as the hub (an entity search
 in the hero that opens the entity panel with mandates, contacts, money and
 results).

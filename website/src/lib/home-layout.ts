@@ -9,6 +9,7 @@ export const HOME_LAYOUTS = [
   'tabs',
   'landing',
   'landing-cards',
+  'landing-tasks',
 ] as const
 export type HomeLayout = (typeof HOME_LAYOUTS)[number]
 
@@ -24,4 +25,6 @@ export function parseHomeLayout(value: unknown): HomeLayout | null {
 
 /** The landing layouts (a landing page and sections in tabs). */
 export const isLanding = (layout: HomeLayout) =>
-  layout === 'landing' || layout === 'landing-cards'
+  layout === 'landing' ||
+  layout === 'landing-cards' ||
+  layout === 'landing-tasks'
