@@ -1,8 +1,4 @@
-'use client'
-
-import { usePathname } from 'next/navigation'
 import { LookScope } from '@/components/look'
-import { useFilters } from '@/contexts/FilterContext'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { Breadcrumbs } from './Breadcrumbs'
 import styles from './familiar.module.css'
@@ -39,13 +35,17 @@ export const PAGES: Record<
  * line of intro. No question bar: on the home that bar is "On this page"
  * only, so it is not reused here for links to other pages.
  */
-export function SubpageHeader() {
-  const pathname = usePathname().replace(/\/$/, '')
-  const { filters } = useFilters()
+export function SubpageHeader({
+  pathname,
+  ppbVersion,
+}: {
+  pathname: string
+  ppbVersion?: string
+}) {
   const page = PAGES[pathname]
   // The budget version the reader chose stays when the page changes.
-  const home = filters.ppb_version
-    ? `/secretariat?${new URLSearchParams({ ppb_version: filters.ppb_version })}`
+  const home = ppbVersion
+    ? `/secretariat?${new URLSearchParams({ ppb_version: ppbVersion })}`
     : '/secretariat'
   return (
     <LookScope className="mx-auto max-w-6xl px-6 pt-6 pb-8 md:px-12 lg:px-16">

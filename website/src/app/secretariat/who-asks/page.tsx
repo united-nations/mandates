@@ -20,10 +20,13 @@ export default async function Page({
   const params = await searchParams
   const layout = await getHomeLayout(params)
   if (layout === 'scroll') {
-    const version = params.ppb_version
-    redirect(
-      `/secretariat${typeof version === 'string' ? `?${new URLSearchParams({ ppb_version: version })}` : ''}#who-asks`
-    )
+    // Keep the layout, the budget version and an open entity panel.
+    const kept = new URLSearchParams()
+    for (const key of ['home', 'ppb_version', 'office']) {
+      const value = params[key]
+      if (typeof value === 'string') kept.set(key, value)
+    }
+    redirect(`/secretariat${kept.size ? `?${kept}` : ''}#who-asks`)
   }
   return withRequestQueryCache(async () => (
     <FamiliarView params={params} layout="tabs" tab="who-asks" />

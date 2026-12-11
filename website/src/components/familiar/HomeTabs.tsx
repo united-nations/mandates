@@ -1,8 +1,4 @@
-'use client'
-
 import Link from 'next/link'
-import { usePathname, useSearchParams } from 'next/navigation'
-import { useFilters } from '@/contexts/FilterContext'
 import { cn } from '@/lib/utils'
 import { PAGES } from './SubpageHeader'
 
@@ -81,13 +77,18 @@ export const TABS: Tab[] = [
  * page: questions, then subtabs, then (on the agenda page) the bodies. Each
  * tab is a page of its own. The budget version the reader chose is kept.
  */
-export function HomeTabs() {
-  const pathname = usePathname().replace(/\/$/, '')
-  const params = useSearchParams()
-  const { filters } = useFilters()
+export function HomeTabs({
+  pathname,
+  params,
+}: {
+  /** The Secretariat page (from the server, so a mandate opened over the
+   * page does not change the tabs). */
+  pathname: string
+  params: Record<string, string | undefined>
+}) {
   const keep = (href: string, extra: Record<string, string> = {}) => {
     const query = new URLSearchParams(extra)
-    if (filters.ppb_version) query.set('ppb_version', filters.ppb_version)
+    if (params.ppb_version) query.set('ppb_version', params.ppb_version)
     const s = query.toString()
     return s ? `${href}?${s}` : href
   }
@@ -96,6 +97,13 @@ export function HomeTabs() {
     TABS[0]
   const sub = tab.sub?.find((s) => s.href === pathname)
   const page = PAGES[pathname]
+  // The value of the third level, as the page reads it (unknown: default).
+  const level3 =
+    sub?.sub?.find((option) => params[option.param] === option.value) ??
+    sub?.sub?.find((option) => option.isDefault)
+  // "page" on the deepest active level only; its parents are "true".
+  const current = (active: boolean, deepest: boolean) =>
+    active ? (deepest ? 'page' : 'true') : undefined
   return (
     <div className="mt-8">
       <nav aria-label="Sections">
@@ -106,7 +114,7 @@ export function HomeTabs() {
               <li key={t.href} className="shrink-0">
                 <Link
                   href={keep(t.href)}
-                  aria-current={active ? 'page' : undefined}
+                  aria-current={current(active, !tab.sub)}
                   className={cn(
                     '-mb-px block border-b-2 py-3 whitespace-nowrap',
                     active
@@ -122,7 +130,10 @@ export function HomeTabs() {
         </ul>
       </nav>
       {tab.sub && (
-        <nav aria-label={`${tab.label} pages`} className="mt-4">
+        <nav
+          aria-label={`${tab.label.replace(/\?$/, '')}: pages`}
+          className="mt-4"
+        >
           <ul className="flex flex-wrap gap-2">
             {tab.sub.map((s) => {
               const active = s === sub
@@ -130,7 +141,7 @@ export function HomeTabs() {
                 <li key={s.href}>
                   <Link
                     href={keep(s.href)}
-                    aria-current={active ? 'page' : undefined}
+                    aria-current={current(active, !s.sub)}
                     className={cn(
                       'inline-flex h-8 items-center rounded-full border px-3 text-sm',
                       active
@@ -147,17 +158,15 @@ export function HomeTabs() {
         </nav>
       )}
       {sub?.sub && (
-        <nav aria-label={`${sub.label}: body`} className="mt-3">
+        <nav aria-label={`${sub.label}: bodies`} className="mt-3">
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
             {sub.sub.map((option) => {
-              const value = params.get(option.param)
-              const active =
-                value === option.value || (!value && option.isDefault)
+              const active = option === level3
               return (
                 <li key={option.value}>
                   <Link
                     href={keep(sub.href, { [option.param]: option.value })}
-                    aria-current={active ? 'page' : undefined}
+                    aria-current={current(active, true)}
                     className={cn(
                       'underline-offset-[6px]',
                       active

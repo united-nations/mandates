@@ -179,8 +179,8 @@ function OfficeDetail({
       <section>
         <h3 className="text-lg font-semibold">Mandates</h3>
         <p className={`${styles.prose} mt-2`}>
-          <strong>{plural(office.count, 'document')}</strong> cited in {budget}:
-          documents that ask the entity to do its work.
+          <strong>{plural(office.count, 'document')}</strong> cited for its work
+          in {budget}.
         </p>
         {tablePath && (
           <p className="mt-2 text-sm">
@@ -218,52 +218,57 @@ function OfficeDetail({
         )}
       </section>
 
-      {cross && cross.others.length > 0 && (
+      {cross && (
         <section>
           <h3 className="text-lg font-semibold">Cross-citations</h3>
           <p className={`${styles.muted} mt-1 text-sm`}>
-            Entities that cite the same documents, of the{' '}
-            {plural(office.count, 'document')} of {office.code}.{' '}
-            {plural(cross.onlyHere, 'document')}{' '}
-            {cross.onlyHere === 1 ? 'is' : 'are'} cited by {office.code} only.
+            Of the {plural(office.count, 'document')} of {office.code},{' '}
+            {cross.onlyHere.toLocaleString('en')}{' '}
+            {cross.onlyHere === 1 ? 'is' : 'are'} cited by no other entity in
+            this budget.
+            {cross.others.length > 0 &&
+              ' These entities cite the most of the same documents:'}
           </p>
-          <ul className={`${styles.bodies} mt-3`}>
-            {cross.others.map((other) => (
-              <li key={other.code}>
-                <span>
-                  {tablePath ? (
-                    <Link
-                      href={tableHref({ crossCitingEntity: other.code })}
-                      className={styles.link}
-                    >
-                      {other.code}
-                    </Link>
-                  ) : (
-                    other.code
-                  )}
-                  {entityNames[other.code] &&
-                    entityNames[other.code] !== other.code && (
-                      <span className={`${styles.muted} ms-1.5`}>
-                        {entityNames[other.code]}
-                      </span>
+          {cross.others.length > 0 && (
+            <ul className={`${styles.bodies} mt-3`}>
+              {cross.others.map((other) => (
+                <li key={other.code}>
+                  <span>
+                    {tablePath ? (
+                      <Link
+                        href={tableHref({ crossCitingEntity: other.code })}
+                        className={styles.link}
+                        aria-label={`${other.code}: ${plural(other.shared, 'document')} cited by both ${office.code} and ${other.code}, in the table`}
+                      >
+                        {other.code}
+                      </Link>
+                    ) : (
+                      other.code
                     )}
-                </span>
-                <span className={styles.number}>
-                  {other.shared}
-                  <span className="sr-only"> shared documents</span>
-                </span>
-                <span className={styles.bar} aria-hidden>
-                  <span
-                    style={{
-                      width: `${(other.shared / Math.max(1, office.count)) * 100}%`,
-                      background:
-                        'color-mix(in oklab, var(--foreground) 35%, transparent)',
-                    }}
-                  />
-                </span>
-              </li>
-            ))}
-          </ul>
+                    {entityNames[other.code] &&
+                      entityNames[other.code] !== other.code && (
+                        <span className={`${styles.muted} ms-1.5`}>
+                          {entityNames[other.code]}
+                        </span>
+                      )}
+                  </span>
+                  <span className={styles.number}>
+                    {other.shared}
+                    <span className="sr-only"> shared documents</span>
+                  </span>
+                  <span className={styles.bar} aria-hidden>
+                    <span
+                      style={{
+                        width: `${(other.shared / Math.max(1, office.count)) * 100}%`,
+                        background:
+                          'color-mix(in oklab, var(--foreground) 35%, transparent)',
+                      }}
+                    />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
 
@@ -342,18 +347,5 @@ function OfficeDetail({
         </p>
       )}
     </div>
-  )
-}
-
-/** The shared programme page of an office or subprogramme: mandates,
- * resources and results in one place. */
-function ProgrammeLink({ href }: { href: string }) {
-  return (
-    <p className="mt-2 text-sm">
-      <Link href={href} className={`${styles.link} font-semibold`}>
-        Full programme page
-        <ArrowRight aria-hidden className="ms-1 inline size-3.5" />
-      </Link>
-    </p>
   )
 }

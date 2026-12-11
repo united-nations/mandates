@@ -27,8 +27,9 @@ export type CrossCitations = {
 interface Row {
   entity: string
   only_here: string
-  other: string
-  shared: string
+  /** Null: no other entity cites a document of this entity. */
+  other: string | null
+  shared: string | null
 }
 
 export const getEntityCrossCitations = cache((version: string) =>
@@ -56,18 +57,21 @@ export const getEntityCrossCitations = cache((version: string) =>
           )) AS only_here
           FROM cites a GROUP BY a.entity
         )
-        SELECT p.entity, s.only_here::text, p.other, p.shared::text
-        FROM pairs p JOIN solo s USING (entity)
-        WHERE p.rank <= $2
-        ORDER BY p.entity, p.rank`,
+        SELECT s.entity, s.only_here::text, p.other, p.shared::text
+        FROM solo s
+        LEFT JOIN pairs p ON p.entity = s.entity AND p.rank <= $2
+        ORDER BY s.entity, p.rank`,
         [version, TOP]
       )
       const result: Record<string, CrossCitations> = {}
-      for (const row of rows)
-        (result[row.entity] ??= {
+      for (const row of rows) {
+        const entry = (result[row.entity] ??= {
           onlyHere: Number(row.only_here),
           others: [],
-        }).others.push({ code: row.other, shared: Number(row.shared) })
+        })
+        if (row.other !== null)
+          entry.others.push({ code: row.other, shared: Number(row.shared) })
+      }
       return result
     },
     ['redesign-entity-cross-citations-v1', version],

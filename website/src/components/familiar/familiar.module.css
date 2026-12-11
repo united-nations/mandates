@@ -218,9 +218,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* "Show documents from any body …, most cited first": a sentence of
+/* "Show documents from any body … cited or not": a sentence of
    choices in the body size, right above the table. A choice is a word in
-   medium weight with a thin underline and a small chevron; a chosen one is
+   semibold weight with a thin underline and a small chevron; a chosen one is
    in the link colour with a thicker underline. */
 .sentence {
   font-size: 1rem;

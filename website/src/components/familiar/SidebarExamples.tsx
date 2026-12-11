@@ -12,7 +12,8 @@ import { mandatePath } from '@/lib/seo'
 import { getMandateDisplayTitle } from '@/lib/utils'
 import { ExampleCarousel } from './ExampleCarousel'
 
-type Section = { heading: string; summary: string }
+/** `more`: the sidebar has more than this line (lists, text, links). */
+type Section = { heading: string; summary: string; more: boolean }
 
 const list = (items: string[], max: number) =>
   items.length > max
@@ -83,6 +84,7 @@ export async function SidebarExamples({
       const sections: (Section | null)[] = [
         {
           heading: 'Who adopted this document and its mandates?',
+          more: true,
           summary: [
             bodyName(mandate.body, names),
             mandate.year,
@@ -99,6 +101,7 @@ export async function SidebarExamples({
               heading: series.is_collection
                 ? 'What else is in this group?'
                 : 'What other versions does this mandate have?',
+              more: series.series_count > 1,
               summary:
                 series.series_count > 1
                   ? `${series.series_count} documents${
@@ -111,22 +114,26 @@ export async function SidebarExamples({
           : null,
         {
           heading: text.citationCounts.title,
+          more: entities.length > 0,
           summary: entities.length
             ? `${entities.length} ${entities.length === 1 ? 'entity' : 'entities'}: ${list(entities, 5)}`
             : 'Not cited in the budget',
         },
         {
           heading: reportsHeading,
+          more: reportCount > 0,
           summary: reportCount
             ? `${reportCount} ${reportCount === 1 ? 'report' : 'reports'}`
             : 'None linked',
         },
         {
           heading: 'What subjects does this mandate have?',
+          more: subjects.length > 0,
           summary: subjects.length ? list(subjects, 3) : 'None',
         },
         {
           heading: 'What’s in this document?',
+          more: paragraphs.length > 0,
           summary: firstOperative
             ? `${firstOperative.prefix ?? ''} ${firstOperative.text}`.trim()
             : `${paragraphs.length} paragraphs`,
@@ -158,9 +165,11 @@ export async function SidebarExamples({
                         the sidebar has all of it. */}
                     <dt className="flex items-baseline justify-between gap-3 font-semibold">
                       {section.heading}
-                      <span className="shrink-0 text-sm font-medium text-un-blue-text">
-                        more ›
-                      </span>
+                      {section.more && (
+                        <span className="shrink-0 text-sm font-medium text-un-blue-text">
+                          more ›
+                        </span>
+                      )}
                     </dt>
                     <dd className="mt-0.5 line-clamp-1 text-sm text-muted-foreground">
                       {section.summary}

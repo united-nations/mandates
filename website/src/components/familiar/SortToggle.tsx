@@ -27,7 +27,9 @@ export function SortToggle() {
     {
       value: ranked ? 'citing_entities_desc' : undefined,
       label: 'Most cited',
-      title: 'Documents cited by the most entities first',
+      title: ranked
+        ? 'Best matches first, then documents cited by the most entities'
+        : 'Documents cited by the most entities first',
     },
     {
       value: 'year_desc',

@@ -1,6 +1,7 @@
 import { explainerTexts } from '@/lib/en_text_contents'
 import { AgendaItemsView } from '@/components/AgendaItemsView'
 import { getHomeLayout } from '@/lib/home-layout-server'
+import { SecretariatHeader } from '@/components/familiar/SecretariatHeader'
 import { getProgressiveAgendaPageData } from '@/lib/data/agenda-items'
 
 export const metadata = {
@@ -29,25 +30,32 @@ export default async function AgendaItemsPage({
   const { data, mainCounts, relatedCounts } =
     await getProgressiveAgendaPageData(body, requested)
   return (
-    <section className="mx-auto max-w-6xl px-6 pb-10 md:px-12 lg:px-16">
-      {/* A link asked for a session the agenda data does not have: say so,
-          do not switch sessions without a word. */}
-      {requested && data.status === 'ready' && data.session !== requested && (
-        <p
-          role="status"
-          className="mb-4 rounded-md border bg-accent px-4 py-3 text-sm"
-        >
-          Session {requested} is not in the agenda data. This page shows session{' '}
-          {data.session}.
-        </p>
-      )}
-      <AgendaItemsView
-        key={`${data.body}/${data.status === 'ready' ? data.session : ''}`}
-        data={data}
-        showBodyPicker={layout === 'scroll'}
-        mainCounts={mainCounts}
-        relatedCounts={relatedCounts}
+    <>
+      <SecretariatHeader
+        layout={layout}
+        pathname="/secretariat/agenda-items"
+        params={params}
       />
-    </section>
+      <section className="mx-auto max-w-6xl px-6 pb-10 md:px-12 lg:px-16">
+        {/* A link asked for a session the agenda data does not have: say so,
+          do not switch sessions without a word. */}
+        {requested && data.status === 'ready' && data.session !== requested && (
+          <p
+            role="status"
+            className="mb-4 rounded-md border bg-accent px-4 py-3 text-sm"
+          >
+            Session {requested} is not in the agenda data. This page shows
+            session {data.session}.
+          </p>
+        )}
+        <AgendaItemsView
+          key={`${data.body}/${data.status === 'ready' ? data.session : ''}`}
+          data={data}
+          showBodyPicker={layout === 'scroll'}
+          mainCounts={mainCounts}
+          relatedCounts={relatedCounts}
+        />
+      </section>
+    </>
   )
 }
