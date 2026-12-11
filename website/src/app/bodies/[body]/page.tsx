@@ -40,7 +40,7 @@ import { plainTitle, titleSrc } from '@/lib/plain-title'
 import { mandatePath } from '@/lib/seo'
 import { getHomeLayout } from '@/lib/home-layout-server'
 import { Row, Rows } from '@/components/familiar/RowTable'
-import { Breadcrumb } from '@/components/familiar/Breadcrumb'
+import { Breadcrumbs } from '@/components/familiar/Breadcrumbs'
 import familiar from '@/components/familiar/familiar.module.css'
 
 type Props = {
@@ -288,9 +288,9 @@ export default async function BodyPage({ params, searchParams }: Props) {
 
         <div className={`${questions.container} pt-8 pb-24`}>
           {d ? (
-            <Breadcrumb
+            <Breadcrumbs
               items={[
-                { href: '/', label: 'Mandate Registry' },
+                { href: '/', label: 'UN Mandate Registry' },
                 { href: '/secretariat', label: 'UN Secretariat' },
                 { href: '/secretariat/who-asks', label: 'Bodies' },
                 { label: chamber.name },

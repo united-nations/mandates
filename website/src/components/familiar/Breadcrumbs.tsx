@@ -52,13 +52,24 @@ const PAGE_LABELS: Record<string, string> = {
 
 /** The trail of a page outside the Secretariat section, from its path;
  * null where the page has its own (bodies, programme). */
-export function trailFor(pathname: string): Crumb[] | null {
+export function trailFor(
+  pathname: string,
+  /** Landing D: the trail starts at the landing page and names the
+   * section and its tab. */
+  landingD = false
+): Crumb[] | null {
   if (pathname.startsWith('/bodies/') || pathname === '/programme') return null
+  const home = landingD ? { ...HOME, href: '/' } : HOME
   if (pathname.startsWith('/mandate/')) {
     const symbol = decodeURIComponent(pathname.slice('/mandate/'.length))
     return [
-      HOME,
-      { label: 'Documents', href: '/secretariat#mandates' },
+      home,
+      ...(landingD
+        ? [
+            { label: 'UN Secretariat', href: '/secretariat' },
+            { label: 'Documents', href: '/secretariat' },
+          ]
+        : [{ label: 'Documents', href: '/secretariat#mandates' }]),
       { label: symbol },
     ]
   }
@@ -67,5 +78,8 @@ export function trailFor(pathname: string): Crumb[] | null {
     decodeURIComponent(pathname.split('/').filter(Boolean).pop() ?? '')
       .replace(/-/g, ' ')
       .replace(/^./, (c) => c.toUpperCase())
-  return [HOME, { label }]
+  return [
+    home,
+    { label: landingD && pathname === '/compare' ? 'Compare versions' : label },
+  ]
 }

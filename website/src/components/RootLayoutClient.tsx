@@ -1,6 +1,7 @@
 'use client'
 // Separate client boundary so RootLayout stays a Server Component while usePathname and context providers work here.
 
+import { useHomeLayout } from '@/lib/home-layout-client'
 import { Breadcrumbs, trailFor } from '@/components/familiar/Breadcrumbs'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
@@ -52,7 +53,7 @@ export function RootLayoutClient({ children }: { children: React.ReactNode }) {
   // detail pages reached from within the app.
   const isMainPage = isModalOpen || isSectionPage
   const isDiffPage = pathname === '/diff'
-  const trail = trailFor(pathname)
+  const trail = trailFor(pathname, useHomeLayout() === 'landing-d')
   // Section pages manage their own content widths and page headings.
   const isFullBleed = isModalOpen || isSectionPage
   const columnClass = 'max-w-4xl px-8 sm:px-12 lg:max-w-6xl lg:px-16'
