@@ -89,6 +89,7 @@ const NAV: Record<
     more: [
       focalPoints,
       { href: '/compare', label: 'Compare versions' },
+      { href: '/pbi', label: 'Budget impact' },
       briefing,
       about,
     ],

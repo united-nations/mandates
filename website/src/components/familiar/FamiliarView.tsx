@@ -512,7 +512,7 @@ export async function FamiliarView({
                       <p
                         className={`${styles.body} mt-1 text-muted-foreground`}
                       >
-                        Treaties and sources that are not UN bodies.
+                        Treaties and other sources that the budget cites.
                       </p>
                       <div className="mt-3">
                         <Rows label="Source" columns={['Documents']}>

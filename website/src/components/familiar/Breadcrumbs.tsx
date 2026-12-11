@@ -65,10 +65,7 @@ export function trailFor(
     return [
       home,
       ...(landingD
-        ? [
-            { label: 'UN Secretariat', href: '/secretariat' },
-            { label: 'Documents', href: '/secretariat' },
-          ]
+        ? [{ label: 'Documents', href: '/secretariat' }]
         : [{ label: 'Documents', href: '/secretariat#mandates' }]),
       { label: symbol },
     ]

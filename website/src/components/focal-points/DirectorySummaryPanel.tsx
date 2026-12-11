@@ -116,6 +116,14 @@ export function DirectorySummaryPanel({
                       {designation.entity.code}
                     </Chip>
                   )}
+                  {designation.entity.code && (
+                    <a
+                      href={`/secretariat/who-implements?${new URLSearchParams({ office: designation.entity.code })}`}
+                      className="text-sm text-un-blue-text underline underline-offset-2 hover:text-foreground"
+                    >
+                      What {designation.entity.code} is asked to do
+                    </a>
+                  )}
                 </>
               }
               controls={
@@ -216,7 +224,10 @@ function PeopleSection({
           field. */}
       {functionalMailbox && (
         <DetailFields columns={1} className="mt-6">
-          <DetailField label="Functional mailbox" className="[&>dt]:text-foreground">
+          <DetailField
+            label="Functional mailbox"
+            className="[&>dt]:text-foreground"
+          >
             <EmailLink address={functionalMailbox} />
           </DetailField>
         </DetailFields>

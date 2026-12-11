@@ -16,9 +16,9 @@ export type ReaderAnswers = {
   } | null
 }
 
-/** The agenda page of a body, at one session. */
+/** The body page at one session, at the item. */
 const agendaPage = (body: string, session: string, token: string) =>
-  `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: body, agenda_session: session })}#item-${token}`
+  `/bodies/${encodeURIComponent(body)}?${new URLSearchParams({ session })}#item-${token}`
 
 /** Agenda reference → the item on its body page, when the agenda is one of
  * the sessions the body pages show (A/80/251, E/2026/100, A/HRC/62/1). */

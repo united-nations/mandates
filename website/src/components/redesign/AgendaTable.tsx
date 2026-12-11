@@ -1,3 +1,4 @@
+import { OpenTargetGroup } from './OpenTargetGroup'
 import Link from 'next/link'
 import { groupAgendaNodes, type AgendaNode } from '@/lib/agenda-tree'
 import { agendaScopeHref } from '@/lib/agenda-scope-client'
@@ -167,6 +168,7 @@ export function AgendaTable({
     )
   return (
     <div className={styles.agendaFrame}>
+      <OpenTargetGroup />
       {head}
       {groups.map((group, index) => {
         if (!group.label) return <div key={index}>{list(group.nodes)}</div>

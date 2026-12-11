@@ -19,6 +19,7 @@ export default async function Page({
 }) {
   const params = await searchParams
   const layout = await getHomeLayout(params)
+  if (layout === 'landing-d') redirect('/compare')
   if (layout === 'scroll') {
     // Keep the layout, the budget version and an open entity panel.
     const kept = new URLSearchParams()

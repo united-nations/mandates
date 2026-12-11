@@ -44,9 +44,12 @@ const resources = [
  * and compact link cards, three per row. */
 export const FurtherResources = ({
   sisterSites = true,
+  exclude = [],
 }: {
   /** False where the page already presents Open UN and UN Results. */
   sisterSites?: boolean
+  /** Titles to leave out (a tool the page already has). */
+  exclude?: string[]
 }) => (
   <section
     id="resources"
@@ -60,7 +63,11 @@ export const FurtherResources = ({
     </div>
     <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {resources
-        .filter((resource) => sisterSites || !resource.sister)
+        .filter(
+          (resource) =>
+            (sisterSites || !resource.sister) &&
+            !exclude.includes(resource.title)
+        )
         .map((resource) => (
           <li key={resource.title}>
             <ResourceLink

@@ -67,9 +67,9 @@ const SECTIONS = [
   { number: '', label: 'Who asks?', href: '#who-asks' },
   { number: '', label: 'Who implements?', href: '#who-implements' },
   { number: '', label: 'How is it implemented?', href: '#how' },
-  { number: '', label: 'UN System', href: '#system' },
+  { number: '', label: 'Beyond the Secretariat', href: '#system' },
   { number: '', label: 'Whom to contact', href: '#contact' },
-  { number: '', label: 'Compare versions', href: '#compare' },
+  { number: '', label: 'What changed', href: '#compare' },
 ]
 
 /** "A/RES/79/206 (2024)"; Security Council symbols carry the year. */
@@ -346,7 +346,7 @@ export async function LandingD() {
             {latest.map((report) => (
               <Row
                 key={report.recid}
-                href={`/secretariat/reports?${new URLSearchParams({ q: report.symbol })}`}
+                href={`https://docs.un.org/en/${report.symbol.replace(/\s+/g, '')}`}
                 title={reportTitle(report.title).title}
                 sub={`${report.symbol} · ${formatDate(report.date)} · linked to ${report.mandates
                   .slice(0, 2)
@@ -443,7 +443,10 @@ export async function LandingD() {
       </div>
 
       <div className="mt-14">
-        <FurtherResources sisterSites={false} />
+        <FurtherResources
+          sisterSites={false}
+          exclude={['UN Document Diff Viewer']}
+        />
       </div>
     </LookScope>
   )
