@@ -49,6 +49,7 @@ import { BIG_FOUR_BODIES } from '@/lib/suggest/links'
 import { getSuggestIndex } from '@/lib/suggest/load'
 
 import styles from './familiar.module.css'
+import { Row, Rows } from './RowTable'
 import { ScrollSpyNav } from './ScrollSpyNav'
 import { SecretariatHeader } from './SecretariatHeader'
 import { SidebarExamples } from './SidebarExamples'
@@ -471,43 +472,105 @@ export async function FamiliarView({
                   <ArrowRight aria-hidden className="size-4" />
                 </Link>
               </header>
-              <div>
-                <ChamberCards
-                  codes={CHAMBER_ORDER}
-                  counts={counts}
-                  href={(code) =>
-                    `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: code })}`
-                  }
-                />
-                <h3 className={`${styles.h3} mt-10`}>
-                  Other bodies and commissions
-                </h3>
-                <ul className={q.otherBodies}>
-                  {otherBodies.map((body) => (
-                    <li key={body.short}>
-                      <Link href={tableHref('organ', body.short)}>
-                        {bodyName(body.short, names)}
-                      </Link>
-                      <span>{n(body.documents)}</span>
-                    </li>
-                  ))}
-                </ul>
-                {notBodies.length > 0 && (
-                  <>
-                    <h3 className={`${styles.h3} mt-10`}>Also cited</h3>
-                    <ul className={q.otherBodies}>
-                      {notBodies.map((body) => (
-                        <li key={body.short}>
-                          <Link href={tableHref('organ', body.short)}>
-                            {bodyName(body.short, names)}
-                          </Link>
-                          <span>{n(body.documents)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-              </div>
+              {layout === 'landing-d' ? (
+                <div className="grid gap-10">
+                  <Rows label="Body" columns={['Documents']}>
+                    {CHAMBER_ORDER.map((code) => (
+                      <Row
+                        key={code}
+                        href={`/bodies/${code}`}
+                        title={bodyName(code, names)}
+                        sub="Agenda by session, with the documents under each item"
+                        figures={[
+                          { value: n(counts[code] ?? 0), label: 'documents' },
+                        ]}
+                      />
+                    ))}
+                  </Rows>
+                  <div>
+                    <h2 className={styles.h3}>Other bodies and commissions</h2>
+                    <div className="mt-3">
+                      <Rows label="Body" columns={['Documents']}>
+                        {otherBodies.map((body) => (
+                          <Row
+                            key={body.short}
+                            href={tableHref('organ', body.short)}
+                            title={bodyName(body.short, names)}
+                            figures={[
+                              { value: n(body.documents), label: 'documents' },
+                            ]}
+                          />
+                        ))}
+                      </Rows>
+                    </div>
+                  </div>
+                  {notBodies.length > 0 && (
+                    <div>
+                      <h2 className={styles.h3}>Also cited</h2>
+                      <p
+                        className={`${styles.body} mt-1 text-muted-foreground`}
+                      >
+                        Treaties and sources that are not UN bodies.
+                      </p>
+                      <div className="mt-3">
+                        <Rows label="Source" columns={['Documents']}>
+                          {notBodies.map((body) => (
+                            <Row
+                              key={body.short}
+                              href={tableHref('organ', body.short)}
+                              title={bodyName(body.short, names)}
+                              figures={[
+                                {
+                                  value: n(body.documents),
+                                  label: 'documents',
+                                },
+                              ]}
+                            />
+                          ))}
+                        </Rows>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div>
+                  <ChamberCards
+                    codes={CHAMBER_ORDER}
+                    counts={counts}
+                    href={(code) =>
+                      `/secretariat/agenda-items?${new URLSearchParams({ agenda_body: code })}`
+                    }
+                  />
+                  <h3 className={`${styles.h3} mt-10`}>
+                    Other bodies and commissions
+                  </h3>
+                  <ul className={q.otherBodies}>
+                    {otherBodies.map((body) => (
+                      <li key={body.short}>
+                        <Link href={tableHref('organ', body.short)}>
+                          {bodyName(body.short, names)}
+                        </Link>
+                        <span>{n(body.documents)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {notBodies.length > 0 && (
+                    <>
+                      <h3 className={`${styles.h3} mt-10`}>Also cited</h3>
+                      <ul className={q.otherBodies}>
+                        {notBodies.map((body) => (
+                          <li key={body.short}>
+                            <Link href={tableHref('organ', body.short)}>
+                              {bodyName(body.short, names)}
+                            </Link>
+                            <span>{n(body.documents)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              )}
             </section>
           )}
 

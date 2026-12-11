@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { AgendaItemsView } from '@/components/AgendaItemsView'
 import { getHomeLayout } from '@/lib/home-layout-server'
@@ -15,6 +16,18 @@ export default async function AgendaItemsPage({
 }) {
   const params = await searchParams
   const layout = await getHomeLayout(params)
+  // Landing D: the agenda of a body is on its body page.
+  if (layout === 'landing-d') {
+    const body =
+      typeof params.agenda_body === 'string' ? params.agenda_body : ''
+    const session =
+      typeof params.agenda_session === 'string' ? params.agenda_session : ''
+    redirect(
+      body
+        ? `/bodies/${encodeURIComponent(body)}${session ? `?${new URLSearchParams({ session })}` : ''}`
+        : '/secretariat/who-asks'
+    )
+  }
   const body =
     params.agenda_body === 'SC'
       ? 'SC'
