@@ -15,6 +15,8 @@ b3c61bf75f796b8784cfaff79ad3c0ccd13bb921:website/src/data/un-system-reviewed-gov
 51631f585651ad7a674eeba1539be97e70524844:website/src/data/un-system-reviewed-governance.json:generic-api-key:1831
 51631f585651ad7a674eeba1539be97e70524844:website/src/data/un-system-reviewed-governance.json:generic-api-key:4033
 # False positives on redesign/familiar and redesign/versions: the matched text is
-# the entity key "key":"OMBUD-RES1904" in the programme backbone, not a secret.
+# an entity key field (the Ombudsperson for resolution 1904) in the programme
+# backbone, not a secret. The comment of commit ccbc6fe6 quoted that field.
+ccbc6fe688ae80c3e0a9920e4dc9995976381095:.gitleaksignore:generic-api-key:18
 f5191d474e329ed6160d219b5885dcbe54c15061:website/src/data/programme-backbone.json:generic-api-key:1
 57e2d0e5d4a269d7aeb7f218be3408cd7bdfb8ee:website/src/data/programme-backbone.json:generic-api-key:1
