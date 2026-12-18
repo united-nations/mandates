@@ -4,11 +4,15 @@ import { useState } from 'react'
 import { SearchInput } from '@un-eosg/ui/components/search-input'
 import { searchTableRows } from '@/lib/table-search'
 import { clusterProgrammeRows } from '@/lib/programme-cluster-filter'
-import { ChevronDown, ChevronRight, CircleArrowRight } from 'lucide-react'
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronRight,
+  CircleArrowRight,
+} from 'lucide-react'
 import Link from 'next/link'
 import { budgetLocationHref } from '@/lib/budget-location-links'
 import { EntityBadge } from '@/components/EntityBadge'
-import { ExpenditureAmount } from '@/components/ExpenditureAmount'
 import {
   Table,
   TableBody,
@@ -19,6 +23,8 @@ import {
 } from '@/components/ui/table'
 import type { EntityProgrammeRow } from '@/lib/entities-programmes-tree'
 import type { ExpenditureMap } from '@/lib/entity-expenditure'
+import type { ProgrammeResultsMap } from '@/lib/programme-results'
+import { formatBudgetUsd } from '@/lib/format-budget'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { HierarchicalSingleSelect } from '@un-eosg/ui/components/hierarchical-single-select'
 
@@ -33,27 +39,19 @@ export interface ProgrammeCluster {
 export function EntitiesProgrammesTable({
   rows,
   expenditures,
+  results,
   budgetVersion,
   clusters,
 }: {
   rows: EntityProgrammeRow[]
   expenditures: ExpenditureMap
+  /** Null hides the column: result counts exist only for one budget cycle. */
+  results: ProgrammeResultsMap | null
   budgetVersion: string
   clusters?: ProgrammeCluster[]
 }) {
   const text = explainerTexts.entitiesAndProgrammes
   const moneyText = explainerTexts.entityExpenditure
-  const maximumCount = Math.max(1, ...rows.map((row) => row.count))
-  const maximumExpenditure = Math.max(
-    1,
-    ...rows.flatMap((row) => {
-      const value = expenditures[row.id]
-      return (row.kind === 'entity' || row.kind === 'subprogramme') &&
-        value?.status === 'matched'
-        ? [value.amount]
-        : []
-    })
-  )
   // Exceptions to the default: ancestors open, entity children collapsed.
   const [toggled, setToggled] = useState<Set<string>>(() => new Set())
   const [query, setQuery] = useState('')
@@ -156,18 +154,26 @@ export function EntitiesProgrammesTable({
                 {text.documents}
               </TableHead>
               <TableHead
-                className="h-8 w-28 pr-1 pl-3 text-right sm:w-43 sm:pr-2 sm:pl-4"
+                className="h-8 w-24 pr-1 pl-3 text-right sm:w-36 sm:pr-2 sm:pl-4"
                 title={text.moneyNote}
               >
                 {text.expenditure}
               </TableHead>
+              {results && (
+                <TableHead
+                  className="h-8 w-16 px-1 text-right sm:w-24 sm:px-2"
+                  title={text.resultsNote}
+                >
+                  {text.results}
+                </TableHead>
+              )}
             </TableRow>
           </TableHeader>
           <TableBody>
             {visibleRows.length === 0 && (
               <TableRow>
                 <TableCell
-                  colSpan={3}
+                  colSpan={results ? 4 : 3}
                   className="px-2 py-3 text-muted-foreground"
                 >
                   {text.noResults}
@@ -181,8 +187,12 @@ export function EntitiesProgrammesTable({
                   ? toggled.has(row.id)
                   : !toggled.has(row.id))
               const expenditure = expenditures[row.id]
+              // Section, entity and subprogramme rows carry money and results.
               const showExpenditure =
-                row.kind === 'entity' || row.kind === 'subprogramme'
+                row.kind === 'section' ||
+                row.kind === 'entity' ||
+                row.kind === 'subprogramme'
+              const rowResults = results?.[row.id]
               const mandateHref =
                 row.citationAvailable === false
                   ? undefined
@@ -255,18 +265,7 @@ export function EntitiesProgrammesTable({
                     </div>
                   </TableCell>
                   <TableCell className="px-1 py-1 text-right leading-5 tabular-nums sm:px-2">
-                    <span className="grid w-full grid-cols-[1.5rem_minmax(0,1fr)_1rem] items-center gap-1 sm:grid-cols-[3.75rem_minmax(0,1fr)_1rem] sm:gap-1.5">
-                      <span
-                        aria-hidden
-                        className="h-1.5 w-full rounded-sm bg-muted"
-                      >
-                        <span
-                          className="block h-full rounded-sm bg-un-blue"
-                          style={{
-                            width: `${Math.min(1, Math.max(0, row.count / maximumCount)) * 100}%`,
-                          }}
-                        />
-                      </span>
+                    <span className="grid w-full grid-cols-[minmax(0,1fr)_1rem] items-center gap-1 sm:gap-1.5">
                       <span className="text-right">
                         {row.count.toLocaleString('en-US')}
                       </span>
@@ -286,24 +285,20 @@ export function EntitiesProgrammesTable({
                   <TableCell className="py-1 pr-1 pl-3 text-right leading-5 tabular-nums sm:pr-2 sm:pl-4">
                     {showExpenditure &&
                       (expenditure?.status === 'matched' ? (
-                        <span className="grid w-full grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-1 whitespace-nowrap sm:grid-cols-[3.75rem_minmax(0,1fr)] sm:gap-1.5">
-                          <span
+                        <a
+                          href={expenditure.openUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={moneyText.open}
+                          aria-label={`${moneyText.open}: ${row.label}, ${formatBudgetUsd(expenditure.amount)}`}
+                          className="inline-flex items-center gap-0.5 whitespace-nowrap text-un-blue-text hover:underline"
+                        >
+                          {formatBudgetUsd(expenditure.amount)}
+                          <ArrowUpRight
+                            className="size-3 shrink-0"
                             aria-hidden
-                            className="h-1.5 w-full rounded-sm bg-muted"
-                          >
-                            <span
-                              className="block h-full rounded-sm bg-un-blue"
-                              style={{
-                                width: `${Math.min(1, Math.max(0, expenditure.amount / maximumExpenditure)) * 100}%`,
-                              }}
-                            />
-                          </span>
-                          <ExpenditureAmount
-                            expenditure={expenditure}
-                            scopeLabel={row.label}
-                            className="justify-self-end"
                           />
-                        </span>
+                        </a>
                       ) : (
                         <span
                           className="text-muted-foreground"
@@ -319,6 +314,28 @@ export function EntitiesProgrammesTable({
                         </span>
                       ))}
                   </TableCell>
+                  {results && (
+                    <TableCell className="px-1 py-1 text-right leading-5 tabular-nums sm:px-2">
+                      {!showExpenditure ? null : rowResults ? (
+                        <a
+                          href={rowResults.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={text.openResults}
+                          aria-label={`${text.openResults}: ${row.label}, ${rowResults.count.toLocaleString('en-US')}`}
+                          className="inline-flex items-center gap-0.5 whitespace-nowrap text-un-blue-text hover:underline"
+                        >
+                          {rowResults.count.toLocaleString('en-US')}
+                          <ArrowUpRight
+                            className="size-3 shrink-0"
+                            aria-hidden
+                          />
+                        </a>
+                      ) : (
+                        <span className="text-muted-foreground">–</span>
+                      )}
+                    </TableCell>
+                  )}
                 </TableRow>
               )
             })}

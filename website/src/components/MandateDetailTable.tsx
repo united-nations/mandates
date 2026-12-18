@@ -8,18 +8,14 @@ export const mandateDetailTableHeaderClassName =
 export const mandateDetailTableCellClassName =
   'min-w-0 py-1 pr-3 pl-0 align-baseline'
 
-export function MandateDetailTableColumns({
-  budget = false,
-}: {
-  budget?: boolean
-}) {
+export function MandateDetailTableColumns() {
   return (
     <colgroup>
-      <col className={budget ? 'w-20 @min-[52rem]:w-24' : 'w-16'} />
-      <col className={budget ? 'w-28 @min-[52rem]:w-32' : 'w-40'} />
+      <col className="w-16" />
+      <col className="w-40" />
       <col />
-      <col className={budget ? 'w-28 @min-[52rem]:w-36' : 'w-24'} />
-      <col className={budget ? 'w-36 @min-[52rem]:w-40' : 'w-40'} />
+      <col className="w-24" />
+      <col className="w-40" />
     </colgroup>
   )
 }

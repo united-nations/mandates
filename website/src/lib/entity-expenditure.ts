@@ -1,6 +1,5 @@
 import {
   FUNDING_SOURCES,
-  OPEN_UN_BASE,
   openUnProgrammeBudgetUrl,
   type EntityExpenditure,
   type ExpenditureDataset,

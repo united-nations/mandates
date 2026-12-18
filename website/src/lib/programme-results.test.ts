@@ -79,7 +79,7 @@ test('prefers the row whose level matches the row kind', () => {
   const slim = slimProgrammeLinks(
     source({ [entity]: ['section:9', 'office:desa'] })
   )
-  assert.deepEqual(slim.results[entity], {
+  assert.deepEqual((slim.results as Record<string, unknown>)[entity], {
     count: 2,
     href: 'https://results.un.org/b',
   })

@@ -58,15 +58,19 @@ export const explainerTexts = {
     openMandates: 'View mandates cited at this budget location',
     peacekeepingGroup: 'Peacekeeping group',
     groups: { missions: 'Missions', support: 'Support account' },
-    expenditure: 'Expenditure',
+    expenditure: 'Expenditure (2025)',
+    results: 'Results',
+    openResults: 'View results in the UN Results portal',
+    resultsNote:
+      'Number of results planned for each section, entity and subprogramme in the proposed programme budget for 2027, from the UN Results portal (results.un.org). Shown only for the 2027 budget cycle. Open a number to see the results.',
     unavailable: 'Unavailable',
     unavailableScope:
       'No matching historical expenditure breakdown is published for this location.',
     empty: 'No budget locations recorded for this citation budget cycle.',
     coverage:
-      'Counts are distinct mandate source documents cited at each location. Bars compare each count with the largest count in this table. The official 2027 programme structure includes locations with no recorded mandate citations; existing citation locations are retained. Counts overlap: parent counts need not equal child sums.',
+      'Counts are distinct mandate source documents cited at each location. The official 2027 programme structure includes locations with no recorded mandate citations; existing citation locations are retained. Counts overlap: parent counts need not equal child sums.',
     moneyNote:
-      'Historical expenditure is shown only for matched entity and subprogramme scopes. Bars compare each amount with the largest displayed amount; figures cover reported funding sources and may have different financial scopes. Amounts must not be added across hierarchy levels or repeated locations and are not allocated to mandates. Reporting periods are 2025 for programme-budget expenditure and 2024/25 for peacekeeping accounts, independently of the citation budget cycle. Open an amount for its period, funding breakdown and source documents.',
+      'Historical expenditure is shown only for matched section, entity and subprogramme scopes. Figures cover reported funding sources and may have different financial scopes. Amounts must not be added across hierarchy levels or repeated locations and are not allocated to mandates. Reporting periods are 2025 for programme-budget expenditure and 2024/25 for peacekeeping accounts, independently of the citation budget cycle. Open an amount to see it in Open UN.',
     part: 'Part',
     section: 'Section',
     programme: 'Programme',
@@ -418,25 +422,11 @@ export const explainerTexts = {
 
   // Version matching: concise toggle guidance and the detailed methodology disclaimer.
   entityExpenditure: {
-    heading: 'Entity expenditure',
     loading: 'Loading expenditure…',
-    note:
-      'Historical expenditure covers the complete programme or subprogramme, not this mandate.',
+    note: 'Historical expenditure and results cover the complete programme or subprogramme, not this mandate.',
     overview: 'For an overview of all UN entities and programmes, see',
-    period: 'Reporting period',
-    source: 'Source data',
-    detailHeading: 'Historical expenditure (USD)',
-    breakdown: 'By funding source',
-    sources: 'Source documents',
-    document: 'Source document',
-    dataset: 'Data (JSON)',
     portal: 'Open UN',
     open: 'Open expenditure in Open UN',
-    funding: {
-      regular_budget: 'Regular budget',
-      other_assessed: 'Other assessed',
-      extrabudgetary: 'Extrabudgetary',
-    },
     unavailable: {
       dco_scope:
         'DCO expenditure unavailable: the Resident Coordinator System has a different financial scope.',
@@ -470,12 +460,11 @@ export const explainerTexts = {
         'Paragraph content is machine-extracted from UN documents. For authoritative content, please refer to the official UN document.',
     },
     citationCounts: {
-      programmeTitle: 'Title',
       title: 'Who cites this mandate in the budget?',
-      location: 'Entity',
-      programme: '(Sub-)Programme',
+      location: 'Budget location',
       mandates: 'Total mandates cited',
-      expenditure: 'Expenditure',
+      expenditure: 'Expenditure (2025)',
+      results: 'Results',
       howTo:
         'Each entity is followed by its cited subprogrammes. General budget citations are included in entity totals without a separate row. Counts are distinct mandate documents cited by the entity or at that location; entity totals are counted independently, not added from the children.',
       general: 'General budget citations',

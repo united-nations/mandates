@@ -2,11 +2,14 @@
 
 import { Fragment, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ChevronDown, ChevronUp, CircleArrowRight } from 'lucide-react'
-import { ExpenditureAmount } from '@/components/ExpenditureAmount'
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
+  CircleArrowRight,
+} from 'lucide-react'
 import { EntityBadge } from '@/components/EntityBadge'
 import {
-  MandateDetailTableColumns,
   mandateDetailTableClassName,
   mandateDetailTableHeaderClassName,
   mandateDetailTableCellClassName,
@@ -25,6 +28,8 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import type { ExpenditureMap } from '@/lib/entity-expenditure'
+import type { ProgrammeResultsMap } from '@/lib/programme-results'
+import { formatBudgetUsd } from '@/lib/format-budget'
 import {
   buildResolutionCitationTree,
   resolutionCitationHref,
@@ -38,15 +43,15 @@ import {
 } from '@/lib/foundational'
 import type { Entity, Mandate } from '@/types'
 
-export {
-  ExpenditureAmount,
-  formatBudgetUsd,
-} from '@/components/ExpenditureAmount'
-
 interface CitationCountsProps {
   mandate: Mandate
   entities: Entity[]
   expenditures?: ExpenditureMap
+  /**
+   * Results per tree row id. Null or absent hides the column: result counts
+   * exist only for one budget cycle, and the streaming fallback has none yet.
+   */
+  results?: ProgrammeResultsMap | null
   budgetVersion?: string
 }
 // The shared table defaults to 14px. Pin headers independently of its scale.
@@ -58,6 +63,7 @@ export function CitationCounts({
   mandate,
   entities,
   expenditures = {},
+  results,
   budgetVersion,
 }: CitationCountsProps) {
   const [showAll, setShowAll] = useState(false)
@@ -67,19 +73,7 @@ export function CitationCounts({
   )
   const text = explainerTexts.mandateDetail.citationCounts
   const locationText = explainerTexts.entitiesAndProgrammes
-  const maximumCount = Math.max(
-    1,
-    ...tree.flatMap((e) => [
-      e.count ?? 0,
-      ...e.children.map((c) => c.count ?? 0),
-    ])
-  )
-  const maximumExpenditure = Math.max(
-    1,
-    ...Object.values(expenditures).flatMap((e) =>
-      e.status === 'matched' ? [e.amount] : []
-    )
-  )
+  const moneyText = explainerTexts.entityExpenditure
   if (!tree.length) return null
   const shown = showAll ? tree : tree.slice(0, DEFAULT_SHOWN)
   const metrics = (
@@ -89,24 +83,19 @@ export function CitationCounts({
     financial: boolean
   ) => {
     const expenditure = expenditures[id]
+    const rowResults = results?.[id]
     return (
       <>
         <TableCell
           className={`${mandateDetailTableCellClassName} text-right leading-5 tabular-nums`}
         >
-          <span className="grid grid-cols-[1.5rem_minmax(0,1fr)_1rem] items-center gap-1 @min-[52rem]:grid-cols-[3rem_minmax(0,1fr)_1rem] @min-[52rem]:gap-1.5">
+          <span className="grid grid-cols-[minmax(0,1fr)_1rem] items-center gap-1 @min-[52rem]:gap-1.5">
             {count !== null ? (
-              <>
-                <MetricBar value={count} maximum={maximumCount} />
-                <span className="text-right">
-                  {count.toLocaleString('en-US')}
-                </span>
-              </>
+              <span className="text-right">
+                {count.toLocaleString('en-US')}
+              </span>
             ) : (
-              <>
-                <span />
-                <span className="text-right text-muted-foreground">—</span>
-              </>
+              <span className="text-right text-muted-foreground">—</span>
             )}
             <a
               href={resolutionCitationHref(id, budgetVersion)}
@@ -118,36 +107,81 @@ export function CitationCounts({
             </a>
           </span>
         </TableCell>
-        <TableCell className="py-1 pr-0 pl-3 text-right align-baseline leading-5 tabular-nums">
+        <TableCell
+          className={`${results ? mandateDetailTableCellClassName : 'py-1 pr-0 pl-0 align-baseline'} text-right leading-5 tabular-nums`}
+        >
           {financial &&
             (expenditure?.status === 'matched' ? (
-              <span className="grid grid-cols-[3rem_4rem] items-center justify-end gap-1.5 whitespace-nowrap">
-                <MetricBar
-                  value={expenditure.amount}
-                  maximum={maximumExpenditure}
-                />
-                <ExpenditureAmount
-                  expenditure={expenditure}
-                  scopeLabel={label}
-                  className="justify-self-end"
-                />
-              </span>
+              <a
+                href={expenditure.openUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={moneyText.open}
+                aria-label={`${moneyText.open}: ${label}, ${formatBudgetUsd(expenditure.amount)}`}
+                className="inline-flex items-center gap-0.5 whitespace-nowrap text-un-blue-text hover:underline"
+              >
+                {formatBudgetUsd(expenditure.amount)}
+                <ArrowUpRight className="size-3 shrink-0" aria-hidden />
+              </a>
             ) : (
               <span
                 className="block text-right text-muted-foreground"
                 title={
                   expenditure?.status === 'unavailable'
-                    ? explainerTexts.entityExpenditure.unavailable[
-                        expenditure.reason
-                      ]
-                    : explainerTexts.entityExpenditure.loading
+                    ? moneyText.unavailable[expenditure.reason]
+                    : moneyText.loading
                 }
               >
                 {expenditure ? locationText.unavailable : '—'}
               </span>
             ))}
         </TableCell>
+        {results && (
+          <TableCell className="py-1 pr-0 pl-0 text-right align-baseline leading-5 tabular-nums">
+            {rowResults ? (
+              <a
+                href={rowResults.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={locationText.openResults}
+                aria-label={`${locationText.openResults}: ${label}, ${rowResults.count.toLocaleString('en-US')}`}
+                className="inline-flex items-center gap-0.5 whitespace-nowrap text-un-blue-text hover:underline"
+              >
+                {rowResults.count.toLocaleString('en-US')}
+                <ArrowUpRight className="size-3 shrink-0" aria-hidden />
+              </a>
+            ) : (
+              <span className="text-muted-foreground">–</span>
+            )}
+          </TableCell>
+        )}
       </>
+    )
+  }
+  const entityBadge = (entity: (typeof tree)[number], marked: boolean) => (
+    <div className="flex min-w-0 items-center gap-1.5 whitespace-nowrap">
+      <EntityBadge
+        entity={entity.entity}
+        entityLong={entity.entityLong}
+        className="font-normal"
+        truncate
+      />
+      {marked && <ChipDot />}
+    </div>
+  )
+  const programmeLine = (
+    entry: { identifier: string; title: string },
+    key?: number
+  ) => {
+    const line = [entry.identifier, entry.title].filter(Boolean).join(': ')
+    return (
+      <span
+        key={key}
+        className="block break-words text-muted-foreground @min-[52rem]:truncate"
+        title={line}
+      >
+        {line}
+      </span>
     )
   }
   return (
@@ -160,7 +194,12 @@ export function CitationCounts({
         {text.title}
       </DetailSectionHeading>
       <Table className={`${mandateDetailTableClassName} min-w-[30rem]`}>
-        <MandateDetailTableColumns budget />
+        <colgroup>
+          <col />
+          <col className="w-24 @min-[52rem]:w-28" />
+          <col className="w-24 @min-[52rem]:w-32" />
+          {results && <col className="w-16 @min-[52rem]:w-20" />}
+        </colgroup>
         <TableHeader className={mandateDetailTableHeaderClassName}>
           <TableRow>
             <TableHead
@@ -171,28 +210,25 @@ export function CitationCounts({
             </TableHead>
             <TableHead
               style={HEADER_TEXT_STYLE}
-              className="h-auto px-0 py-1 pr-3 text-left align-top"
-            >
-              {text.programme}
-            </TableHead>
-            <TableHead
-              style={HEADER_TEXT_STYLE}
-              className="h-auto px-0 py-1 pr-3 text-left align-top"
-            >
-              {text.programmeTitle}
-            </TableHead>
-            <TableHead
-              style={HEADER_TEXT_STYLE}
               className="h-auto px-0 py-1 pr-3 text-right align-top"
             >
               {text.mandates}
             </TableHead>
             <TableHead
               style={HEADER_TEXT_STYLE}
-              className="h-auto px-0 py-1 text-right align-top"
+              className={`h-auto px-0 py-1 text-right align-top ${results ? 'pr-3' : ''}`}
             >
               {text.expenditure}
             </TableHead>
+            {results && (
+              <TableHead
+                style={HEADER_TEXT_STYLE}
+                className="h-auto px-0 py-1 text-right align-top"
+                title={locationText.resultsNote}
+              >
+                {text.results}
+              </TableHead>
+            )}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -213,41 +249,10 @@ export function CitationCounts({
                       className={`${mandateDetailTableCellClassName} overflow-hidden leading-5`}
                       title={entity.entityLong ?? entity.entity}
                     >
-                      <div className="flex min-w-0 items-center gap-1.5 whitespace-nowrap">
-                        <EntityBadge
-                          entity={entity.entity}
-                          entityLong={entity.entityLong}
-                          className="font-normal"
-                          truncate
-                        />
-                        {marked && <ChipDot />}
-                      </div>
-                    </TableCell>
-                    <TableCell
-                      className={`${mandateDetailTableCellClassName} overflow-hidden leading-5`}
-                    >
-                      {entity.programmeEntries.map((entry, index) => (
-                        <span
-                          key={index}
-                          className="block break-words @min-[52rem]:truncate"
-                          title={entry.identifier}
-                        >
-                          {entry.identifier}
-                        </span>
-                      ))}
-                    </TableCell>
-                    <TableCell
-                      className={`${mandateDetailTableCellClassName} overflow-hidden leading-5`}
-                    >
-                      {entity.programmeEntries.map((entry, index) => (
-                        <span
-                          key={index}
-                          className="block truncate"
-                          title={entry.title}
-                        >
-                          {entry.title || '—'}
-                        </span>
-                      ))}
+                      {entityBadge(entity, marked)}
+                      {entity.programmeEntries.map((entry, index) =>
+                        programmeLine(entry, index)
+                      )}
                     </TableCell>
                     {metrics(
                       entity.id,
@@ -267,33 +272,10 @@ export function CitationCounts({
                       <TableCell
                         className={`${mandateDetailTableCellClassName} overflow-hidden leading-5`}
                       >
-                        {!showEntityRow && (
-                          <div className="flex min-w-0 items-center gap-1.5 whitespace-nowrap">
-                            <EntityBadge
-                              entity={entity.entity}
-                              entityLong={entity.entityLong}
-                              className="font-normal"
-                              truncate
-                            />
-                            {marked && <ChipDot />}
-                          </div>
-                        )}
-                      </TableCell>
-                      <TableCell
-                        className={`${mandateDetailTableCellClassName} overflow-hidden leading-5`}
-                        title={child.identifier}
-                      >
-                        <span className="block break-words @min-[52rem]:truncate">
-                          {child.identifier}
-                        </span>
-                      </TableCell>
-                      <TableCell
-                        className={`${mandateDetailTableCellClassName} overflow-hidden leading-5`}
-                        title={child.title}
-                      >
-                        <span className="block break-words @min-[52rem]:truncate">
-                          {child.title || '—'}
-                        </span>
+                        {!showEntityRow && entityBadge(entity, marked)}
+                        <div className={showEntityRow ? 'pl-4' : undefined}>
+                          {programmeLine(child)}
+                        </div>
                       </TableCell>
                       {metrics(
                         child.id,
@@ -324,8 +306,7 @@ export function CitationCounts({
         </button>
       )}
       <p className="text-sm text-muted-foreground">
-        {explainerTexts.entityExpenditure.note}{' '}
-        {explainerTexts.entityExpenditure.overview}{' '}
+        {moneyText.note} {moneyText.overview}{' '}
         <Link
           href="/secretariat/entities-and-programs"
           className="text-un-blue-text underline underline-offset-2 hover:text-foreground"
@@ -339,16 +320,5 @@ export function CitationCounts({
           isFoundational(e.entity, mandate.foundational_entities ?? [])
         ) && <DetailFootnote>{FOUNDATIONAL_DOT_LEGEND}</DetailFootnote>}
     </section>
-  )
-}
-
-function MetricBar({ value, maximum }: { value: number; maximum: number }) {
-  return (
-    <span aria-hidden className="h-1.5 w-full rounded-sm bg-muted">
-      <span
-        className="block h-full rounded-sm bg-un-blue"
-        style={{ width: `${Math.min(1, Math.max(0, value / maximum)) * 100}%` }}
-      />
-    </span>
   )
 }

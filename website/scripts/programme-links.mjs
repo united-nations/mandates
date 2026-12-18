@@ -112,9 +112,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       text,
       'Stale programme results; rerun node scripts/programme-links.mjs <source>'
     )
-    console.log('Programme results match the source.')
+    process.stdout.write('Programme results match the source.\n')
   } else {
     await writeFile(OUTPUT, text)
-    console.log(`Wrote ${OUTPUT.pathname}`)
+    process.stdout.write(`Wrote ${OUTPUT.pathname}\n`)
   }
 }
