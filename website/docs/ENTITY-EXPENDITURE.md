@@ -8,9 +8,9 @@ mandates or locations.
 
 - PPB: calendar 2025 expenditure, all reported regular-budget, other-assessed and
   extrabudgetary values, from
-  https://open.un-two-zero.org/data/budget-ppb-expenditure-2025.json
+  https://open.un.org/data/budget-ppb-expenditure-2025.json
 - Peacekeeping: 1 July 2024–30 June 2025 audited mission-account expenditure, from
-  https://open.un-two-zero.org/data/budget-audited-pko-2025.json
+  https://open.un.org/data/budget-audited-pko-2025.json
 
 This is the authoritative entity financial scope published in these exports,
 not expenditure attributable to a mandate. Missing funding sources are not

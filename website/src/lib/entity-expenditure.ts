@@ -1,6 +1,7 @@
 import {
   FUNDING_SOURCES,
   OPEN_UN_BASE,
+  openUnProgrammeBudgetUrl,
   type EntityExpenditure,
   type ExpenditureDataset,
 } from '#lib/expenditure-schema'
@@ -13,6 +14,7 @@ export {
   parseExpenditureDataset,
   FUNDING_SOURCES,
   OPEN_UN_BASE,
+  openUnProgrammeBudgetUrl,
 } from '#lib/expenditure-schema'
 export type {
   EntityExpenditure,
@@ -100,11 +102,11 @@ function matchIndexedEntity(
       ...Object.values(m.node.sources ?? {}),
     ]),
     datasetUrl: first.dataset.url,
-    // The PPB page currently defaults to 2025 expenditure. The JSON link for
-    // PKO is the exact 2024/25 source; its current portal view uses older years.
+    // The PPB link opens 2025 expenditure explicitly. The JSON link for PKO is
+    // the exact 2024/25 source; its current portal view uses older years.
     openUrl:
       first.dataset.meta.stream === 'ppb'
-        ? `${OPEN_UN_BASE}/secretariat/programme-budget/#regular-budget=${encodeURIComponent(first.node.id)}`
+        ? openUnProgrammeBudgetUrl(first.node.id)
         : first.dataset.url,
   }
 }

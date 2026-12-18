@@ -1,6 +1,9 @@
 import { z } from 'zod'
 
-export const OPEN_UN_BASE = 'https://open.un-two-zero.org'
+export const OPEN_UN_BASE = 'https://open.un.org'
+/** Open UN programme-budget view of 2025 expenditure, opened at one node. */
+export const openUnProgrammeBudgetUrl = (nodeId: string) =>
+  `${OPEN_UN_BASE}/secretariat/programme-budget/?year=2025&stage=expenditure#regular-budget=${encodeURIComponent(nodeId)}`
 export const FUNDING_SOURCES = [
   'regular_budget',
   'other_assessed',

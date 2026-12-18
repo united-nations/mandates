@@ -2,7 +2,7 @@ import { createExpenditureScopes } from '#lib/expenditure-scopes'
 import {
   FUNDING_SOURCES,
   ENTITY_EXPENDITURE_ALIASES,
-  OPEN_UN_BASE,
+  openUnProgrammeBudgetUrl,
   normalizeEntityName,
   type EntityExpenditure,
   type ExpenditureDataset,
@@ -47,7 +47,7 @@ export function matchBudgetLocationExpenditures(
       datasetUrl: dataset.url,
       openUrl:
         dataset.meta.stream === 'ppb'
-          ? `${OPEN_UN_BASE}/secretariat/programme-budget/#regular-budget=${encodeURIComponent(node.id)}`
+          ? openUnProgrammeBudgetUrl(node.id)
           : dataset.url,
     }
   }

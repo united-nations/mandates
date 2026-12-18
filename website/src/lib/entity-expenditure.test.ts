@@ -184,3 +184,13 @@ test('entity identity outranks a same-name capital allocation', () => {
   assert.equal(r.amount, 100)
   assert.deepEqual(r.nodeIds, ['entity'])
 })
+test('links PPB matches to 2025 expenditure on Open UN', () => {
+  const d = data([node('a~b c', 'Office A', { regular_budget: 10 })])
+  const r = matchEntityExpenditure('Office A', undefined, [d])
+  assert.equal(r.status, 'matched')
+  if (r.status === 'matched')
+    assert.equal(
+      r.openUrl,
+      'https://open.un.org/secretariat/programme-budget/?year=2025&stage=expenditure#regular-budget=a~b%20c'
+    )
+})
