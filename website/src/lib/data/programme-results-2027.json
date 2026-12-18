@@ -1,0 +1,1211 @@
+{
+  "source": {
+    "url": "https://results.un.org/data/programme-links-2027.json",
+    "sha256": "77419b5fd2fd0aebcea9f55b1896d0eedbbb3d912d4a1b366e10da4e7fdf425f",
+    "edition": 2027,
+    "budgetVersion": "ppb2027"
+  },
+  "resultsSha256": "3c0f1569ee36bd63d20c520df00ea4b4ab5c1180cf2a3d425ddc7a3ee151d23d",
+  "results": {
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"Ethics Office\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eo%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"OAJ\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oaj%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"ODET\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=odet%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"ODPP\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=odpp%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"OSC-SEA\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=osc-sea%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"RC system\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=rcs%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"SRSG-CAAC\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=osrsg-caac%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"SRSG-SVC\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=osrsg-svc%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"SRSG-VAC\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=osrsg-vac%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"UN Youth\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unyo%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"UNAOC\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=unaoc%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"UNOMS\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ombud%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\",\"entity\",\"UNSDG-SWEO\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=sweo%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"1\"]": {
+      "count": 49,
+      "href": "https://results.un.org/secretariat/results/?section=1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"2\",\"entity\",\"DGACM\",\"subprogramme\",\"[1,\\\"Subprogramme 1. General Assembly and Economic and Social Council affairs\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dgacm%3A2-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"2\",\"entity\",\"DGACM\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Planning and coordination of conference services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dgacm%3A2-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"2\",\"entity\",\"DGACM\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Documentation services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dgacm%3A2-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"2\",\"entity\",\"DGACM\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Meetings and publishing services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dgacm%3A2-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"2\",\"entity\",\"DGACM\"]": {
+      "count": 16,
+      "href": "https://results.un.org/secretariat/results/?office=2%3Adgacm"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"I\",\"section\",\"2\"]": {
+      "count": 16,
+      "href": "https://results.un.org/secretariat/results/?section=2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"GOM-Cyprus\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=gom-cyprus%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"OSASG-Genocide\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=sasg-pgenocide%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"OSESG-SYRIA\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=ojsrs%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"OSESGY\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=osesg-yemen%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"PESG-Sudan\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=pesg-sudan%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"PESG-WS\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=pesg-ws%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"SC-RES1559\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=osesg-scres1559%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"SESG-GL\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=osesg-gl%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"SESG-Horn of Africa\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=osesg-horn%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"SESG-MYR\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=osesg-myanmar%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"SR-RES2792\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=senior-representative-for-the-implementation-of-security-council-resolution-2792-2025%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\",\"entity\",\"UNRGID\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=unrgid%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.2)\"]": {
+      "count": 127,
+      "href": "https://results.un.org/secretariat/results/?section=3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"ASMT\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=asm-aqmt%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"CTED\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=cted%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"FP-Delisting\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=focal-point%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"GoE-DRC\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=goe-drc%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"OMBUD-RES1904\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=ombud-res1904%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"PoE-Haiti\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=poe-haiti%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"PoE-Iran\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=poe-iran%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"PoE-Libya\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=poe-libya%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"PoE-RES2713\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=poe-somalia%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"PoE-RES2745\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=poe-car%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"PoE-S.Sudan\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=poe-s-sudan%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"PoE-Sudan\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=poe-sudan%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"PoE-Yemen\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=poe-yemen%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"SC-RES1540\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=sc-res1540%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\",\"entity\",\"SC-RES1718\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=poe-dprk%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.3)\"]": {
+      "count": 127,
+      "href": "https://results.un.org/secretariat/results/?section=3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\",\"entity\",\"BINUH\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=binuh%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\",\"entity\",\"CNMC\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=cnmc%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\",\"entity\",\"UNAMA\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unama%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\",\"entity\",\"UNOCA\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=unoca%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\",\"entity\",\"UNOWAS\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=unowas%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\",\"entity\",\"UNRCCA\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=unrcca%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\",\"entity\",\"UNSCOL\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=unscol%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\",\"entity\",\"UNSMIL\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unsmil%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\",\"entity\",\"UNVMC\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unvmc%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3 (Add.4)\"]": {
+      "count": 127,
+      "href": "https://results.un.org/secretariat/results/?section=3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"DPPA\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Prevention, management and resolution of conflicts\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dppa%3A3-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"DPPA\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Electoral assistance\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dppa%3A3-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"DPPA\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Security Council affairs\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dppa%3A3-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"DPPA\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Decolonization\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dppa%3A3-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"DPPA\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Question of Palestine\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dppa%3A3-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"DPPA\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Peacebuilding and Peace Support Office\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dppa%3A3-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"DPPA\",\"subprogramme\",\"[7,\\\"Subprogramme 7. Cooperation between the United Nations and the League of Arab States\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dppa%3A3-sp-7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"DPPA\"]": {
+      "count": 28,
+      "href": "https://results.un.org/secretariat/results/?office=3%3Adppa"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"OCT\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oct%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"UNOAU\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unoau%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"UNRoD\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unrod%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\",\"entity\",\"UNSCO\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unsco%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"3\"]": {
+      "count": 127,
+      "href": "https://results.un.org/secretariat/results/?section=3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"4\",\"entity\",\"ODA\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Multilateral negotiations and deliberations on disarmament and arms limitation\\\"]\"]": {
+      "count": 5,
+      "href": "https://results.un.org/secretariat/results/?programme=oda%3A4-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"4\",\"entity\",\"ODA\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Weapons of mass destruction\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oda%3A4-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"4\",\"entity\",\"ODA\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Conventional arms\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oda%3A4-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"4\",\"entity\",\"ODA\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Regional disarmament, capacity-building and outreach\\\"]\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=oda%3A4-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"4\",\"entity\",\"ODA\"]": {
+      "count": 19,
+      "href": "https://results.un.org/secretariat/results/?office=4%3Aoda"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"4\"]": {
+      "count": 19,
+      "href": "https://results.un.org/secretariat/results/?section=4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"5\",\"entity\",\"DPO\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Operations\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dpo%3A5-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"5\",\"entity\",\"DPO\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Military\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dpo%3A5-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"5\",\"entity\",\"DPO\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Rule of law and security institutions\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dpo%3A5-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"5\",\"entity\",\"DPO\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Policy, evaluation and training\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dpo%3A5-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"5\",\"entity\",\"DPO\"]": {
+      "count": 16,
+      "href": "https://results.un.org/secretariat/results/?office=5%3Adpo"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"5\",\"entity\",\"UNMOGIP\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unmogip%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"5\",\"entity\",\"UNTSO\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=untso%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"5\"]": {
+      "count": 24,
+      "href": "https://results.un.org/secretariat/results/?section=5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"6\",\"entity\",\"OOSA\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oosa%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"II\",\"section\",\"6\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?section=6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"7\",\"entity\",\"ICJ\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=icj%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"7\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?section=7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\",\"entity\",\"IIIM\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=iiim%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\",\"entity\",\"IIMM\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=iimm%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\",\"entity\",\"OLA\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Provision of legal services to the United Nations system as a whole\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ola%3A8-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\",\"entity\",\"OLA\",\"subprogramme\",\"[2,\\\"Subprogramme 2. General legal services provided to United Nations organs and programmes\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ola%3A8-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\",\"entity\",\"OLA\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Progressive development and codification of international law\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ola%3A8-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\",\"entity\",\"OLA\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Law of the sea and ocean affairs\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ola%3A8-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\",\"entity\",\"OLA\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Progressive harmonization, modernization and unification of the law of international trade\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ola%3A8-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\",\"entity\",\"OLA\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Custody, registration and publication of treaties\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ola%3A8-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\",\"entity\",\"OLA\"]": {
+      "count": 24,
+      "href": "https://results.un.org/secretariat/results/?office=8%3Aola"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"III\",\"section\",\"8\"]": {
+      "count": 32,
+      "href": "https://results.un.org/secretariat/results/?section=8"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"10\",\"entity\",\"UN-OHRLLS\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Least developed countries\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=un-ohrlls%3A10-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"10\",\"entity\",\"UN-OHRLLS\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Landlocked developing countries\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=un-ohrlls%3A10-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"10\",\"entity\",\"UN-OHRLLS\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Small island developing States\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=un-ohrlls%3A10-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"10\",\"entity\",\"UN-OHRLLS\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Advocacy, outreach and analysis\\\"]\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=un-ohrlls%3A10-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"10\",\"entity\",\"UN-OHRLLS\"]": {
+      "count": 14,
+      "href": "https://results.un.org/secretariat/results/?office=10%3Aun-ohrlls"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"10\"]": {
+      "count": 14,
+      "href": "https://results.un.org/secretariat/results/?section=10"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"11\",\"entity\",\"OSAA\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Data and knowledge management for evidence-based policies and advocacy in support of Agenda 2063\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=osaa%3A11-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"11\",\"entity\",\"OSAA\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Regional coordination of United Nations support for the integrated implementation of the 2030 Agenda for Sustainable Development and Agenda 2063\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=osaa%3A11-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"11\",\"entity\",\"OSAA\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Public information and awareness activities in support of Agenda 2063\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=osaa%3A11-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"11\",\"entity\",\"OSAA\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?office=11%3Aosaa"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"11\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?section=11"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"12\",\"entity\",\"UNCTAD\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Globalization, interdependence and development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unctad%3A12-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"12\",\"entity\",\"UNCTAD\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Investment and enterprise\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unctad%3A12-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"12\",\"entity\",\"UNCTAD\",\"subprogramme\",\"[3,\\\"Subprogramme 3. International trade and commodities\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unctad%3A12-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"12\",\"entity\",\"UNCTAD\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Technology and logistics\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unctad%3A12-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"12\",\"entity\",\"UNCTAD\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Africa, least developed countries and special programmes\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unctad%3A12-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"12\",\"entity\",\"UNCTAD\"]": {
+      "count": 23,
+      "href": "https://results.un.org/secretariat/results/?office=12%3Aunctad"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"12\"]": {
+      "count": 20,
+      "href": "https://results.un.org/secretariat/results/?section=12"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"13\",\"entity\",\"ITC\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Operational aspects of trade promotion and export development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=itc%3A13-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"13\",\"entity\",\"ITC\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?office=13%3Aitc"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"13\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?section=13"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"14\",\"entity\",\"UNEP\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Climate action\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unep%3A14-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"14\",\"entity\",\"UNEP\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Digital transformations in supporting environmental action\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unep%3A14-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"14\",\"entity\",\"UNEP\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Nature action\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unep%3A14-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"14\",\"entity\",\"UNEP\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Environmental law and governance\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unep%3A14-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"14\",\"entity\",\"UNEP\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Chemicals and pollution action\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unep%3A14-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"14\",\"entity\",\"UNEP\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Finance and economic transformations\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unep%3A14-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"14\",\"entity\",\"UNEP\",\"subprogramme\",\"[7,\\\"Subprogramme 7. Science-policy\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unep%3A14-sp-7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"14\",\"entity\",\"UNEP\"]": {
+      "count": 28,
+      "href": "https://results.un.org/secretariat/results/?office=14%3Aunep"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"14\"]": {
+      "count": 28,
+      "href": "https://results.un.org/secretariat/results/?section=14"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"15\",\"entity\",\"UN-Habitat\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Housing, land, basic services and urban environment\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=un-habitat%3A15-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"15\",\"entity\",\"UN-Habitat\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Planning, finance policy, localization and governance\\\"]\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=un-habitat%3A15-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"15\",\"entity\",\"UN-Habitat\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Knowledge, data, digitalization and capacity development\\\"]\"]": {
+      "count": 3,
+      "href": "https://results.un.org/secretariat/results/?programme=un-habitat%3A15-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"15\",\"entity\",\"UN-Habitat\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Partnerships, coalitions, advocacy and communication\\\"]\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=un-habitat%3A15-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"15\",\"entity\",\"UN-Habitat\"]": {
+      "count": 18,
+      "href": "https://results.un.org/secretariat/results/?office=15%3Aun-habitat"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"15\"]": {
+      "count": 16,
+      "href": "https://results.un.org/secretariat/results/?section=15"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Countering transnational organized crime\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unodc%3A16-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\",\"subprogramme\",\"[2,\\\"Subprogramme 2. A comprehensive and balanced approach to counter the world drug problem\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unodc%3A16-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Countering corruption\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unodc%3A16-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Terrorism prevention\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unodc%3A16-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Justice\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unodc%3A16-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Research, trend analysis and forensics\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unodc%3A16-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\",\"subprogramme\",\"[7,\\\"Subprogramme 7. Policy support\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unodc%3A16-sp-7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\",\"subprogramme\",\"[8,\\\"Subprogramme 8. Technical cooperation and field support\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unodc%3A16-sp-8"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\",\"subprogramme\",\"[9,\\\"Subprogramme 9. Provision of secretariat services and substantive support to the United Nations intergovernmental bodies, the International Narcotics Control Board and the United Nations Congress on Crime Prevention and Criminal Justice\\\"]\"]": {
+      "count": 8,
+      "href": "https://results.un.org/secretariat/results/?programme=unodc%3A16-sp-9"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\",\"entity\",\"UNODC\"]": {
+      "count": 44,
+      "href": "https://results.un.org/secretariat/results/?office=16%3Aunodc"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"16\"]": {
+      "count": 40,
+      "href": "https://results.un.org/secretariat/results/?section=16"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"17\",\"entity\",\"UN Women\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Intergovernmental support, coordination and strategic partnerships\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=un-women%3A17-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"17\",\"entity\",\"UN Women\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Policy and programme activities\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=un-women%3A17-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"17\",\"entity\",\"UN Women\"]": {
+      "count": 8,
+      "href": "https://results.un.org/secretariat/results/?office=17%3Aun-women"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"17\"]": {
+      "count": 8,
+      "href": "https://results.un.org/secretariat/results/?section=17"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Intergovernmental support and coordination for sustainable development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=desa%3A9-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Inclusive social development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=desa%3A9-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Sustainable development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=desa%3A9-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Statistics\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=desa%3A9-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Population\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=desa%3A9-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Economic analysis and policy\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=desa%3A9-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\",\"subprogramme\",\"[7,\\\"Subprogramme 7. Institutions and digital transformation\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=desa%3A9-sp-7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\",\"subprogramme\",\"[8,\\\"Subprogramme 8. Sustainable forest management\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=desa%3A9-sp-8"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\",\"subprogramme\",\"[9,\\\"Subprogramme 9. Financing for sustainable development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=desa%3A9-sp-9"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\",\"entity\",\"DESA\"]": {
+      "count": 39,
+      "href": "https://results.un.org/secretariat/results/?office=9%3Adesa"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IV\",\"section\",\"9\"]": {
+      "count": 36,
+      "href": "https://results.un.org/secretariat/results/?section=9"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IX\",\"section\",\"30\",\"entity\",\"OIOS\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Internal audit\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oios%3A30-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IX\",\"section\",\"30\",\"entity\",\"OIOS\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Inspection and evaluation\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oios%3A30-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IX\",\"section\",\"30\",\"entity\",\"OIOS\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Investigations\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oios%3A30-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IX\",\"section\",\"30\",\"entity\",\"OIOS\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?office=30%3Aoios"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"IX\",\"section\",\"30\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?section=30"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Macroeconomic policy, finance and governance\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eca%3A18-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Regional integration and trade\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eca%3A18-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Technology, innovation, connectivity and infrastructure development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eca%3A18-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Data and statistics\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eca%3A18-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Climate change, food security and natural resources\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eca%3A18-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Economic empowerment of women and youth\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eca%3A18-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\",\"subprogramme\",\"[7,\\\"Subprogramme 7. Subregional activities for development\\\"]\"]": {
+      "count": 20,
+      "href": "https://results.un.org/secretariat/results/?programme=eca%3A18-sp-7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\",\"subprogramme\",\"[8,\\\"Subprogramme 8. Economic development and planning\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eca%3A18-sp-8"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\",\"subprogramme\",\"[9,\\\"Subprogramme 9. Poverty and socioeconomic policy\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eca%3A18-sp-9"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\",\"entity\",\"ECA\"]": {
+      "count": 54,
+      "href": "https://results.un.org/secretariat/results/?office=18%3Aeca"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"18\"]": {
+      "count": 52,
+      "href": "https://results.un.org/secretariat/results/?section=18"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Macroeconomic policy, poverty reduction and financing for development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escap%3A19-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Trade, investment and innovation\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escap%3A19-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Transport\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escap%3A19-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Environment and development and disaster risk reduction and management\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escap%3A19-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Information and communications technology and space applications\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escap%3A19-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Social development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escap%3A19-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\",\"subprogramme\",\"[7,\\\"Subprogramme 7. Statistics\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escap%3A19-sp-7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\",\"subprogramme\",\"[8,\\\"Subprogramme 8. Subregional activities for development\\\"]\"]": {
+      "count": 20,
+      "href": "https://results.un.org/secretariat/results/?programme=escap%3A19-sp-8"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\",\"subprogramme\",\"[9,\\\"Subprogramme 9. Energy\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escap%3A19-sp-9"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\",\"entity\",\"ESCAP\"]": {
+      "count": 55,
+      "href": "https://results.un.org/secretariat/results/?office=19%3Aescap"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"19\"]": {
+      "count": 52,
+      "href": "https://results.un.org/secretariat/results/?section=19"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\",\"entity\",\"ECE\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Environment\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ece%3A20-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\",\"entity\",\"ECE\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Transport\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ece%3A20-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\",\"entity\",\"ECE\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Statistics\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ece%3A20-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\",\"entity\",\"ECE\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Economic cooperation and integration\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ece%3A20-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\",\"entity\",\"ECE\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Sustainable energy\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ece%3A20-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\",\"entity\",\"ECE\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Trade\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ece%3A20-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\",\"entity\",\"ECE\",\"subprogramme\",\"[7,\\\"Subprogramme 7. Forests and the forest industry\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ece%3A20-sp-7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\",\"entity\",\"ECE\",\"subprogramme\",\"[8,\\\"Subprogramme 8. Housing, land management and population\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ece%3A20-sp-8"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\",\"entity\",\"ECE\"]": {
+      "count": 34,
+      "href": "https://results.un.org/secretariat/results/?office=20%3Aece"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"20\"]": {
+      "count": 32,
+      "href": "https://results.un.org/secretariat/results/?section=20"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[1,\\\"Subprogramme 1. International trade, integration and infrastructure\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[10,\\\"Subprogramme 10. Statistics\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-10"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[11,\\\"Subprogramme 11. Subregional activities in Central America, Cuba, the Dominican Republic, Haiti and Mexico\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-11"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[12,\\\"Subprogramme 12. Subregional activities in the Caribbean\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-12"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[13,\\\"Subprogramme 13. Support for regional and subregional integration and cooperation processes and organizations\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-13"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Production and innovation\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Macroeconomic policies and growth\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Social development and equality\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Gender equality and women’s autonomy\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Population and development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[7,\\\"Subprogramme 7. Sustainable development and human settlements\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[8,\\\"Subprogramme 8. Natural resources\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-8"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\",\"subprogramme\",\"[9,\\\"Subprogramme 9. Planning and public management for development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=eclac%3A21-sp-9"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\",\"entity\",\"ECLAC\"]": {
+      "count": 56,
+      "href": "https://results.un.org/secretariat/results/?office=21%3Aeclac"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"21\"]": {
+      "count": 52,
+      "href": "https://results.un.org/secretariat/results/?section=21"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"22\",\"entity\",\"ESCWA\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Climate change and natural resource sustainability\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escwa%3A22-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"22\",\"entity\",\"ESCWA\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Gender justice, population and inclusive development\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escwa%3A22-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"22\",\"entity\",\"ESCWA\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Shared economic prosperity\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escwa%3A22-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"22\",\"entity\",\"ESCWA\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Statistics, the information society and technology\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escwa%3A22-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"22\",\"entity\",\"ESCWA\",\"subprogramme\",\"[5,\\\"Subprogramme 5. 2030 Agenda and SDG coordination\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escwa%3A22-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"22\",\"entity\",\"ESCWA\",\"subprogramme\",\"[6,\\\"Subprogramme 6. Governance and conflict prevention\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=escwa%3A22-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"22\",\"entity\",\"ESCWA\"]": {
+      "count": 27,
+      "href": "https://results.un.org/secretariat/results/?office=22%3Aescwa"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"22\"]": {
+      "count": 24,
+      "href": "https://results.un.org/secretariat/results/?section=22"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"V\",\"section\",\"23\"]": {
+      "count": 30,
+      "href": "https://results.un.org/secretariat/results/?section=23"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"24\",\"entity\",\"IIMA\"]": {
+      "count": 0,
+      "href": "https://results.un.org/secretariat/results/?programme=iima%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"24\",\"entity\",\"IIMP\"]": {
+      "count": 0,
+      "href": "https://results.un.org/secretariat/results/?programme=iimp-syria%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"24\",\"entity\",\"OHCHR\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Human rights mainstreaming, right to development, and research and analysis\\\"]\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?programme=ohchr%3A24-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"24\",\"entity\",\"OHCHR\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Supporting human rights treaty bodies\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ohchr%3A24-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"24\",\"entity\",\"OHCHR\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Advisory services, technical cooperation and field activities\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ohchr%3A24-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"24\",\"entity\",\"OHCHR\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Supporting the Human Rights Council, its subsidiary bodies and mechanisms\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ohchr%3A24-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"24\",\"entity\",\"OHCHR\"]": {
+      "count": 26,
+      "href": "https://results.un.org/secretariat/results/?office=24%3Aohchr"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"24\"]": {
+      "count": 26,
+      "href": "https://results.un.org/secretariat/results/?section=24"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"25\",\"entity\",\"UNHCR\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unhcr%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"25\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?section=25"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"26\",\"entity\",\"UNRWA\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Palestine refugees are protected through the realization of their rights under international law\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unrwa%3A26-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"26\",\"entity\",\"UNRWA\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Palestine refugees have universal access to quality primary healthcare and targeted access to secondary and tertiary care, leading to improved health outcomes\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unrwa%3A26-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"26\",\"entity\",\"UNRWA\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Palestine refugees have access to inclusive and equitable quality education\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unrwa%3A26-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"26\",\"entity\",\"UNRWA\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Palestine refugees have sustained and, where feasible, strengthened opportunities for decent work and income generation through skills, enterprise support and fair access to labour markets\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unrwa%3A26-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"26\",\"entity\",\"UNRWA\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Palestine refugees have access to basic and public service infrastructure in safe and sustainable camp environments that protect their health and dignity\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unrwa%3A26-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"26\",\"entity\",\"UNRWA\",\"subprogramme\",\"[6,\\\"Subprogramme 6. The most vulnerable Palestine refugees receive more impactful, better-targeted social assistance\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unrwa%3A26-sp-6"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"26\",\"entity\",\"UNRWA\",\"subprogramme\",\"[7,\\\"Subprogramme 7. Palestine refugees are accurately registered and their status is securely maintained\\\"]\"]": {
+      "count": 2,
+      "href": "https://results.un.org/secretariat/results/?programme=unrwa%3A26-sp-7"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"26\",\"entity\",\"UNRWA\"]": {
+      "count": 26,
+      "href": "https://results.un.org/secretariat/results/?office=26%3Aunrwa"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"26\"]": {
+      "count": 26,
+      "href": "https://results.un.org/secretariat/results/?section=26"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"27\",\"entity\",\"OCHA\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Policy and analysis\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ocha%3A27-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"27\",\"entity\",\"OCHA\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Coordination of humanitarian action and emergency response\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ocha%3A27-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"27\",\"entity\",\"OCHA\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Emergency support services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ocha%3A27-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"27\",\"entity\",\"OCHA\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Humanitarian emergency information and advocacy\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ocha%3A27-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"27\",\"entity\",\"OCHA\"]": {
+      "count": 18,
+      "href": "https://results.un.org/secretariat/results/?office=27%3Aocha"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"27\",\"entity\",\"UNDRR\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=undrr%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VI\",\"section\",\"27\"]": {
+      "count": 20,
+      "href": "https://results.un.org/secretariat/results/?section=27"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VII\",\"section\",\"28\",\"entity\",\"DGC\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Campaigns and country operations services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dgc%3A28-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VII\",\"section\",\"28\",\"entity\",\"DGC\",\"subprogramme\",\"[2,\\\"Subprogramme 2. News services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dgc%3A28-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VII\",\"section\",\"28\",\"entity\",\"DGC\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Outreach and knowledge services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dgc%3A28-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VII\",\"section\",\"28\",\"entity\",\"DGC\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?office=28%3Adgc"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VII\",\"section\",\"28\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?section=28"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29A\",\"entity\",\"DMSPC\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Enterprise resource planning solution, services to the Fifth Committee of the General Assembly and to the Committee for Programme and Coordination, and management advisory services\\\"]\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?programme=dmspc%3A29a-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29A\",\"entity\",\"DMSPC\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Programme planning, finance and budget\\\"]\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?programme=dmspc%3A29a-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29A\",\"entity\",\"DMSPC\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Human resources\\\"]\"]": {
+      "count": 8,
+      "href": "https://results.un.org/secretariat/results/?programme=dmspc%3A29a-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29A\",\"entity\",\"DMSPC\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Business transformation and accountability\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dmspc%3A29a-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29A\",\"entity\",\"DMSPC\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Addressing racism in the workplace\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dmspc%3A29a-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29A\",\"entity\",\"DMSPC\"]": {
+      "count": 40,
+      "href": "https://results.un.org/secretariat/results/?office=29A%3Admspc"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29A\"]": {
+      "count": 40,
+      "href": "https://results.un.org/secretariat/results/?section=29A"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29B\",\"entity\",\"DOS\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Support operations\\\"]\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?programme=dos%3A29b-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29B\",\"entity\",\"DOS\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Supply chain management\\\"]\"]": {
+      "count": 8,
+      "href": "https://results.un.org/secretariat/results/?programme=dos%3A29b-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29B\",\"entity\",\"DOS\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Special activities\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dos%3A29b-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29B\",\"entity\",\"DOS\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Administration, New York\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dos%3A29b-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29B\",\"entity\",\"DOS\"]": {
+      "count": 28,
+      "href": "https://results.un.org/secretariat/results/?office=29B%3Ados"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29B\"]": {
+      "count": 28,
+      "href": "https://results.un.org/secretariat/results/?section=29B"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29C\",\"entity\",\"OICT\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Strategy and technology innovation\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oict%3A29c-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29C\",\"entity\",\"OICT\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Operations support\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oict%3A29c-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29C\",\"entity\",\"OICT\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Enterprise solutions\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=oict%3A29c-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29C\",\"entity\",\"OICT\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?office=29C%3Aoict"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29C\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?section=29C"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29D\",\"entity\",\"UNON\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Programme planning, finance and budget\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unon%3A29d-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29D\",\"entity\",\"UNON\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Human resources management\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unon%3A29d-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29D\",\"entity\",\"UNON\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Support services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unon%3A29d-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29D\",\"entity\",\"UNON\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Information and communications technology operations\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unon%3A29d-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29D\",\"entity\",\"UNON\"]": {
+      "count": 16,
+      "href": "https://results.un.org/secretariat/results/?office=29D%3Aunon"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29D\"]": {
+      "count": 16,
+      "href": "https://results.un.org/secretariat/results/?section=29D"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29E\",\"entity\",\"UNOG\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Programme planning, finance and budget\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unog%3A29e-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29E\",\"entity\",\"UNOG\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Human resources management\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unog%3A29e-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29E\",\"entity\",\"UNOG\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Support services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unog%3A29e-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29E\",\"entity\",\"UNOG\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Information and communications technology operations\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unog%3A29e-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29E\",\"entity\",\"UNOG\",\"subprogramme\",\"[5,\\\"Subprogramme 5. Library services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unog%3A29e-sp-5"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29E\",\"entity\",\"UNOG\"]": {
+      "count": 20,
+      "href": "https://results.un.org/secretariat/results/?office=29E%3Aunog"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29E\"]": {
+      "count": 20,
+      "href": "https://results.un.org/secretariat/results/?section=29E"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29F\",\"entity\",\"UNOV\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Programme planning, finance and budget\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unov%3A29f-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29F\",\"entity\",\"UNOV\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Human resources management\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unov%3A29f-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29F\",\"entity\",\"UNOV\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Support services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unov%3A29f-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29F\",\"entity\",\"UNOV\",\"subprogramme\",\"[4,\\\"Subprogramme 4. Information and communications technology operations\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=unov%3A29f-sp-4"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29F\",\"entity\",\"UNOV\"]": {
+      "count": 16,
+      "href": "https://results.un.org/secretariat/results/?office=29F%3Aunov"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"VIII\",\"section\",\"29F\"]": {
+      "count": 16,
+      "href": "https://results.un.org/secretariat/results/?section=29F"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"X\",\"section\",\"31\",\"entity\",\"CEB\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=ceb%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"X\",\"section\",\"31\",\"entity\",\"ICSC\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=icsc%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"X\",\"section\",\"31\",\"entity\",\"JIU\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=jiu%3Aentity"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"X\",\"section\",\"31\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?section=31"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"XII\",\"section\",\"34\",\"entity\",\"DSS\",\"subprogramme\",\"[1,\\\"Subprogramme 1. Security and safety services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dss%3A34-sp-1"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"XII\",\"section\",\"34\",\"entity\",\"DSS\",\"subprogramme\",\"[2,\\\"Subprogramme 2. Field operations\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dss%3A34-sp-2"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"XII\",\"section\",\"34\",\"entity\",\"DSS\",\"subprogramme\",\"[3,\\\"Subprogramme 3. Specialized services\\\"]\"]": {
+      "count": 4,
+      "href": "https://results.un.org/secretariat/results/?programme=dss%3A34-sp-3"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"XII\",\"section\",\"34\",\"entity\",\"DSS\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?office=34%3Adss"
+    },
+    "[\"stream\",\"ppb\",\"part\",\"XII\",\"section\",\"34\"]": {
+      "count": 12,
+      "href": "https://results.un.org/secretariat/results/?section=34"
+    }
+  }
+}

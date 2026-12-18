@@ -22,7 +22,9 @@
     "generate-openapi": "node scripts/generate-public-openapi.ts",
     "check-openapi": "node scripts/generate-public-openapi.ts --check",
     "export:system": "node scripts/export-system-airtable.mjs",
-    "check:system": "node scripts/check-system-airtable.mjs"
+    "check:system": "node scripts/check-system-airtable.mjs",
+    "import:programme-results": "node scripts/programme-links.mjs",
+    "check:programme-results": "node scripts/programme-links.mjs https://results.un.org/data/programme-links-2027.json --check"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
