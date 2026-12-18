@@ -67,6 +67,50 @@ export function validateOfficialProgrammeStructure(
   return source
 }
 
+/**
+ * Budget units that the registry cites under another entity code. A/81/6
+ * (Sect. 1) names the unit "Resident coordinator system"; the registry files
+ * its mandates under DCO (data/references/entity_names.tsv), the office that
+ * manages the system. The official row and the cited row are one location:
+ * the cited row keeps its identity (and so its mandate-list filters) and
+ * takes the budget's name. Official row id -> cited row id.
+ */
+export const CITED_BUDGET_UNITS: Record<
+  string,
+  { citedId: string; label: string; detail: string }
+> = {
+  [JSON.stringify([
+    'stream',
+    'ppb',
+    'part',
+    'I',
+    'section',
+    '1',
+    'entity',
+    'RC system',
+  ])]: {
+    citedId: JSON.stringify([
+      'stream',
+      'ppb',
+      'part',
+      'I',
+      'section',
+      '1',
+      'entity',
+      'DCO',
+    ]),
+    label: 'RCS',
+    detail: 'Resident coordinator system',
+  },
+}
+
+/** The budget unit of a cited row that CITED_BUDGET_UNITS renames, or undefined. */
+export function citedBudgetUnit(rowId: string) {
+  for (const [officialId, unit] of Object.entries(CITED_BUDGET_UNITS))
+    if (unit.citedId === rowId) return { officialId, ...unit }
+  return undefined
+}
+
 /** Existing IDs, counts and filter scopes survive; new source locations have zero citations. */
 export function completeProgrammeRows(
   citations: EntityProgrammeRow[],
@@ -80,13 +124,26 @@ export function completeProgrammeRows(
     )
   if (new Set(citations.map((row) => row.id)).size !== citations.length)
     throw new Error('Citation hierarchy has duplicate identities')
+  const citedIds = new Set(citations.map((row) => row.id))
+  const official = new Map(source.rows.map((row) => [row.id, row]))
   const byId = new Map(
-    source.rows.map((row) => [
-      row.id,
-      { ...row, citationAvailable: false } as EntityProgrammeRow,
-    ])
+    source.rows
+      .filter((row) => !citedIds.has(CITED_BUDGET_UNITS[row.id]?.citedId ?? ''))
+      .map((row) => [
+        row.id,
+        { ...row, citationAvailable: false } as EntityProgrammeRow,
+      ])
   )
-  for (const row of citations) byId.set(row.id, row)
+  for (const row of citations) {
+    const unit = citedBudgetUnit(row.id)
+    const officialRow = unit && official.get(unit.officialId)
+    byId.set(
+      row.id,
+      officialRow && officialRow.parentId === row.parentId
+        ? { ...officialRow, ...row, label: unit.label, detail: unit.detail }
+        : row
+    )
+  }
   const children = programmeChildren([...byId.values()], citations)
   const output: EntityProgrammeRow[] = []
   const visited = new Set<string>()

@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/tooltip'
 import { FOUNDATIONAL_LABEL, FOUNDATIONAL_TOOLTIP } from '@/lib/foundational'
 import { cn } from '@/lib/utils'
+import { citedEntityDisplay } from '@/lib/cited-entity-display'
 
 /**
  * An entity chip: the acronym, with the long name in a tooltip.
@@ -58,6 +59,7 @@ export function EntityBadge({
   // `onClick` present ⇒ Chip renders a real <button>: focusable, with the
   // shared focus ring. It used to render through the shadcn Badge, i.e. a
   // <div>, which made the most-clicked pill in the table keyboard-unreachable.
+  const shown = citedEntityDisplay(entity, entityLong)
   const chip = (
     <Chip
       density="dense"
@@ -69,11 +71,12 @@ export function EntityBadge({
         className
       )}
     >
-      {entity}
+      {shown.code}
     </Chip>
   )
 
-  const description = entityLong && entityLong !== entity ? entityLong : null
+  const description =
+    shown.name && shown.name !== shown.code ? shown.name : null
 
   const content = !description ? (
     chip

@@ -8,6 +8,7 @@ import {
   type ExpenditureDataset,
 } from '#lib/entity-expenditure'
 import type { EntityProgrammeRow } from './entities-programmes-tree'
+import { citedBudgetUnit } from '#lib/complete-programme-tree'
 
 type Node = ExpenditureDataset['nodes'][number]
 const unavailable = (): EntityExpenditure => ({
@@ -124,11 +125,16 @@ export function matchBudgetLocationExpenditures(
       if (row.kind === 'section') value = exactlyOne(sections, ppb)
       if (row.kind === 'entity' && sections.length === 1) {
         const { dataset: scoped, match } = scope(ppb, sections[0].id)
-        value = match(
-          path[7],
-          names.get(path[7]) ??
-            (row.citationAvailable === false ? row.detail : undefined)
-        )
+        // A cited row that stands for a budget unit under another code
+        // (DCO for the resident coordinator system) has the unit's money.
+        const unit = citedBudgetUnit(row.id)
+        value = unit
+          ? match(unit.label, unit.detail)
+          : match(
+              path[7],
+              names.get(path[7]) ??
+                (row.citationAvailable === false ? row.detail : undefined)
+            )
         // Same entity matcher as resolution details, but constrained to this
         // section. Preserve source provenance even where older metadata lacks metricSources.
         if (value.status === 'matched') {
