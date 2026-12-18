@@ -38,7 +38,10 @@ const nextConfig: NextConfig = {
       : undefined,
   },
 
-  serverExternalPackages: ['undifferent'],
+  // exceljs: loaded from node_modules at run time, not bundled. Its unzipper
+  // (0.12.5, the patched version) has an optional S3 require that the
+  // bundler cannot resolve; the site never reads from S3.
+  serverExternalPackages: ['undifferent', 'exceljs'],
 
   // Used by src/proxy.ts.
   skipProxyUrlNormalize: true,
