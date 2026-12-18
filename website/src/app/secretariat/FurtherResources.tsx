@@ -1,28 +1,8 @@
-import {
-  FileText,
-  GitCompare,
-  Globe,
-  Landmark,
-  Library,
-  Target,
-} from 'lucide-react'
+import { FileText, GitCompare, Landmark, Library } from 'lucide-react'
 
 import { ResourceLink } from '@/components/ResourceLink'
 
 const resources = [
-  {
-    title: 'UN Transparency Portal',
-    description:
-      'Visual exploration of the budget of the UN Secretariat and the wider UN System.',
-    href: 'https://open.un.org/',
-    icon: Globe,
-  },
-  {
-    title: 'Programme Budget Results',
-    description: 'Results information for the proposed UN programme budget.',
-    href: 'https://results.un.org/',
-    icon: Target,
-  },
   {
     title: 'UN Meeting Transcripts',
     description: 'Searchable transcripts of UN meetings and proceedings.',
@@ -52,7 +32,9 @@ const resources = [
   },
 ]
 
-/** Renders the stable external-resource grid below the explorer. */
+/** Renders the stable external-resource grid below the explorer. The sister
+ * sites (Open UN, UN Results, UN System Chart) are in the SiteFamily band above
+ * the footer. */
 export const FurtherResources = () => (
   <section id="resources" className="scroll-mt-20 bg-white py-10 md:py-12">
     <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">

@@ -3,9 +3,6 @@ onlyBuiltDependencies:
   - undifferent
   - unrs-resolver
 
-patchedDependencies:
-  '@un-eosg/ui@0.1.5': patches/@un-eosg__ui@0.1.5.patch
-
 # Security floors for affected transitive dependencies.
 overrides:
   'sharp@<0.35.5': '0.35.5'
