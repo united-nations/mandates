@@ -24,7 +24,7 @@ import {
 import type { EntityProgrammeRow } from '@/lib/entities-programmes-tree'
 import type { ExpenditureMap } from '@/lib/entity-expenditure'
 import type { ProgrammeResultsMap } from '@/lib/programme-results'
-import { formatBudgetUsd } from '@/lib/format-budget'
+import { formatBudget } from '@un-eosg/ui/format-budget'
 import { explainerTexts } from '@/lib/en_text_contents'
 import { HierarchicalSingleSelect } from '@un-eosg/ui/components/hierarchical-single-select'
 
@@ -95,9 +95,8 @@ export function EntitiesProgrammesTable({
             getLabel={(value) =>
               value === 'all'
                 ? text.cluster
-                : (clusters.find(
-                    (cluster) => `cluster:${cluster.id}` === value
-                  )?.title ?? text.cluster)
+                : (clusters.find((cluster) => `cluster:${cluster.id}` === value)
+                    ?.title ?? text.cluster)
             }
             groups={[
               { id: 'all', label: text.allClusters, children: [] },
@@ -290,10 +289,10 @@ export function EntitiesProgrammesTable({
                           target="_blank"
                           rel="noopener noreferrer"
                           title={moneyText.open}
-                          aria-label={`${moneyText.open}: ${row.label}, ${formatBudgetUsd(expenditure.amount)}`}
+                          aria-label={`${moneyText.open}: ${row.label}, ${formatBudget(expenditure.amount)}`}
                           className="inline-flex items-center gap-0.5 whitespace-nowrap text-un-blue-text hover:underline"
                         >
-                          {formatBudgetUsd(expenditure.amount)}
+                          {formatBudget(expenditure.amount)}
                           <ArrowUpRight
                             className="size-3 shrink-0"
                             aria-hidden

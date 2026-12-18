@@ -29,7 +29,7 @@ import {
 } from '@/components/ui/table'
 import type { ExpenditureMap } from '@/lib/entity-expenditure'
 import type { ProgrammeResultsMap } from '@/lib/programme-results'
-import { formatBudgetUsd } from '@/lib/format-budget'
+import { formatBudget } from '@un-eosg/ui/format-budget'
 import {
   buildResolutionCitationTree,
   resolutionCitationHref,
@@ -117,10 +117,10 @@ export function CitationCounts({
                 target="_blank"
                 rel="noopener noreferrer"
                 title={moneyText.open}
-                aria-label={`${moneyText.open}: ${label}, ${formatBudgetUsd(expenditure.amount)}`}
+                aria-label={`${moneyText.open}: ${label}, ${formatBudget(expenditure.amount)}`}
                 className="inline-flex items-center gap-0.5 whitespace-nowrap text-un-blue-text hover:underline"
               >
-                {formatBudgetUsd(expenditure.amount)}
+                {formatBudget(expenditure.amount)}
                 <ArrowUpRight className="size-3 shrink-0" aria-hidden />
               </a>
             ) : (
