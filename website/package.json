@@ -54,7 +54,7 @@
     "@sentry/nextjs": "^10.78.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/pg": "^8.23.1",
-    "@un-eosg/ui": "github:UN-EOSG-Analytics/ui#79c4b7b49fca0f516f2cea8972afc4428389a8a5",
+    "@un-eosg/ui": "github:UN-EOSG-Analytics/ui#1aa9a8da7baa845c5d0f99775b6a756130aa8218",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
