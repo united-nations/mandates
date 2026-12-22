@@ -221,7 +221,7 @@ export function DetailFootnote({ children }: { children: ReactNode }) {
  * favour of `text-muted-foreground` — which left both glyphs at the heading's 16px
  * inside a 16px circle.
  */
-const headingMarkClassName =
+export const headingMarkClassName =
   'relative -top-[2.33px] inline-block h-4 w-4 shrink-0 cursor-pointer self-baseline overflow-hidden rounded-full border border-border p-0 text-center text-xs leading-[0.875rem] font-semibold text-muted-foreground select-none hover:border-un-blue hover:text-un-blue-text focus-visible:ring-2 focus-visible:ring-un-blue focus-visible:ring-offset-1 focus-visible:outline-none'
 
 /**
