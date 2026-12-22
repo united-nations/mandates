@@ -87,19 +87,15 @@ const values = (chart: ReviewChart) =>
 
 test('removals are split into renewals and the rest', () => {
   const chart = content.decisions(figures)
-  assert.match(chart.title, /the 2,000 citations/)
+  assert.match(chart.line ?? '', /^2,000 citations/)
   assert.deepEqual(values(chart), [
     ['Kept', '1,000'],
     ['Updated to another symbol', '300'],
     ['Removed as renewed by a later resolution', '200'],
-    ['Removed for another reason, or with none given', '400'],
+    ['Removed for other reasons, or none given', '400'],
     ['No decision recorded', '100'],
   ])
-  assert.deepEqual(chart.table.total, [
-    'Citations in the 2026 budgets',
-    2000,
-    '100%',
-  ])
+  assert.deepEqual(chart.table.total, ['All citations', 2000, '100%'])
 })
 
 test('bars share one scale, and a small share is not shown as none', () => {
@@ -120,9 +116,9 @@ test('each column of citing entities is a share of its own total', () => {
 
 test('outcomes add up over the decades', () => {
   const chart = content.budget(figures)
-  assert.match(chart.info ?? '', /the 642 documents/)
+  assert.match(chart.line ?? '', /^642 documents/)
   assert.deepEqual(chart.table.rows[0], [
-    'Absent, later one of the same title cited',
+    'Not in PPB 2027: a newer one with the same title is cited',
     120,
     '19%',
   ])
@@ -137,7 +133,7 @@ test('a decade’s bar covers the documents compared, in three parts', () => {
     bar.parts.map((part) => part.value),
     [15, 20, 5]
   )
-  assert.equal(chart.bars.apart?.[0].label, 'Year not known')
+  assert.equal(chart.bars.apart?.[0].label, 'Year\u00a0not known')
 })
 
 test('the totals in the notes are sums of cells', () => {

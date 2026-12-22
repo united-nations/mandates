@@ -9,7 +9,7 @@ export function Panel({
   paragraphs: string[]
 }) {
   return (
-    <details className="group rounded-xl border border-border bg-white">
+    <details className="group rounded-xl border border-border bg-muted">
       <summary className="flex cursor-pointer list-none items-center gap-2 rounded-xl px-4 py-3 hover:text-un-blue-text focus-visible:ring-2 focus-visible:ring-un-blue focus-visible:outline-none md:px-6 [&::-webkit-details-marker]:hidden">
         <ChevronRight
           aria-hidden

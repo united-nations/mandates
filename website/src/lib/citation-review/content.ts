@@ -26,10 +26,9 @@ export const REVIEW_SNAPSHOT_ID = 'review-2027-v1'
 export const SHOW_BUDGET_COMPARISON: boolean = true
 
 export const opening = {
-  status: 'Draft for discussion',
   title: 'Mandate citations in the 2027 programme plans',
-  lead: 'While preparing their programme plans for 2027, Secretariat entities were asked to review the mandates their plans cite, with the aim of a more current list. On a review platform they could keep, remove or update each citation in the 2026 budget, add new ones, and give a reason if they wished. The platform was piloted with some entities and open to the others on a voluntary basis.',
-  note: 'The decisions recorded in the review concern how programme plans cite mandates; the standing of each mandate is a matter for the body that adopted it.',
+  lead: 'As they prepared their programme plans for 2027, Secretariat entities were asked to look again at the resolutions and decisions they cite as mandates, so that each plan would rest on a more current and relevant set. A pilot review platform, open to all entities on a voluntary basis, allowed them to retain, remove or update the citations in the 2026 budget, to add new ones, and to record the reasons for their decisions.',
+  note: 'This page summarizes what was recorded. The decisions concern how programme plans cite mandates, and the standing of each mandate remains a matter for the body that adopted it.',
 }
 
 /** The names of the sections in the contents bar. */
@@ -37,15 +36,16 @@ export const nav = {
   decisions: 'Decisions',
   reasons: 'Reasons',
   documents: 'Documents',
-  budget: 'Proposed budget for 2027',
+  budget: 'PPB 2027',
   findADocument: 'Find a document',
   about: 'About the data',
 }
 
 export const labels = {
-  contents: 'On this page',
+  contents: 'Jump to',
   info: 'About this section',
   figures: 'Figures',
+  secondaryFigures: 'Figures for this chart',
 }
 
 export const reading = {
@@ -69,7 +69,7 @@ export function about(figures: Figures, asAt: string) {
     timeZone: 'UTC',
   })
   const comparison = SHOW_BUDGET_COMPARISON
-    ? ', and the comparison uses the proposed programme budget for 2027 as extracted from its fascicles'
+    ? ', and the comparison uses PPB 2027 as extracted from its fascicles'
     : ''
   return {
     title: nav.about,
@@ -80,13 +80,16 @@ export function about(figures: Figures, asAt: string) {
   }
 }
 
+const SYMBOLS_NOTE =
+  'Some symbols are written differently in the two budgets, so a few entries may change.'
+
 export const documentList = {
   title: nav.findADocument,
-  line: 'Documents cited in the 2026 regular budget that fewer entities, or none, cite in the proposed budget for 2027.',
-  info: 'Some resolutions of the Human Rights Council and of commissions appear under General Assembly symbols in the 2027 data and are being corrected. A hand check of a sample of documents on each list found them correctly listed.',
+  line: '2026 regular budget documents that fewer entities, or none, cite in the proposed programme budget for 2027 (PPB 2027).',
+  info: SYMBOLS_NOTE,
   listLabel: 'List',
   lists: {
-    absent: 'Absent from the proposed budget for 2027',
+    absent: 'Not in PPB 2027',
     fewer: 'Cited by fewer entities',
   },
   search: 'Find a symbol',
@@ -100,14 +103,14 @@ export const documentList = {
     body: 'Body',
     year: 'Year',
     citing2026: 'Entities citing, 2026',
-    citing2027: 'Entities citing, 2027',
-    laterCited: 'Later one cited',
+    citing2027: 'Entities citing, PPB 2027',
+    laterCited: 'Newer one cited',
   },
   /** The same columns where each value carries its own label. */
   labels: {
     citing2026: 'Entities citing it in 2026',
-    citing2027: 'Entities citing it in 2027',
-    laterCited: 'Later one of the same title cited',
+    citing2027: 'Entities citing it in PPB 2027',
+    laterCited: 'Newer one with the same title cited',
   },
   laterCited: {
     same_title_later_cited: 'Yes',
@@ -129,15 +132,16 @@ export function decisions(figures: Figures): ReviewChart {
     decision.decision_replaced,
     { label: 'Removed as renewed by a later resolution', value: renewed },
     {
-      label: 'Removed for another reason, or with none given',
+      label: 'Removed for other reasons, or none given',
       value: removed - renewed,
     },
   ]
   return {
-    title: `What entities recorded for the ${formatCount(total)} citations in the 2026 regular and peacekeeping budgets`,
+    title: 'What entities decided',
+    line: `${formatCount(total)} citations in the 2026 regular and peacekeeping budgets.`,
     info: `A citation is an entity’s reference to a document at a given place in its plan. The kept figure includes some additions of documents already cited; the other ${formatCount(added)} additions are counted separately.`,
     ...countChart({
-      total: { label: 'Citations in the 2026 budgets', value: total },
+      total: { label: 'All citations', value: total },
       groups: [{ rows }],
       unknown: [decision.decision_none_recorded],
       columns: ['Decision', 'Citations', 'Share'],
@@ -157,17 +161,15 @@ export function reasonsForKeeping(figures: Figures): ReviewChart {
       kept_no_reason_recorded: 'No reason given',
     }
   )
+  const kept = decisionCounts(figures).decision_kept.value
   return {
-    title: 'Reasons recorded for keeping a citation',
-    line: 'Keeping a citation suggests the entity still relies on the document, whatever the state of the work.',
+    title: 'Why citations were kept',
+    line: `${formatCount(kept)} kept citations. Keeping a citation suggests the entity still relies on the document, whatever the state of the work.`,
     ...countChart({
-      total: {
-        label: 'Kept citations',
-        value: decisionCounts(figures).decision_kept.value,
-      },
+      total: { label: 'All kept citations', value: kept },
       groups: [{ rows: Object.values(reasons) }],
       unknown: [kept_no_reason_recorded],
-      columns: ['Reason recorded for keeping', 'Citations', 'Share'],
+      columns: ['Reason', 'Citations', 'Share'],
     }),
   }
 }
@@ -188,13 +190,14 @@ export function reasonsForRemoval(figures: Figures): ReviewChart {
   ]
   const total = sum(Object.values(reason))
   return {
-    title: `Reasons recorded for the ${formatCount(total)} removed citations`,
-    info: 'Two readers sorted the reasons entities wrote into these groups; the texts are kept private.',
+    title: 'Why citations were removed',
+    line: `${formatCount(total)} removed citations.`,
+    info: 'Reasons written in words have been grouped by theme.',
     ...countChart({
-      total: { label: 'Removed citations', value: total },
+      total: { label: 'All removed citations', value: total },
       groups,
       unknown: [reason.reason_none_usable],
-      columns: ['Reason recorded', 'Removed citations', 'Share'],
+      columns: ['Reason', 'Citations', 'Share'],
     }),
   }
 }
@@ -203,12 +206,12 @@ export function documents(figures: Figures): ReviewChart {
   const rows = Object.values(documentCounts(figures))
   const total = sum(rows)
   return {
-    title: `How the decisions fall across the ${formatCount(total)} documents cited in the 2026 regular and peacekeeping budgets`,
-    line: 'Where several entities cite a document, a removal by one may leave it cited by the others.',
+    title: 'How the decisions fall across documents',
+    line: `${formatCount(total)} documents in the 2026 regular and peacekeeping budgets. Where several entities cite a document, a removal by one may leave it cited by the others.`,
     ...countChart({
-      total: { label: 'Documents cited in 2026', value: total },
+      total: { label: 'All documents', value: total },
       groups: [{ rows }],
-      columns: ['Document', 'Documents', 'Share'],
+      columns: ['Decision', 'Documents', 'Share'],
     }),
   }
 }
@@ -239,13 +242,10 @@ export function citingEntities(figures: Figures): ReviewChart {
     removedByAll,
     documents.documents_every_citer_decided_to_drop.value
   )
-  const columns = [
-    'All documents',
-    'Removed or updated by every entity citing them',
-  ]
+  const columns = ['All documents', 'Removed or updated by every entity']
   return {
     title: 'How many entities cite each document',
-    line: 'Most documents in the budget are cited by a single entity, including most of those removed or updated by every entity citing them.',
+    line: 'Most documents in the budget are cited by a single entity, including most of those removed or updated by every entity.',
     bars: {
       framed: true,
       columns,
@@ -265,7 +265,7 @@ export function citingEntities(figures: Figures): ReviewChart {
       ],
     },
     table: {
-      columns: ['Entities citing the document in 2026', ...columns],
+      columns: ['Entities citing', ...columns],
       rows: rows.map((row) => [row.label, row.all, row.removedByAll]),
       total: ['All', all, removedByAll],
     },
@@ -280,63 +280,56 @@ export function budget(figures: Figures): ReviewChart {
   })
   const total = sum(decades.flatMap((decade) => Object.values(decade.values)))
   return {
-    title:
-      'Documents cited in the 2026 regular budget, and how the proposed budget for 2027 cites them',
-    line: 'A document that drops out of the budget may still guide the work of another body or set a lasting standard.',
-    info: `Symbols are matched across the two years, and some 2027 records are still being corrected. Shares are of the ${formatCount(total)} documents in the 2026 regular budget; documents first cited in 2027 are left out.`,
+    title: 'How the proposed budget for 2027 compares',
+    line: `${formatCount(total)} documents in the 2026 regular budget, checked against the proposed programme budget for 2027 (PPB 2027). A document that drops out of the budget may still guide the work of another body or set a lasting standard.`,
+    info: `${SYMBOLS_NOTE} Documents first cited in 2027 are left out.`,
     ...countChart({
-      total: {
-        label: 'Documents cited in the regular budget for 2026',
-        value: total,
-      },
+      total: { label: 'All documents', value: total },
       groups: [
         {
-          heading: 'Absent from the proposed budget for 2027',
+          heading: 'Not in PPB 2027',
           rows: [
             outcome(
               'not_cited_later_same_title_cited',
-              'Later one of the same title cited'
+              'A newer one with the same title is cited'
             ),
             outcome(
               'not_cited_no_later_same_title_cited',
-              'No later one of the same title cited'
+              'No newer one with the same title is cited'
             ),
           ],
         },
         {
           heading: 'Still cited',
           rows: [
-            outcome('cited_by_fewer', 'By fewer entities than in 2026'),
-            outcome(
-              'cited_by_as_many_or_more',
-              'By as many entities as in 2026, or more'
-            ),
+            outcome('cited_by_fewer', 'By fewer entities'),
+            outcome('cited_by_as_many_or_more', 'By as many entities, or more'),
           ],
         },
       ],
       unknown: [
         outcome(
           'not_cited_same_title_cannot_tell',
-          'Absent, and could not be checked for a later one'
+          'Not in PPB 2027: could not be checked'
         ),
         outcome(
           'not_comparable_held_out',
           'Symbols unmatched across the two years'
         ),
       ],
-      columns: ['In the proposed budget for 2027', 'Documents', 'Share'],
+      columns: ['Outcome', 'Documents', 'Share'],
       tableRows: [
         outcome(
           'not_cited_later_same_title_cited',
-          'Absent, later one of the same title cited'
+          'Not in PPB 2027: a newer one with the same title is cited'
         ),
         outcome(
           'not_cited_no_later_same_title_cited',
-          'Absent, no later one of the same title cited'
+          'Not in PPB 2027: no newer one with the same title is cited'
         ),
         outcome(
           'not_cited_same_title_cannot_tell',
-          'Absent, could not be checked'
+          'Not in PPB 2027: could not be checked'
         ),
         outcome('cited_by_fewer', 'Cited by fewer entities'),
         outcome(
@@ -373,13 +366,13 @@ export function budgetByDecade(figures: Figures): ReviewChart {
     ],
   })
   return {
-    title:
-      'Documents no longer cited, by decade, and whether a later one of the same title is cited',
+    title: 'Documents no longer cited, by decade',
+    line: 'Share of the documents adopted in each decade that are not in PPB 2027.',
     bars: {
       framed: true,
       legend: [
-        { mark: 'counted', label: 'No later one of the same title cited' },
-        { mark: 'related', label: 'Later one of the same title cited' },
+        { mark: 'counted', label: 'No newer one with the same title is cited' },
+        { mark: 'related', label: 'A newer one with the same title is cited' },
         { mark: 'unknown', label: 'Could not be checked' },
       ],
       groups: [{ rows: Object.values(decades).map(toBar) }],
@@ -389,9 +382,9 @@ export function budgetByDecade(figures: Figures): ReviewChart {
       columns: [
         'Adopted',
         'Documents compared',
-        'Absent, no later one of the same title cited',
-        'Absent, later one of the same title cited',
-        'Absent, could not be checked',
+        'No newer one',
+        'Newer one cited',
+        'Could not be checked',
       ],
       rows: [...Object.values(decades), decade_year_not_held].map(
         ({ label, values }) => [
@@ -432,12 +425,11 @@ const documentCounts = (figures: Figures) =>
     'documents_cited_2026',
     {
       documents_every_citer_decided_to_drop:
-        'Removed or updated by every entity citing it',
+        'Removed or updated by every entity',
       documents_every_citer_decided_to_drop_re_entered:
-        'Removed or updated by all, then added again',
+        'Removed or updated by all, then re-added',
       documents_some_citers_removed: 'Removed by some, kept by others',
-      documents_no_citation_removed:
-        'Removed by none of the entities citing it',
+      documents_no_citation_removed: 'Removed by no entity',
     }
   )
 
@@ -472,5 +464,5 @@ const outcomesByDecade = (figures: Figures) =>
     decade_2000s: '2000s',
     decade_2010s: '2010s',
     decade_2020s: '2020s',
-    decade_year_not_held: 'Year not known',
+    decade_year_not_held: 'Year\u00a0not known',
   })

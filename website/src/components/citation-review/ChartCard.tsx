@@ -17,32 +17,49 @@ export function ChartCard({
   return (
     <Card title={chart.title} line={chart.line} info={chart.info}>
       <BarChart {...chart.bars} />
-      <div className="mt-5 -mb-2 flex flex-wrap gap-x-6 border-t border-border pt-2">
-        <FiguresFold chart={chart} />
-        {secondary && (
+      <div className="mt-4 -mb-2">
+        <FiguresFold chart={chart} label={labels.figures} />
+      </div>
+      {secondary && (
+        <div className="mt-6 -mb-2 border-t border-border pt-4">
           <Fold summary={secondary.title}>
-            {secondary.line && (
-              <p className={`mb-4 max-w-3xl text-pretty ${typography.meta}`}>
-                {secondary.line}
-              </p>
-            )}
-            <BarChart {...secondary.bars} />
-            <div className="mt-4">
-              <FiguresFold chart={secondary} />
+            <div className="sm:pl-5">
+              {secondary.line && (
+                <p className={`mb-4 max-w-3xl text-pretty ${typography.meta}`}>
+                  {secondary.line}
+                </p>
+              )}
+              <BarChart {...secondary.bars} />
+              <div className="mt-3">
+                <FiguresFold
+                  chart={secondary}
+                  label={labels.secondaryFigures}
+                  className="text-xs font-normal"
+                />
+              </div>
             </div>
           </Fold>
-        )}
-      </div>
+        </div>
+      )}
     </Card>
   )
 }
 
-function FiguresFold({ chart }: { chart: ReviewChart }) {
+function FiguresFold({
+  chart,
+  label,
+  className,
+}: {
+  chart: ReviewChart
+  label: string
+  className?: string
+}) {
   return (
     <Fold
+      className={className}
       summary={
         <span>
-          {labels.figures}
+          {label}
           <span className="sr-only">: {chart.title}</span>
         </span>
       }

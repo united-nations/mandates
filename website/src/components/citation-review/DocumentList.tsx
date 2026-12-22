@@ -97,7 +97,7 @@ export async function DocumentList({
   )
   const option = (list: ReviewList) => ({
     value: list,
-    label: `${text.lists[list]} (${formatCount(lists[list].length)})`,
+    label: text.lists[list],
   })
   const view = {
     caption: text.lists[query.list],

@@ -2,6 +2,7 @@
 
 import { SecondaryHeader } from '@un-eosg/ui/components/secondary-header'
 import { useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
 
 /** Finds a section and, if it is a closed panel, opens it. */
 function openSection(hash: string) {
@@ -51,13 +52,24 @@ export function ContentsBar({
       items={items}
       activeHref={current}
       transparency="none"
-      className="static top-[var(--site-header-height,65px)] -mx-8 min-[1408px]:top-[var(--site-header-height,48.83px)] sm:mx-0 md:sticky"
-      containerClassName="max-w-none px-8 sm:px-0"
+      className="static top-[var(--site-header-height,65px)] min-[1408px]:top-[var(--site-header-height,48.83px)] md:sticky max-sm:[&_nav]:flex-wrap max-sm:[&_nav]:gap-x-0"
+      containerClassName="max-w-none flex-col-reverse items-stretch gap-0 px-0 max-sm:pb-2 sm:flex-row-reverse sm:items-center sm:gap-5"
+      trailing={
+        <span
+          aria-hidden
+          className="block text-sm text-muted-foreground sm:pb-0.5"
+        >
+          {label}:
+        </span>
+      }
       renderLink={({ 'aria-current': active, className, ...props }) => (
         <a
           {...props}
           aria-current={active ? 'location' : undefined}
-          className={`${className} focus-visible:ring-2 focus-visible:ring-un-blue focus-visible:outline-none focus-visible:ring-inset`}
+          className={cn(
+            className,
+            'underline-offset-4 hover:text-un-blue-text hover:underline focus-visible:text-un-blue-text focus-visible:underline focus-visible:ring-2 focus-visible:ring-un-blue focus-visible:outline-none focus-visible:ring-inset max-sm:py-1.5 max-sm:pr-5 max-sm:pl-0'
+          )}
           onClick={() => openSection(props.href)}
         />
       )}

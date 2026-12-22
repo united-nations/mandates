@@ -93,7 +93,6 @@ export default async function CitationReviewPage({
   return (
     <div className="pb-10">
       <header className="mb-6 max-w-3xl text-foreground">
-        <p className="mb-2 text-sm text-muted-foreground">{opening.status}</p>
         <h1 className="text-3xl font-bold tracking-tight">{opening.title}</h1>
         <p className="mt-4 text-base leading-relaxed text-pretty md:text-lg">
           {opening.lead}
