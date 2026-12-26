@@ -58,8 +58,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 -m pip install uv==0.12.5
-      - run: uv sync --frozen --python 3.13
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version-file: data-processing/pyproject.toml
+      - run: uv sync --frozen
       - name: Run self-contained pipeline tests
         # series_metrics.py delegates to a separately maintained repository.
         # Its integration tests require that repository and are not standalone.
@@ -69,4 +71,4 @@ jobs:
       - name: Audit locked Python dependencies
         run: |
           uv export --frozen --no-dev --no-emit-project --format requirements-txt > "$RUNNER_TEMP/pipeline-requirements.txt"
-          uvx --python 3.13 pip-audit --no-deps --disable-pip --requirement "$RUNNER_TEMP/pipeline-requirements.txt"
+          uvx pip-audit --no-deps --disable-pip --requirement "$RUNNER_TEMP/pipeline-requirements.txt"
