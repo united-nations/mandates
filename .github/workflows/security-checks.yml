@@ -14,10 +14,10 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
       - run: corepack enable
@@ -33,7 +33,7 @@ jobs:
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -55,18 +55,21 @@ jobs:
       run:
         working-directory: data-processing
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - run: python3 -m pip install uv==0.12.5
-      - run: uv sync --frozen --python 3.13
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: latest-known
+          require-checksums: true
+      - run: uv sync --locked
       - name: Run self-contained pipeline tests
         # series_metrics.py delegates to a separately maintained repository.
         # Its integration tests require that repository and are not standalone.
         run: |
-          uv run python -m unittest discover -s tests -p 'test_database.py'
-          uv run python -m unittest discover -s tests -p 'test_report_mandate_links*.py'
+          uv run --locked python -m unittest discover -s tests -p 'test_database.py'
+          uv run --locked python -m unittest discover -s tests -p 'test_report_mandate_links*.py'
       - name: Audit locked Python dependencies
         run: |
-          uv export --frozen --no-dev --no-emit-project --format requirements-txt > "$RUNNER_TEMP/pipeline-requirements.txt"
-          uvx --python 3.13 pip-audit --no-deps --disable-pip --requirement "$RUNNER_TEMP/pipeline-requirements.txt"
+          uv export --locked --no-dev --no-emit-project --format requirements-txt > "$RUNNER_TEMP/pipeline-requirements.txt"
+          uvx pip-audit --no-deps --disable-pip --requirement "$RUNNER_TEMP/pipeline-requirements.txt"
