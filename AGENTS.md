@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is a monorepo with two independent codebases plus shared data/SQL:
 
 - `website/` — the Next.js 16 / React 19 app (the deployed product, https://mandates.un.org/). **All web commands run from inside `website/`, not the repo root.** Uses `pnpm`.
-- `data-processing/` — Python 3.13 pipeline (managed with `uv`) that downloads, parses, and extracts UN Programme Budget (PPB) documents into CSV/Excel and seeds the database.
+- `data-processing/` — Python 3.14 pipeline (managed with `uv`) that downloads, parses, and extracts UN Programme Budget (PPB) documents into CSV/Excel and seeds the database.
 - `sql/` — `schema/` (full re-runnable schema definitions) and `migrations/` (numbered, applied in order).
 - `data/` — `downloads/` (raw source docs), `processed/` (pipeline output), `references/` (curated CSVs).
 - `docs/`, `website/docs/` — research notes, color spec (`website/docs/COLORS.md`), TODOs.
