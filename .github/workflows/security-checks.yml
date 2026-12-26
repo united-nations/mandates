@@ -60,15 +60,16 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version-file: data-processing/pyproject.toml
-      - run: uv sync --frozen
+          version: latest-known
+          require-checksums: true
+      - run: uv sync --locked
       - name: Run self-contained pipeline tests
         # series_metrics.py delegates to a separately maintained repository.
         # Its integration tests require that repository and are not standalone.
         run: |
-          uv run python -m unittest discover -s tests -p 'test_database.py'
-          uv run python -m unittest discover -s tests -p 'test_report_mandate_links*.py'
+          uv run --locked python -m unittest discover -s tests -p 'test_database.py'
+          uv run --locked python -m unittest discover -s tests -p 'test_report_mandate_links*.py'
       - name: Audit locked Python dependencies
         run: |
-          uv export --frozen --no-dev --no-emit-project --format requirements-txt > "$RUNNER_TEMP/pipeline-requirements.txt"
+          uv export --locked --no-dev --no-emit-project --format requirements-txt > "$RUNNER_TEMP/pipeline-requirements.txt"
           uvx pip-audit --no-deps --disable-pip --requirement "$RUNNER_TEMP/pipeline-requirements.txt"
