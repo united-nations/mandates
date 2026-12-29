@@ -24,6 +24,8 @@ interface PaginationControlsProps {
   pageSize: number
   className?: string
   trailingAction?: ReactNode
+  onPageChange?: (page: number) => void
+  onPageSizeChange?: (size: number) => void
 }
 
 export function PaginationControls({
@@ -33,14 +35,18 @@ export function PaginationControls({
   pageSize,
   className = '',
   trailingAction,
+  onPageChange,
+  onPageSizeChange,
 }: PaginationControlsProps) {
   const { setFilter, setMultipleFilters } = useFilters()
 
   const handlePageChange = (page: number) => {
+    if (onPageChange) return onPageChange(page)
     setFilter('page', page.toString())
   }
 
   const handlePageSizeChange = (size: string) => {
+    if (onPageSizeChange) return onPageSizeChange(Number(size))
     setMultipleFilters({
       limit: size,
       page: '1',

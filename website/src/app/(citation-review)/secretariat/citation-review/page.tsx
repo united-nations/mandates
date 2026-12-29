@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ChartCard } from '@/components/citation-review/ChartCard'
 import { ContentsBar } from '@/components/citation-review/ContentsBar'
@@ -8,7 +9,9 @@ import * as content from '@/lib/citation-review/content'
 import { parseListQuery } from '@/lib/citation-review/documents'
 import { readFigures } from '@/lib/citation-review/figures'
 import { getReviewFigures } from '@/lib/data/citation-review'
+import { page as documentBreakdown } from '@/lib/document-breakdown/words'
 import { SITE_NAME } from '@/lib/seo'
+import { typography } from '@/lib/typography'
 
 const { labels, nav, opening, REVIEW_SNAPSHOT_ID, SHOW_BUDGET_COMPARISON } =
   content
@@ -116,6 +119,15 @@ export default async function CitationReviewPage({
           </section>
         ))}
       </div>
+      <p className={`mt-6 ${typography.meta}`}>
+        {documentBreakdown.relatedPage}{' '}
+        <Link
+          href="/secretariat/document-breakdown"
+          className="text-un-blue-text hover:underline"
+        >
+          {documentBreakdown.title}
+        </Link>
+      </p>
     </div>
   )
 }
