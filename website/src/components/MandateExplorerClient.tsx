@@ -74,7 +74,7 @@ export function MandateExplorerClient({ data }: MandateExplorerClientProps) {
     <div>
       {/* Summary counts and the organ / entity / topic directories now live in
           the DirectoryExplorer buttons above this explorer (each opens a modal);
-          the charts moved to /secretariat/analytics.
+          the charts moved to /secretariat/analytics-charts.
 
           Years card still hidden — keep code for potential re-enable:
           {filterOptions.yearRange && (
