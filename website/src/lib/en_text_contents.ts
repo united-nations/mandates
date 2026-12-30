@@ -8,6 +8,7 @@ export const explainerTexts = {
     sources: 'Mandate Registry — Mandate sources',
     agendas: 'Mandate Registry — Intergovernmental agendas',
     entities: 'Mandate Registry — UN entities and programmes',
+    analytics: 'Mandate Registry — Analytics',
     mandate: '{symbol} — Mandate Registry',
     about: 'About the Mandate Registry',
   },
@@ -21,6 +22,7 @@ export const explainerTexts = {
     mandateSources: 'Mandate sources',
     entitiesAndPrograms: 'UN entities and programmes',
     agendaItems: 'Intergovernmental agendas',
+    analytics: 'Analytics',
     reports: 'Reports',
     explainers: {
       sources:
@@ -29,7 +31,12 @@ export const explainerTexts = {
         'Explore the agenda items under which intergovernmental bodies consider their work. Select an item to find related mandate source documents.',
       entities:
         'Explore UN entities and their programmes. See which mandate documents they cite and compare historical programme expenditure.',
+      analytics: 'This section of the Mandate Registry is being prepared.',
     },
+  },
+  secretariatAnalytics: {
+    heading: 'Analytics will become available in the week of 4 January 2027.',
+    link: 'Explore the mandate sources',
   },
   secretariatReports: {
     heading: 'Reports',
